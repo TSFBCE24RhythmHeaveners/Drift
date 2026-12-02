@@ -21,6 +21,7 @@ Item {
     // vertex list and interpolates linearly between neighbours, so it has no curve to shape and
     // no scalar ref to name. The marker still earns its place by saying where the shape turns.
     property var refs: []
+    property alias contextMenu: menu
 
     signal unloadRequested()
 
@@ -72,8 +73,8 @@ Item {
     }
 
     function openKeyframesTab() {
-        EditorState.selectClip(trackIndex, clipIndex)
-        Workspaces.activeId = "keyframes"
+        ShellBridge.goDeeper({ panel: "keyframes", track: trackIndex, clip: clipIndex,
+                               prop: refs.length > 0 ? refs[0].prop : undefined })
     }
 
     Item {
@@ -125,6 +126,7 @@ Item {
         ThemedMenuItem {
             text: qsTr("Edit keyframes…")
             icon.name: Theme.icons.diamondPlus
+            visible: !ShellBridge.phoneShell
             onTriggered: root.openKeyframesTab()
         }
     }

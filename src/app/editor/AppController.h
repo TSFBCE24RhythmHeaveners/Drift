@@ -6,6 +6,8 @@
 #include "engine/media/thumbnails/FilmstripTileCache.h"
 #include "engine/media/waveforms/WaveformBlockCache.h"
 #include "app/editor/TimelineClipsModel.h"
+#include "app/editor/keymap/Keymap.h"
+#include "app/surfaces/ControlSurfaceManager.h"
 #include "app/mcp/tools/McpMarket.h"
 #include "core/project/GuideSet.h"
 #include <QAtomicInt>
@@ -39,6 +41,7 @@ class AssetLibrary;
 class CloudProviders;
 class MediaBinController;
 class SourceLabController;
+class InterchangeController;
 class PreviewController;
 class AssetPreviewController;
 class CurveEditorController;
@@ -49,6 +52,7 @@ class TeleprompterController;
 class ColorController;
 class BlendPreviewController;
 class DenoiseController;
+class CaptureController;
 class AudioAlignController;
 class DepthController;
 class BakeController;
@@ -58,6 +62,7 @@ class RestoreController;
 class SceneDetectController;
 class SegmentationController;
 class StabilizeController;
+class CommandBarController;
 class TrackingController;
 class TtsController;
 class VoiceLibrary;
@@ -77,6 +82,7 @@ struct TransformParent;
 
 #include "playback/PlaybackEngine.h"
 #include "engine/audio/AudioRecorder.h"
+#include "ui/manip/DragSession.h"
 
 // QML-facing controller over the core project model and undo stack.
 class AppController : public QObject
@@ -97,6 +103,7 @@ class AppController : public QObject
     friend class DepthController;
     friend class BakeController;
     friend class DenoiseController;
+    friend class CaptureController;
     friend class AudioAlignController;
     friend class ColorController;
     friend class BlendPreviewController;
@@ -111,6 +118,7 @@ class AppController : public QObject
     friend class TrackingController;
     friend class MediaBinController;
     friend class SourceLabController;
+    friend class InterchangeController;
     friend class TtsController;
     friend class VoiceLibrary;
 
@@ -118,6 +126,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("app/online/CloudProviders.h")
     Q_MOC_INCLUDE("app/bin/MediaBinController.h")
     Q_MOC_INCLUDE("app/bin/SourceLabController.h")
+    Q_MOC_INCLUDE("app/editor/InterchangeController.h")
     Q_MOC_INCLUDE("ui/preview/PreviewController.h")
     Q_MOC_INCLUDE("app/bin/AssetPreviewController.h")
     Q_MOC_INCLUDE("app/editor/sessions/CurveEditorController.h")
@@ -128,6 +137,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("app/color/ColorController.h")
     Q_MOC_INCLUDE("app/editor/BlendPreviewController.h")
     Q_MOC_INCLUDE("app/jobs/audio/DenoiseController.h")
+    Q_MOC_INCLUDE("app/jobs/capture/CaptureController.h")
     Q_MOC_INCLUDE("app/jobs/audio/AudioAlignController.h")
     Q_MOC_INCLUDE("app/jobs/vision/DepthController.h")
     Q_MOC_INCLUDE("app/jobs/render/BakeController.h")
@@ -137,6 +147,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("app/jobs/vision/SceneDetectController.h")
     Q_MOC_INCLUDE("app/jobs/vision/SegmentationController.h")
     Q_MOC_INCLUDE("app/jobs/vision/StabilizeController.h")
+    Q_MOC_INCLUDE("app/commandbar/CommandBarController.h")
     Q_MOC_INCLUDE("app/jobs/vision/TrackingController.h")
     Q_MOC_INCLUDE("app/jobs/audio/TtsController.h")
     Q_MOC_INCLUDE("app/jobs/audio/VoiceLibrary.h")
@@ -151,9 +162,13 @@ class AppController : public QObject
     Q_PROPERTY(MediaBinController *bin READ bin CONSTANT)
     // Source Lab: ranges, markers, ratings and the transient edit recipe. QML: EditorState.sourceLab.
     Q_PROPERTY(SourceLabController *sourceLab READ sourceLab CONSTANT)
+    // Import/Export window: analyse, import and export interchange formats. QML: EditorState.interchange.
+    Q_PROPERTY(InterchangeController *interchange READ interchange CONSTANT)
     Q_PROPERTY(PlaybackEngine *playback READ playback CONSTANT)
     // The preview area's editor state, tools and overlay maths.
     Q_PROPERTY(PreviewController *preview READ preview CONSTANT)
+    // The one drag/undo/cancel session for on-canvas manipulators. QML: EditorState.drag.
+    Q_PROPERTY(drift::manip::DragSession *drag READ drag CONSTANT)
     // App-wide preferences and persisted UI layout. QML: EditorState.preferences.
     Q_PROPERTY(PreferencesController *preferences READ preferences CONSTANT)
     // Project file lifecycle and project setup. QML: EditorState.projectFile.
@@ -174,6 +189,7 @@ class AppController : public QObject
     Q_PROPERTY(BakeController *bakes READ bakes CONSTANT)
     // Noise removal for a clip's audio. QML: EditorState.denoise.
     Q_PROPERTY(DenoiseController *denoise READ denoise CONSTANT)
+    Q_PROPERTY(CaptureController *capture READ capture CONSTANT)
     // Silence removal and audio sync. QML: EditorState.audioAlign.
     Q_PROPERTY(AudioAlignController *audioAlign READ audioAlign CONSTANT)
     // Colour grade, finishing effects and looks. QML: EditorState.color.
@@ -192,6 +208,8 @@ class AppController : public QObject
     Q_PROPERTY(FaceTrackingController *faces READ faces CONSTANT)
     // Clip stabilization. QML: EditorState.stabilize.
     Q_PROPERTY(StabilizeController *stabilize READ stabilize CONSTANT)
+    // Natural-language commands from Ctrl+K. QML: EditorState.commandBar.
+    Q_PROPERTY(CommandBarController *commandBar READ commandBar CONSTANT)
     Q_PROPERTY(TrackingController *tracking READ tracking CONSTANT)
     // Local text-to-speech and the cloned-voice library. QML: EditorState.tts, EditorState.voices.
     Q_PROPERTY(TtsController *tts READ tts CONSTANT)
@@ -341,6 +359,8 @@ class AppController : public QObject
     Q_PROPERTY(QVariantList guideItems READ guideItems NOTIFY guidesChanged)
     Q_PROPERTY(bool inlineTextEditing READ inlineTextEditing NOTIFY inlineTextEditingChanged)
     Q_PROPERTY(QVariantList actions READ actions NOTIFY shortcutsChanged)
+    Q_PROPERTY(drift::Keymap *keymap READ keymap CONSTANT)
+    Q_PROPERTY(drift::ControlSurfaceManager *surfaces READ surfaces CONSTANT)
     Q_PROPERTY(QVariantList bookmarks READ bookmarks NOTIFY bookmarksChanged)
     Q_PROPERTY(bool workAreaActive READ workAreaActive NOTIFY workAreaChanged)
     Q_PROPERTY(double workAreaInSeconds READ workAreaInSeconds NOTIFY workAreaChanged)
@@ -391,8 +411,10 @@ public:
     CloudProviders *cloudProviders() const { return m_cloud; }
     MediaBinController *bin() const { return m_bin; }
     SourceLabController *sourceLab() const { return m_sourceLab; }
+    InterchangeController *interchange() const { return m_interchange; }
     PlaybackEngine *playback() { return &m_playback; }
     PreviewController *preview() const { return m_preview; }
+    drift::manip::DragSession *drag() const { return m_drag; }
     PreferencesController *preferences() const { return m_preferences; }
     ProjectFileController *projectFile() const { return m_projectFile; }
     AssetPreviewController *assetPreview() const { return m_assetPreview; }
@@ -403,6 +425,7 @@ public:
     DepthController *depth() const { return m_depth; }
     BakeController *bakes() const { return m_bakes; }
     DenoiseController *denoise() const { return m_denoise; }
+    CaptureController *capture() const { return m_capture; }
     AudioAlignController *audioAlign() const { return m_audioAlign; }
     ColorController *color() const { return m_color; }
     BlendPreviewController *blendPreview() const { return m_blendPreview; }
@@ -413,10 +436,13 @@ public:
     RestoreController *restore() const { return m_restore; }
     FaceTrackingController *faces() const { return m_faces; }
     StabilizeController *stabilize() const { return m_stabilize; }
+    CommandBarController *commandBar() const { return m_commandBar; }
     TrackingController *tracking() const { return m_tracking; }
     TtsController *tts() const { return m_tts; }
     VoiceLibrary *voices() const { return m_voices; }
     McpController *mcp() const { return m_mcpController; }
+    drift::Keymap *keymap() const { return m_keymap; }
+    drift::ControlSurfaceManager *surfaces() const { return m_surfaces; }
     QVariantList audioOutputDevices() const;
     QString audioOutputDeviceId() const { return m_audioOutputDeviceId; }
     void setAudioOutputDeviceId(const QString &id);
@@ -748,6 +774,7 @@ public:
     Q_INVOKABLE void saveMulticamCombined();
 
     Q_INVOKABLE void clearClipSpeedCurve(int trackIndex, int clipIndex);
+    void addSpeedPointAtPlayhead();
 
     Q_INVOKABLE void setTransitionEasing(int trackIndex, const QString &transitionId,
                                          const QString &curve, const QVariantList &handles = {});
@@ -864,6 +891,10 @@ public:
     Q_INVOKABLE void previewSetTextRect(int trackIndex, int clipIndex, double posX, double posY,
                                         double frameW, double frameH);
     Q_INVOKABLE void previewSetClipRotation(int trackIndex, int clipIndex, double degrees);
+    // Moves the pivot: anchorX/anchorY are frame px from the frame's top-left, and posX/posY the
+    // new place of the anchor on the canvas, which the caller solves so the picture stays put.
+    Q_INVOKABLE void previewSetClipAnchor(int trackIndex, int clipIndex, double anchorX, double anchorY,
+                                          double posX, double posY);
     Q_INVOKABLE void previewSetClipKeyframe(int trackIndex, int clipIndex, const QString &prop,
                                             double atSeconds, double value);
     Q_INVOKABLE void previewSetEffectParam(int trackIndex, int clipIndex, int effectIndex,
@@ -985,6 +1016,22 @@ public:
     Q_INVOKABLE void splitSelectionOnBeats(int trackIndex, int clipIndex, const QString &unit);
     Q_INVOKABLE void snapSelectionToBeats(int trackIndex, int clipIndex, const QString &unit);
     Q_INVOKABLE void addMarkersAtBeats(const QString &unit);
+    // Beat tracking on one clip's own audio, ignoring the rest of the mix. A failure comes back as
+    // {error, message} in `failure`; the analysis is empty then. Blocks in a nested event loop.
+    AudioBeatAnalysis analyzeClipBeats(const QString &clipId, QVariantMap *failure);
+    // Markers on every `every`-th beat of the clip, counted from its bar lines; every <= 0 is one per
+    // bar. Returns {added, beats, bpm, confidence} or {error, message}. One undo step.
+    QVariantMap addBeatMarkersForClip(const QString &clipId, int every);
+    // Lays the video and image clips of `clipIds` end to end on a new track so each cut lands on a
+    // beat of the music clip: every `beatsPerCut` beats, from the music's start or the playhead,
+    // optionally only on bar lines. Footage longer than its slot is trimmed; shorter footage leaves a
+    // gap. Returns {placed, track, bpm, short, unused} or {error, message}. One undo step.
+    QVariantMap autoCutToBeat(const QString &musicClipId, const QStringList &clipIds, int beatsPerCut,
+                              bool fromPlayhead, bool syncDownbeats);
+    Q_INVOKABLE int beatCutTargetCount(int trackIndex, int clipIndex) const;
+    Q_INVOKABLE void addBeatMarkersForSelection(int trackIndex, int clipIndex, int every);
+    Q_INVOKABLE void autoCutSelectionToBeat(int trackIndex, int clipIndex, int beatsPerCut, bool fromPlayhead,
+                                            bool syncDownbeats);
     bool beatsAvailable() const { return !m_beatAnalysisRaw.beats.isEmpty(); }
     // Keys a crop window of `aspect` (<= 0 means 9:16) onto the clip's subject: mode "face" follows
     // its face track when it has one, "center" holds the middle. Failure is {error, message};
@@ -1000,8 +1047,8 @@ public:
     //
     // Returns { ok, changed, outcome, start, duration, inPoint, outPoint } in seconds, or
     // { ok: false } for an out-of-range clip.
-    Q_INVOKABLE QVariantMap previewTrimLeft(int trackIndex, int clipIndex, double newStart) const;
-    Q_INVOKABLE QVariantMap previewTrimRight(int trackIndex, int clipIndex, double newEnd) const;
+    Q_INVOKABLE QVariantMap previewTrimLeft(int trackIndex, int clipIndex, double newStart, bool snap = true) const;
+    Q_INVOKABLE QVariantMap previewTrimRight(int trackIndex, int clipIndex, double newEnd, bool snap = true) const;
 
     // Opens and closes a trim drag. Scoping the gesture lets a repeated pointer position be
     // rejected before any work is done, and lets the caller find out whether the edge ever
@@ -1013,7 +1060,7 @@ public:
     // edit, one for the undo push, one from finishEdit -- and each rebuilt the entire timeline
     // model. `side` < 0 is the left edge. `seconds` < 0 means the gesture never moved the edge,
     // so there is nothing to commit.
-    Q_INVOKABLE void commitTrim(int trackIndex, int clipIndex, int side, double seconds);
+    Q_INVOKABLE void commitTrim(int trackIndex, int clipIndex, int side, double seconds, bool snap = true);
     Q_INVOKABLE bool trimGestureChangedProject() const { return m_trimGestureChanged; }
     // Moves one edge by whole project frames as its own undo step. Unlike a drag it never snaps,
     // which would swallow a one-frame move. Returns the TrimOutcome; TrimBlocked or TrimNone mean
@@ -1024,8 +1071,8 @@ public:
     // snapping and every limit that can stop this edge live inside these, and the one the user
     // most needs told — the source running out — has no cue on screen at all. Haptics::trimStep
     // has always been handed this return value; until the enum existed it was reading undefined.
-    Q_INVOKABLE int trimClipLeft(int trackIndex, int clipIndex, double newStart);
-    Q_INVOKABLE int trimClipRight(int trackIndex, int clipIndex, double newEnd);
+    Q_INVOKABLE int trimClipLeft(int trackIndex, int clipIndex, double newStart, bool snap = true);
+    Q_INVOKABLE int trimClipRight(int trackIndex, int clipIndex, double newEnd, bool snap = true);
     // With `ripple`, the clip's linked partners take the same trim, and the clips after its old end
     // (on its track and the tracks holding linked partners of those clips) move by the change in
     // length, whatever the project's ripple setting. Returns the ids of the clips that moved.
@@ -1270,6 +1317,15 @@ public:
     // Style packs the user saved from the inspector. Kept out of textPresets() so the built-in
     // catalog (and the MCP list it feeds) stays a stable, shippable set.
     Q_INVOKABLE QVariantList userTextPresets() const;
+    // Multi-element title and lower-third templates (see core/text/TitleTemplate.h): the catalog with
+    // each template's fields and element list, for the assets grid and its thumbnails.
+    Q_INVOKABLE QVariantList titleTemplates() const;
+    // Places the template's text and shape clips at atSeconds (< 0: the playhead), each on a free
+    // track above the video, loosely linked. `texts` maps field keys to replacement text. One undo
+    // step. Returns {clips, start, duration, text_clip} or {error, message}.
+    QVariantMap insertTitleTemplate(const QString &templateId, double atSeconds, const QVariantMap &texts);
+    // GUI: insert at the playhead, select the first text clip and open it for typing.
+    Q_INVOKABLE void addTitleTemplate(const QString &templateId);
     Q_INVOKABLE QString saveTextStyleAsPreset(int trackIndex, int clipIndex, const QString &label);
     Q_INVOKABLE bool renameUserTextPreset(const QString &presetId, const QString &label);
     Q_INVOKABLE bool deleteUserTextPreset(const QString &presetId);
@@ -1453,6 +1509,35 @@ public:
     // Partial patch: only the keys present are applied, like setTextStyle.
     Q_INVOKABLE void setShapeStyle(int trackIndex, int clipIndex, const QVariantMap &style);
 
+    // Custom path editing (ShapeKind::Path). Contours are lists of {closed, vertices: [{x, y, inX,
+    // inY, outX, outY, smooth}]} in the clip's normalized box (0..1; tangents are offsets from the
+    // vertex), the shape of shapeStyle.contours.
+    // setShapeContours writes the edit and refits the box so the points stay inside 0..1 without
+    // the shape moving on screen, then returns the contours as stored: a drag calls it with
+    // commit=false per move (one undo step, opened on the first call) and commit=true on release,
+    // and must re-read the clip's frame and adopt the returned contours after every call, because
+    // a refit changes both. A path with keys writes the key at the playhead instead of the base.
+    Q_INVOKABLE QVariantList setShapeContours(int trackIndex, int clipIndex, const QVariantList &contours,
+                                              bool commit);
+    // The contours at the playhead (the resolved key interpolation); empty unless a Path clip.
+    Q_INVOKABLE QVariantList shapeContoursAt(int trackIndex, int clipIndex) const;
+    // Stopwatch: on keys the current path at the playhead, off clears the keys and keeps the path
+    // as it stands at the playhead.
+    Q_INVOKABLE void setShapePathKeyed(int trackIndex, int clipIndex, bool keyed);
+    Q_INVOKABLE void removeShapePathKey(int trackIndex, int clipIndex, double atSeconds);
+    // "Make editable": any shape becomes an equivalent Path, keeping layers and transform.
+    Q_INVOKABLE void convertShapeToPath(int trackIndex, int clipIndex);
+    // A new Path clip from contours drawn on the canvas, in canvas px (tangents in px too). Returns
+    // {track, clip} of the new, selected clip, or an empty map.
+    Q_INVOKABLE QVariantMap addPathShapeClip(const QVariantList &canvasContours, int trackIndex, double atSeconds);
+    // The "My shapes" library (shape ids "user:<stem>"). Paths may be a file path or a file:// URL.
+    Q_INVOKABLE QString saveShapeToLibrary(int trackIndex, int clipIndex, const QString &name);
+    Q_INVOKABLE bool renameUserShape(const QString &shapeId, const QString &name);
+    Q_INVOKABLE bool deleteUserShape(const QString &shapeId);
+    // Both report a failure through lastMessage (error) and return an empty id / map.
+    Q_INVOKABLE QString importSvgToLibrary(const QString &path);
+    Q_INVOKABLE QVariantMap importSvgAsShapeClip(const QString &path, int trackIndex, double atSeconds);
+
     // Vector (Lottie / SVG) clips. `source` is the document text itself or a path to a .json/.svg
     // file; opts keys: kind (lottie|svg, else detected), fit, loop, offset (seconds), slots
     // ({id: value}), name, duration (seconds; default = the animation's own length, 5 s for a
@@ -1496,6 +1581,23 @@ public:
     Q_INVOKABLE bool setProceduralColorParam(int trackIndex, int clipIndex, const QString &key,
                                              const QString &value);
     Q_INVOKABLE bool setProceduralSeed(int trackIndex, int clipIndex, int seed);
+    // Built-in generator clips: solid, gradient, noise, test patterns, countdown, particles. `id` is a
+    // kind id ("gen.noise") or a preset id ("particles.confetti"). opts: duration (seconds), seed (int),
+    // name, params (map keyed like the clip's "proc.<key>" keyframe properties, e.g. {"emitter.x": 0.3}).
+    Q_INVOKABLE QVariantMap addGeneratorClip(const QString &id, int trackIndex, double atSeconds,
+                                             const QVariantMap &opts = {});
+    // The kinds and presets the Generators tab lists: [{id, label, category, description, kindId, preset}].
+    Q_INVOKABLE QVariantList generatorCatalog() const;
+    Q_INVOKABLE QVariantList generatorCategories() const;
+    // A Generator clip's text params (the particle sprite's image path or emoji).
+    Q_INVOKABLE bool setProceduralTextParam(int trackIndex, int clipIndex, const QString &key, const QString &value);
+    // Scripted text: a Lua script on a Text clip that returns the text for every frame. An empty
+    // script switches it back to the typed text.
+    Q_INVOKABLE bool setTextScript(int trackIndex, int clipIndex, const QString &script);
+    // {script, text, error}: the script and what it says at the playhead (or the clip start when the
+    // playhead is elsewhere). `error` is empty when it runs.
+    Q_INVOKABLE QVariantMap textScriptStatus(int trackIndex, int clipIndex) const;
+    Q_INVOKABLE QVariantList textScriptPresets() const;
     // What the last render of the clip reported: {known, packageId, error, errors[], log[], serial}.
     Q_INVOKABLE QVariantMap proceduralDiagnostics(const QString &clipId) const;
     Q_INVOKABLE QVariantMap setModel3dSource(int trackIndex, int clipIndex, const QString &path,
@@ -1821,6 +1923,8 @@ public:
     Q_INVOKABLE double trackHeightScaleMax() const { return 4.0; }
     Q_INVOKABLE void moveTrack(int fromIndex, int toIndex);
     Q_INVOKABLE void addTrack(const QString &type);
+    // Same whitelist as addTrack; `index` is the project track index the new track takes.
+    Q_INVOKABLE void insertTrack(const QString &type, int index);
     Q_INVOKABLE void removeTrack(int trackIndex);
     Q_INVOKABLE int removeEmptyTracks();
     Q_INVOKABLE bool hasEmptyTracks() const;
@@ -1838,6 +1942,9 @@ public:
     // key walks to the first or last cut and stops there.
     Q_INVOKABLE void goToNextEdit();
     Q_INVOKABLE void goToPreviousEdit();
+    // Whether a cut point or a bookmark lies between two times (either order), exclusive of the
+    // start and inclusive of the end: a scrub that moved from one to the other passed it.
+    Q_INVOKABLE bool crossesEditPoint(double fromSeconds, double toSeconds) const;
     // Add at the playhead, or remove the nearest bookmark when one already sits
     // within the snap threshold — same key for mark and unmark.
     Q_INVOKABLE void toggleBookmarkAtPlayhead();
@@ -1849,6 +1956,13 @@ public:
     Q_INVOKABLE void clearWorkArea();
     Q_INVOKABLE void toggleLoopWorkArea();
     Q_INVOKABLE void freezeFrameAtPlayhead();
+    // Keyboard-action helpers; triggerAction is their entry point.
+    void markWorkAreaToClip();
+    void clearWorkAreaIn();
+    void clearWorkAreaOut();
+    void clearBookmarks();
+    void rippleDeleteSelection();
+    void selectAdjacentClip(bool next);
     // The project's own media folder (created if needed): files here are bundled on save.
     static QString projectMediaDir(const QString &projectId);
     Q_INVOKABLE void previewClipRange(int trackIndex, int clipIndex);
@@ -1876,12 +1990,9 @@ public:
     // shortcut by firing *neither* action, so a silent double-binding would break
     // both with no indication anywhere.
     Q_INVOKABLE QString setShortcut(const QString &actionId, const QString &keys);
-    // Restores every default binding. Backspace clears a binding and persists the
-    // empty string, so without this there was no route back from having cleared one.
+    // Drops every override and returns to the current preset.
     Q_INVOKABLE void resetShortcuts();
-    // Canonical chord string for a key event (Ctrl+Shift+Left, …). Same names the
-    // Shortcut items and the shortcut-capture field use, so a rebound chord still
-    // matches when it is dispatched from Keys.onPressed rather than Shortcut {}.
+    // Canonical chord string for a key event (Ctrl+Shift+Left, …); see Keymap::chordFromKey.
     Q_INVOKABLE QString shortcutChord(int key, int modifiers) const;
     // The action bound to this arrow-key chord, or an empty string when the key is
     // not an arrow or nothing claims it. ApplicationShortcut matching for Left/Right
@@ -1975,6 +2086,9 @@ public:
     Q_INVOKABLE QVariantList exportAudioCodecs() const;
     Q_INVOKABLE bool exportGifAvailable() const;
     Q_INVOKABLE QVariantMap exportDefaultSettings() const;
+    // {bytes, approximate} forecast for the dialog's current settings map (same keys as
+    // exportWithSettings). bytes is 0 when there is nothing to forecast, e.g. GIF.
+    Q_INVOKABLE QVariantMap estimateExportSize(const QVariantMap &settings) const;
     // Last dialog choices (scale + encode). Empty until the user has exported once.
     Q_INVOKABLE QVariantMap lastExportSettings() const;
     // Directory of the last successful save-picker choice; empty if never set or gone.
@@ -1996,6 +2110,9 @@ public:
     Q_INVOKABLE void exportWithSettings(const QUrl &outputUrl, const QVariantMap &settings,
                                         bool rememberChoice = true);
     Q_INVOKABLE void cancelExport();
+    // The main timeline as an export renders it (review tracks hidden and muted), as project JSON:
+    // what the render queue stores so a job outlives later edits.
+    QByteArray exportSnapshotJson() const;
     // Copies the finished export into the shared media collection and hands it to the system share
     // sheet. Deferred to this point rather than done as part of the export because it is a second
     // full copy of the video, and most exports are never shared. Android only; false/no-op elsewhere.
@@ -2043,6 +2160,8 @@ signals:
     void clipPropertiesPreviewed(int trackIndex, int clipIndex, const QStringList &keys);
     void previewDragActiveChanged();
     void playheadSecondsChanged();
+    // Only for explicit jumps (go to start/end): the timeline scrolls to these, but not to every seek.
+    void playheadJumped();
     void inspectorPlayheadChanged();
     void playingChanged();
     void scrubbingChanged();
@@ -2125,6 +2244,7 @@ signals:
     void userEffectPresetsChanged();
     void facePropsChanged();
     void stickersChanged();
+    void userShapesChanged();
     void projectLayoutChosenChanged();
     // The document has been swapped wholesale (New Project, or opening another one). The
     // auxiliary windows edit one clip each, so they have nothing left to act on and close.
@@ -2210,10 +2330,6 @@ protected:
     // Publishes a finished beat analysis into m_beatAnalysis / m_beatSnapTargets.
     void applyBeatAnalysis(const AudioBeatAnalysis &analysis, double startSeconds, double durSeconds,
                            const QByteArray &fingerprint);
-    // Builds m_shortcuts from the defaults plus whatever QSettings holds, migrating
-    // stored values that a new release has superseded and dropping any default that
-    // would end up sharing a chord with a stored one.
-    void loadShortcuts();
     void loadAssetFavorites();
     void saveAssetFavorites(const QString &tabId);
     void applyEffectTemplateInternal(int trackIndex, int clipIndex, const EffectTemplateEntry &entry,
@@ -2689,6 +2805,7 @@ protected:
     int m_timelineCursorOwner = 0;
     int m_trimCursorTokenSeq = 0;
     PreviewController *m_preview = nullptr;
+    drift::manip::DragSession *m_drag = nullptr;
     PreferencesController *m_preferences = nullptr;
     ProjectFileController *m_projectFile = nullptr;
     AssetPreviewController *m_assetPreview = nullptr;
@@ -2699,6 +2816,7 @@ protected:
     DepthController *m_depth = nullptr;
     BakeController *m_bakes = nullptr;
     DenoiseController *m_denoise = nullptr;
+    CaptureController *m_capture = nullptr;
     AudioAlignController *m_audioAlign = nullptr;
     ColorController *m_color = nullptr;
     BlendPreviewController *m_blendPreview = nullptr;
@@ -2709,9 +2827,11 @@ protected:
     RestoreController *m_restore = nullptr;
     FaceTrackingController *m_faces = nullptr;
     StabilizeController *m_stabilize = nullptr;
+    CommandBarController *m_commandBar = nullptr;
     TrackingController *m_tracking = nullptr;
     MediaBinController *m_bin = nullptr;
     SourceLabController *m_sourceLab = nullptr;
+    InterchangeController *m_interchange = nullptr;
     TtsController *m_tts = nullptr;
     VoiceLibrary *m_voices = nullptr;
     QStringList m_activeGuideSets{QStringLiteral("thirds")};
@@ -2723,7 +2843,8 @@ protected:
     drift::GuideSet *libraryGuideSet(const QString &id);
     // Persists the library; an edit to an active set also changes what the project saves.
     void guideLibraryEdited(const QString &id);
-    QHash<QString, QString> m_shortcuts;
+    drift::Keymap *m_keymap = nullptr;
+    drift::ControlSurfaceManager *m_surfaces = nullptr;
     QHash<QString, QSet<QString>> m_assetFavorites;
     int m_draggingAssetIndex = -1;
     QString m_lastMessage;
@@ -2792,6 +2913,10 @@ protected:
     void writeClipSourceFrame(int t, int c, const QRectF &frame, double turn);
     void emitPreviewFrame();
     void emitPreviewEdit(int trackIndex, int clipIndex, const QStringList &keys);
+    // Adds a shape clip on a track that takes it and selects it. `canvasBox` (canvas px) is its
+    // frame when valid, else the default box for `aspect`. {-1, -1} when no track could be made.
+    drift::ClipRef placeShapeClip(const drift::ShapeStyle &style, const QString &name, double aspect,
+                                  const QRectF &canvasBox, int trackIndex, double atSeconds, const QString &undoText);
     void beginImplicitPreviewDrag(const QString &undoText);
     struct ClipboardItem
     {

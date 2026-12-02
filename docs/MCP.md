@@ -100,17 +100,45 @@ headless instance serving only stdio stays out of the registry.
 
 Both forms shut down on SIGINT (Ctrl-C) and SIGTERM.
 
-**Rendering needs a GL context, which is not the same as needing a window.** The
-compositor wants OpenGL 3.3 core on an offscreen surface, and Qt's `offscreen` platform
-plugin cannot provide one on a host with no `/dev/dri`. On a headless Linux box run:
+**Rendering needs a GL context, which is not the same as needing a window.** On Linux,
+`--headless` brings up its own EGL platform (`driftheadless`): contexts with no surface on a
+GPU's EGL device (NVIDIA's `EGL_EXT_platform_device`, Mesa's DRM and software devices), so it
+works with no `DISPLAY`, no `WAYLAND_DISPLAY` and no xvfb. The banner's `gpu` line says which device
+it took; `--gpu <index|name>` picks another (a renderer-name or DRM-node substring) and
+`drift --headless --list-gpus` prints the choices. If no EGL device can make a 3.3 core context
+it falls through to `xcb`, `wayland` and `offscreen`, and setting `QT_QPA_PLATFORM` yourself
+skips all of that, e.g. `QT_QPA_PLATFORM=xcb xvfb-run -a drift --headless`. Started without a usable
+context Drift still serves MCP and still edits projects — it says so on stderr, and only render,
+capture and export fail.
+
+## Rendering from the command line
 
 ```bash
-QT_QPA_PLATFORM=xcb xvfb-run -a drift --headless
+drift --headless --render project.json -o out.mp4 [--preset 1080p] [--codec h264] [--crf 18] \
+      [--height 1080] [--fps 30] [--start 5 --end 20] [--gpu 0]
 ```
 
-Mesa's llvmpipe covers 3.3 in software; a GPU host can use an EGL platform plugin
-instead. Started without a usable context, Drift still serves MCP and still edits
-projects — it says so on stderr, and only render, capture and export fail.
+Renders a project file (`.json` or a `.drift` bundle) with the export pipeline the Export dialog
+uses and exits 0 on success. Progress goes to stderr and the output path to stdout. Range bakes are
+not read.
+
+## Render queue and farm
+
+The Export dialog's **Add to queue** puts a frozen copy of the timeline in the render queue
+(File menu, *Render queue…*): held until started, or started at once with *Start immediately*.
+Jobs run one at a time in a `drift --headless --worker` child process (JSON lines on stdin and
+stdout), so editing stays responsive, or inside the editor when *Render in a separate process* is off.
+
+`drift --headless --farm-coordinator [--port 4800] [--token T] [--render project.json -o out.mp4]` and
+`drift --headless --farm-worker host:4800 --token T [--name N] [--cache-gb 20] [--gpu I]` run a LAN
+farm over HTTP and JSON. The editor can be the coordinator too (Settings, *Render farm*), which adds
+**Send to farm** to the Export dialog. Every request carries the shared token as a bearer header.
+Workers fetch the project and the media it names by content hash into an LRU cache, refuse a task
+whose add-ons they lack, and are heard from every two seconds; a worker silent for 20 s loses its
+task to another. Software H.264, H.265, ProRes, DNxHR and FFV1 exports are cut into chunks that start on
+keyframes, rendered in parallel, and joined by copying packets, with the audio rendered once on the
+coordinator; the frame count is checked per chunk and for the whole file, and a failed chunk is
+rendered again. Anything else is rendered whole by one worker.
 
 ## Workflow
 
@@ -304,7 +332,9 @@ something happen” to “what is it”:
 
 For audio, **`get_waveform({image:true, …})`** returns a PNG with a mixed-peaks lane, a
 speech-band lane, silent stretches shaded, onset ticks when `detect_beats` is current, a lane
-of the transcript's words when the media is transcribed (indices in the reply's `words`), an
+of the transcript's words when the media is transcribed (indices in the reply's `words`; in
+timeline mode only from tracks you would hear: muted, hidden and solo-silenced tracks are left
+out, as in the mix), an
 optional `spectrogram:true` lane, and a time axis — together with a `summary_buckets` (50)
 numeric summary and the `silence` ranges it found. In `clip` mode the image form is
 timeline-space (through the clip's volume and fades), unlike the numeric clip form.
@@ -331,7 +361,7 @@ at the cuts.
 2. **`get_transcript`** reads it three ways:
    - `{asset}`: the whole take in **source seconds**, which is what `keep_ranges` and `assemble` take.
    - `{clip}`: only what that clip plays, in **timeline seconds**.
-   - `{start, end}`: everything audible on the timeline in that range.
+   - `{start, end}`: everything audible on the timeline in that range. It reads the words of tracks you would hear (mute, hide and solo apply); `clip` reads that clip whatever its track's state.
 
    The default `view:"phrases"` breaks lines on a pause of at least `break_on_silence` (0.7 s) or
    a speaker change, and adds a `compact` string, `[12.40-15.10] S1 text` per line, which is the
@@ -784,6 +814,21 @@ Lua API and the shader contract are in [procedural.md](procedural.md), which is 
 
 Create, update and delete are not undoable. `layer3d` is ignored on a procedural clip, as on a model clip: it is always a 3D layer.
 
+### Generators and scripted text
+
+`list_generators` lists the built-in generator clips (solid colour, gradient, noise, colour bars, grid,
+checkerboard, countdown leader, particle emitter) with their params, and the particle presets (confetti,
+fireworks, sparks, snow, rain, smoke, magic dust, bubbles). `add_generator({id, at?, track?, duration?,
+seed?, name?, params?})` places one (`{id, track, index, kind}`), `set_generator({clip, params?, seed?})`
+changes static params, and `set_keyframe` on `proc.<key>` animates them (colours per channel, points per
+axis: `proc.emitter.x`). Particles are simulated from the clip start on a fixed 1/60 s step, so a scrub and
+an export agree. The countdown's number takes the clip's text style (`set_text`).
+
+`list_text_scripts` and `set_text_script({clip, script?|preset?})` make a text clip's words the result of a Lua
+script run for every frame (timecode burn-in, counters, tickers, clocks). The script reads `ctx` and the
+helpers `timecode`, `lerp`, `ease`, `pad`, `commas`, in the procedural sandbox; a failing script returns
+`error` and the clip draws nothing.
+
 ### Custom effects
 
 Agents can write new GPU video effects, transitions and audio effects. Each one is an ordinary user
@@ -881,6 +926,13 @@ ids (`list_shapes` rows carry `kind` and the default box `aspect`): basic `recta
 | `headSize` | `arrow`, `double-arrow`, `block-arrow`, `chevron`, the `banner` notch |
 | `thickness` | `arrow`, `double-arrow`, `chevron`, `curved-arrow`, `cross` |
 | `tailX`, `tailSize` | the four bubbles |
+| `sweep` | `pie`, `arc` (degrees, 1..359) |
+| `path` | a custom outline as an SVG path `d` string in the shape's 0..1 box (y down); sets `kind:"path"`, replaces the outline and clears its keys, and refits the box without moving the shape. A sub-path without `Z` is an open line: give it a stroke (the fill still closes it). `inspect` returns it on path clips |
+| `fillRule` | `nonzero` (default) or `evenodd`, for paths |
+| `layer.cap` | `butt` / `round` (default) / `square` stroke end caps, visible on open paths and dashes |
+
+`kind:"path"` alone converts a preset into an editable path with the same outline. Shapes saved to
+the app's "My shapes" library appear in `list_shapes` as `user:<name>` ids and `add_shape` takes them.
 
 `add_shape_layer` / `set_shape_layer` / `remove_shape_layer` / `move_shape_layer` /
 `duplicate_shape_layer` are the text layer tools under another name. Animate with
@@ -925,7 +977,7 @@ local fake) without rebuilding.
 - **`export_video` inherits the settings you leave out** from the last export made through MCP (agent exports keep their own memory, separate from the export dialog's). Mode switches are the exception — `audio_only`, `gif` and `bakes` never carry over — but a codec, a bitrate or a scale does. Pass every setting you care about.
 - **A single key is moved, not added to.** Visual clips are born with one key at their start on x/y/width/height; with auto-key off `set_transform` moves that key, so the value holds for the whole clip. Only a property that already has two or more keys (or any property with `autoKey` on) gets a key at the playhead, or at `at` (timeline seconds). That time must be inside the clip: a keyed write outside it fails `bad_args` and writes nothing.
 - **`auto_reframe` cannot make a crop sharper than the canvas.** The decode is bounded by the canvas, not by the layout rect, so a crop achieved with an oversized transform resolves at canvas resolution at best. The reply's `scale` says how far the source is being pushed; `upscaled:true` means it is past its own resolution.
-- **`set_mask` replaces the whole mask.** Omitted keys revert to defaults, except `lockAspect`, which keeps the clip's current aspect lock, and omitting `shape` turns the mask off. Read the current mask from `inspect({clips:true, detail:true}).tracks[].items[].mask` and send it back merged (its `points` come as `[{x,y}]`, which the schema accepts alongside `[[x,y]]`; drop the read-only `animated`/`pathKeyCount`/`keyframes`).
+- **`set_mask` replaces the whole mask.** Omitted keys revert to defaults, except `lockAspect`, which keeps the clip's current aspect lock, and omitting `shape` turns the mask off. Read the current mask from `inspect({clips:true, detail:true}).tracks[].items[].mask` and send it back merged (its `points` come as vertices `[{x,y,inX,inY,outX,outY,mode}]`: `x,y` is the anchor, `inX..outY` are bezier handle offsets from it (0 = straight corner) and `mode` is `corner|mirrored|aligned|free`; the schema still accepts a plain `[{x,y}]` or `[[x,y]]` polygon, which becomes corners; drop the read-only `animated`/`pathKeyCount`/`keyframes`).
 - **`remove_all_effects` clears one clip.** It deletes the clip's video and audio effect stacks in one undo step (`masks:true` also its masks), but a linked audio partner keeps its own effects; call it again with the partner's id. `removed:0` means there was nothing to remove and no undo step.
 - **`set_subtitle_cues` replaces every cue.** Read `inspect({clips:true, cues:true})` (or a detail row's `subtitleCues`), merge, send.
 - **`set_effect_param`, `set_audio_effect_param` and `set_transition_param` fail `not_found`** on a key the effect does not declare or a stack index that is not there. They used to accept anything and store it silently; a batch that relied on that now stops at the bad op.

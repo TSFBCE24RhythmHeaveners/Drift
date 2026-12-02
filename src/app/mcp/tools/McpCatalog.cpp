@@ -77,12 +77,12 @@ QJsonObject animPropProp()
         "(e.g. fx.0.amount), mask.<x|y|w|h|rotation|feather|roundness>, or on a text/subtitle clip text.<key> with "
         "key one of pixelSize, letterSpacing, lineHeight, boxPadding, pathBend, or a shading layer field "
         "text.layer.<layerId>.<opacity|offsetX|offsetY|blur|width|spread|trimStart|trimEnd|dashOffset|"
-        "sketchLength|sketchDeviation|color.r|color.g|color.b|color.a|gradient.angle|gradient.offset|"
+        "sketchLength|sketchDeviation|sketchSeed|color.r|color.g|color.b|color.a|gradient.angle|gradient.offset|"
         "gradient.scale|gradient.center.x|gradient.center.y|gradient.stop.<n>.pos|effect.<param>> (the legacy names "
         "outlineWidth, shadowBlur, glowRadius, gradientAngle, color.r… still map onto the "
         "stroke/shadow/glow/fill layers; colour channels 0..1). On a shape clip the same layer fields "
         "are shape.layer.<layerId>.<field> (a fresh shape's layers are \"fill\" and \"stroke\") and the "
-        "geometry knobs shape.<cornerRadius|points|innerRatio|headSize|thickness|tailX|tailSize>. On "
+        "geometry knobs shape.<cornerRadius|points|innerRatio|headSize|thickness|tailX|tailSize|sweep>. On "
         "an SVG vector clip the svg.* overrides: vector.svg.<strokeWidth|opacity>, "
         "vector.svg.<fill|stroke>.<r|g|b|a>, or the same under vector.svg.<elementId>. On a 3D "
         "model clip model3d.<ambient|modelScale|modelScaleZ|light<n>_<x|y|z|intensity|radius|cone|aimX|aimY>> (n 1..4); a model is placed by its "
@@ -129,7 +129,7 @@ QJsonObject maskSchema()
         {QStringLiteral("lockAspect"), boolProp(QStringLiteral("Editing only: the corner handles and the inspector keep w:h; rendering ignores it. Omitted: the clip's current lock is kept"))},
         {QStringLiteral("points"),
          arrayProp({{QStringLiteral("type"), QJsonArray{QStringLiteral("array"), QStringLiteral("object")}}},
-                   QStringLiteral("freeform only: [{x,y}, …] as inspect emits it, or [[x,y], …]; normalised 0..1"))},
+                   QStringLiteral("freeform only: closed bezier path as vertices [{x,y,inX?,inY?,outX?,outY?,mode?}, ...] as inspect emits them. x,y is the vertex; inX,inY / outX,outY are the handle offsets from it (omitted or 0 = straight corner); mode is corner|mirrored|aligned|free and records how the handles are kept while editing. Plain [{x,y}, ...] and [[x,y], ...] still work and give a corner polygon. Normalised 0..1 across the clip frame"))},
         {QStringLiteral("op"), enumProp(QStringLiteral("How the mask combines (default add)"),
                                         {QStringLiteral("add"), QStringLiteral("subtract"), QStringLiteral("intersect")})},
         {QStringLiteral("enabled"), boolProp(QStringLiteral("Mask on/off without losing it (default true)"))},
@@ -298,11 +298,14 @@ QJsonObject textLayerSchema(const QString &description)
                                           {QStringLiteral("solid"), QStringLiteral("dash"), QStringLiteral("dot"), QStringLiteral("dashdot")})},
         {QStringLiteral("join"), enumProp(QStringLiteral("Stroke corner join (default round)"),
                                           {QStringLiteral("miter"), QStringLiteral("round"), QStringLiteral("bevel")})},
+        {QStringLiteral("cap"), enumProp(QStringLiteral("Stroke end cap, visible on open paths and dashes (default round)"),
+                                         {QStringLiteral("butt"), QStringLiteral("round"), QStringLiteral("square")})},
         {QStringLiteral("miterLimit"), numberProp(QStringLiteral("Miter join limit, 1-100 (default 4); lower it to cut off spikes on sharp corners"))},
         {QStringLiteral("dashOffset"), numberProp(QStringLiteral("Dash phase in stroke widths (keyframe for marching ants)"))},
         {QStringLiteral("sketchLength"), numberProp(QStringLiteral("Hand-drawn jitter segment length in px; 0 = off"))},
         {QStringLiteral("sketchDeviation"), numberProp(QStringLiteral("Hand-drawn jitter amount in px"))},
         {QStringLiteral("sketchSeed"), integerProp(QStringLiteral("Jitter seed"))},
+        {QStringLiteral("sketchBoilFrames"), integerProp(QStringLiteral("Reseed the jitter every N frames (1-24) for a boiling hand-drawn look; 0 = off"))},
         {QStringLiteral("knockout"), boolProp(QStringLiteral("A fill that punches through the layers beneath (hollow)"))},
         {QStringLiteral("trimStart"), numberProp(QStringLiteral("Stroke write-on start 0..1"), 0.0, 1.0)},
         {QStringLiteral("trimEnd"), numberProp(QStringLiteral("Stroke write-on end 0..1"), 0.0, 1.0)},
@@ -321,6 +324,7 @@ QStringList shapeCatalogIds()
     QStringList ids;
     for (const drift::ShapeCatalogEntry &entry : drift::shapeCatalog())
         ids.append(entry.id);
+    ids.append(QStringLiteral("path"));
     return ids;
 }
 
@@ -331,7 +335,7 @@ QJsonObject shapeStyleSchema()
                       mergeProps(layerPatch.value(QStringLiteral("properties")).toObject(),
                                  {{QStringLiteral("index"), integerProp(QStringLiteral("Layer index, when no id"))}}));
     QJsonObject s = objectSchema({
-        {QStringLiteral("kind"), enumProp(QStringLiteral("Shape catalog id (circle is an ellipse with a square box); changes the geometry, keeps the layers"), shapeCatalogIds())},
+        {QStringLiteral("kind"), enumProp(QStringLiteral("Shape catalog id (circle is an ellipse with a square box); changes the geometry, keeps the layers. \"path\" is a custom outline: on a preset shape it converts it to an editable path, on a path clip it keeps the path; supply `path` to draw one"), shapeCatalogIds())},
         {QStringLiteral("layers"), QJsonObject{{QStringLiteral("type"), QStringLiteral("array")},
                                                {QStringLiteral("items"), textLayerSchema(QStringLiteral("A shading layer"))},
                                                {QStringLiteral("description"), QStringLiteral("The whole shading stack, replaced as given; layers[0] is drawn first (back-most). A fresh shape has a fill (id \"fill\") under a stroke (id \"stroke\"). Use `layer` to patch one.")}}},
@@ -355,6 +359,10 @@ QJsonObject shapeStyleSchema()
         {QStringLiteral("thickness"), numberProp(QStringLiteral("Shaft thickness: arrow, double-arrow, chevron, curved-arrow, cross"), 0.05, 1)},
         {QStringLiteral("tailX"), numberProp(QStringLiteral("Tail x: speech-bubble, speech-bubble-rect, thought-bubble, callout"), 0.08, 0.92)},
         {QStringLiteral("tailSize"), numberProp(QStringLiteral("Tail size: the same four bubbles"), 0.05, 0.5)},
+        {QStringLiteral("sweep"), numberProp(QStringLiteral("Angle covered in degrees: pie, arc"), 1, 359)},
+        {QStringLiteral("path"), stringProp(QStringLiteral("A custom outline as an SVG path `d` string (M L C Q A Z, absolute or relative) in the shape's box, 0..1 on both axes with y down, e.g. \"M 0 1 L 0.5 0 L 1 1 Z\". Sets the kind to path, replaces the outline and clears its keys. A sub-path without Z is an open line (give it a stroke; the fill still closes it); the box is refitted to the drawn extent without moving the shape. inspect returns it for path clips"))},
+        {QStringLiteral("fillRule"), enumProp(QStringLiteral("Which regions of a path count as inside: nonzero (default) or evenodd (overlaps become holes)"),
+                                              {QStringLiteral("nonzero"), QStringLiteral("evenodd")})},
     });
     s.insert(QStringLiteral("description"),
              QStringLiteral("Partial style patch; only supplied keys change. Each geometry knob is read by a subset of shape kinds"));
@@ -397,6 +405,11 @@ QJsonObject textStyleSchema()
                                              {QStringLiteral("none"), QStringLiteral("upper"), QStringLiteral("lower"),
                                               QStringLiteral("title"), QStringLiteral("sentence")})},
         {QStringLiteral("wordWrap"), boolProp(QStringLiteral("Wrap long lines"))},
+        {QStringLiteral("scroll"), enumProp(QStringLiteral("Move the block across the canvas over the clip's length: rollUp = credits, crawl = one-line ticker"),
+                                          {QStringLiteral("none"), QStringLiteral("rollUp"), QStringLiteral("crawlLeft"),
+                                           QStringLiteral("crawlRight")})},
+        {QStringLiteral("scrollEnterOffscreen"), boolProp(QStringLiteral("Start fully off-canvas (default true)"))},
+        {QStringLiteral("scrollExitOffscreen"), boolProp(QStringLiteral("End fully off-canvas (default true)"))},
         {QStringLiteral("outlineEnabled"), boolProp(QStringLiteral("Legacy: the stroke layer on/off"))},
         {QStringLiteral("outlineWidth"), numberProp(QStringLiteral("Legacy: stroke width in px at pixelSize"))},
         {QStringLiteral("outlineColor"), stringProp(QStringLiteral("Legacy: stroke colour"))},
@@ -1143,6 +1156,19 @@ const QList<Op> &ops()
           objectSchema({{QStringLiteral("text"), stringProp(QStringLiteral("Caption"))},
                         {QStringLiteral("at"), numberProp(QStringLiteral("Start seconds (default: playhead)"))},
                         {QStringLiteral("preset"), stringProp(QStringLiteral("Optional text style pack id from list_text_presets"))}}) },
+        { "list_title_templates", "text", "Ready-made titles and lower thirds",
+          "Returns {templates:[{id, label, category, duration, fields:[{key, label, text}]}]}. "
+          "fields are the editable text; pass their keys as `texts` to insert_title_template.",
+          objectSchema({}), true, false, true },
+        { "insert_title_template", "text", "Drop a multi-element title or lower third on the timeline",
+          "Place a template's text and shape clips at `at` (default: playhead) on free tracks above the "
+          "video, loosely linked. They stay ordinary clips: edit with set_text, or pass `texts` "
+          "{field key: text}. One undo step. Returns {clips, start, duration, text_clip}.",
+          objectSchema({{QStringLiteral("template"), stringProp(QStringLiteral("Template id from list_title_templates"))},
+                        {QStringLiteral("at"), numberProp(QStringLiteral("Start seconds (default: playhead)"))},
+                        {QStringLiteral("texts"), QJsonObject{{QStringLiteral("type"), QStringLiteral("object")},
+                                                              {QStringLiteral("description"), QStringLiteral("Replacement copy {field key: text}; unnamed fields keep the placeholder")}}}},
+                       {QStringLiteral("template")}) },
         { "set_text", "text", "Change caption copy or style",
           "Set text content and/or a partial style patch. Only supplied style keys change; omitted "
           "ones keep their current value.",
@@ -1367,9 +1393,9 @@ const QList<Op> &ops()
           "bundle there, creating parent folders as needed. saveAs:true duplicates instead: the copy "
           "at path gets its own id and takes its title from the file name, the session continues in "
           "it, and the file it was opened from is left untouched — path is required and must differ "
-          "from inspect.path. Returns ok once the save is dispatched — "
-          "it does NOT report a failed write. Confirm with inspect: dirty should be false and path "
-          "should match.",
+          "from inspect.path. Waits for the write: a failed one returns save_failed with the reason. "
+          "When the undo history is too large to save with the project, the project is saved "
+          "without it and the result has history_dropped:true.",
           objectSchema({{QStringLiteral("path"),
                          stringProp(QStringLiteral("Absolute .drift path; omit to save to the current path"))},
                         {QStringLiteral("saveAs"),
@@ -1423,6 +1449,37 @@ const QList<Op> &ops()
           "every composite's timeline too (sequence). Fixing is up to you.",
           objectSchema({{QStringLiteral("limit"), integerProp(QStringLiteral("Rows at most (default 200)"), 1, 1000)}}),
           true, false, true },
+
+        { "project_lint", "project", "Check a project folder's files",
+          "Lint a project folder (<name>.driftproj): types, unknown keys, duplicate and unknown ids, "
+          "clips overlapping on a track, keyframes outside their clip, unknown effects and parameters, "
+          "orphan sidecars, missing media and script errors. Returns {problems:[{file, line, column, "
+          "severity: error|warning|info, message}], errors, warnings, text} with text as "
+          "file:line:col: severity: message lines. folder defaults to the open project folder. Run it after "
+          "every edit to the files; project_folder_guide has the format.",
+          objectSchema({{QStringLiteral("folder"), stringProp(QStringLiteral("Project folder; default: the open one"))},
+                        {QStringLiteral("info"), boolProp(QStringLiteral("Also list info rows (parameters left at their default)"))}}),
+          true, false, true },
+        { "project_folder_guide", "project", "How project folders work",
+          "Read before editing a project folder with your file tools. Returns {guide} - the full text of "
+          "docs/project-folder.md: the folder layout, units (microseconds), ids, a hand-written clip, what "
+          "the editor does when a file changes, lint, Lua scripts and templates.",
+          objectSchema({}), true, false, true },
+        { "template_render", "project", "Render a template once per data row",
+          "Render a template folder (one with template.json) in a headless Drift process, one output per "
+          "data row, without touching the open project. data is a CSV or JSON file of rows (default: the "
+          "template's own); row (1-based) or all picks the rows; output is a file pattern with {row} and "
+          "{param}. Returns {outputs:[paths], log, pid} at once, or with wait:true the exit code and the "
+          "tail of the log when it is done. target queue or farm adds one job per row to the editor's render "
+          "queue (farm: run by the render farm) and returns {jobs:[{row,id,output}], failures}.",
+          objectSchema({{QStringLiteral("folder"), stringProp(QStringLiteral("Template folder"))},
+                        {QStringLiteral("data"), stringProp(QStringLiteral("Data file (CSV or JSON array); default: the template's"))},
+                        {QStringLiteral("row"), integerProp(QStringLiteral("One row, counting from 1"), 1, 1000000)},
+                        {QStringLiteral("all"), boolProp(QStringLiteral("Every row"))},
+                        {QStringLiteral("output"), stringProp(QStringLiteral("Output pattern, e.g. /renders/{row}.mp4"))},
+                        {QStringLiteral("wait"), boolProp(QStringLiteral("Block until the render ends (default false)"))},
+                        {QStringLiteral("target"), enumProp(QStringLiteral("now (default), queue or farm"), {QStringLiteral("now"), QStringLiteral("queue"), QStringLiteral("farm")})}},
+                       {QStringLiteral("folder")}) },
 
         { "list_animated_properties", "keyframes", "See what already has keys",
           "Returns {props:[…]} — only the properties that already carry keyframes on this clip. Empty "
@@ -1626,19 +1683,30 @@ const QList<Op> &ops()
                        {QStringLiteral("theme")}),
           false, false, true },
         { "list_shortcuts", "ui", "List action bindings",
-          "Returns {actions:[{id, label, shortcut}], n} for every editor action.",
+          "Returns {actions:[{id, label, shortcut, shortcuts, category, scope}], n} for every editor action. "
+          "shortcuts lists every binding (shortcut is the first); scope is global or a panel. Also returns preset "
+          "(the active preset id) and presets:[{id, name}].",
           objectSchema({{QStringLiteral("q"), stringProp(QStringLiteral("Case-insensitive substring over id/label/shortcut"))}}),
           true, false, true },
         { "set_shortcut", "ui", "Rebind a shortcut",
-          "Bind keys to an action id from list_shortcuts. An empty keys string clears the binding. On "
-          "a clash the call FAILS with error \"conflict\" and the conflicting action's label in detail; "
+          "Bind keys to an action id from list_shortcuts. keys is one chord or an array of chords and "
+          "replaces every binding of the action; an empty string or array clears them. On "
+          "a clash (same chord, same scope) the call FAILS with error \"conflict\" and the conflicting action's label in detail; "
           "nothing is rebound. Not undoable.",
           objectSchema({{QStringLiteral("action"), stringProp(QStringLiteral("Action id from list_shortcuts"))},
-                        {QStringLiteral("keys"), stringProp(QStringLiteral("Qt key sequence, e.g. Ctrl+S; empty string clears"))}},
+                        {QStringLiteral("keys"),
+                         QJsonObject{{QStringLiteral("type"), QJsonArray{QStringLiteral("string"), QStringLiteral("array")}},
+                                     {QStringLiteral("items"), QJsonObject{{QStringLiteral("type"), QStringLiteral("string")}}},
+                                     {QStringLiteral("description"),
+                                      QStringLiteral("Qt key sequence, e.g. Ctrl+S, or an array of them; empty string or array clears")}}}},
                        {QStringLiteral("action"), QStringLiteral("keys")}) },
         { "reset_shortcuts", "ui", "Restore default shortcuts",
-          "Reset every action binding to its default. Not undoable.",
-          objectSchema({}), false, true }
+          "Drop every custom binding and return to the active preset. With preset (an id from list_shortcuts) "
+          "it switches to that preset first; keep_overrides true keeps the custom bindings through the switch. "
+          "Not undoable.",
+          objectSchema({{QStringLiteral("preset"), stringProp(QStringLiteral("Preset id from list_shortcuts, e.g. premiere"))},
+                        {QStringLiteral("keep_overrides"), boolProp(QStringLiteral("Keep custom bindings when switching preset (default false)"))}}),
+          false, true }
 #include "app/mcp/tools/McpCatalogExtendedOps.inl"
     };
     return k;
@@ -1725,7 +1793,7 @@ QStringList toolboxNames()
             QStringLiteral("model3d"),   QStringLiteral("subtitles"), QStringLiteral("segmentation"), QStringLiteral("ai"),
             QStringLiteral("audio"),     QStringLiteral("scene"),    QStringLiteral("multicam"),
             QStringLiteral("market"),    QStringLiteral("transcript"), QStringLiteral("voice"),
-            QStringLiteral("procedural")};
+            QStringLiteral("procedural"), QStringLiteral("generators")};
 }
 
 QStringList undoExemptOps()
@@ -1902,6 +1970,8 @@ QString agentGuideText()
         "   move_clip and move_to_track magnet to the nearest beat within 150 ms from then on.\n"
         "3. split_on_beats and snap_clips_to_beats cut and quantise against the same grid;\n"
         "   bookmark_beats writes it into the project as markers that survive re-analysis.\n"
+        "4. add_beat_markers({clip, every}) marks one music clip's beats without detect_beats;\n"
+        "   auto_cut_to_beat({music, clips, beats_per_cut}) lays picture clips out so cuts land on beats.\n"
         "The analysis is transient: any edit that changes the mix drops it, and\n"
         "inspect({detail:true}).beats.stale says whether what you have still describes the audio.\n"
         "\n"
@@ -1967,6 +2037,8 @@ QString agentGuideText()
         "   look (neon, gradient, chrome…); add/set/remove/move/duplicate_text_layer to edit the\n"
         "   shading stack (fill/stroke/shadow/glow/extrude, each solid/gradient/texture/effect —\n"
         "   list_gradient_presets and list_text_effects give the ready-made paints).\n"
+        "   For a finished multi-element look use list_title_templates, then insert_title_template.\n"
+        "   set_text({style:{scroll:\"rollUp\"}}) rolls a text clip like credits over its duration.\n"
         "3. Motion: list_text_animations, then set_text_animation({which:in|out|loop, preset, …}).\n"
         "4. Keyframe text.<key> and text.layer.<id>.<field> with set_keyframe; capture to check.\n"
         "\n"
@@ -1974,6 +2046,9 @@ QString agentGuideText()
         "list_shapes → add_shape({shape}) → set_shape_style({style:{kind, layers|layer, cornerRadius,\n"
         "points, …}}); the same *_shape_layer ops as text edit its stack; keyframe shape.<key> and\n"
         "shape.layer.<id>.<field>. A fresh shape has layers \"fill\" and \"stroke\".\n"
+        "Custom outlines: set_shape_style({style:{path:\"M 0 1 L 0.5 0 L 1 1 Z\"}}) draws any SVG path in the\n"
+        "shape's 0..1 box (open sub-paths are lines; give them a stroke), and {kind:\"path\"} alone turns a\n"
+        "preset into an editable path. Saved \"My shapes\" appear in list_shapes as user:<name> ids.\n"
         "\n"
         "Masks (canvas toolbox): set_mask replaces a clip's whole mask (lockAspect is kept when left out).\n"
         "use_as_mask({clips}) turns titles, shapes or footage into a live mask over the video track\n"
@@ -2030,6 +2105,7 @@ QJsonObject catalogPayload(const QJsonObject &args)
         {"market", "The Cutwire marketplace: stock media, Drift assets, sound effects and community add-ons. Browse sources, preview, install (optionally onto the timeline), and manage Downloads. Stock installs spend a per-machine quota."},
         {"transcript", "Transcript-first editing: transcribe once, read phrases/words with times, cut by words or by source ranges, assemble takes, label speakers."},
         {"procedural", "Procedural 3D clips: Lua-built scenes with your own GLSL shaders. Read the guide, write packages into My Procedurals, try them with evaluate_procedural, place them as clips and animate their params with proc.<key> keyframes."},
+        {"generators", "Built-in generator clips: solid colour, gradient, noise, colour bars, grid, checkerboard, countdown leader and the particle emitter (confetti, fireworks, sparks, snow, rain, smoke, magic dust, bubbles). Place with add_generator, animate params with proc.<key> keyframes."},
         {"voice", "Voices: ElevenLabs / Fish Audio text-to-speech and ElevenLabs sound effects (billable, need the user's API key), plus local Chatterbox TTS with a cloneable voice library and subtitle voiceovers (free, needs the tts-model addon). Teleprompter script for a self-recorded voice-over."},
     };
 

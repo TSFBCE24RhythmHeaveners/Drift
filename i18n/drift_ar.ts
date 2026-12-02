@@ -52,6 +52,45 @@
     </message>
 </context>
 <context>
+    <name>AccentSwatches</name>
+    <message>
+        <source>Amber</source>
+        <translation>كهرماني</translation>
+    </message>
+    <message>
+        <source>Orange</source>
+        <translation>برتقالي</translation>
+    </message>
+    <message>
+        <source>Red</source>
+        <translation>أحمر</translation>
+    </message>
+    <message>
+        <source>Pink</source>
+        <translation>وردي</translation>
+    </message>
+    <message>
+        <source>Purple</source>
+        <translation>أرجواني</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>أزرق</translation>
+    </message>
+    <message>
+        <source>Teal</source>
+        <translation>أزرق مخضر</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>أخضر</translation>
+    </message>
+    <message>
+        <source>Theme default</source>
+        <translation>افتراضي السمة</translation>
+    </message>
+</context>
+<context>
     <name>AddonManager</name>
     <message>
         <source>Automatic (recommended)</source>
@@ -431,10 +470,6 @@
         <translation>ضبط %1</translation>
     </message>
     <message>
-        <source>Reset</source>
-        <translation>إعادة تعيين</translation>
-    </message>
-    <message>
         <source>Reset %1</source>
         <translation>إعادة تعيين %1</translation>
     </message>
@@ -476,6 +511,10 @@
     <message>
         <source>Fade curve</source>
         <translation>منحنى التلاشي</translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation>منحنى</translation>
     </message>
     <message>
         <source>Animation</source>
@@ -588,14 +627,6 @@
         <translation>نمط النص</translation>
     </message>
     <message>
-        <source>Text settings</source>
-        <translation>إعدادات النص</translation>
-    </message>
-    <message>
-        <source>Text animation</source>
-        <translation>تحريك النص</translation>
-    </message>
-    <message>
         <source>Subtitles</source>
         <translation>الترجمة</translation>
     </message>
@@ -657,14 +688,6 @@
 </context>
 <context>
     <name>AndroidClipRangeBar</name>
-    <message>
-        <source>Pause</source>
-        <translation>إيقاف مؤقت</translation>
-    </message>
-    <message>
-        <source>Play</source>
-        <translation>تشغيل</translation>
-    </message>
     <message>
         <source>Seek</source>
         <translation>تمرير</translation>
@@ -774,6 +797,10 @@
 <context>
     <name>AndroidCropOverlay</name>
     <message>
+        <source>Crop canvas</source>
+        <translation>اقتصاص اللوحة</translation>
+    </message>
+    <message>
         <source>Reset</source>
         <translation>إعادة تعيين</translation>
     </message>
@@ -789,20 +816,16 @@
 <context>
     <name>AndroidCropPage</name>
     <message>
-        <source>Free</source>
-        <translation>حر</translation>
-    </message>
-    <message>
-        <source>Original</source>
-        <translation>الأصلي</translation>
-    </message>
-    <message>
         <source>Clip</source>
         <translation>المقطع</translation>
     </message>
     <message>
         <source>Video</source>
         <translation>الفيديو</translation>
+    </message>
+    <message>
+        <source>Straighten</source>
+        <translation>تسوية</translation>
     </message>
     <message>
         <source>Rotate</source>
@@ -894,18 +917,6 @@
         <translation>إضافة نص</translation>
     </message>
     <message>
-        <source>Text style</source>
-        <translation>نمط النص</translation>
-    </message>
-    <message>
-        <source>Text settings</source>
-        <translation>إعدادات النص</translation>
-    </message>
-    <message>
-        <source>Text animation</source>
-        <translation>تحريك النص</translation>
-    </message>
-    <message>
         <source>Animation</source>
         <translation>التحريك</translation>
     </message>
@@ -990,12 +1001,16 @@
         <translation>المخطط الزمني فارغ</translation>
     </message>
     <message>
-        <source>Import media or open the Media library to start editing.</source>
-        <translation>استورد وسائط أو افتح مكتبة الوسائط لبدء التعديل.</translation>
+        <source>Clips you add appear here as layers.</source>
+        <translation>تظهر المقاطع التي تضيفها هنا كطبقات.</translation>
     </message>
     <message>
-        <source>Open Media</source>
-        <translation>فتح الوسائط</translation>
+        <source>Create a new folder here</source>
+        <translation>إنشاء مجلد جديد هنا</translation>
+    </message>
+    <message>
+        <source>Create an empty timeline and open it</source>
+        <translation>إنشاء مخطط زمني فارغ وفتحه</translation>
     </message>
 </context>
 <context>
@@ -1119,6 +1134,13 @@
     <message>
         <source>Nothing here yet — projects you save will show up in this list.</source>
         <translation>لا يوجد شيء هنا بعد — ستظهر المشاريع التي تحفظها في هذه القائمة.</translation>
+    </message>
+</context>
+<context>
+    <name>AndroidInfoButton</name>
+    <message>
+        <source>Information</source>
+        <translation>معلومات</translation>
     </message>
 </context>
 <context>
@@ -1323,6 +1345,41 @@
     <message>
         <source>Marketplace</source>
         <translation>المتجر</translation>
+    </message>
+</context>
+<context>
+    <name>AndroidMaskPage</name>
+    <message>
+        <source>Rectangle</source>
+        <translation>مستطيل</translation>
+    </message>
+    <message>
+        <source>Ellipse</source>
+        <translation>شكل بيضاوي</translation>
+    </message>
+    <message>
+        <source>Polygon</source>
+        <translation>مضلع</translation>
+    </message>
+    <message>
+        <source>Brush</source>
+        <translation>فرشاة</translation>
+    </message>
+    <message>
+        <source>AI select</source>
+        <translation>تحديد بالذكاء الاصطناعي</translation>
+    </message>
+    <message>
+        <source>Track</source>
+        <translation>تتبع</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>تحرير</translation>
+    </message>
+    <message>
+        <source>Needs AI Engine</source>
+        <translation>يتطلب محرك الذكاء الاصطناعي</translation>
     </message>
 </context>
 <context>
@@ -1794,11 +1851,22 @@
     </message>
     <message>
         <source>Close gap on all tracks</source>
-        <translation type="unfinished"></translation>
+        <translation>إغلاق الفجوة في جميع المسارات</translation>
     </message>
     <message>
         <source>Close the gap after the clip on every free track</source>
-        <translation type="unfinished"></translation>
+        <translation>إغلاق الفجوة بعد المقطع في كل مسار غير مقفل</translation>
+    </message>
+</context>
+<context>
+    <name>AndroidMotionPage</name>
+    <message>
+        <source>Not an animation</source>
+        <translation>ليس رسمًا متحركًا</translation>
+    </message>
+    <message>
+        <source>Motion settings apply to Lottie and SVG clips.</source>
+        <translation>تنطبق إعدادات الحركة على مقاطع Lottie وSVG.</translation>
     </message>
 </context>
 <context>
@@ -1834,6 +1902,18 @@
 <context>
     <name>AndroidPreview</name>
     <message>
+        <source>No media yet</source>
+        <translation>لا توجد وسائط بعد</translation>
+    </message>
+    <message>
+        <source>Add a video, photo or audio file to start.</source>
+        <translation>أضف ملف فيديو أو صورة أو صوتًا للبدء.</translation>
+    </message>
+    <message>
+        <source>Add media</source>
+        <translation>إضافة وسائط</translation>
+    </message>
+    <message>
         <source>Seek</source>
         <translation>تمرير</translation>
     </message>
@@ -1863,6 +1943,14 @@
     <message>
         <source>Quality: %1</source>
         <translation>الجودة: %1</translation>
+    </message>
+    <message>
+        <source>Hardware</source>
+        <translation>العتاد</translation>
+    </message>
+    <message>
+        <source>3D view</source>
+        <translation>عرض ثلاثي الأبعاد</translation>
     </message>
     <message>
         <source>Guides</source>
@@ -1967,8 +2055,8 @@
         <translation>اقتصاص حجم الفيديو</translation>
     </message>
     <message>
-        <source>Drag the preview edges to change what’s included</source>
-        <translation>اسحب حواف المعاينة لتغيير ما يتم تضمينه</translation>
+        <source>Trim the frame to a smaller area</source>
+        <translation>قص الإطار إلى مساحة أصغر</translation>
     </message>
     <message>
         <source>Project properties</source>
@@ -1985,6 +2073,14 @@
     <message>
         <source>Sync and switch between angles</source>
         <translation>مزامنة الزوايا والتبديل بينها</translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation>الإشعارات</translation>
+    </message>
+    <message>
+        <source>Recent messages and finished jobs</source>
+        <translation>الرسائل الأخيرة والمهام المكتملة</translation>
     </message>
     <message>
         <source>Extras</source>
@@ -2090,6 +2186,93 @@
     </message>
 </context>
 <context>
+    <name>AndroidRemotePage</name>
+    <message>
+        <source>Remote</source>
+        <translation>التحكم عن بُعد</translation>
+    </message>
+    <message>
+        <source>Reconnect to your desktop, or pair again with a new code.</source>
+        <translation>أعد الاتصال بجهاز الكمبيوتر المكتبي، أو قم بالإقران مجددًا برمز جديد.</translation>
+    </message>
+    <message>
+        <source>On your desktop open Settings, Control surfaces, then Pair phone. Type the code shown there, in the form 192.168.1.20:47890/ABCD2345.</source>
+        <translation>على جهاز الكمبيوتر المكتبي، افتح «الإعدادات»، ثم «وحدات التحكم»، ثم «إقران الهاتف». اكتب الرمز الظاهر هناك بالصيغة 192.168.1.20:47890/ABCD2345.</translation>
+    </message>
+    <message>
+        <source>Pairing code</source>
+        <translation>رمز الإقران</translation>
+    </message>
+    <message>
+        <source>Connecting…</source>
+        <translation>جارٍ الاتصال…</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>اتصال</translation>
+    </message>
+    <message>
+        <source>That is not a pairing code.</source>
+        <translation>هذا ليس رمز إقران صالحًا.</translation>
+    </message>
+    <message>
+        <source>Reconnect</source>
+        <translation>إعادة الاتصال</translation>
+    </message>
+    <message>
+        <source>Forget desktop</source>
+        <translation>نسيان الكمبيوتر المكتبي</translation>
+    </message>
+    <message>
+        <source>Connected to %1</source>
+        <translation>متصل بـ %1</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>قطع الاتصال</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>رجوع</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>إيقاف مؤقت</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>تشغيل</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>التالي</translation>
+    </message>
+    <message>
+        <source>Shadows</source>
+        <translation>الظلال</translation>
+    </message>
+    <message>
+        <source>Midtones</source>
+        <translation>الدرجات اللونية النصفية</translation>
+    </message>
+    <message>
+        <source>Highlights</source>
+        <translation>الإضاءات العالية</translation>
+    </message>
+    <message>
+        <source>Look pad: drag to turn the 3D view</source>
+        <translation>لوحة النظر: اسحب لتدوير العرض ثلاثي الأبعاد</translation>
+    </message>
+    <message>
+        <source>Steer with the gyroscope</source>
+        <translation>التوجيه باستخدام الجيروسكوب</translation>
+    </message>
+</context>
+<context>
     <name>AndroidShareTargetSheet</name>
     <message>
         <source>Add shared media</source>
@@ -2124,10 +2307,10 @@
     </message>
 </context>
 <context>
-    <name>AndroidSpeedPage</name>
+    <name>AndroidSliderRow</name>
     <message>
-        <source>Speed curve</source>
-        <translation>منحنى السرعة</translation>
+        <source>Reset</source>
+        <translation>إعادة تعيين</translation>
     </message>
 </context>
 <context>
@@ -2192,10 +2375,30 @@
     </message>
 </context>
 <context>
-    <name>AndroidTextPage</name>
+    <name>AndroidTextTabs</name>
     <message>
-        <source>Edit text</source>
-        <translation>تعديل النص</translation>
+        <source>Font</source>
+        <translation>الخط</translation>
+    </message>
+    <message>
+        <source>Style</source>
+        <translation>النمط</translation>
+    </message>
+    <message>
+        <source>Effects</source>
+        <translation>التأثيرات</translation>
+    </message>
+    <message>
+        <source>Animation</source>
+        <translation>التحريك</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>التخطيط</translation>
+    </message>
+    <message>
+        <source>Tap to type text</source>
+        <translation>انقر لكتابة نص</translation>
     </message>
 </context>
 <context>
@@ -2274,7 +2477,7 @@
     </message>
     <message>
         <source>Media file not found. Use Replace media… on this item to point it at the file again.</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذر العثور على ملف الوسائط. استخدم «استبدال الوسائط…» على هذا العنصر لتحديد الملف مجددًا.</translation>
     </message>
     <message>
         <source>Transform layer: moves, scales and turns every track its bracket covers</source>
@@ -2306,7 +2509,7 @@
     </message>
     <message>
         <source>Close gap on all tracks</source>
-        <translation type="unfinished"></translation>
+        <translation>إغلاق الفجوة في جميع المسارات</translation>
     </message>
 </context>
 <context>
@@ -2364,8 +2567,24 @@
         <translation>دخول</translation>
     </message>
     <message>
+        <source>Trim start</source>
+        <translation>قص البداية</translation>
+    </message>
+    <message>
         <source>Out</source>
         <translation>خروج</translation>
+    </message>
+    <message>
+        <source>Trim end</source>
+        <translation>قص النهاية</translation>
+    </message>
+    <message>
+        <source>%1 one frame earlier</source>
+        <translation>%1 إطار واحد للخلف</translation>
+    </message>
+    <message>
+        <source>%1 one frame later</source>
+        <translation>%1 إطار واحد للأمام</translation>
     </message>
 </context>
 <context>
@@ -2429,35 +2648,6 @@
     </message>
 </context>
 <context>
-    <name>AndroidTransformLayerChip</name>
-    <message numerus="yes">
-        <source>%1 · %n clip(s)</source>
-        <translation>
-            <numerusform>%1 · %n مقطع</numerusform>
-            <numerusform>%1 · %n مقطع</numerusform>
-            <numerusform>%1 · %n مقطعان</numerusform>
-            <numerusform>%1 · %n مقاطع</numerusform>
-            <numerusform>%1 · %n مقطعًا</numerusform>
-            <numerusform>%1 · %n مقطع</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Transform</source>
-        <translation>تحويل</translation>
-    </message>
-</context>
-<context>
-    <name>AndroidTransformParentFrame</name>
-    <message>
-        <source>Select %1</source>
-        <translation>تحديد %1</translation>
-    </message>
-    <message>
-        <source>Transform</source>
-        <translation>تحويل</translation>
-    </message>
-</context>
-<context>
     <name>AndroidTransitionPickerSheet</name>
     <message>
         <source>Transitions</source>
@@ -2488,11 +2678,11 @@
     </message>
     <message>
         <source>Edit this animation in Forge</source>
-        <translation type="unfinished"></translation>
+        <translation>تعديل هذا التحريك في Forge</translation>
     </message>
     <message>
         <source>Create a new animation in Forge</source>
-        <translation type="unfinished"></translation>
+        <translation>إنشاء تحريك جديد في Forge</translation>
     </message>
     <message>
         <source>Fade and motion combine — fade also ramps the volume.</source>
@@ -2563,7 +2753,7 @@
     </message>
     <message>
         <source>A locked track would be changed or deleted. Unlock it first</source>
-        <translation type="unfinished"></translation>
+        <translation>سيتم تعديل مسار مقفل أو حذفه. قم بإلغاء قفله أولاً</translation>
     </message>
     <message>
         <source>Rename media</source>
@@ -2639,7 +2829,7 @@
     </message>
     <message>
         <source>Split every track at current time</source>
-        <translation type="unfinished"></translation>
+        <translation>تقسيم كل مسار عند الوقت الحالي</translation>
     </message>
     <message>
         <source>Add transition at playhead</source>
@@ -2694,8 +2884,8 @@
         <translation>إخفاء/إظهار مسار المقطع المحدد</translation>
     </message>
     <message>
-        <source>3D gizmo: cycle world/local/view axes</source>
-        <translation>أداة التحكّم ثلاثية الأبعاد: التبديل بين محاور العالم/المحلي/العرض</translation>
+        <source>Add speed point at playhead</source>
+        <translation>إضافة نقطة سرعة عند مؤشر التشغيل</translation>
     </message>
     <message>
         <source>Add/remove bookmark at current time</source>
@@ -2747,15 +2937,311 @@
     </message>
     <message>
         <source>Lasso mask tool</source>
-        <translation type="unfinished"></translation>
+        <translation>أداة قناع التحديد الحر</translation>
+    </message>
+    <message>
+        <source>Import media to timeline…</source>
+        <translation>استيراد وسائط إلى المخطط الزمني…</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>تصدير…</translation>
+    </message>
+    <message>
+        <source>Render queue…</source>
+        <translation>قائمة انتظار التصيير…</translation>
+    </message>
+    <message>
+        <source>Open settings</source>
+        <translation>فتح الإعدادات</translation>
+    </message>
+    <message>
+        <source>Open keyboard shortcuts</source>
+        <translation>فتح اختصارات لوحة المفاتيح</translation>
+    </message>
+    <message>
+        <source>Deselect all</source>
+        <translation>إلغاء تحديد الكل</translation>
+    </message>
+    <message>
+        <source>Select clip at playhead</source>
+        <translation>تحديد المقطع عند مؤشر التشغيل</translation>
+    </message>
+    <message>
+        <source>Select next clip</source>
+        <translation>تحديد المقطع التالي</translation>
+    </message>
+    <message>
+        <source>Select previous clip</source>
+        <translation>تحديد المقطع السابق</translation>
+    </message>
+    <message>
+        <source>Ripple delete selection</source>
+        <translation>حذف التحديد مع سد الفراغ</translation>
+    </message>
+    <message>
+        <source>Remove all effects from clip</source>
+        <translation>إزالة جميع التأثيرات من المقطع</translation>
+    </message>
+    <message>
+        <source>Rename clip…</source>
+        <translation>إعادة تسمية المقطع…</translation>
+    </message>
+    <message>
+        <source>Stop and reset speed</source>
+        <translation>إيقاف وإعادة ضبط السرعة</translation>
+    </message>
+    <message>
+        <source>Step back five frames</source>
+        <translation>الرجوع خمسة إطارات للخلف</translation>
+    </message>
+    <message>
+        <source>Step forward five frames</source>
+        <translation>التقدم خمسة إطارات للأمام</translation>
+    </message>
+    <message>
+        <source>Mark work area to selected clip</source>
+        <translation>تعيين منطقة العمل للمقطع المحدد</translation>
+    </message>
+    <message>
+        <source>Rename bookmark at playhead</source>
+        <translation>إعادة تسمية الإشارة المرجعية عند مؤشر التشغيل</translation>
+    </message>
+    <message>
+        <source>Delete bookmark at playhead</source>
+        <translation>حذف الإشارة المرجعية عند مؤشر التشغيل</translation>
+    </message>
+    <message>
+        <source>Delete all bookmarks</source>
+        <translation>حذف جميع الإشارات المرجعية</translation>
+    </message>
+    <message>
+        <source>Move selection left one second</source>
+        <translation>تحريك التحديد لليسار ثانية واحدة</translation>
+    </message>
+    <message>
+        <source>Move selection right one second</source>
+        <translation>تحريك التحديد لليمين ثانية واحدة</translation>
+    </message>
+    <message>
+        <source>Trim start tool</source>
+        <translation>أداة تقليم البداية</translation>
+    </message>
+    <message>
+        <source>Trim end tool</source>
+        <translation>أداة تقليم النهاية</translation>
+    </message>
+    <message>
+        <source>Freeze frame at playhead</source>
+        <translation>تجميد الإطار عند مؤشر التشغيل</translation>
+    </message>
+    <message>
+        <source>Split selected clip on beats</source>
+        <translation>تقسيم المقطع المحدد عند الإيقاعات</translation>
+    </message>
+    <message>
+        <source>Swap with previous clip</source>
+        <translation>تبديل مع المقطع السابق</translation>
+    </message>
+    <message>
+        <source>Swap with next clip</source>
+        <translation>تبديل مع المقطع التالي</translation>
+    </message>
+    <message>
+        <source>Add text at playhead</source>
+        <translation>إضافة نص عند مؤشر التشغيل</translation>
+    </message>
+    <message>
+        <source>Replace clip with…</source>
+        <translation>استبدال المقطع بـ…</translation>
+    </message>
+    <message>
+        <source>Move adjustment to its own track</source>
+        <translation>نقل الضبط إلى مساره الخاص</translation>
+    </message>
+    <message>
+        <source>Make composite from selection</source>
+        <translation>إنشاء مقطع مركب من التحديد</translation>
+    </message>
+    <message>
+        <source>Open composite</source>
+        <translation>فتح المقطع المركب</translation>
+    </message>
+    <message>
+        <source>Flatten composite</source>
+        <translation>تسطيح المقطع المركب</translation>
+    </message>
+    <message>
+        <source>Clip speed</source>
+        <translation>سرعة المقطع</translation>
+    </message>
+    <message>
+        <source>Reverse clip</source>
+        <translation>عكس المقطع</translation>
+    </message>
+    <message>
+        <source>Crop…</source>
+        <translation>اقتصاص…</translation>
+    </message>
+    <message>
+        <source>Color grade</source>
+        <translation>تدرج الألوان</translation>
+    </message>
+    <message>
+        <source>Edit keyframes</source>
+        <translation>تعديل الإطارات المفتاحية</translation>
+    </message>
+    <message>
+        <source>Mask &amp; track</source>
+        <translation>القناع والتتبع</translation>
+    </message>
+    <message>
+        <source>Clip properties</source>
+        <translation>خصائص المقطع</translation>
+    </message>
+    <message>
+        <source>Auto duck</source>
+        <translation>خفض الصوت التلقائي</translation>
+    </message>
+    <message>
+        <source>Sync by audio</source>
+        <translation>مزامنة بالصوت</translation>
+    </message>
+    <message>
+        <source>Mute/unmute selected clip&apos;s track</source>
+        <translation>كتم/إلغاء كتم مسار المقطع المحدد</translation>
+    </message>
+    <message>
+        <source>Solo/unsolo selected clip&apos;s track</source>
+        <translation>انفراد/إلغاء انفراد مسار المقطع المحدد</translation>
+    </message>
+    <message>
+        <source>Add video track</source>
+        <translation>إضافة مسار فيديو</translation>
+    </message>
+    <message>
+        <source>Add audio track</source>
+        <translation>إضافة مسار صوت</translation>
+    </message>
+    <message>
+        <source>Make selected track taller</source>
+        <translation>زيادة ارتفاع المسار المحدد</translation>
+    </message>
+    <message>
+        <source>Make selected track shorter</source>
+        <translation>تقليل ارتفاع المسار المحدد</translation>
+    </message>
+    <message>
+        <source>Start/stop voiceover recording</source>
+        <translation>بدء/إيقاف تسجيل التعليق الصوتي</translation>
+    </message>
+    <message>
+        <source>Zoom timeline to fit project</source>
+        <translation>تكبير/تصغير المخطط الزمني لملاءمة المشروع</translation>
+    </message>
+    <message>
+        <source>Toggle snapping</source>
+        <translation>تبديل المحاذاة التلقائية</translation>
+    </message>
+    <message>
+        <source>Toggle ripple editing</source>
+        <translation>تبديل التحرير المتتالي (سد الفراغ)</translation>
+    </message>
+    <message>
+        <source>Toggle clip overlap</source>
+        <translation>تبديل تداخل المقاطع</translation>
+    </message>
+    <message>
+        <source>Toggle auto-select under playhead</source>
+        <translation>تبديل التحديد التلقائي تحت مؤشر التشغيل</translation>
+    </message>
+    <message>
+        <source>Toggle audio mixer strip</source>
+        <translation>تبديل شريط مازج الصوت</translation>
+    </message>
+    <message>
+        <source>Toggle keyframe strip</source>
+        <translation>تبديل شريط الإطارات المفتاحية</translation>
+    </message>
+    <message>
+        <source>Toggle timeline overview</source>
+        <translation>تبديل النظرة العامة للمخطط الزمني</translation>
+    </message>
+    <message>
+        <source>Toggle preview fullscreen</source>
+        <translation>تبديل ملء شاشة المعاينة</translation>
+    </message>
+    <message>
+        <source>Add or remove keyframe at playhead</source>
+        <translation>إضافة أو إزالة إطار مفتاحي عند مؤشر التشغيل</translation>
+    </message>
+    <message>
+        <source>Fit view to the selected keys, or all</source>
+        <translation>ملاءمة العرض مع الإطارات المفتاحية المحددة أو الكل</translation>
+    </message>
+    <message>
+        <source>Fit view to the whole clip</source>
+        <translation>ملاءمة العرض مع كامل المقطع</translation>
+    </message>
+    <message>
+        <source>Go to previous keyframe</source>
+        <translation>الانتقال إلى الإطار المفتاحي السابق</translation>
+    </message>
+    <message>
+        <source>Go to next keyframe</source>
+        <translation>الانتقال إلى الإطار المفتاحي التالي</translation>
+    </message>
+    <message>
+        <source>Nudge selected keys one frame earlier</source>
+        <translation>إزاحة المفاتيح المحددة إطارًا واحدًا للخلف</translation>
+    </message>
+    <message>
+        <source>Nudge selected keys one frame later</source>
+        <translation>إزاحة المفاتيح المحددة إطارًا واحدًا للأمام</translation>
+    </message>
+    <message>
+        <source>Nudge selected keys ten frames earlier</source>
+        <translation>إزاحة المفاتيح المحددة عشرة إطارات للخلف</translation>
+    </message>
+    <message>
+        <source>Nudge selected keys ten frames later</source>
+        <translation>إزاحة المفاتيح المحددة عشرة إطارات للأمام</translation>
+    </message>
+    <message>
+        <source>Nudge selected keys up in the curves</source>
+        <translation>إزاحة المفاتيح المحددة لأعلى في المنحنيات</translation>
+    </message>
+    <message>
+        <source>Nudge selected keys down in the curves</source>
+        <translation>إزاحة المفاتيح المحددة لأسفل في المنحنيات</translation>
+    </message>
+    <message>
+        <source>Nudge selected keys ten steps up in the curves</source>
+        <translation>إزاحة المفاتيح المحددة عشر خطوات لأعلى في المنحنيات</translation>
+    </message>
+    <message>
+        <source>Nudge selected keys ten steps down in the curves</source>
+        <translation>إزاحة المفاتيح المحددة عشر خطوات لأسفل في المنحنيات</translation>
+    </message>
+    <message>
+        <source>Rectangle mask tool</source>
+        <translation>أداة قناع المستطيل</translation>
+    </message>
+    <message>
+        <source>Ellipse mask tool</source>
+        <translation>أداة قناع الشكل البيضاوي</translation>
+    </message>
+    <message>
+        <source>Brush mask tool</source>
+        <translation>أداة قناع الفرشاة</translation>
     </message>
     <message>
         <source>Intelligent scissors mask tool</source>
-        <translation type="unfinished"></translation>
+        <translation>أداة قناع المقص الذكي</translation>
     </message>
     <message>
         <source>Magic wand mask tool</source>
-        <translation type="unfinished"></translation>
+        <translation>أداة قناع العصا السحرية</translation>
     </message>
     <message>
         <source>Decrease brush size</source>
@@ -2766,8 +3252,272 @@
         <translation>تكبير حجم الفرشاة</translation>
     </message>
     <message>
+        <source>Decrease brush hardness</source>
+        <translation>تقليل صلابة الفرشاة</translation>
+    </message>
+    <message>
+        <source>Increase brush hardness</source>
+        <translation>زيادة صلابة الفرشاة</translation>
+    </message>
+    <message>
+        <source>Brush: switch between paint and erase</source>
+        <translation>الفرشاة: التبديل بين الرسم والمسح</translation>
+    </message>
+    <message>
+        <source>Pen tool: add points to a path</source>
+        <translation>أداة القلم: إضافة نقاط إلى مسار</translation>
+    </message>
+    <message>
+        <source>Convert point between corner and smooth</source>
+        <translation>تحويل النقطة بين زاوية وناعمة</translation>
+    </message>
+    <message>
+        <source>Delete point without keeping the curve</source>
+        <translation>حذف النقطة دون الحفاظ على المنحنى</translation>
+    </message>
+    <message>
+        <source>Nudge selected cues earlier</source>
+        <translation>إزاحة الإشارات المحددة للخلف</translation>
+    </message>
+    <message>
+        <source>Nudge selected cues later</source>
+        <translation>إزاحة الإشارات المحددة للأمام</translation>
+    </message>
+    <message>
+        <source>Nudge selected cues 0.1 s earlier</source>
+        <translation>إزاحة الإشارات المحددة 0.1 ثانية للخلف</translation>
+    </message>
+    <message>
+        <source>Nudge selected cues 0.1 s later</source>
+        <translation>إزاحة الإشارات المحددة 0.1 ثانية للأمام</translation>
+    </message>
+    <message>
+        <source>Find in cues</source>
+        <translation>البحث في الإشارات</translation>
+    </message>
+    <message>
+        <source>Stop shuttle</source>
+        <translation>إيقاف التنقل السريع</translation>
+    </message>
+    <message>
+        <source>Toggle before/after compare</source>
+        <translation>تبديل مقارنة قبل/بعد</translation>
+    </message>
+    <message>
+        <source>Favorite the selected ranges</source>
+        <translation>تفضيل النطاقات المحددة</translation>
+    </message>
+    <message>
+        <source>Reject the selected ranges</source>
+        <translation>رفض النطاقات المحددة</translation>
+    </message>
+    <message>
+        <source>Remove the selected ranges</source>
+        <translation>إزالة النطاقات المحددة</translation>
+    </message>
+    <message>
+        <source>Bypass color grade</source>
+        <translation>تجاوز تدرج الألوان</translation>
+    </message>
+    <message>
+        <source>Gizmo: move</source>
+        <translation>أداة التحكم (Gizmo): تحريك</translation>
+    </message>
+    <message>
+        <source>Gizmo: rotate</source>
+        <translation>أداة التحكم (Gizmo): تدوير</translation>
+    </message>
+    <message>
+        <source>Gizmo: scale</source>
+        <translation>أداة التحكم (Gizmo): تغيير الحجم</translation>
+    </message>
+    <message>
+        <source>Gizmo: cycle world/local/view axes</source>
+        <translation>أداة التحكم (Gizmo): التبديل بين محاور العالم والمحلي والعرض</translation>
+    </message>
+    <message>
+        <source>Frame the selection</source>
+        <translation>تأطير التحديد</translation>
+    </message>
+    <message>
+        <source>Frame everything</source>
+        <translation>تأطير كل شيء</translation>
+    </message>
+    <message>
+        <source>Reset the view</source>
+        <translation>إعادة تعيين العرض</translation>
+    </message>
+    <message>
+        <source>Fly mode</source>
+        <translation>وضع الطيران</translation>
+    </message>
+    <message>
+        <source>Toggle orthographic projection</source>
+        <translation>تبديل الإسقاط المتعامد</translation>
+    </message>
+    <message>
+        <source>Record camera or motion on play</source>
+        <translation>تسجيل الكاميرا أو الحركة عند التشغيل</translation>
+    </message>
+    <message>
+        <source>Look through the scene camera</source>
+        <translation>النظر عبر كاميرا المشهد</translation>
+    </message>
+    <message>
+        <source>Front view</source>
+        <translation>منظر أمامي</translation>
+    </message>
+    <message>
+        <source>Back view</source>
+        <translation>منظر خلفي</translation>
+    </message>
+    <message>
+        <source>Right view</source>
+        <translation>منظر أيمن</translation>
+    </message>
+    <message>
+        <source>Left view</source>
+        <translation>منظر أيسر</translation>
+    </message>
+    <message>
+        <source>Top view</source>
+        <translation>منظر علوي</translation>
+    </message>
+    <message>
+        <source>Bottom view</source>
+        <translation>منظر سفلي</translation>
+    </message>
+    <message>
+        <source>Orbit up</source>
+        <translation>دوران مداري لأعلى</translation>
+    </message>
+    <message>
+        <source>Orbit down</source>
+        <translation>دوران مداري لأسفل</translation>
+    </message>
+    <message>
+        <source>Fly forward</source>
+        <translation>طيران للأمام</translation>
+    </message>
+    <message>
+        <source>Fly backward</source>
+        <translation>طيران للخلف</translation>
+    </message>
+    <message>
+        <source>Fly left</source>
+        <translation>طيران لليسار</translation>
+    </message>
+    <message>
+        <source>Fly right</source>
+        <translation>طيران لليمين</translation>
+    </message>
+    <message>
+        <source>Fly down</source>
+        <translation>طيران لأسفل</translation>
+    </message>
+    <message>
+        <source>Fly up</source>
+        <translation>طيران لأعلى</translation>
+    </message>
+    <message>
+        <source>Land (finish flying)</source>
+        <translation>هبوط (إنهاء الطيران)</translation>
+    </message>
+    <message>
+        <source>Redo (alternate)</source>
+        <translation>إعادة (بديل)</translation>
+    </message>
+    <message>
+        <source>Select all nodes</source>
+        <translation>تحديد كل العقد</translation>
+    </message>
+    <message>
+        <source>Copy nodes</source>
+        <translation>نسخ العقد</translation>
+    </message>
+    <message>
+        <source>Paste nodes</source>
+        <translation>لصق العقد</translation>
+    </message>
+    <message>
+        <source>Duplicate nodes</source>
+        <translation>تكرار العقد</translation>
+    </message>
+    <message>
+        <source>Cancel the pending connection</source>
+        <translation>إلغاء الاتصال المعلق</translation>
+    </message>
+    <message>
+        <source>Fit all nodes</source>
+        <translation>ملاءمة كل العقد</translation>
+    </message>
+    <message>
+        <source>Zoom in (alternate)</source>
+        <translation>تكبير (بديل)</translation>
+    </message>
+    <message>
+        <source>Hold to pan, tap for quick add</source>
+        <translation>اضغط مطولاً للتحريك، وانقر للإضافة السريعة</translation>
+    </message>
+    <message>
+        <source>Switch to angle 1</source>
+        <translation>التبديل إلى الزاوية 1</translation>
+    </message>
+    <message>
+        <source>Switch to angle 2</source>
+        <translation>التبديل إلى الزاوية 2</translation>
+    </message>
+    <message>
+        <source>Switch to angle 3</source>
+        <translation>التبديل إلى الزاوية 3</translation>
+    </message>
+    <message>
+        <source>Switch to angle 4</source>
+        <translation>التبديل إلى الزاوية 4</translation>
+    </message>
+    <message>
+        <source>Switch to angle 5</source>
+        <translation>التبديل إلى الزاوية 5</translation>
+    </message>
+    <message>
+        <source>Switch to angle 6</source>
+        <translation>التبديل إلى الزاوية 6</translation>
+    </message>
+    <message>
+        <source>Switch to angle 7</source>
+        <translation>التبديل إلى الزاوية 7</translation>
+    </message>
+    <message>
+        <source>Switch to angle 8</source>
+        <translation>التبديل إلى الزاوية 8</translation>
+    </message>
+    <message>
+        <source>Switch to angle 9</source>
+        <translation>التبديل إلى الزاوية 9</translation>
+    </message>
+    <message>
+        <source>Set in point</source>
+        <translation>تعيين نقطة البداية</translation>
+    </message>
+    <message>
+        <source>Set out point</source>
+        <translation>تعيين نقطة النهاية</translation>
+    </message>
+    <message>
         <source>Search…</source>
         <translation>بحث…</translation>
+    </message>
+    <message>
+        <source>Ask (editing command)…</source>
+        <translation>اسأل (أمر تحرير)…</translation>
+    </message>
+    <message>
+        <source>Lock selected clip&apos;s track</source>
+        <translation>قفل مسار المقطع المحدد</translation>
+    </message>
+    <message>
+        <source>Cut tool</source>
+        <translation>أداة القطع</translation>
     </message>
     <message>
         <source>Restore Workspace Windows</source>
@@ -2915,6 +3665,10 @@
     </message>
     <message>
         <source>Slip clip</source>
+        <translation>انزلاق المقطع</translation>
+    </message>
+    <message>
+        <source>Microphone access is denied. Allow it in system settings to record audio.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2935,82 +3689,82 @@
     </message>
     <message>
         <source>Detect beats first</source>
-        <translation type="unfinished"></translation>
+        <translation>اكتشف الإيقاعات أولاً</translation>
     </message>
     <message>
         <source>Split on beats</source>
-        <translation type="unfinished"></translation>
+        <translation>تقسيم عند الإيقاعات</translation>
     </message>
     <message>
         <source>No beats fall inside the clip</source>
-        <translation type="unfinished"></translation>
+        <translation>لا تقع أي إيقاعات داخل المقطع</translation>
     </message>
     <message numerus="yes">
         <source>Split on %n beat(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>تم التقسيم عند %n إيقاع</numerusform>
+            <numerusform>تم التقسيم عند %n إيقاع</numerusform>
+            <numerusform>تم التقسيم عند %n إيقاعين</numerusform>
+            <numerusform>تم التقسيم عند %n إيقاعات</numerusform>
+            <numerusform>تم التقسيم عند %n إيقاعًا</numerusform>
+            <numerusform>تم التقسيم عند %n إيقاع</numerusform>
         </translation>
     </message>
     <message>
         <source>No cuts were made</source>
-        <translation type="unfinished"></translation>
+        <translation>لم يتم إجراء أي عمليات قطع</translation>
     </message>
     <message numerus="yes">
         <source>Snapped %n clip(s) to the beat</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>تمت محاذاة %n مقطع مع الإيقاع</numerusform>
+            <numerusform>تمت محاذاة %n مقطع مع الإيقاع</numerusform>
+            <numerusform>تمت محاذاة %n مقطعين مع الإيقاع</numerusform>
+            <numerusform>تمت محاذاة %n مقاطع مع الإيقاع</numerusform>
+            <numerusform>تمت محاذاة %n مقطعًا مع الإيقاع</numerusform>
+            <numerusform>تمت محاذاة %n مقطع مع الإيقاع</numerusform>
         </translation>
     </message>
     <message>
         <source>No clips were close enough to a beat</source>
-        <translation type="unfinished"></translation>
+        <translation>لم يكن أي مقطع قريبًا بما يكفي من الإيقاع</translation>
     </message>
     <message>
         <source>Beat</source>
-        <translation type="unfinished"></translation>
+        <translation>إيقاع</translation>
     </message>
     <message numerus="yes">
         <source>Added %n marker(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>تمت إضافة %n علامة</numerusform>
+            <numerusform>تمت إضافة %n علامة</numerusform>
+            <numerusform>تمت إضافة %n علامتين</numerusform>
+            <numerusform>تمت إضافة %n علامات</numerusform>
+            <numerusform>تمت إضافة %n علامةً</numerusform>
+            <numerusform>تمت إضافة %n علامة</numerusform>
         </translation>
     </message>
     <message>
         <source>No new markers to add</source>
-        <translation type="unfinished"></translation>
+        <translation>لا توجد علامات جديدة لإضافتها</translation>
     </message>
     <message>
         <source>No gaps to close</source>
-        <translation type="unfinished"></translation>
+        <translation>لا توجد فجوات لإغلاقها</translation>
     </message>
     <message>
         <source>Gaps are blocked by linked clips</source>
-        <translation type="unfinished"></translation>
+        <translation>الفجوات محجوزة بمقاطع مرتبطة</translation>
     </message>
     <message numerus="yes">
         <source>Closed %n gap(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>تم إغلاق %n فجوة</numerusform>
+            <numerusform>تم إغلاق %n فجوة</numerusform>
+            <numerusform>تم إغلاق %n فجوتين</numerusform>
+            <numerusform>تم إغلاق %n فجوات</numerusform>
+            <numerusform>تم إغلاق %n فجوةً</numerusform>
+            <numerusform>تم إغلاق %n فجوة</numerusform>
         </translation>
     </message>
     <message>
@@ -3020,6 +3774,14 @@
     <message>
         <source>Text clip added</source>
         <translation>تمت إضافة مقطع النص</translation>
+    </message>
+    <message>
+        <source>Edit text script</source>
+        <translation>تعديل النص البرمجي للنص</translation>
+    </message>
+    <message>
+        <source>Text script updated</source>
+        <translation>تم تحديث النص البرمجي للنص</translation>
     </message>
     <message>
         <source>Subtitle clip added</source>
@@ -3068,6 +3830,10 @@
     <message>
         <source>Subtitle generation already in progress</source>
         <translation>إنشاء الترجمة قيد التنفيذ بالفعل</translation>
+    </message>
+    <message>
+        <source>Speed point added</source>
+        <translation>تمت إضافة نقطة سرعة</translation>
     </message>
     <message>
         <source>Select a video or audio clip to create captions</source>
@@ -3260,7 +4026,7 @@
     </message>
     <message>
         <source>Split selection, or every track, at current time</source>
-        <translation type="unfinished"></translation>
+        <translation>تقسيم التحديد، أو كل مسار، عند الوقت الحالي</translation>
     </message>
     <message>
         <source>Go to previous cut point</source>
@@ -3320,18 +4086,22 @@
     </message>
     <message numerus="yes">
         <source>Imported “%1” (%n sticker(s))</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>تم استيراد “%1” (%n ملصق)</numerusform>
+            <numerusform>تم استيراد “%1” (%n ملصق)</numerusform>
+            <numerusform>تم استيراد “%1” (%n ملصقان)</numerusform>
+            <numerusform>تم استيراد “%1” (%n ملصقات)</numerusform>
+            <numerusform>تم استيراد “%1” (%n ملصقًا)</numerusform>
+            <numerusform>تم استيراد “%1” (%n ملصق)</numerusform>
         </translation>
     </message>
     <message>
         <source>Sticker pack removed</source>
-        <translation type="unfinished"></translation>
+        <translation>تمت إزالة حزمة الملصقات</translation>
+    </message>
+    <message>
+        <source>My shapes</source>
+        <translation>أشكالي</translation>
     </message>
     <message>
         <source>Shape added</source>
@@ -3415,75 +4185,75 @@
     </message>
     <message>
         <source>Dolly in</source>
-        <translation type="unfinished"></translation>
+        <translation>تقدم بالكاميرا للداخل</translation>
     </message>
     <message>
         <source>Dolly out</source>
-        <translation type="unfinished"></translation>
+        <translation>تراجع بالكاميرا للخلف</translation>
     </message>
     <message>
         <source>Push in (zoom)</source>
-        <translation type="unfinished"></translation>
+        <translation>تقريب (تكبير)</translation>
     </message>
     <message>
         <source>Pull out (zoom)</source>
-        <translation type="unfinished"></translation>
+        <translation>إبعاد (تصغير)</translation>
     </message>
     <message>
         <source>Pan left</source>
-        <translation type="unfinished"></translation>
+        <translation>تحريك أفقي لليسار</translation>
     </message>
     <message>
         <source>Pan right</source>
-        <translation type="unfinished"></translation>
+        <translation>تحريك أفقي لليمين</translation>
     </message>
     <message>
         <source>Tilt up</source>
-        <translation type="unfinished"></translation>
+        <translation>إمالة لأعلى</translation>
     </message>
     <message>
         <source>Tilt down</source>
-        <translation type="unfinished"></translation>
+        <translation>إمالة لأسفل</translation>
     </message>
     <message>
         <source>Truck left</source>
-        <translation type="unfinished"></translation>
+        <translation>انزلاق جانبي لليسار</translation>
     </message>
     <message>
         <source>Truck right</source>
-        <translation type="unfinished"></translation>
+        <translation>انزلاق جانبي لليمين</translation>
     </message>
     <message>
         <source>Crane up</source>
-        <translation type="unfinished"></translation>
+        <translation>رفع الكاميرا لأعلى</translation>
     </message>
     <message>
         <source>Crane down</source>
-        <translation type="unfinished"></translation>
+        <translation>خفض الكاميرا لأسفل</translation>
     </message>
     <message>
         <source>Orbit left</source>
-        <translation type="unfinished"></translation>
+        <translation>دوران مداري لليسار</translation>
     </message>
     <message>
         <source>Orbit right</source>
-        <translation type="unfinished"></translation>
+        <translation>دوران مداري لليمين</translation>
     </message>
     <message>
         <source>Camera move</source>
-        <translation type="unfinished"></translation>
+        <translation>تحريك الكاميرا</translation>
     </message>
     <message>
         <source>That move changes nothing</source>
-        <translation type="unfinished"></translation>
+        <translation>هذه الحركة لا تغير شيئًا</translation>
     </message>
     <message>
         <source>Select a camera clip first</source>
-        <translation type="unfinished"></translation>
+        <translation>حدد مقطع كاميرا أولاً</translation>
     </message>
     <message>
         <source>The camera clip does not cover that span</source>
-        <translation type="unfinished"></translation>
+        <translation>مقطع الكاميرا لا يغطي هذا النطاق</translation>
     </message>
     <message>
         <source>Edit clip</source>
@@ -3520,6 +4290,10 @@
     <message>
         <source>Rotate clip</source>
         <translation>تدوير المقطع</translation>
+    </message>
+    <message>
+        <source>Move anchor</source>
+        <translation>تحريك نقطة الارتكاز</translation>
     </message>
     <message>
         <source>Turn on Auto keyframes to edit this</source>
@@ -3998,6 +4772,38 @@
         <translation>لا يوجد قطع بين مقطعين لإضافة انتقال إليه</translation>
     </message>
     <message>
+        <source>unknown generator &quot;%1&quot;</source>
+        <translation>مولّد غير معروف &quot;%1&quot;</translation>
+    </message>
+    <message>
+        <source>Generator added</source>
+        <translation>تمت إضافة المولّد</translation>
+    </message>
+    <message>
+        <source>Backgrounds</source>
+        <translation>الخلفيات</translation>
+    </message>
+    <message>
+        <source>Test patterns</source>
+        <translation>أنماط الاختبار</translation>
+    </message>
+    <message>
+        <source>Leaders</source>
+        <translation>بادئات العد التنازلي</translation>
+    </message>
+    <message>
+        <source>Particles</source>
+        <translation>الجسيمات</translation>
+    </message>
+    <message>
+        <source>Edit generator</source>
+        <translation>تعديل المولّد</translation>
+    </message>
+    <message>
+        <source>Generator updated</source>
+        <translation>تم تحديث المولّد</translation>
+    </message>
+    <message>
         <source>Add transition</source>
         <translation>إضافة انتقال</translation>
     </message>
@@ -4152,6 +4958,14 @@
     <message>
         <source>Align camera to view</source>
         <translation>محاذاة الكاميرا مع العرض</translation>
+    </message>
+    <message>
+        <source>Record camera</source>
+        <translation>تسجيل الكاميرا</translation>
+    </message>
+    <message>
+        <source>Record motion</source>
+        <translation>تسجيل الحركة</translation>
     </message>
     <message>
         <source>Audio effects go on the timeline.</source>
@@ -4309,24 +5123,8 @@
         <translation>%1 ديسيبل</translation>
     </message>
     <message>
-        <source>3D gizmo: move / Tracker tool</source>
-        <translation>أداة التحكّم ثلاثية الأبعاد: تحريك / أداة التتبع</translation>
-    </message>
-    <message>
-        <source>3D gizmo: rotate / Rectangle mask</source>
-        <translation>أداة التحكّم ثلاثية الأبعاد: تدوير / قناع مستطيل</translation>
-    </message>
-    <message>
-        <source>3D gizmo: scale / Ellipse mask</source>
-        <translation>أداة التحكّم ثلاثية الأبعاد: تغيير الحجم / قناع بيضاوي</translation>
-    </message>
-    <message>
-        <source>Cut tool / Brush mask</source>
-        <translation>أداة القطع / قناع الفرشاة</translation>
-    </message>
-    <message>
-        <source>Brush: switch paint / erase</source>
-        <translation>الفرشاة: التبديل بين الرسم / الممحاة</translation>
+        <source>Tracker tool</source>
+        <translation>أداة التتبع</translation>
     </message>
     <message>
         <source>Track forward</source>
@@ -4565,11 +5363,11 @@
     </message>
     <message>
         <source>Reframed, but the crop enlarges the source %1x</source>
-        <translation type="unfinished"></translation>
+        <translation>تمت إعادة التأطير، لكن القص يكبّر المصدر بمقدار %1x</translation>
     </message>
     <message>
         <source>Reframed the clip</source>
-        <translation type="unfinished"></translation>
+        <translation>تمت إعادة تأطير المقطع</translation>
     </message>
     <message>
         <source>Reset camera</source>
@@ -5042,11 +5840,11 @@
     </message>
     <message>
         <source>Colour bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>تلوين الإشارة المرجعية</translation>
     </message>
     <message>
         <source>Bookmark colour changed</source>
-        <translation type="unfinished"></translation>
+        <translation>تم تغيير لون الإشارة المرجعية</translation>
     </message>
     <message>
         <source>No video at the current time</source>
@@ -5077,6 +5875,115 @@
             <numerusform>تم لصق %n مقاطع</numerusform>
             <numerusform>تم لصق %n مقطعًا</numerusform>
             <numerusform>تم لصق %n مقطع</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Not a valid key combination</source>
+        <translation>تركيبة مفاتيح غير صالحة</translation>
+    </message>
+    <message>
+        <source>Mark work area to clip</source>
+        <translation>تعيين منطقة العمل للمقطع</translation>
+    </message>
+    <message>
+        <source>Work area set to clip</source>
+        <translation>تم تعيين منطقة العمل للمقطع</translation>
+    </message>
+    <message>
+        <source>Clear work area in</source>
+        <translation>مسح بداية منطقة العمل</translation>
+    </message>
+    <message>
+        <source>Work area in cleared</source>
+        <translation>تم مسح بداية منطقة العمل</translation>
+    </message>
+    <message>
+        <source>Clear work area out</source>
+        <translation>مسح نهاية منطقة العمل</translation>
+    </message>
+    <message>
+        <source>Work area out cleared</source>
+        <translation>تم مسح نهاية منطقة العمل</translation>
+    </message>
+    <message>
+        <source>Remove all bookmarks</source>
+        <translation>إزالة جميع الإشارات المرجعية</translation>
+    </message>
+    <message>
+        <source>Bookmarks removed</source>
+        <translation>تمت إزالة الإشارات المرجعية</translation>
+    </message>
+    <message>
+        <source>Unknown clip</source>
+        <translation>مقطع غير معروف</translation>
+    </message>
+    <message>
+        <source>Beats come from an audio or video clip</source>
+        <translation>تُستخرج الإيقاعات من مقطع صوتي أو فيديو</translation>
+    </message>
+    <message>
+        <source>The clip is too short to find a tempo</source>
+        <translation>المقطع قصير جدًا للعثور على إيقاع</translation>
+    </message>
+    <message>
+        <source>No steady beat found in that clip</source>
+        <translation>لم يُعثر على إيقاع ثابت في هذا المقطع</translation>
+    </message>
+    <message>
+        <source>Add beat markers</source>
+        <translation>إضافة علامات الإيقاع</translation>
+    </message>
+    <message>
+        <source>Select the video or image clips to cut together</source>
+        <translation>حدد مقاطع الفيديو أو الصور للقطع معًا</translation>
+    </message>
+    <message>
+        <source>The music clip is gone</source>
+        <translation>مقطع الموسيقى مفقود</translation>
+    </message>
+    <message>
+        <source>No beat to cut on between the start point and the end of the music</source>
+        <translation>لا يوجد إيقاع للقطع عليه بين نقطة البداية ونهاية الموسيقى</translation>
+    </message>
+    <message>
+        <source>Auto-cut to beat</source>
+        <translation>قطع تلقائي على الإيقاع</translation>
+    </message>
+    <message>
+        <source>Could not add a track</source>
+        <translation>تعذر إضافة مسار</translation>
+    </message>
+    <message numerus="yes">
+        <source>Added %n beat marker(s)</source>
+        <translation>
+            <numerusform>تمت إضافة %n علامة إيقاع</numerusform>
+            <numerusform>تمت إضافة %n علامة إيقاع</numerusform>
+            <numerusform>تمت إضافة %n علامتي إيقاع</numerusform>
+            <numerusform>تمت إضافة %n علامات إيقاع</numerusform>
+            <numerusform>تمت إضافة %n علامة إيقاع</numerusform>
+            <numerusform>تمت إضافة %n علامة إيقاع</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Cut %n clip(s) to the beat; %1 did not fit the music</source>
+        <translation>
+            <numerusform>تم قص %n مقطع على الإيقاع؛ %1 لم يتناسب مع الموسيقى</numerusform>
+            <numerusform>تم قص %n مقطع على الإيقاع؛ %1 لم يتناسب مع الموسيقى</numerusform>
+            <numerusform>تم قص %n مقطعين على الإيقاع؛ %1 لم يتناسب مع الموسيقى</numerusform>
+            <numerusform>تم قص %n مقاطع على الإيقاع؛ %1 لم يتناسب مع الموسيقى</numerusform>
+            <numerusform>تم قص %n مقطعًا على الإيقاع؛ %1 لم يتناسب مع الموسيقى</numerusform>
+            <numerusform>تم قص %n مقطع على الإيقاع؛ %1 لم يتناسب مع الموسيقى</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Cut %n clip(s) to the beat</source>
+        <translation>
+            <numerusform>تم قص %n مقطع على الإيقاع</numerusform>
+            <numerusform>تم قص %n مقطع على الإيقاع</numerusform>
+            <numerusform>تم قص %n مقطعين على الإيقاع</numerusform>
+            <numerusform>تم قص %n مقاطع على الإيقاع</numerusform>
+            <numerusform>تم قص %n مقطعًا على الإيقاع</numerusform>
+            <numerusform>تم قص %n مقطع على الإيقاع</numerusform>
         </translation>
     </message>
     <message>
@@ -5335,128 +6242,212 @@
     </message>
     <message>
         <source>%1 is an adjustment track; its clips follow the clips they apply to</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 هو مسار ضبط؛ تتبع مقاطعه المقاطع التي تنطبق عليها</translation>
     </message>
     <message>
         <source>No gap at %1 s</source>
-        <translation type="unfinished"></translation>
+        <translation>لا توجد فجوة عند %1 ث</translation>
     </message>
     <message>
         <source>a clip</source>
-        <translation type="unfinished"></translation>
+        <translation>مقطع</translation>
     </message>
     <message>
         <source>Track %1 is locked</source>
-        <translation type="unfinished"></translation>
+        <translation>المسار %1 مقفل</translation>
     </message>
     <message>
         <source>%1 is locked</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 مقفل</translation>
     </message>
     <message>
         <source>Clip %1 sits in the gap on track %2</source>
-        <translation type="unfinished"></translation>
+        <translation>يقع المقطع %1 في الفجوة على المسار %2</translation>
     </message>
     <message>
         <source>%1 sits in the gap on %2</source>
-        <translation type="unfinished"></translation>
+        <translation>يقع %1 في الفجوة على %2</translation>
     </message>
     <message>
         <source>Closing would push clip %1 onto another</source>
-        <translation type="unfinished"></translation>
+        <translation>سيؤدي الإغلاق إلى دفع المقطع %1 فوق مقطع آخر</translation>
     </message>
     <message>
         <source>Closing would push %1 onto another clip</source>
-        <translation type="unfinished"></translation>
+        <translation>سيؤدي الإغلاق إلى دفع %1 فوق مقطع آخر</translation>
     </message>
     <message>
         <source>Close gap on all tracks</source>
-        <translation type="unfinished"></translation>
+        <translation>إغلاق الفجوة في جميع المسارات</translation>
     </message>
     <message>
         <source>Camera</source>
-        <translation type="unfinished">كاميرا</translation>
+        <translation>كاميرا</translation>
     </message>
     <message>
         <source>Audio FX</source>
-        <translation type="unfinished">تأثيرات الصوت</translation>
+        <translation>تأثيرات الصوت</translation>
     </message>
     <message>
         <source>Mask</source>
-        <translation type="unfinished">قناع</translation>
+        <translation>قناع</translation>
     </message>
     <message>
         <source>Effects</source>
-        <translation type="unfinished"></translation>
+        <translation>التأثيرات</translation>
     </message>
     <message>
         <source>Transform %1</source>
-        <translation type="unfinished"></translation>
+        <translation>تحويل %1</translation>
     </message>
     <message>
         <source>Video %1</source>
-        <translation type="unfinished"></translation>
+        <translation>فيديو %1</translation>
     </message>
     <message>
         <source>Audio %1</source>
-        <translation type="unfinished"></translation>
+        <translation>صوت %1</translation>
     </message>
     <message>
         <source>Text %1</source>
-        <translation type="unfinished"></translation>
+        <translation>نص %1</translation>
     </message>
     <message>
         <source>Subtitle %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ترجمة %1</translation>
     </message>
     <message>
         <source>Graphic %1</source>
-        <translation type="unfinished"></translation>
+        <translation>رسوميات %1</translation>
     </message>
     <message>
         <source>Adjustment %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ضبط %1</translation>
     </message>
     <message numerus="yes">
         <source>Gap closed on %n track(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>تم إغلاق الفجوة على %n مسار</numerusform>
+            <numerusform>تم إغلاق الفجوة على %n مسار</numerusform>
+            <numerusform>تم إغلاق الفجوة على %n مسارين</numerusform>
+            <numerusform>تم إغلاق الفجوة على %n مسارات</numerusform>
+            <numerusform>تم إغلاق الفجوة على %n مسارًا</numerusform>
+            <numerusform>تم إغلاق الفجوة على %n مسار</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>Gap closed on %n track(s). Not moved: %1</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>تم إغلاق الفجوة على %n مسار. لم يُنقل: %1</numerusform>
+            <numerusform>تم إغلاق الفجوة على %n مسار. لم يُنقل: %1</numerusform>
+            <numerusform>تم إغلاق الفجوة على %n مسارين. لم يُنقل: %1</numerusform>
+            <numerusform>تم إغلاق الفجوة على %n مسارات. لم يُنقل: %1</numerusform>
+            <numerusform>تم إغلاق الفجوة على %n مسارًا. لم يُنقل: %1</numerusform>
+            <numerusform>تم إغلاق الفجوة على %n مسار. لم يُنقل: %1</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Edit shape path</source>
+        <translation>تعديل مسار الشكل</translation>
+    </message>
+    <message>
+        <source>Shape path changed</source>
+        <translation>تم تغيير مسار الشكل</translation>
+    </message>
+    <message>
+        <source>Animate shape path</source>
+        <translation>تحريك مسار الشكل</translation>
+    </message>
+    <message>
+        <source>Stop animating shape path</source>
+        <translation>إيقاف تحريك مسار الشكل</translation>
+    </message>
+    <message>
+        <source>Shape path animated</source>
+        <translation>مسار الشكل متحرك</translation>
+    </message>
+    <message>
+        <source>Shape path static</source>
+        <translation>مسار الشكل ثابت</translation>
+    </message>
+    <message>
+        <source>Delete shape key</source>
+        <translation>حذف مفتاح الشكل</translation>
+    </message>
+    <message>
+        <source>Shape path key removed</source>
+        <translation>تمت إزالة مفتاح مسار الشكل</translation>
+    </message>
+    <message>
+        <source>This shape has no outline to edit</source>
+        <translation>لا يحتوي هذا الشكل على مخطط تفصيلي لتعديله</translation>
+    </message>
+    <message>
+        <source>Make shape editable</source>
+        <translation>جعل الشكل قابلاً للتعديل</translation>
+    </message>
+    <message>
+        <source>Shape is now editable</source>
+        <translation>الشكل قابل للتعديل الآن</translation>
+    </message>
+    <message>
+        <source>Path</source>
+        <translation>المسار</translation>
+    </message>
+    <message>
+        <source>This shape has no outline to save</source>
+        <translation>لا يحتوي هذا الشكل على مخطط تفصيلي لحفظه</translation>
+    </message>
+    <message>
+        <source>Could not save the shape</source>
+        <translation>تعذر حفظ الشكل</translation>
+    </message>
+    <message>
+        <source>Saved to My shapes</source>
+        <translation>تم الحفظ في أشكالي</translation>
+    </message>
+    <message>
+        <source>Could not import the SVG: %1</source>
+        <translation>تعذر استيراد ملف SVG: %1</translation>
+    </message>
+    <message>
+        <source>Added to My shapes</source>
+        <translation>تمت الإضافة إلى أشكالي</translation>
+    </message>
+    <message>
+        <source>Unknown title template</source>
+        <translation>قالب عنوان غير معروف</translation>
+    </message>
+    <message>
+        <source>Insert %1</source>
+        <translation>إدراج %1</translation>
     </message>
 </context>
 <context>
     <name>AppSettingsMenu</name>
     <message>
-        <source>Help…</source>
-        <translation>تعليمات…</translation>
+        <source>Help</source>
+        <translation>تعليمات</translation>
+    </message>
+    <message>
+        <source>Keyboard shortcuts</source>
+        <translation>اختصارات لوحة المفاتيح</translation>
+    </message>
+    <message>
+        <source>Check for updates…</source>
+        <translation>التحقق من وجود تحديثات…</translation>
     </message>
     <message>
         <source>Save diagnostics…</source>
         <translation>حفظ التشخيصات…</translation>
     </message>
     <message>
-        <source>Settings…</source>
-        <translation>الإعدادات…</translation>
+        <source>Debug info…</source>
+        <translation>معلومات تصحيح الأخطاء…</translation>
     </message>
     <message>
-        <source>Multicam</source>
-        <translation>كاميرات متعددة</translation>
+        <source>About Drift</source>
+        <translation>حول Drift</translation>
     </message>
 </context>
 <context>
@@ -5520,6 +6511,14 @@
     <message>
         <source>Remove from history</source>
         <translation>إزالة من السجل</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>بحث</translation>
+    </message>
+    <message>
+        <source>Close search</source>
+        <translation>إغلاق البحث</translation>
     </message>
 </context>
 <context>
@@ -5702,11 +6701,11 @@
     </message>
     <message>
         <source>Couldn’t save to the proxy folder</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذر الحفظ في مجلد الملفات الوكيلة</translation>
     </message>
     <message>
         <source>Drift can’t write to the proxy folder below. It may be unplugged or read-only. New proxies and reversed clips go to Drift’s cache until it’s back.</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يستطيع Drift الكتابة في مجلد الملفات الوكيلة أدناه. قد يكون مفصولاً أو للقراءة فقط. ستُحفظ الملفات الوكيلة الجديدة والمقاطع المعكوسة في ذاكرة Drift المؤقتة حتى يعود.</translation>
     </message>
     <message>
         <source>OK</source>
@@ -5766,6 +6765,14 @@
         <translation>استيراد مجلد</translation>
     </message>
     <message>
+        <source>Choose what to share in the dialog your desktop shows.</source>
+        <translation>اختر ما تريد مشاركته في مربع الحوار الذي يعرضه سطح المكتب.</translation>
+    </message>
+    <message>
+        <source>%1:%2</source>
+        <translation>%1:%2</translation>
+    </message>
+    <message>
         <source>Collect Media to Folder</source>
         <translation>تجميع الوسائط في مجلد</translation>
     </message>
@@ -5790,6 +6797,10 @@
         <translation>أشكال</translation>
     </message>
     <message>
+        <source>Generators</source>
+        <translation>المولّدات</translation>
+    </message>
+    <message>
         <source>Scenes</source>
         <translation>مشاهد</translation>
     </message>
@@ -5812,6 +6823,70 @@
     <message>
         <source>Audio FX</source>
         <translation>تأثيرات الصوت</translation>
+    </message>
+    <message>
+        <source>Your imported video, audio and images. Drag them onto the timeline.</source>
+        <translation>مقاطع الفيديو والصوت والصور المستوردة. اسحبها إلى المخطط الزمني.</translation>
+    </message>
+    <message>
+        <source>Titles and captions with ready-made styles.</source>
+        <translation>عناوين وتعليقات توضيحية بأنماط جاهزة.</translation>
+    </message>
+    <message>
+        <source>Generate captions from speech, or import a subtitle file.</source>
+        <translation>إنشاء ترجمات من الكلام، أو استيراد ملف ترجمة.</translation>
+    </message>
+    <message>
+        <source>Turn text into a voiceover, or clone a voice.</source>
+        <translation>تحويل النص إلى تعليق صوتي، أو استنساخ صوت.</translation>
+    </message>
+    <message>
+        <source>Emoji and stickers to place over your video.</source>
+        <translation>رموز تعبيرية وملصقات لوضعها فوق الفيديو.</translation>
+    </message>
+    <message>
+        <source>Shapes and arrows for callouts and backgrounds.</source>
+        <translation>أشكال وأسهم للتوضيحات والخلفيات.</translation>
+    </message>
+    <message>
+        <source>Solid colours, gradients, noise, test patterns, countdowns and particle effects.</source>
+        <translation>ألوان ثابتة، وتدرجات، وضوضاء، وأنماط اختبار، وعد تنازلي، وتأثيرات جسيمات.</translation>
+    </message>
+    <message>
+        <source>Find the cuts in a long clip so you can jump to each scene.</source>
+        <translation>اكتشف مواضع القطع في مقطع طويل لتتمكن من الانتقال إلى كل مشهد.</translation>
+    </message>
+    <message>
+        <source>Show only part of a clip, or cut a subject out of its background.</source>
+        <translation>أظهر جزءًا فقط من المقطع، أو افصل عنصرًا عن خلفيته.</translation>
+    </message>
+    <message>
+        <source>Looks, glitches, blurs and more. Click one to apply it.</source>
+        <translation>مظاهر، وتشويش، وتمويه، والمزيد. انقر على أحدها لتطبيقه.</translation>
+    </message>
+    <message>
+        <source>Ready-made effect combinations you can apply in one click.</source>
+        <translation>تركيبات تأثيرات جاهزة يمكنك تطبيقها بنقرة واحدة.</translation>
+    </message>
+    <message>
+        <source>Fades, wipes and zooms between two clips.</source>
+        <translation>تلاشي، ومسح، وتكبير بين مقطعين.</translation>
+    </message>
+    <message>
+        <source>Audio effects like echo, EQ and noise gate.</source>
+        <translation>تأثيرات صوتية مثل الصدى ومعادل الصوت وبوابة الضوضاء.</translation>
+    </message>
+    <message>
+        <source>%1 — %2</source>
+        <translation>%1 — %2</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message>
+        <source>Discard</source>
+        <translation>تجاهل</translation>
     </message>
     <message>
         <source>New folder</source>
@@ -5901,6 +6976,18 @@
         <translation>استيراد مجلد…</translation>
     </message>
     <message>
+        <source>Record Screen…</source>
+        <translation>تسجيل الشاشة…</translation>
+    </message>
+    <message>
+        <source>Record Screen with Computer Sound…</source>
+        <translation>تسجيل الشاشة مع صوت الكمبيوتر…</translation>
+    </message>
+    <message>
+        <source>Record Camera…</source>
+        <translation>تسجيل الكاميرا…</translation>
+    </message>
+    <message>
         <source>Browse Marketplace…</source>
         <translation>استعراض المتجر…</translation>
     </message>
@@ -5975,46 +7062,46 @@
     </message>
     <message>
         <source>No audio on the other tracks under this clip</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يوجد صوت في المسارات الأخرى أسفل هذا المقطع</translation>
     </message>
     <message>
         <source>Voice detection needs the Voice activity (silero.vad) addon. Install it from the addon store, or use level detection.</source>
-        <translation type="unfinished"></translation>
+        <translation>يتطلب اكتشاف الصوت ملحق نشاط الصوت (silero.vad). ثبّته من متجر الملحقات، أو استخدم اكتشاف المستوى.</translation>
     </message>
     <message>
         <source>Voice detection could not run: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذر تشغيل اكتشاف الصوت: %1</translation>
     </message>
     <message>
         <source>Finding speech…</source>
-        <translation type="unfinished"></translation>
+        <translation>جارٍ البحث عن الكلام…</translation>
     </message>
     <message>
         <source>Auto duck cancelled</source>
-        <translation type="unfinished"></translation>
+        <translation>تم إلغاء خفض الصوت التلقائي</translation>
     </message>
     <message>
         <source>Cancelled</source>
-        <translation type="unfinished">تم الإلغاء</translation>
+        <translation>تم الإلغاء</translation>
     </message>
     <message>
         <source>Auto duck</source>
-        <translation type="unfinished"></translation>
+        <translation>خفض الصوت التلقائي</translation>
     </message>
     <message numerus="yes">
         <source>Ducked music under %n passage(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>تم خفض الموسيقى تحت %n مقطع كلامي</numerusform>
+            <numerusform>تم خفض الموسيقى تحت %n مقطع كلامي</numerusform>
+            <numerusform>تم خفض الموسيقى تحت %n مقطعين كلاميين</numerusform>
+            <numerusform>تم خفض الموسيقى تحت %n مقاطع كلامية</numerusform>
+            <numerusform>تم خفض الموسيقى تحت %n مقطعًا كلاميًا</numerusform>
+            <numerusform>تم خفض الموسيقى تحت %n مقطع كلامي</numerusform>
         </translation>
     </message>
     <message>
         <source>No speech found</source>
-        <translation type="unfinished"></translation>
+        <translation>لم يُعثر على كلام</translation>
     </message>
     <message>
         <source>Select exactly two clips with audio to sync</source>
@@ -6097,7 +7184,7 @@
     </message>
     <message>
         <source>Create a new audio effect in Audio Forge</source>
-        <translation type="unfinished"></translation>
+        <translation>إنشاء تأثير صوتي جديد في Audio Forge</translation>
     </message>
     <message>
         <source>My Audio Effects</source>
@@ -6134,6 +7221,34 @@
 <context>
     <name>AudioEffectHeader</name>
     <message>
+        <source>Disable effect</source>
+        <translation>تعطيل التأثير</translation>
+    </message>
+    <message>
+        <source>Enable effect</source>
+        <translation>تفعيل التأثير</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>تحريك لأعلى</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>تحريك لأسفل</translation>
+    </message>
+    <message>
+        <source>Copy effect</source>
+        <translation>نسخ التأثير</translation>
+    </message>
+    <message>
+        <source>Edit in Forge</source>
+        <translation>تعديل في Forge</translation>
+    </message>
+    <message>
+        <source>Remove effect</source>
+        <translation>إزالة التأثير</translation>
+    </message>
+    <message>
         <source>%1 (not installed)</source>
         <translation>%1 (غير مثبت)</translation>
     </message>
@@ -6161,6 +7276,10 @@
         <source>Remove audio effect</source>
         <translation>إزالة التأثير الصوتي</translation>
     </message>
+    <message>
+        <source>More</source>
+        <translation>المزيد</translation>
+    </message>
 </context>
 <context>
     <name>AudioEffectPresetCard</name>
@@ -6186,7 +7305,7 @@
     </message>
     <message>
         <source>Edit in Forge</source>
-        <translation type="unfinished"></translation>
+        <translation>تعديل في Forge</translation>
     </message>
 </context>
 <context>
@@ -6212,12 +7331,20 @@
         <translation>لا توجد تأثيرات صوتية بعد</translation>
     </message>
     <message>
+        <source>Tap Browse audio effects and pick a preset.</source>
+        <translation>انقر على تصفح التأثيرات الصوتية واختر إعدادًا مسبقًا.</translation>
+    </message>
+    <message>
         <source>Drag a preset from Audio FX onto this clip, or click a preset card.</source>
         <translation>اسحب إعدادًا مسبقًا من Audio FX إلى هذا المقطع، أو انقر على بطاقة الإعداد المسبق.</translation>
     </message>
     <message>
         <source>Browse audio effects</source>
         <translation>تصفح التأثيرات الصوتية</translation>
+    </message>
+    <message>
+        <source>Move to a time, set a value, then tap the diamond to add a keyframe. With Auto keyframes on, dragging a slider also creates them.</source>
+        <translation>انتقل إلى وقت معين، وحدد قيمة، ثم انقر على المعين لإضافة إطار مفتاحي. عند تفعيل الإطارات المفتاحية التلقائية، يؤدي سحب شريط التمرير إلى إنشائها أيضًا.</translation>
     </message>
     <message>
         <source>Move to a time, set a value, then click the diamond to add a keyframe. With Auto keyframes on, dragging a slider also creates them.</source>
@@ -6228,6 +7355,10 @@
         <translation>إطارات مفتاحية تلقائية</translation>
     </message>
     <message>
+        <source>Tap a diamond to keyframe a value, or let Auto add one as you drag.</source>
+        <translation>انقر على المعين لإضافة إطار مفتاحي للقيمة، أو دع الوضع التلقائي يضيف واحدًا أثناء السحب.</translation>
+    </message>
+    <message>
         <source>Audio effect settings</source>
         <translation>إعدادات التأثير الصوتي</translation>
     </message>
@@ -6236,425 +7367,425 @@
     <name>AudioForgeAuditionBar</name>
     <message>
         <source>Valid</source>
-        <translation type="unfinished"></translation>
+        <translation>صالح</translation>
     </message>
     <message numerus="yes">
         <source>%n problem(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n مشكلة</numerusform>
+            <numerusform>%n مشكلة</numerusform>
+            <numerusform>%n مشكلتان</numerusform>
+            <numerusform>%n مشاكل</numerusform>
+            <numerusform>%n مشكلةً</numerusform>
+            <numerusform>%n مشكلة</numerusform>
         </translation>
     </message>
     <message>
         <source>Use selection</source>
-        <translation type="unfinished"></translation>
+        <translation>استخدام التحديد</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation type="unfinished">إيقاف</translation>
+        <translation>إيقاف</translation>
     </message>
     <message>
         <source>Loop play</source>
-        <translation type="unfinished"></translation>
+        <translation>تشغيل متكرر</translation>
     </message>
     <message>
         <source>Follow selection</source>
-        <translation type="unfinished"></translation>
+        <translation>متابعة التحديد</translation>
     </message>
     <message>
         <source>Pick an audio or video clip on the timeline to hear the pedalboard on it. Loop play repeats its first four seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>اختر مقطعًا صوتيًا أو فيديو على المخطط الزمني لسماع لوحة الدواسات عليه. يكرر التشغيل المتكرر أول أربع ثوانٍ منه.</translation>
     </message>
 </context>
 <context>
     <name>AudioForgeController</name>
     <message>
         <source>Move nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>نقل العقد</translation>
     </message>
     <message>
         <source>Connect</source>
-        <translation type="unfinished"></translation>
+        <translation>توصيل</translation>
     </message>
     <message>
         <source>Audio wiring follows pedal order. Drag a pedal to a new place or delete it.</source>
-        <translation type="unfinished"></translation>
+        <translation>يتبع التوصيل الصوتي ترتيب الدواسات. اسحب دواسة إلى موضع جديد أو احذفها.</translation>
     </message>
     <message>
         <source>Disconnect</source>
-        <translation type="unfinished"></translation>
+        <translation>قطع الاتصال</translation>
     </message>
     <message>
         <source>Delete nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف العقد</translation>
     </message>
     <message>
         <source>Duplicate nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>تكرار العقد</translation>
     </message>
     <message>
         <source>Paste nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>لصق العقد</translation>
     </message>
     <message>
         <source>Add node</source>
-        <translation type="unfinished"></translation>
+        <translation>إضافة عقدة</translation>
     </message>
     <message>
         <source>Edit value</source>
-        <translation type="unfinished">تعديل القيمة</translation>
+        <translation>تعديل القيمة</translation>
     </message>
     <message>
         <source>Switch on</source>
-        <translation type="unfinished"></translation>
+        <translation>تشغيل</translation>
     </message>
     <message>
         <source>Bypass</source>
-        <translation type="unfinished"></translation>
+        <translation>تجاوز</translation>
     </message>
     <message>
         <source>Unexpose %1</source>
-        <translation type="unfinished"></translation>
+        <translation>إلغاء كشف %1</translation>
     </message>
     <message>
         <source>Expose %1 as slider</source>
-        <translation type="unfinished"></translation>
+        <translation>كشف %1 كشريط تمرير</translation>
     </message>
     <message>
         <source>Add lane</source>
-        <translation type="unfinished"></translation>
+        <translation>إضافة مسار فرعي</translation>
     </message>
     <message>
         <source>Remove last lane</source>
-        <translation type="unfinished"></translation>
+        <translation>إزالة آخر مسار فرعي</translation>
     </message>
     <message>
         <source>Remove modulation</source>
-        <translation type="unfinished"></translation>
+        <translation>إزالة التضمين</translation>
     </message>
     <message>
         <source>Lane %1</source>
-        <translation type="unfinished"></translation>
+        <translation>المسار الفرعي %1</translation>
     </message>
     <message>
         <source>Expose as slider</source>
-        <translation type="unfinished"></translation>
+        <translation>كشف كشريط تمرير</translation>
     </message>
     <message>
         <source>Unexpose slider</source>
-        <translation type="unfinished"></translation>
+        <translation>إلغاء كشف شريط التمرير</translation>
     </message>
     <message>
         <source>Remove lane</source>
-        <translation type="unfinished"></translation>
+        <translation>إزالة المسار الفرعي</translation>
     </message>
     <message>
         <source>Edit lane</source>
-        <translation type="unfinished"></translation>
+        <translation>تعديل المسار الفرعي</translation>
     </message>
     <message>
         <source>Edit steps</source>
-        <translation type="unfinished"></translation>
+        <translation>تعديل الخطوات</translation>
     </message>
     <message>
         <source>Edit depth</source>
-        <translation type="unfinished"></translation>
+        <translation>تعديل العمق</translation>
     </message>
     <message>
         <source>Cannot open %1</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذر فتح %1</translation>
     </message>
     <message>
         <source>That recording is larger than 16 MB.</source>
-        <translation type="unfinished"></translation>
+        <translation>هذا التسجيل أكبر من 16 ميجابايت.</translation>
     </message>
     <message>
         <source>Impulse responses must be WAV files.</source>
-        <translation type="unfinished"></translation>
+        <translation>يجب أن تكون استجابات النبض ملفات WAV.</translation>
     </message>
     <message>
         <source>Select a convolution reverb first.</source>
-        <translation type="unfinished"></translation>
+        <translation>حدد صدى التفاف (Convolution Reverb) أولاً.</translation>
     </message>
     <message>
         <source>Import impulse response</source>
-        <translation type="unfinished"></translation>
+        <translation>استيراد استجابة نبض</translation>
     </message>
     <message>
         <source>Edit slider</source>
-        <translation type="unfinished"></translation>
+        <translation>تعديل شريط التمرير</translation>
     </message>
     <message>
         <source>Reorder sliders</source>
-        <translation type="unfinished"></translation>
+        <translation>إعادة ترتيب أشرطة التمرير</translation>
     </message>
     <message>
         <source>Remove slider</source>
-        <translation type="unfinished"></translation>
+        <translation>إزالة شريط التمرير</translation>
     </message>
     <message>
         <source>Save preset</source>
-        <translation type="unfinished"></translation>
+        <translation>حفظ الإعداد المسبق</translation>
     </message>
     <message>
         <source>Delete preset</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف الإعداد المسبق</translation>
     </message>
     <message>
         <source>Use lowercase letters, digits, underscores and dots, starting with a letter or digit.</source>
-        <translation type="unfinished"></translation>
+        <translation>استخدم أحرفًا صغيرة وأرقامًا وشرطات سفلية ونقاطًا، على أن يبدأ بحرف أو رقم.</translation>
     </message>
     <message>
         <source>Unknown field.</source>
-        <translation type="unfinished"></translation>
+        <translation>حقل غير معروف.</translation>
     </message>
     <message>
         <source>Edit details</source>
-        <translation type="unfinished"></translation>
+        <translation>تعديل التفاصيل</translation>
     </message>
     <message>
         <source>This package was not made in Forge.</source>
-        <translation type="unfinished"></translation>
+        <translation>لم يتم إنشاء هذه الحزمة في Forge.</translation>
     </message>
     <message>
         <source>Name the package</source>
-        <translation type="unfinished"></translation>
+        <translation>قم بتسمية الحزمة</translation>
     </message>
     <message>
         <source>%1 is already installed.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 مثبت بالفعل.</translation>
     </message>
     <message>
         <source>%1 already exists and is not a package folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 موجود بالفعل وليس مجلد حزمة.</translation>
     </message>
     <message>
         <source>That project is not an audio effect.</source>
-        <translation type="unfinished"></translation>
+        <translation>هذا المشروع ليس تأثيرًا صوتيًا.</translation>
     </message>
     <message>
         <source>Clip: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>المقطع: %1</translation>
     </message>
     <message>
         <source>Select an audio clip</source>
-        <translation type="unfinished"></translation>
+        <translation>حدد مقطعًا صوتيًا</translation>
     </message>
     <message>
         <source>Select an audio clip first.</source>
-        <translation type="unfinished"></translation>
+        <translation>حدد مقطعًا صوتيًا أولاً.</translation>
     </message>
 </context>
 <context>
     <name>AudioForgeGraphPanel</name>
     <message>
         <source>Audio Forge graph</source>
-        <translation type="unfinished"></translation>
+        <translation>مخطط Audio Forge</translation>
     </message>
     <message>
         <source>New audio effect</source>
-        <translation type="unfinished"></translation>
+        <translation>تأثير صوتي جديد</translation>
     </message>
     <message>
         <source>Open a saved audio effect</source>
-        <translation type="unfinished"></translation>
+        <translation>فتح تأثير صوتي محفوظ</translation>
     </message>
     <message>
         <source>Undo</source>
-        <translation type="unfinished">تراجع</translation>
+        <translation>تراجع</translation>
     </message>
     <message>
         <source>Redo</source>
-        <translation type="unfinished">إعادة</translation>
+        <translation>إعادة</translation>
     </message>
     <message>
         <source>Install</source>
-        <translation type="unfinished">تثبيت</translation>
+        <translation>تثبيت</translation>
     </message>
     <message>
         <source>Install it into the audio effects browser</source>
-        <translation type="unfinished"></translation>
+        <translation>تثبيته في متصفح التأثيرات الصوتية</translation>
     </message>
     <message>
         <source>Export</source>
-        <translation type="unfinished">تصدير</translation>
+        <translation>تصدير</translation>
     </message>
     <message>
         <source>Installed “%1”</source>
-        <translation type="unfinished">تم تثبيت ”%1“</translation>
+        <translation>تم تثبيت ”%1“</translation>
     </message>
     <message>
         <source>Replace existing?</source>
-        <translation type="unfinished"></translation>
+        <translation>استبدال الموجود؟</translation>
     </message>
     <message>
         <source>Replace</source>
-        <translation type="unfinished">استبدال</translation>
+        <translation>استبدال</translation>
     </message>
     <message>
         <source>“%1” is already installed. Replace it with this version?</source>
-        <translation type="unfinished"></translation>
+        <translation>“%1” مثبت بالفعل. هل تريد استبداله بهذا الإصدار؟</translation>
     </message>
     <message>
         <source>Export .driftfx…</source>
-        <translation type="unfinished"></translation>
+        <translation>تصدير .driftfx…</translation>
     </message>
     <message>
         <source>Export .driftfx</source>
-        <translation type="unfinished"></translation>
+        <translation>تصدير .driftfx</translation>
     </message>
     <message>
         <source>Drift package (*.driftfx)</source>
-        <translation type="unfinished"></translation>
+        <translation>حزمة Drift (*.driftfx)</translation>
     </message>
     <message>
         <source>Exported to %1</source>
-        <translation type="unfinished">تم التصدير إلى %1</translation>
+        <translation>تم التصدير إلى %1</translation>
     </message>
     <message>
         <source>Export folder…</source>
-        <translation type="unfinished"></translation>
+        <translation>تصدير مجلد…</translation>
     </message>
     <message>
         <source>Export folder</source>
-        <translation type="unfinished"></translation>
+        <translation>تصدير مجلد</translation>
     </message>
     <message>
         <source>No saved projects yet</source>
-        <translation type="unfinished"></translation>
+        <translation>لا توجد مشاريع محفوظة بعد</translation>
     </message>
 </context>
 <context>
     <name>AudioForgeInspectorPanel</name>
     <message>
         <source>Audio Forge inspector</source>
-        <translation type="unfinished"></translation>
+        <translation>فاحص Audio Forge</translation>
     </message>
     <message>
         <source>Node</source>
-        <translation type="unfinished"></translation>
+        <translation>عقدة</translation>
     </message>
     <message>
         <source>Sliders</source>
-        <translation type="unfinished"></translation>
+        <translation>أشرطة التمرير</translation>
     </message>
     <message>
         <source>Details</source>
-        <translation type="unfinished">التفاصيل</translation>
+        <translation>التفاصيل</translation>
     </message>
 </context>
 <context>
     <name>AudioForgeNodeTab</name>
     <message>
         <source>Select a single node in the graph to edit its settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>حدد عقدة واحدة في المخطط لتعديل إعداداتها.</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">حذف</translation>
+        <translation>حذف</translation>
     </message>
     <message>
         <source>The clip&apos;s sound enters the board here.</source>
-        <translation type="unfinished"></translation>
+        <translation>يدخل صوت المقطع إلى اللوحة من هنا.</translation>
     </message>
     <message>
         <source>Whatever reaches this node is what you hear.</source>
-        <translation type="unfinished"></translation>
+        <translation>ما يصل إلى هذه العقدة هو ما تسمعه.</translation>
     </message>
     <message>
         <source>Mixes the lanes of its split back into one sound. It follows the split.</source>
-        <translation type="unfinished"></translation>
+        <translation>يمزج المسارات الفرعية للتقسيم ليعود إلى صوت واحد. وهو يتبع التقسيم.</translation>
     </message>
     <message>
         <source>Bypass</source>
-        <translation type="unfinished"></translation>
+        <translation>تجاوز</translation>
     </message>
     <message>
         <source>Slider: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>شريط التمرير: %1</translation>
     </message>
     <message>
         <source>Expose</source>
-        <translation type="unfinished"></translation>
+        <translation>كشف</translation>
     </message>
     <message>
         <source>Unexpose</source>
-        <translation type="unfinished"></translation>
+        <translation>إلغاء الكشف</translation>
     </message>
     <message>
         <source>Modulated</source>
-        <translation type="unfinished"></translation>
+        <translation>مُضمّن</translation>
     </message>
     <message>
         <source>Import recording…</source>
-        <translation type="unfinished"></translation>
+        <translation>استيراد تسجيل…</translation>
     </message>
     <message>
         <source>Import impulse response</source>
-        <translation type="unfinished"></translation>
+        <translation>استيراد استجابة نبض</translation>
     </message>
     <message>
         <source>WAV audio (*.wav)</source>
-        <translation type="unfinished"></translation>
+        <translation>صوت WAV (*.wav)</translation>
     </message>
     <message>
         <source>A short WAV recording of a room, spring or plate. Its length sets the reverb tail.</source>
-        <translation type="unfinished"></translation>
+        <translation>تسجيل WAV قصير لغرفة أو زنبرك أو لوح. يحدد طوله ذيل الصدى.</translation>
     </message>
     <message>
         <source>Lane levels</source>
-        <translation type="unfinished"></translation>
+        <translation>مستويات المسارات الفرعية</translation>
     </message>
     <message>
         <source>Add lane</source>
-        <translation type="unfinished"></translation>
+        <translation>إضافة مسار فرعي</translation>
     </message>
     <message>
         <source>Remove last lane</source>
-        <translation type="unfinished"></translation>
+        <translation>إزالة آخر مسار فرعي</translation>
     </message>
     <message>
         <source>Steps</source>
-        <translation type="unfinished"></translation>
+        <translation>الخطوات</translation>
     </message>
     <message>
         <source>Fewer steps</source>
-        <translation type="unfinished"></translation>
+        <translation>خطوات أقل</translation>
     </message>
     <message>
         <source>More steps</source>
-        <translation type="unfinished"></translation>
+        <translation>خطوات أكثر</translation>
     </message>
     <message>
         <source>Moves</source>
-        <translation type="unfinished">التحركات</translation>
+        <translation>التحركات</translation>
     </message>
     <message>
         <source>Moved by</source>
-        <translation type="unfinished"></translation>
+        <translation>مُحرَّك بواسطة</translation>
     </message>
     <message>
         <source>Remove</source>
-        <translation type="unfinished">إزالة</translation>
+        <translation>إزالة</translation>
     </message>
     <message>
         <source>Depth</source>
-        <translation type="unfinished">العمق</translation>
+        <translation>العمق</translation>
     </message>
 </context>
 <context>
     <name>AudioForgePalettePanel</name>
     <message>
         <source>Audio Forge pedals</source>
-        <translation type="unfinished"></translation>
+        <translation>دواسات Audio Forge</translation>
     </message>
     <message>
         <source>Search pedals</source>
-        <translation type="unfinished"></translation>
+        <translation>البحث في الدواسات</translation>
     </message>
 </context>
 <context>
@@ -6674,6 +7805,10 @@
     <message>
         <source>%1 words per caption</source>
         <translation>%1 كلمة لكل تسمية توضيحية</translation>
+    </message>
+    <message>
+        <source>Mixer ↗</source>
+        <translation>المازج ↗</translation>
     </message>
     <message>
         <source>Pan</source>
@@ -6716,12 +7851,28 @@
         <translation>إزالة الضوضاء…</translation>
     </message>
     <message>
+        <source>Remove noise</source>
+        <translation>إزالة الضوضاء</translation>
+    </message>
+    <message>
+        <source>Cleans hiss, hum and background noise from speech.</source>
+        <translation>يزيل الهسهسة والطنين وضوضاء الخلفية من الكلام.</translation>
+    </message>
+    <message>
         <source>Download noise removal (about 9 MB)</source>
         <translation>تنزيل إزالة الضوضاء (حوالي 9 MB)</translation>
     </message>
     <message>
         <source>Install AI engine first</source>
         <translation>تثبيت محرك الذكاء الاصطناعي أولاً</translation>
+    </message>
+    <message>
+        <source>Needs noise model</source>
+        <translation>يتطلب نموذج الضوضاء</translation>
+    </message>
+    <message>
+        <source>Needs AI Engine</source>
+        <translation>يتطلب محرك الذكاء الاصطناعي</translation>
     </message>
     <message>
         <source>Auto subtitles</source>
@@ -6772,19 +7923,19 @@
     </message>
     <message>
         <source>%1 dB</source>
-        <translation type="unfinished">%1 ديسيبل</translation>
+        <translation>%1 ديسيبل</translation>
     </message>
     <message>
         <source>%1%</source>
-        <translation type="unfinished">%1%</translation>
+        <translation>%1%</translation>
     </message>
     <message>
         <source>%1 ms</source>
-        <translation type="unfinished">%1 م.ث</translation>
+        <translation>%1 م.ث</translation>
     </message>
     <message>
         <source>Ducked</source>
-        <translation type="unfinished"></translation>
+        <translation>مخفوض</translation>
     </message>
     <message>
         <source>Audio Mixer</source>
@@ -6792,103 +7943,103 @@
     </message>
     <message>
         <source>Ducking</source>
-        <translation type="unfinished"></translation>
+        <translation>خفض الصوت</translation>
     </message>
     <message>
         <source>Lower the selected music clip while other tracks are speaking</source>
-        <translation type="unfinished"></translation>
+        <translation>خفض مستوى مقطع الموسيقى المحدد أثناء التحدث في المسارات الأخرى</translation>
     </message>
     <message>
         <source>Duck against</source>
-        <translation type="unfinished"></translation>
+        <translation>الخفض مقابل</translation>
     </message>
     <message>
         <source>All other tracks</source>
-        <translation type="unfinished"></translation>
+        <translation>جميع المسارات الأخرى</translation>
     </message>
     <message>
         <source>The tracks whose audio lowers the music</source>
-        <translation type="unfinished"></translation>
+        <translation>المسارات التي يؤدي صوتها إلى خفض الموسيقى</translation>
     </message>
     <message>
         <source>Detect</source>
-        <translation type="unfinished"></translation>
+        <translation>اكتشاف</translation>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished">تلقائي</translation>
+        <translation>تلقائي</translation>
     </message>
     <message>
         <source>Level</source>
-        <translation type="unfinished"></translation>
+        <translation>المستوى</translation>
     </message>
     <message>
         <source>Voice</source>
-        <translation type="unfinished">الصوت البشري</translation>
+        <translation>الصوت البشري</translation>
     </message>
     <message>
         <source>Auto uses voice detection when installed, otherwise loudness. Voice ignores music and noise.</source>
-        <translation type="unfinished"></translation>
+        <translation>يستخدم الوضع التلقائي اكتشاف الصوت عند تثبيته، وإلا يستخدم مستوى الصوت. يتجاهل الصوت الموسيقى والضوضاء.</translation>
     </message>
     <message>
         <source>Auto uses loudness only. Install the Voice activity (silero.vad) addon to enable Voice detection.</source>
-        <translation type="unfinished"></translation>
+        <translation>يستخدم الوضع التلقائي مستوى الصوت فقط. ثبّت ملحق نشاط الصوت (silero.vad) لتفعيل اكتشاف الصوت.</translation>
     </message>
     <message>
         <source>Preset</source>
-        <translation type="unfinished">إعداد مسبق</translation>
+        <translation>إعداد مسبق</translation>
     </message>
     <message>
         <source>Gentle</source>
-        <translation type="unfinished"></translation>
+        <translation>لطيف</translation>
     </message>
     <message>
         <source>Standard</source>
-        <translation type="unfinished">قياسية</translation>
+        <translation>قياسية</translation>
     </message>
     <message>
         <source>Voiceover</source>
-        <translation type="unfinished">تعليق صوتي</translation>
+        <translation>تعليق صوتي</translation>
     </message>
     <message>
         <source>Silence</source>
-        <translation type="unfinished"></translation>
+        <translation>صمت</translation>
     </message>
     <message>
         <source>Custom</source>
-        <translation type="unfinished">مخصص</translation>
+        <translation>مخصص</translation>
     </message>
     <message>
         <source>Reduce by</source>
-        <translation type="unfinished"></translation>
+        <translation>خفض بمقدار</translation>
     </message>
     <message>
         <source>Sensitivity</source>
-        <translation type="unfinished">الحساسية</translation>
+        <translation>الحساسية</translation>
     </message>
     <message>
         <source>Fade down</source>
-        <translation type="unfinished"></translation>
+        <translation>تلاشي لأسفل</translation>
     </message>
     <message>
         <source>Fade up</source>
-        <translation type="unfinished"></translation>
+        <translation>تلاشي لأعلى</translation>
     </message>
     <message>
         <source>Duck music</source>
-        <translation type="unfinished"></translation>
+        <translation>خفض الموسيقى</translation>
     </message>
     <message>
         <source>Lower the selected clip under the other tracks&apos; audio</source>
-        <translation type="unfinished"></translation>
+        <translation>خفض المقطع المحدد تحت صوت المسارات الأخرى</translation>
     </message>
     <message>
         <source>Select a music clip with other audio overlapping it</source>
-        <translation type="unfinished"></translation>
+        <translation>حدد مقطع موسيقى يتداخل معه صوت آخر</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">إلغاء</translation>
+        <translation>إلغاء</translation>
     </message>
     <message>
         <source>Measuring… %1%</source>
@@ -6948,6 +8099,10 @@
     <message>
         <source>Audio Mixer</source>
         <translation>مازج الصوت</translation>
+    </message>
+    <message>
+        <source>Open in Audio workspace</source>
+        <translation>فتح في مساحة عمل الصوت</translation>
     </message>
     <message>
         <source>Close audio mixer</source>
@@ -7157,7 +8312,7 @@
     </message>
     <message>
         <source>Bands</source>
-        <translation type="unfinished"></translation>
+        <translation>النطاقات</translation>
     </message>
     <message>
         <source>Add speech &amp; music</source>
@@ -7219,11 +8374,15 @@
 <context>
     <name>BakeController</name>
     <message>
-        <source>Set a work area to bake</source>
+        <source>Pre-rendered sections are of the main timeline. Switch to it to pre-render.</source>
+        <translation>الأقسام المُعالَجة مسبقًا تخص المخطط الزمني الرئيسي. انتقل إليه للمعالجة المسبقة.</translation>
+    </message>
+    <message>
+        <source>Set a work area to pre-render</source>
         <translation>حدد منطقة عمل للمعالجة المسبقة</translation>
     </message>
     <message>
-        <source>Could not open the bake cache</source>
+        <source>Could not open the pre-render cache</source>
         <translation>تعذر فتح ذاكرة التخزين المؤقت للمعالجة المسبقة</translation>
     </message>
     <message>
@@ -7231,35 +8390,31 @@
         <translation>جارٍ المعالجة المسبقة…</translation>
     </message>
     <message>
-        <source>Bake cancelled</source>
+        <source>Pre-render cancelled</source>
         <translation>تم إلغاء المعالجة المسبقة</translation>
     </message>
     <message>
-        <source>Bake failed</source>
+        <source>Pre-render failed</source>
         <translation>فشلت المعالجة المسبقة</translation>
     </message>
     <message>
-        <source>Bake complete</source>
+        <source>Pre-render complete</source>
         <translation>اكتملت المعالجة المسبقة</translation>
     </message>
     <message>
-        <source>Set work area to bake</source>
-        <translation>تعيين منطقة العمل للمعالجة المسبقة</translation>
+        <source>Set work area to pre-render</source>
+        <translation>حدد منطقة عمل للمعالجة المسبقة</translation>
     </message>
     <message>
         <source>Work area set</source>
         <translation>تم تعيين منطقة العمل</translation>
     </message>
-    <message>
-        <source>Bakes are of the main timeline. Switch to it to bake.</source>
-        <translation type="unfinished"></translation>
-    </message>
 </context>
 <context>
     <name>BakesDialog</name>
     <message>
-        <source>Bakes</source>
-        <translation>المعالجات المسبقة</translation>
+        <source>Pre-rendered sections</source>
+        <translation>الأقسام المُعالَجة مسبقًا</translation>
     </message>
     <message>
         <source>Close</source>
@@ -7286,8 +8441,63 @@
         <translation>%1s</translation>
     </message>
     <message>
-        <source>Baking %1%</source>
+        <source>Pre-rendering %1%</source>
         <translation>جارٍ المعالجة المسبقة %1%</translation>
+    </message>
+    <message>
+        <source>Delete all pre-rendered sections?</source>
+        <translation>حذف جميع الأقسام المُعالَجة مسبقًا؟</translation>
+    </message>
+    <message>
+        <source>Re-render at current quality</source>
+        <translation>إعادة المعالجة بالجودة الحالية</translation>
+    </message>
+    <message>
+        <source>Set work area to pre-render</source>
+        <translation>حدد منطقة عمل للمعالجة المسبقة</translation>
+    </message>
+    <message>
+        <source>Quality for new pre-rendered sections</source>
+        <translation>الجودة للأقسام الجديدة المُعالَجة مسبقًا</translation>
+    </message>
+    <message>
+        <source>Pre-render work area</source>
+        <translation>معالجة منطقة العمل مسبقًا</translation>
+    </message>
+    <message>
+        <source>Pre-rendered sections are of the main timeline. Switch to it to pre-render.</source>
+        <translation>الأقسام المُعالَجة مسبقًا تخص المخطط الزمني الرئيسي. انتقل إليه للمعالجة المسبقة.</translation>
+    </message>
+    <message>
+        <source>Pre-render a finished part of your timeline to play and export it smoothly. Set a work area with %1 and %2, then press Pre-render.</source>
+        <translation>عالِج جزءًا منتهيًا من المخطط الزمني مسبقًا لتشغيله وتصديره بسلاسة. حدد منطقة عمل باستخدام %1 و%2، ثم اضغط على «معالجة مسبقة».</translation>
+    </message>
+    <message>
+        <source>Re-render</source>
+        <translation>إعادة المعالجة</translation>
+    </message>
+    <message>
+        <source>Delete pre-rendered section</source>
+        <translation>حذف القسم المُعالَج مسبقًا</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n pre-rendered section(s) · %1</source>
+        <translation>
+            <numerusform>%n قسم مُعالَج مسبقًا · %1</numerusform>
+            <numerusform>%n قسم مُعالَج مسبقًا · %1</numerusform>
+            <numerusform>%n قسمان مُعالَجان مسبقًا · %1</numerusform>
+            <numerusform>%n أقسام مُعالَجة مسبقًا · %1</numerusform>
+            <numerusform>%n قسمًا مُعالَجًا مسبقًا · %1</numerusform>
+            <numerusform>%n قسم مُعالَج مسبقًا · %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Re-render all stale</source>
+        <translation>إعادة معالجة الكل القديم</translation>
+    </message>
+    <message>
+        <source>Delete all pre-rendered sections</source>
+        <translation>حذف جميع الأقسام المُعالَجة مسبقًا</translation>
     </message>
     <message>
         <source>Stale</source>
@@ -7298,10 +8508,6 @@
         <translation>محدث</translation>
     </message>
     <message>
-        <source>Delete all bakes?</source>
-        <translation>حذف جميع المعالجات المسبقة؟</translation>
-    </message>
-    <message>
         <source>Delete</source>
         <translation>حذف</translation>
     </message>
@@ -7310,28 +8516,12 @@
         <translation>سيؤدي التشغيل والتصدير إلى عرض هذه النطاقات مباشرة مرة أخرى. لن يتم تغيير مشروعك.</translation>
     </message>
     <message>
-        <source>Re-bake at current quality</source>
-        <translation>إعادة المعالجة المسبقة بالجودة الحالية</translation>
-    </message>
-    <message>
-        <source>Set work area to bake</source>
-        <translation>تعيين منطقة العمل للمعالجة المسبقة</translation>
-    </message>
-    <message>
-        <source>Quality for new bakes</source>
-        <translation>جودة المعالجات المسبقة الجديدة</translation>
-    </message>
-    <message>
         <source>≈ %1 per minute</source>
         <translation>≈ %1 في الدقيقة</translation>
     </message>
     <message>
         <source>Cancel</source>
         <translation>إلغاء</translation>
-    </message>
-    <message>
-        <source>Bake work area</source>
-        <translation>معالجة منطقة العمل مسبقًا</translation>
     </message>
     <message>
         <source>Set a work area on the timeline first</source>
@@ -7344,10 +8534,6 @@
     <message>
         <source>O</source>
         <translation>O</translation>
-    </message>
-    <message>
-        <source>Bake a finished part of your timeline to play and export it smoothly. Set a work area with %1 and %2, then press Bake.</source>
-        <translation>قم بمعالجة جزء مكتمل من المخطط الزمني مسبقًا لتشغيله وتصديره بسلاسة. حدد منطقة عمل باستخدام %1 و %2، ثم اضغط على معالجة مسبقة.</translation>
     </message>
     <message>
         <source>Range</source>
@@ -7370,43 +8556,65 @@
         <translation>الحالة</translation>
     </message>
     <message>
-        <source>Re-bake</source>
-        <translation>إعادة المعالجة المسبقة</translation>
-    </message>
-    <message>
         <source>More</source>
         <translation>المزيد</translation>
-    </message>
-    <message>
-        <source>Delete bake</source>
-        <translation>حذف المعالجة المسبقة</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n bake(s) · %1</source>
-        <translation>
-            <numerusform>%n معالجة مسبقة · %1</numerusform>
-            <numerusform>%n معالجة مسبقة · %1</numerusform>
-            <numerusform>%n معالجتان مسبقتان · %1</numerusform>
-            <numerusform>%n معالجات مسبقة · %1</numerusform>
-            <numerusform>%n معالجةً مسبقةً · %1</numerusform>
-            <numerusform>%n معالجة مسبقة · %1</numerusform>
-        </translation>
     </message>
     <message>
         <source>0 B</source>
         <translation>0 ب</translation>
     </message>
+</context>
+<context>
+    <name>BeatCutDialog</name>
     <message>
-        <source>Re-bake all stale</source>
-        <translation>إعادة المعالجة المسبقة لجميع النطاقات القديمة</translation>
+        <source>Auto-cut to beat</source>
+        <translation>قص تلقائي على الإيقاع</translation>
     </message>
     <message>
-        <source>Delete all bakes</source>
-        <translation>حذف جميع المعالجات المسبقة</translation>
+        <source>Cut</source>
+        <translation>قص</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n selected clip(s) will be placed on a new track, one per cut.</source>
+        <translation>
+            <numerusform>سيتم وضع %n مقطع محدد على مسار جديد، مقطع واحد لكل قص.</numerusform>
+            <numerusform>سيتم وضع %n مقطع محدد على مسار جديد، مقطع واحد لكل قص.</numerusform>
+            <numerusform>سيتم وضع %n مقطعين محددين على مسار جديد، مقطع واحد لكل قص.</numerusform>
+            <numerusform>سيتم وضع %n مقاطع محددة على مسار جديد، مقطع واحد لكل قص.</numerusform>
+            <numerusform>سيتم وضع %n مقطعًا محددًا على مسار جديد، مقطع واحد لكل قص.</numerusform>
+            <numerusform>سيتم وضع %n مقطع محدد على مسار جديد، مقطع واحد لكل قص.</numerusform>
+        </translation>
     </message>
     <message>
-        <source>Bakes are of the main timeline. Switch to it to bake.</source>
-        <translation type="unfinished"></translation>
+        <source>Cut every</source>
+        <translation>قص كل</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n beat(s)</source>
+        <translation>
+            <numerusform>%n إيقاع</numerusform>
+            <numerusform>%n إيقاع</numerusform>
+            <numerusform>%n إيقاعين</numerusform>
+            <numerusform>%n إيقاعات</numerusform>
+            <numerusform>%n إيقاعًا</numerusform>
+            <numerusform>%n إيقاع</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Start at the playhead</source>
+        <translation>البدء عند مؤشر التشغيل</translation>
+    </message>
+    <message>
+        <source>Otherwise the first clip starts where the music starts</source>
+        <translation>وإلا يبدأ المقطع الأول حيث تبدأ الموسيقى</translation>
+    </message>
+    <message>
+        <source>Cut on bar lines only</source>
+        <translation>القص على خطوط الميزان فقط</translation>
+    </message>
+    <message>
+        <source>Start on the first downbeat and keep every cut on the music&apos;s strong beats</source>
+        <translation>البدء عند النبضة القوية الأولى وإبقاء كل قص على الإيقاعات القوية للموسيقى</translation>
     </message>
 </context>
 <context>
@@ -7551,6 +8759,29 @@
     </message>
 </context>
 <context>
+    <name>BrushSideSliders</name>
+    <message>
+        <source>Size</source>
+        <translation>الحجم</translation>
+    </message>
+    <message>
+        <source>Opacity</source>
+        <translation>العتامة</translation>
+    </message>
+    <message>
+        <source>Brush size</source>
+        <translation>حجم الفرشاة</translation>
+    </message>
+    <message>
+        <source>Brush opacity</source>
+        <translation>عتامة الفرشاة</translation>
+    </message>
+    <message>
+        <source>%1 %</source>
+        <translation>%1 %</translation>
+    </message>
+</context>
+<context>
     <name>Camera3dPanel</name>
     <message>
         <source>Camera</source>
@@ -7669,11 +8900,11 @@
     </message>
     <message>
         <source>Add camera move</source>
-        <translation type="unfinished"></translation>
+        <translation>إضافة حركة كاميرا</translation>
     </message>
     <message>
         <source>Keys a named move (dolly, pan, crane, orbit…) over the work area, else this clip, from the camera&apos;s current framing.</source>
-        <translation type="unfinished"></translation>
+        <translation>ينشئ إطارات مفتاحية لحركة مسماة (تقدم، تحريك أفقي، رفع، دوران مداري…) على منطقة العمل، أو على هذا المقطع، انطلاقًا من تأطير الكاميرا الحالي.</translation>
     </message>
     <message>
         <source>Reset camera</source>
@@ -7686,6 +8917,115 @@
     <message>
         <source>Camera position</source>
         <translation>موضع الكاميرا</translation>
+    </message>
+</context>
+<context>
+    <name>CaptureController</name>
+    <message>
+        <source>The folder for recordings isn&apos;t available, so this one goes to your Movies folder.</source>
+        <translation>مجلد التسجيلات غير متاح، لذا سيُحفظ هذا التسجيل في مجلد الأفلام.</translation>
+    </message>
+    <message>
+        <source>Save the project to keep recordings beside it. This one goes to your Movies folder.</source>
+        <translation>احفظ المشروع للاحتفاظ بالتسجيلات بجانبه. سيُحفظ هذا التسجيل في مجلد الأفلام.</translation>
+    </message>
+    <message>
+        <source>The computer&apos;s sound could not be recorded, so this recording has no audio.</source>
+        <translation>تعذر تسجيل صوت الكمبيوتر، لذا لن يحتوي هذا التسجيل على صوت.</translation>
+    </message>
+    <message>
+        <source>The recording did not produce a file.</source>
+        <translation>لم ينتج عن التسجيل أي ملف.</translation>
+    </message>
+    <message>
+        <source>Recording saved and added to the bin</source>
+        <translation>تم حفظ التسجيل وإضافته إلى سلة الوسائط</translation>
+    </message>
+    <message>
+        <source>A recording is already running.</source>
+        <translation>يوجد تسجيل قيد التشغيل بالفعل.</translation>
+    </message>
+    <message>
+        <source>Drift cannot record the screen on this system. On Linux this needs xdg-desktop-portal and PipeWire.</source>
+        <translation>لا يستطيع Drift تسجيل الشاشة على هذا النظام. على Linux يتطلب ذلك xdg-desktop-portal وPipeWire.</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>شاشة</translation>
+    </message>
+    <message>
+        <source>There is nowhere to save the recording.</source>
+        <translation>لا يوجد مكان لحفظ التسجيل.</translation>
+    </message>
+    <message>
+        <source>This clip has no recorded mouse activity to zoom to. Only screen recordings Drift made carry it.</source>
+        <translation>لا يحتوي هذا المقطع على نشاط فأرة مسجّل للتكبير إليه. فقط تسجيلات الشاشة التي أجراها Drift تحمل ذلك.</translation>
+    </message>
+    <message>
+        <source>This clip&apos;s recorded mouse activity is empty.</source>
+        <translation>نشاط الفأرة المسجّل لهذا المقطع فارغ.</translation>
+    </message>
+    <message>
+        <source>Nothing to zoom to in this part of the recording.</source>
+        <translation>لا يوجد شيء للتكبير إليه في هذا الجزء من التسجيل.</translation>
+    </message>
+    <message>
+        <source>Zoom to clicks</source>
+        <translation>التكبير إلى النقرات</translation>
+    </message>
+    <message numerus="yes">
+        <source>Added %n zoom keyframe(s)</source>
+        <translation>
+            <numerusform>تمت إضافة %n إطار مفتاحي للتكبير</numerusform>
+            <numerusform>تمت إضافة %n إطار مفتاحي للتكبير</numerusform>
+            <numerusform>تمت إضافة %n إطارين مفتاحيين للتكبير</numerusform>
+            <numerusform>تمت إضافة %n إطارات مفتاحية للتكبير</numerusform>
+            <numerusform>تمت إضافة %n إطارًا مفتاحيًا للتكبير</numerusform>
+            <numerusform>تمت إضافة %n إطار مفتاحي للتكبير</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>The clip&apos;s own position and scale keyframes were replaced. Undo brings them back.</source>
+        <translation>تم استبدال الإطارات المفتاحية الخاصة بموضع المقطع ومقياسه. التراجع يعيدها.</translation>
+    </message>
+    <message>
+        <source>That microphone could not be opened, so this recording has no sound.</source>
+        <translation>تعذر فتح هذا الميكروفون، لذا لن يحتوي هذا التسجيل على صوت.</translation>
+    </message>
+    <message>
+        <source>Recording</source>
+        <translation>جارٍ التسجيل</translation>
+    </message>
+    <message>
+        <source>Waiting for you to choose what to share…</source>
+        <translation>في انتظار اختيارك لما تريد مشاركته…</translation>
+    </message>
+    <message>
+        <source>Starting…</source>
+        <translation>جارٍ البدء…</translation>
+    </message>
+    <message>
+        <source>No camera is connected.</source>
+        <translation>لا توجد كاميرا متصلة.</translation>
+    </message>
+    <message>
+        <source>Camera</source>
+        <translation>كاميرا</translation>
+    </message>
+</context>
+<context>
+    <name>CaptureRequest</name>
+    <message>
+        <source>There is nowhere to save this recording.</source>
+        <translation>لا يوجد مكان لحفظ هذا التسجيل.</translation>
+    </message>
+    <message>
+        <source>Pick a window to record.</source>
+        <translation>اختر نافذة لتسجيلها.</translation>
+    </message>
+    <message>
+        <source>Drag out the area to record first.</source>
+        <translation>اسحب لتحديد المنطقة المراد تسجيلها أولاً.</translation>
     </message>
 </context>
 <context>
@@ -7740,6 +9080,44 @@
     <message>
         <source>Bounce</source>
         <translation>ارتداد</translation>
+    </message>
+</context>
+<context>
+    <name>ClipCropOverlay</name>
+    <message>
+        <source>Crop clip</source>
+        <translation>اقتصاص المقطع</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>إعادة تعيين</translation>
+    </message>
+    <message>
+        <source>Show the whole source again</source>
+        <translation>إظهار المصدر بالكامل مرة أخرى</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>تم</translation>
+    </message>
+    <message>
+        <source>Leave the crop tool (Enter)</source>
+        <translation>مغادرة أداة القص (Enter)</translation>
+    </message>
+</context>
+<context>
+    <name>ClipSuggestions</name>
+    <message>
+        <source>Generate captions</source>
+        <translation>إنشاء ترجمات</translation>
+    </message>
+    <message>
+        <source>Auto reframe…</source>
+        <translation>إعادة تأطير تلقائية…</translation>
+    </message>
+    <message>
+        <source>Stabilize this shaky clip</source>
+        <translation>تثبيت هذا المقطع المهتز</translation>
     </message>
 </context>
 <context>
@@ -8002,6 +9380,50 @@
         <translation>الإضاءة</translation>
     </message>
     <message>
+        <source>Hue Centre</source>
+        <translation>مركز تدرج اللون</translation>
+    </message>
+    <message>
+        <source>Hue Width</source>
+        <translation>عرض تدرج اللون</translation>
+    </message>
+    <message>
+        <source>Hue Softness</source>
+        <translation>نعومة تدرج اللون</translation>
+    </message>
+    <message>
+        <source>Saturation Low</source>
+        <translation>انخفاض التشبع</translation>
+    </message>
+    <message>
+        <source>Saturation High</source>
+        <translation>ارتفاع التشبع</translation>
+    </message>
+    <message>
+        <source>Saturation Softness</source>
+        <translation>نعومة التشبع</translation>
+    </message>
+    <message>
+        <source>Luminance Low</source>
+        <translation>انخفاض الإضاءة</translation>
+    </message>
+    <message>
+        <source>Luminance High</source>
+        <translation>ارتفاع الإضاءة</translation>
+    </message>
+    <message>
+        <source>Luminance Softness</source>
+        <translation>نعومة الإضاءة</translation>
+    </message>
+    <message>
+        <source>Invert</source>
+        <translation>عكس</translation>
+    </message>
+    <message>
+        <source>Show matte</source>
+        <translation>إظهار القناع (Matte)</translation>
+    </message>
+    <message>
         <source>Film Grain</source>
         <translation>حبيبات الفيلم</translation>
     </message>
@@ -8126,6 +9548,10 @@
         <translation>اللون</translation>
     </message>
     <message>
+        <source>None. Choose one in the Looks panel.</source>
+        <translation>لا شيء. اختر واحدًا من لوحة المظاهر.</translation>
+    </message>
+    <message>
         <source>Color wheels</source>
         <translation>عجلات الألوان</translation>
     </message>
@@ -8144,6 +9570,14 @@
     <message>
         <source>Adjust hue curves</source>
         <translation>ضبط منحنيات تدرج اللون</translation>
+    </message>
+    <message>
+        <source>Qualifier</source>
+        <translation>مُحدِّد الألوان</translation>
+    </message>
+    <message>
+        <source>Limit the grade to a range of colours</source>
+        <translation>قصر التدرج على نطاق من الألوان</translation>
     </message>
     <message>
         <source>Remove</source>
@@ -8168,10 +9602,6 @@
     <message>
         <source>LUT</source>
         <translation>LUT</translation>
-    </message>
-    <message>
-        <source>None. Choose one in the Color Grading LUTs panel.</source>
-        <translation>بلا. اختر واحدًا من لوحة ملفات LUT لتدرج الألوان.</translation>
     </message>
     <message>
         <source>LUT Intensity</source>
@@ -8243,6 +9673,41 @@
     </message>
 </context>
 <context>
+    <name>CommandBarController</name>
+    <message>
+        <source>The command model took too long to answer.</source>
+        <translation>استغرق نموذج الأوامر وقتًا طويلاً للرد.</translation>
+    </message>
+    <message>
+        <source>The Command Bar Model add-on is not installed.</source>
+        <translation>ملحق نموذج شريط الأوامر غير مثبت.</translation>
+    </message>
+    <message>
+        <source>The command model failed: %1</source>
+        <translation>فشل نموذج الأوامر: %1</translation>
+    </message>
+    <message>
+        <source>No matching command for “%1”</source>
+        <translation>لا يوجد أمر مطابق لـ “%1”</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t run “%1”: %2</source>
+        <translation>تعذر تشغيل “%1”: %2</translation>
+    </message>
+    <message>
+        <source>%1 can&apos;t be undone, so it was not run.</source>
+        <translation>لا يمكن التراجع عن %1، لذا لم يتم تشغيله.</translation>
+    </message>
+    <message>
+        <source>Done: %1</source>
+        <translation>تم: %1</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t run: %1</source>
+        <translation>تعذر التشغيل: %1</translation>
+    </message>
+</context>
+<context>
     <name>CommunityInstaller</name>
     <message>
         <source>Starting…</source>
@@ -8267,6 +9732,13 @@
     <message>
         <source>Cancelled</source>
         <translation>تم الإلغاء</translation>
+    </message>
+</context>
+<context>
+    <name>ControllerTestView</name>
+    <message>
+        <source>No buttons held</source>
+        <translation>لا توجد أزرار مضغوطة</translation>
     </message>
 </context>
 <context>
@@ -8316,7 +9788,26 @@
     </message>
 </context>
 <context>
+    <name>CropFrame</name>
+    <message>
+        <source>Crop</source>
+        <translation>اقتصاص</translation>
+    </message>
+    <message>
+        <source>Nudge crop</source>
+        <translation>إزاحة القص طفيفًا</translation>
+    </message>
+    <message>
+        <source>Thirds</source>
+        <translation>الأثلاث</translation>
+    </message>
+</context>
+<context>
     <name>CropOverlay</name>
+    <message>
+        <source>Crop canvas</source>
+        <translation>اقتصاص اللوحة</translation>
+    </message>
     <message>
         <source>Fit view</source>
         <translation>ملاءمة العرض</translation>
@@ -8351,6 +9842,21 @@
     <message>
         <source>Middle-drag to pan</source>
         <translation>اسحب بالزر الأوسط للتحريك</translation>
+    </message>
+</context>
+<context>
+    <name>CropPresets</name>
+    <message>
+        <source>Free</source>
+        <translation>حر</translation>
+    </message>
+    <message>
+        <source>Original</source>
+        <translation>الأصلي</translation>
+    </message>
+    <message>
+        <source>Thirds</source>
+        <translation>الأثلاث</translation>
     </message>
 </context>
 <context>
@@ -8396,8 +9902,12 @@
         <translation>الدخل %1 ← الخرج %2</translation>
     </message>
     <message>
-        <source>Click to add a point. Drag to move it. Double-click or drag it off to remove.</source>
-        <translation>انقر لإضافة نقطة. اسحب لتحريكها. انقر نقرًا مزدوجًا أو اسحبها للخارج لإزالتها.</translation>
+        <source>Tap to add a point. Drag to move it. Hold a point for more, or drag it off the plot to remove.</source>
+        <translation>انقر لإضافة نقطة. اسحبها لتحريكها. اضغط مطولاً على نقطة للمزيد، أو اسحبها خارج الرسم لإزالتها.</translation>
+    </message>
+    <message>
+        <source>Click to add a point. Drag to move it. Double-click, Delete or drag it off to remove. Esc cancels a drag.</source>
+        <translation>انقر لإضافة نقطة. اسحبها لتحريكها. انقر نقرًا مزدوجًا أو اضغط Delete أو اسحبها للخارج لإزالتها. يلغي Esc السحب.</translation>
     </message>
 </context>
 <context>
@@ -8436,6 +9946,40 @@
     <message>
         <source>Bezier</source>
         <translation>بيزييه</translation>
+    </message>
+</context>
+<context>
+    <name>CurveGraphPointBar</name>
+    <message>
+        <source>Delete</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Smooth</source>
+        <translation>سلس</translation>
+    </message>
+    <message>
+        <source>Corner</source>
+        <translation>زاوية</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>إعادة تعيين</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>تم</translation>
+    </message>
+</context>
+<context>
+    <name>CurveGraphView</name>
+    <message>
+        <source>Edit curve</source>
+        <translation>تعديل المنحنى</translation>
+    </message>
+    <message>
+        <source>Reset view</source>
+        <translation>إعادة ضبط العرض</translation>
     </message>
 </context>
 <context>
@@ -8712,6 +10256,10 @@
 </context>
 <context>
     <name>DenoisePanel</name>
+    <message>
+        <source>Remove noise</source>
+        <translation>إزالة الضوضاء</translation>
+    </message>
     <message>
         <source>Noise Removal</source>
         <translation>إزالة الضوضاء</translation>
@@ -9188,6 +10736,10 @@
         <translation>استخدم هذا التخفيف الحركي بين كل إطار مفتاحي في %1</translation>
     </message>
     <message>
+        <source>Edit curve in graph ↗</source>
+        <translation>تعديل المنحنى في الرسم البياني ↗</translation>
+    </message>
+    <message>
         <source>Rename…</source>
         <translation>إعادة تسمية…</translation>
     </message>
@@ -9374,8 +10926,32 @@
         <translation>نسخة من %1</translation>
     </message>
     <message>
-        <source>Save Shareable Copy</source>
-        <translation>حفظ نسخة قابلة للمشاركة</translation>
+        <source>Open Project Folder</source>
+        <translation>فتح مجلد المشروع</translation>
+    </message>
+    <message>
+        <source>Choose where to create the project folder</source>
+        <translation>اختر مكان إنشاء مجلد المشروع</translation>
+    </message>
+    <message>
+        <source>Export .drift Bundle</source>
+        <translation>تصدير حزمة .drift</translation>
+    </message>
+    <message>
+        <source>Save with media</source>
+        <translation>الحفظ مع الوسائط</translation>
+    </message>
+    <message>
+        <source>Project not saved</source>
+        <translation>لم يتم حفظ المشروع</translation>
+    </message>
+    <message>
+        <source>The project couldn&apos;t be saved, and your changes are not on disk yet: %1</source>
+        <translation>تعذر حفظ المشروع، وتغييراتك ليست على القرص بعد: %1</translation>
+    </message>
+    <message>
+        <source>The project couldn&apos;t be saved, and your changes are not on disk yet.</source>
+        <translation>تعذر حفظ المشروع، وتغييراتك ليست على القرص بعد.</translation>
     </message>
     <message>
         <source>Untitled Project</source>
@@ -9420,6 +10996,10 @@
         </translation>
     </message>
     <message>
+        <source>Effects, transitions, sound effects and stock media to add to projects</source>
+        <translation>تأثيرات، وانتقالات، ومؤثرات صوتية، ووسائط جاهزة لإضافتها إلى المشاريع</translation>
+    </message>
+    <message>
         <source>Marketplace</source>
         <translation>المتجر</translation>
     </message>
@@ -9455,6 +11035,25 @@
     <message>
         <source>Recommended packs and updates</source>
         <translation>الحزم والتحديثات الموصى بها</translation>
+    </message>
+    <message>
+        <source>Optional AI engines, models and add-ons that unlock more features</source>
+        <translation>محركات ذكاء اصطناعي ونماذج وملحقات اختيارية تفتح المزيد من الميزات</translation>
+    </message>
+</context>
+<context>
+    <name>EditorHeaderHelpButton</name>
+    <message>
+        <source>Help</source>
+        <translation>تعليمات</translation>
+    </message>
+    <message>
+        <source>Help and support</source>
+        <translation>المساعدة والدعم</translation>
+    </message>
+    <message>
+        <source>Guides, keyboard shortcuts, updates and diagnostics</source>
+        <translation>الأدلة، واختصارات لوحة المفاتيح، والتحديثات، والتشخيصات</translation>
     </message>
 </context>
 <context>
@@ -9494,20 +11093,8 @@
 <context>
     <name>EditorHeaderSearchField</name>
     <message>
-        <source>Workspace: %1</source>
-        <translation>مساحة العمل: %1</translation>
-    </message>
-    <message>
-        <source>Workspace:</source>
-        <translation>مساحة العمل:</translation>
-    </message>
-    <message>
-        <source>Switch workspace</source>
-        <translation>تبديل مساحة العمل</translation>
-    </message>
-    <message>
-        <source>Customize layouts in Settings…</source>
-        <translation>تخصيص التخطيطات في الإعدادات…</translation>
+        <source>Describe an edit, e.g. “fade in over half a second”</source>
+        <translation>صِف تعديلاً، مثل “تلاشي للداخل خلال نصف ثانية”</translation>
     </message>
     <message>
         <source>Search  %1</source>
@@ -9517,12 +11104,28 @@
         <source>Search</source>
         <translation>بحث</translation>
     </message>
+    <message>
+        <source>Ask</source>
+        <translation>السؤال دائمًا</translation>
+    </message>
+    <message>
+        <source>Describe an edit in plain words and Drift does it, e.g. “fade in over half a second”.</source>
+        <translation>صِف تعديلاً بكلمات بسيطة وسينفذه Drift، مثل “تلاشي للداخل خلال نصف ثانية”.</translation>
+    </message>
+    <message>
+        <source>Thinking…</source>
+        <translation>جارٍ التفكير…</translation>
+    </message>
 </context>
 <context>
     <name>EditorHeaderSettingsButton</name>
     <message>
         <source>Settings</source>
         <translation>الإعدادات</translation>
+    </message>
+    <message>
+        <source>Preferences, appearance, shortcuts and workspaces</source>
+        <translation>التفضيلات، والمظهر، والاختصارات، ومساحات العمل</translation>
     </message>
 </context>
 <context>
@@ -9532,8 +11135,106 @@
         <translation>الفيديو</translation>
     </message>
     <message>
-        <source>Bakes, crop and video layout</source>
-        <translation>المعالجات المسبقة والاقتصاص وتخطيط الفيديو</translation>
+        <source>Video size, crop, multicam and pre-rendered sections</source>
+        <translation>حجم الفيديو، والقص، والكاميرات المتعددة، والأقسام المُعالَجة مسبقًا</translation>
+    </message>
+</context>
+<context>
+    <name>EditorHeaderWorkspaceButton</name>
+    <message>
+        <source>Workspace: %1</source>
+        <translation>مساحة العمل: %1</translation>
+    </message>
+    <message>
+        <source>Switch workspace</source>
+        <translation>تبديل مساحة العمل</translation>
+    </message>
+    <message>
+        <source>Each workspace arranges the panels for one kind of task</source>
+        <translation>ترتب كل مساحة عمل اللوحات لنوع واحد من المهام</translation>
+    </message>
+    <message>
+        <source>Everyday</source>
+        <translation>يومي</translation>
+    </message>
+    <message>
+        <source>Studio</source>
+        <translation>استوديو</translation>
+    </message>
+    <message>
+        <source>Customize layouts in Settings…</source>
+        <translation>تخصيص التخطيطات في الإعدادات…</translation>
+    </message>
+</context>
+<context>
+    <name>EditorSurfaceTargets</name>
+    <message>
+        <source>Exposure</source>
+        <translation>التعريض</translation>
+    </message>
+    <message>
+        <source>Contrast</source>
+        <translation>التباين</translation>
+    </message>
+    <message>
+        <source>Highlights</source>
+        <translation>الإضاءات العالية</translation>
+    </message>
+    <message>
+        <source>Shadows</source>
+        <translation>الظلال</translation>
+    </message>
+    <message>
+        <source>Whites</source>
+        <translation>الدرجات البيضاء</translation>
+    </message>
+    <message>
+        <source>Blacks</source>
+        <translation>الدرجات السوداء</translation>
+    </message>
+    <message>
+        <source>Temperature</source>
+        <translation>درجة الحرارة</translation>
+    </message>
+    <message>
+        <source>Tint</source>
+        <translation>صبغة اللون</translation>
+    </message>
+    <message>
+        <source>Saturation</source>
+        <translation>التشبع</translation>
+    </message>
+    <message>
+        <source>Vibrance</source>
+        <translation>الحيوية</translation>
+    </message>
+    <message>
+        <source>Shadows wheel</source>
+        <translation>عجلة الظلال</translation>
+    </message>
+    <message>
+        <source>Midtones wheel</source>
+        <translation>عجلة الدرجات المتوسطة</translation>
+    </message>
+    <message>
+        <source>Highlights wheel</source>
+        <translation>عجلة الإضاءات</translation>
+    </message>
+    <message>
+        <source>Clip volume</source>
+        <translation>مستوى صوت المقطع</translation>
+    </message>
+    <message>
+        <source>Clip opacity</source>
+        <translation>شفافية المقطع</translation>
+    </message>
+    <message>
+        <source>Clip scale</source>
+        <translation>مقياس المقطع</translation>
+    </message>
+    <message>
+        <source>Clip rotation</source>
+        <translation>تدوير المقطع</translation>
     </message>
 </context>
 <context>
@@ -9553,6 +11254,18 @@
     <message>
         <source>Search effects</source>
         <translation>البحث في التأثيرات</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>المزيد</translation>
+    </message>
+    <message>
+        <source>Add adjustment layer</source>
+        <translation>إضافة طبقة ضبط</translation>
+    </message>
+    <message>
+        <source>Import effect…</source>
+        <translation>استيراد تأثير…</translation>
     </message>
     <message>
         <source>Adjustment layer</source>
@@ -9576,7 +11289,7 @@
     </message>
     <message>
         <source>Create a new effect in Forge</source>
-        <translation type="unfinished"></translation>
+        <translation>إنشاء تأثير جديد في Forge</translation>
     </message>
     <message>
         <source>Delete effect</source>
@@ -9649,6 +11362,18 @@
         <translation>العمق والإضاءة</translation>
     </message>
     <message>
+        <source>Fix</source>
+        <translation>إصلاح</translation>
+    </message>
+    <message>
+        <source>Privacy</source>
+        <translation>الخصوصية</translation>
+    </message>
+    <message>
+        <source>Background</source>
+        <translation>خلفية</translation>
+    </message>
+    <message>
         <source>Other</source>
         <translation>أخرى</translation>
     </message>
@@ -9656,12 +11381,12 @@
 <context>
     <name>EffectPresetCard</name>
     <message>
-        <source>%1 — click to apply to the selection, or drag onto a clip</source>
-        <translation>%1 — انقر للتطبيق على التحديد، أو اسحب إلى مقطع</translation>
+        <source>Click to apply to the selection, or drag onto a clip</source>
+        <translation>انقر للتطبيق على التحديد، أو اسحب إلى مقطع</translation>
     </message>
     <message>
-        <source>%1 — click to add as an adjustment layer, or drag onto a clip</source>
-        <translation>%1 — انقر للإضافة كطبقة ضبط، أو اسحب إلى مقطع</translation>
+        <source>Click to add as an adjustment layer, or drag onto a clip</source>
+        <translation>انقر للإضافة كطبقة ضبط، أو اسحب على مقطع</translation>
     </message>
     <message>
         <source>Apply to selected clip</source>
@@ -9677,7 +11402,7 @@
     </message>
     <message>
         <source>Edit in Forge</source>
-        <translation type="unfinished"></translation>
+        <translation>تعديل في Forge</translation>
     </message>
     <message>
         <source>Delete from My Effects</source>
@@ -9866,12 +11591,20 @@
 <context>
     <name>EffectsAutoKeyHint</name>
     <message>
+        <source>Move to a time, set a value, then tap the diamond to add a keyframe. With Auto keyframes on, dragging a slider also creates them.</source>
+        <translation>انتقل إلى وقت معين، وحدد قيمة، ثم انقر على المعين لإضافة إطار مفتاحي. عند تفعيل الإطارات المفتاحية التلقائية، يؤدي سحب شريط التمرير إلى إنشائها أيضًا.</translation>
+    </message>
+    <message>
         <source>Move to a time, set a value, then click the diamond to add a keyframe. With Auto keyframes on, dragging a slider also creates them.</source>
         <translation>انتقل إلى وقت محدد، وعيّن قيمة، ثم انقر على رمز المعين لإضافة إطار مفتاحي. عند تفعيل الإطارات المفتاحية التلقائية، يؤدي سحب شريط التمرير إلى إنشائها أيضًا.</translation>
     </message>
     <message>
         <source>Auto keyframes</source>
         <translation>إطارات مفتاحية تلقائية</translation>
+    </message>
+    <message>
+        <source>Tap a diamond to keyframe a value, or let Auto add one as you drag.</source>
+        <translation>انقر على المعين لإضافة إطار مفتاحي للقيمة، أو دع الوضع التلقائي يضيف واحدًا أثناء السحب.</translation>
     </message>
 </context>
 <context>
@@ -9979,6 +11712,26 @@
         <translation>حفظ كإعداد مسبق…</translation>
     </message>
     <message>
+        <source>Move up</source>
+        <translation>تحريك لأعلى</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>تحريك لأسفل</translation>
+    </message>
+    <message>
+        <source>Copy effect</source>
+        <translation>نسخ التأثير</translation>
+    </message>
+    <message>
+        <source>Open in Color</source>
+        <translation>فتح في الألوان</translation>
+    </message>
+    <message>
+        <source>Edit in Forge</source>
+        <translation>تعديل في Forge</translation>
+    </message>
+    <message>
         <source>%1 (not installed)</source>
         <translation>%1 (غير مثبت)</translation>
     </message>
@@ -9989,6 +11742,10 @@
     <message>
         <source>Move effect down</source>
         <translation>تحريك التأثير للأسفل</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>المزيد</translation>
     </message>
     <message>
         <source>Disable effect</source>
@@ -10098,6 +11855,10 @@
         <translation>لا توجد تأثيرات بعد</translation>
     </message>
     <message>
+        <source>Tap Browse effects and pick a preset.</source>
+        <translation>انقر على تصفح التأثيرات واختر إعدادًا مسبقًا.</translation>
+    </message>
+    <message>
         <source>Drag a preset from the Effects library onto this clip, or click a preset card.</source>
         <translation>اسحب إعدادًا مسبقًا من مكتبة التأثيرات إلى هذا المقطع، أو انقر على بطاقة إعداد مسبق.</translation>
     </message>
@@ -10108,6 +11869,18 @@
     <message>
         <source>Effect settings</source>
         <translation>إعدادات التأثير</translation>
+    </message>
+    <message>
+        <source>Blurring something that moves?</source>
+        <translation>هل تقوم بتمويه شيء متحرك؟</translation>
+    </message>
+    <message>
+        <source>Track it in Mask &amp; track</source>
+        <translation>تتبعه في القناع والتتبع</translation>
+    </message>
+    <message>
+        <source>This clip already has a frame for every project frame, so Motion Smoothing adds nothing here. It helps footage with a lower frame rate than the project, or slowed down.</source>
+        <translation>يحتوي هذا المقطع بالفعل على إطار لكل إطار في المشروع، لذا لا يضيف تنعيم الحركة شيئًا هنا. إنه يساعد اللقطات ذات معدل الإطارات الأقل من المشروع أو المبطأة.</translation>
     </message>
 </context>
 <context>
@@ -10144,8 +11917,16 @@
         <translation>إضافة قناع جديد</translation>
     </message>
     <message>
-        <source>Cutout subject</source>
-        <translation>عزل العنصر</translation>
+        <source>Remove background</source>
+        <translation>إزالة الخلفية</translation>
+    </message>
+    <message>
+        <source>Blur faces</source>
+        <translation>تمويه الوجوه</translation>
+    </message>
+    <message>
+        <source>Find and blur faces</source>
+        <translation>العثور على الوجوه وتمويهها</translation>
     </message>
 </context>
 <context>
@@ -10179,7 +11960,7 @@
     </message>
     <message>
         <source>Remove all</source>
-        <translation type="unfinished"></translation>
+        <translation>إزالة الكل</translation>
     </message>
 </context>
 <context>
@@ -10267,23 +12048,47 @@
         <translation>تم إلغاء التصدير.</translation>
     </message>
     <message>
-        <source>Some bakes are out of date</source>
-        <translation>بعض المعالجات المسبقة قديمة</translation>
+        <source>Sent to the render farm</source>
+        <translation>تم الإرسال إلى مزرعة التصيير</translation>
+    </message>
+    <message>
+        <source>Added to the render queue</source>
+        <translation>تمت الإضافة إلى قائمة انتظار التصيير</translation>
+    </message>
+    <message>
+        <source>Added to the render queue. Press Start there to render it.</source>
+        <translation>تمت الإضافة إلى قائمة انتظار التصيير. اضغط على «بدء» هناك لتصييره.</translation>
+    </message>
+    <message>
+        <source>Add to queue</source>
+        <translation>إضافة إلى القائمة</translation>
+    </message>
+    <message>
+        <source>Send to farm</source>
+        <translation>إرسال إلى المزرعة</translation>
+    </message>
+    <message>
+        <source>Some pre-rendered sections are out of date</source>
+        <translation>بعض الأقسام المُعالَجة مسبقًا قديمة</translation>
     </message>
     <message numerus="yes">
-        <source>%n baked range(s) no longer match your edits. Exporting them as is uses the old pictures.</source>
+        <source>%n pre-rendered section(s) no longer match your edits. Exporting them as is uses the old pictures.</source>
         <translation>
-            <numerusform>لم يعد %n نطاق معالج مسبقًا يطابق تعديلاتك. تصديرها كما هي يستخدم الصور القديمة.</numerusform>
-            <numerusform>لم يعد %n نطاق معالج مسبقًا يطابق تعديلاتك. تصديره كما هو يستخدم الصور القديمة.</numerusform>
-            <numerusform>لم يعد %n نطاقان معالجان مسبقًا يطابقان تعديلاتك. تصديرهما كما هما يستخدم الصور القديمة.</numerusform>
-            <numerusform>لم تعد %n نطاقات معالجة مسبقًا تطابق تعديلاتك. تصديرها كما هي يستخدم الصور القديمة.</numerusform>
-            <numerusform>لم يعد %n نطاقًا معالجًا مسبقًا يطابق تعديلاتك. تصديرها كما هي يستخدم الصور القديمة.</numerusform>
-            <numerusform>لم يعد %n نطاق معالج مسبقًا يطابق تعديلاتك. تصديرها كما هي يستخدم الصور القديمة.</numerusform>
+            <numerusform>%n قسم مُعالَج مسبقًا لم يعد يطابق تعديلاتك. تصديره كما هو يستخدم الصور القديمة.</numerusform>
+            <numerusform>%n قسم مُعالَج مسبقًا لم يعد يطابق تعديلاتك. تصديره كما هو يستخدم الصور القديمة.</numerusform>
+            <numerusform>%n قسمان مُعالَجان مسبقًا لم يعودا يطابقان تعديلاتك. تصديرهما كما هما يستخدم الصور القديمة.</numerusform>
+            <numerusform>%n أقسام مُعالَجة مسبقًا لم تعد تطابق تعديلاتك. تصديرها كما هي يستخدم الصور القديمة.</numerusform>
+            <numerusform>%n قسمًا مُعالَجًا مسبقًا لم يعد يطابق تعديلاتك. تصديره كما هو يستخدم الصور القديمة.</numerusform>
+            <numerusform>%n قسم مُعالَج مسبقًا لم يعد يطابق تعديلاتك. تصديره كما هو يستخدم الصور القديمة.</numerusform>
         </translation>
     </message>
     <message>
-        <source>Re-bake first</source>
-        <translation>إعادة المعالجة المسبقة أولاً</translation>
+        <source>Re-render first</source>
+        <translation>إعادة المعالجة أولاً</translation>
+    </message>
+    <message>
+        <source>Use pre-rendered sections</source>
+        <translation>استخدام الأقسام المُعالَجة مسبقًا</translation>
     </message>
     <message>
         <source>Re-baking. Export again when it finishes.</source>
@@ -10300,10 +12105,6 @@
     <message>
         <source>Cancel</source>
         <translation>إلغاء</translation>
-    </message>
-    <message>
-        <source>Use baked ranges</source>
-        <translation>استخدام النطاقات المعالجة مسبقًا</translation>
     </message>
     <message>
         <source>Read pre-rendered ranges instead of compositing them again</source>
@@ -10400,10 +12201,69 @@
     </message>
 </context>
 <context>
+    <name>ExportDialogSizeEstimate</name>
+    <message>
+        <source>%1 KB</source>
+        <translation>%1 KB</translation>
+    </message>
+    <message>
+        <source>%1 MB</source>
+        <translation>%1 MB</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Estimated size</source>
+        <translation>الحجم المقدّر</translation>
+    </message>
+    <message>
+        <source>≈ %1</source>
+        <translation>≈ %1</translation>
+    </message>
+    <message>
+        <source>Estimate — varies with content</source>
+        <translation>تقدير — يختلف حسب المحتوى</translation>
+    </message>
+</context>
+<context>
     <name>ExportDialogVideoSection</name>
     <message>
         <source>Saves what you see in the preview. Pick a size — the picture shape stays the same.</source>
         <translation>يحفظ ما تراه في المعاينة. اختر حجمًا — يبقى شكل الصورة كما هو.</translation>
+    </message>
+    <message>
+        <source>Format</source>
+        <translation>التنسيق</translation>
+    </message>
+    <message>
+        <source>%1×%2. Vertical for TikTok, Reels and Shorts, wide for YouTube.</source>
+        <translation>%1×%2. رأسي لـ TikTok وReels وShorts، وعريض لـ YouTube.</translation>
+    </message>
+    <message>
+        <source>%1×%2</source>
+        <translation>%1×%2</translation>
+    </message>
+    <message>
+        <source>Choose layout…</source>
+        <translation>اختيار التخطيط…</translation>
+    </message>
+    <message>
+        <source>Pick a platform template (YouTube, Instagram, TikTok, …) and quality</source>
+        <translation>اختر قالب منصة (YouTube، Instagram، TikTok، …) والجودة</translation>
+    </message>
+    <message>
+        <source>Auto reframe…</source>
+        <translation>إعادة تأطير تلقائية…</translation>
+    </message>
+    <message>
+        <source>Crop the selected clip to follow its subject in a new shape</source>
+        <translation>قص المقطع المحدد لمتابعة العنصر في شكل جديد</translation>
+    </message>
+    <message>
+        <source>Select a video clip on the timeline first</source>
+        <translation>حدد مقطع فيديو على المخطط الزمني أولاً</translation>
     </message>
     <message>
         <source>Downscale</source>
@@ -10420,6 +12280,10 @@
     <message>
         <source>fps</source>
         <translation>fps</translation>
+    </message>
+    <message>
+        <source>Above the project rate, extra frames come from the source footage, which keeps slowed clips smooth.</source>
+        <translation>فوق معدل المشروع، تأتي الإطارات الإضافية من اللقطات المصدر، مما يحافظ على سلاسة المقاطع المبطأة.</translation>
     </message>
     <message>
         <source>Exporting above the project rate pulls extra frames from the source footage where it has them — this is what makes slowed clips look smooth. Where it doesn&apos;t, frames repeat.</source>
@@ -10444,6 +12308,10 @@
     <message>
         <source>Constant Quality</source>
         <translation>جودة ثابتة</translation>
+    </message>
+    <message>
+        <source>Quality</source>
+        <translation>الجودة</translation>
     </message>
     <message>
         <source>Bitrate</source>
@@ -10799,12 +12667,39 @@
         <translation>ستُحذف “%1” وبياناتها المنزلة. يمكنك تثبيتها مجددًا لاحقًا.</translation>
     </message>
     <message>
+        <source>Download all extras?</source>
+        <translation>تنزيل كل الإضافات؟</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>تنزيل</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n add-on(s) will be downloaded, %1 in total. Once they are installed, everything in Drift works without an internet connection.</source>
+        <translation>
+            <numerusform>سيتم تنزيل %n إضافة، بحجم إجمالي %1. بعد تثبيتها، يعمل كل شيء في Drift دون اتصال بالإنترنت.</numerusform>
+            <numerusform>سيتم تنزيل %n إضافة، بحجم إجمالي %1. بعد تثبيتها، يعمل كل شيء في Drift دون اتصال بالإنترنت.</numerusform>
+            <numerusform>سيتم تنزيل %n إضافة، بحجم إجمالي %1. بعد تثبيتها، يعمل كل شيء في Drift دون اتصال بالإنترنت.</numerusform>
+            <numerusform>سيتم تنزيل %n إضافة، بحجم إجمالي %1. بعد تثبيتها، يعمل كل شيء في Drift دون اتصال بالإنترنت.</numerusform>
+            <numerusform>سيتم تنزيل %n إضافة، بحجم إجمالي %1. بعد تثبيتها، يعمل كل شيء في Drift دون اتصال بالإنترنت.</numerusform>
+            <numerusform>سيتم تنزيل %n إضافة، بحجم إجمالي %1. بعد تثبيتها، يعمل كل شيء في Drift دون اتصال بالإنترنت.</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Search extras</source>
         <translation>البحث في الإضافات</translation>
     </message>
     <message>
         <source>Clear search</source>
         <translation>مسح البحث</translation>
+    </message>
+    <message>
+        <source>Download all…</source>
+        <translation>تنزيل الكل…</translation>
+    </message>
+    <message>
+        <source>Install every add-on so Drift works offline</source>
+        <translation>ثبّت كل الإضافات ليعمل Drift دون اتصال</translation>
     </message>
     <message>
         <source>Install from file…</source>
@@ -11107,6 +13002,37 @@
         <translation>اكتمل اكتشاف الوجه</translation>
     </message>
     <message>
+        <source>Scan this clip for faces first</source>
+        <translation>افحص هذا المقطع بحثًا عن الوجوه أولاً</translation>
+    </message>
+    <message>
+        <source>This clip&apos;s face track could not be read — re-detect faces</source>
+        <translation>تعذر قراءة تتبع الوجوه لهذا المقطع — أعد اكتشاف الوجوه</translation>
+    </message>
+    <message>
+        <source>Face %1</source>
+        <translation>الوجه %1</translation>
+    </message>
+    <message>
+        <source>Face</source>
+        <translation>وجه</translation>
+    </message>
+    <message>
+        <source>Mask faces</source>
+        <translation>وضع قناع على الوجوه</translation>
+    </message>
+    <message numerus="yes">
+        <source>Masked %n face(s)</source>
+        <translation>
+            <numerusform>تم وضع قناع على %n وجه</numerusform>
+            <numerusform>تم وضع قناع على %n وجه</numerusform>
+            <numerusform>تم وضع قناع على %n وجهين</numerusform>
+            <numerusform>تم وضع قناع على %n وجوه</numerusform>
+            <numerusform>تم وضع قناع على %n وجهًا</numerusform>
+            <numerusform>تم وضع قناع على %n وجه</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Scanned clip no longer exists</source>
         <translation>المقطع الممسوح لم يعد موجودًا</translation>
     </message>
@@ -11190,12 +13116,16 @@
         <translation>خروج انسيابي</translation>
     </message>
     <message>
-        <source>Drag the two handles to shape the cubic. The ends stay pinned, and handles are held inside the box so the curve cannot fold back on itself.</source>
-        <translation>اسحب المقبضين لتشكيل المنحنى التكعيبي. تبقى الأطراف مثبتة، وتُحفظ المقابض داخل المربع حتى لا يلتف المنحنى على نفسه.</translation>
+        <source>Drag the two handles to shape the cubic. The ends stay pinned, and handles are held inside the box so the curve cannot fold back on itself. Shift keeps a handle flat, Ctrl suspends snapping, Esc cancels a drag.</source>
+        <translation>اسحب المقبضين لتشكيل المنحنى التكعيبي. تبقى النهايتان مثبتتين، وتُحفظ المقابض داخل المربع حتى لا ينثني المنحنى على نفسه. يبقي Shift المقبض مستويًا، ويعلق Ctrl المحاذاة التلقائية، ويلغي Esc السحب.</translation>
     </message>
     <message>
-        <source>Drag the middle points to shape the ramp (ends stay pinned). Double-click to add a point; Delete removes the selection.</source>
-        <translation>اسحب النقاط الوسطى لتشكيل التدرج (تظل الأطراف مثبتة). انقر نقرًا مزدوجًا لإضافة نقطة؛ يزيل Delete التحديد.</translation>
+        <source>Click the curve to add a point and drag the points to shape the ramp (ends stay pinned). Delete or double-click removes, drag an empty spot to select several, Esc cancels a drag.</source>
+        <translation>انقر على المنحنى لإضافة نقطة واسحب النقاط لتشكيل التدرج (تبقى النهايتان مثبتتين). يزيل Delete أو النقر المزدوج النقطة، واسحب مكانًا فارغًا لتحديد عدة نقاط، ويلغي Esc السحب.</translation>
+    </message>
+    <message>
+        <source>Edit curve</source>
+        <translation>تعديل المنحنى</translation>
     </message>
     <message>
         <source>Apply</source>
@@ -11304,380 +13234,380 @@
     <name>ForgeCodeTab</name>
     <message>
         <source>Copy</source>
-        <translation type="unfinished">نسخ</translation>
+        <translation>نسخ</translation>
     </message>
     <message>
         <source>Nothing compiled yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>لم يُصرَّف شيء بعد.</translation>
     </message>
 </context>
 <context>
     <name>ForgeController</name>
     <message>
         <source>Move nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>نقل العقد</translation>
     </message>
     <message>
         <source>Connect</source>
-        <translation type="unfinished"></translation>
+        <translation>توصيل</translation>
     </message>
     <message>
         <source>Disconnect</source>
-        <translation type="unfinished"></translation>
+        <translation>قطع الاتصال</translation>
     </message>
     <message>
         <source>Delete nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف العقد</translation>
     </message>
     <message>
         <source>Duplicate nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>تكرار العقد</translation>
     </message>
     <message>
         <source>Paste nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>لصق العقد</translation>
     </message>
     <message>
         <source>Add node</source>
-        <translation type="unfinished"></translation>
+        <translation>إضافة عقدة</translation>
     </message>
     <message>
         <source>Edit value</source>
-        <translation type="unfinished">تعديل القيمة</translation>
+        <translation>تعديل القيمة</translation>
     </message>
     <message>
         <source>Unexpose %1</source>
-        <translation type="unfinished"></translation>
+        <translation>إلغاء كشف %1</translation>
     </message>
     <message>
         <source>Expose %1 as slider</source>
-        <translation type="unfinished"></translation>
+        <translation>كشف %1 كشريط تمرير</translation>
     </message>
     <message>
         <source>Disconnect all</source>
-        <translation type="unfinished"></translation>
+        <translation>قطع اتصال الكل</translation>
     </message>
     <message>
         <source>Preview %1</source>
-        <translation type="unfinished"></translation>
+        <translation>معاينة %1</translation>
     </message>
     <message>
         <source>Preview this node</source>
-        <translation type="unfinished"></translation>
+        <translation>معاينة هذه العقدة</translation>
     </message>
     <message>
         <source>Preview output</source>
-        <translation type="unfinished"></translation>
+        <translation>معاينة المخرجات</translation>
     </message>
     <message>
         <source>Edit option</source>
-        <translation type="unfinished"></translation>
+        <translation>تعديل الخيار</translation>
     </message>
     <message>
         <source>Expose as slider</source>
-        <translation type="unfinished"></translation>
+        <translation>كشف كشريط تمرير</translation>
     </message>
     <message>
         <source>Unexpose slider</source>
-        <translation type="unfinished"></translation>
+        <translation>إلغاء كشف شريط التمرير</translation>
     </message>
     <message>
         <source>Edit slider</source>
-        <translation type="unfinished"></translation>
+        <translation>تعديل شريط التمرير</translation>
     </message>
     <message>
         <source>Reorder sliders</source>
-        <translation type="unfinished"></translation>
+        <translation>إعادة ترتيب أشرطة التمرير</translation>
     </message>
     <message>
         <source>Remove slider</source>
-        <translation type="unfinished"></translation>
+        <translation>إزالة شريط التمرير</translation>
     </message>
     <message>
         <source>Save preset</source>
-        <translation type="unfinished"></translation>
+        <translation>حفظ الإعداد المسبق</translation>
     </message>
     <message>
         <source>Delete preset</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف الإعداد المسبق</translation>
     </message>
     <message>
         <source>Use lowercase letters, digits, underscores and dots, starting with a letter or digit.</source>
-        <translation type="unfinished"></translation>
+        <translation>استخدم أحرفًا صغيرة وأرقامًا وشرطات سفلية ونقاطًا، على أن يبدأ بحرف أو رقم.</translation>
     </message>
     <message>
         <source>Unknown field.</source>
-        <translation type="unfinished"></translation>
+        <translation>حقل غير معروف.</translation>
     </message>
     <message>
         <source>Edit details</source>
-        <translation type="unfinished"></translation>
+        <translation>تعديل التفاصيل</translation>
     </message>
     <message>
         <source>This package was not made in Forge.</source>
-        <translation type="unfinished"></translation>
+        <translation>لم يتم إنشاء هذه الحزمة في Forge.</translation>
     </message>
     <message>
         <source>Name the package</source>
-        <translation type="unfinished"></translation>
+        <translation>قم بتسمية الحزمة</translation>
     </message>
     <message>
         <source>%1 is already installed.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 مثبت بالفعل.</translation>
     </message>
     <message>
         <source>%1 already exists and is not a package folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 موجود بالفعل وليس مجلد حزمة.</translation>
     </message>
     <message>
         <source>Cannot open %1</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذر فتح %1</translation>
     </message>
     <message>
         <source>Audio effects are not supported yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>التأثيرات الصوتية غير مدعومة بعد.</translation>
     </message>
     <message>
         <source>Built-in sample</source>
-        <translation type="unfinished"></translation>
+        <translation>عينة مدمجة</translation>
     </message>
     <message>
         <source>Cut: %1 to %2</source>
-        <translation type="unfinished"></translation>
+        <translation>القص: %1 إلى %2</translation>
     </message>
     <message>
         <source>Clip: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>المقطع: %1</translation>
     </message>
 </context>
 <context>
     <name>ForgeDetailsTab</name>
     <message>
         <source>Name</source>
-        <translation type="unfinished">الاسم</translation>
+        <translation>الاسم</translation>
     </message>
     <message>
         <source>Identifier</source>
-        <translation type="unfinished"></translation>
+        <translation>المعرّف</translation>
     </message>
     <message>
         <source>Category</source>
-        <translation type="unfinished"></translation>
+        <translation>الفئة</translation>
     </message>
     <message>
         <source>Description</source>
-        <translation type="unfinished">الوصف</translation>
+        <translation>الوصف</translation>
     </message>
     <message>
         <source>Author</source>
-        <translation type="unfinished">المؤلف</translation>
+        <translation>المؤلف</translation>
     </message>
     <message>
         <source>Version</source>
-        <translation type="unfinished"></translation>
+        <translation>الإصدار</translation>
     </message>
     <message>
         <source>Plays as</source>
-        <translation type="unfinished"></translation>
+        <translation>يُشغَّل كـ</translation>
     </message>
     <message>
         <source>In</source>
-        <translation type="unfinished">دخول</translation>
+        <translation>دخول</translation>
     </message>
     <message>
         <source>Out</source>
-        <translation type="unfinished">خروج</translation>
+        <translation>خروج</translation>
     </message>
     <message>
         <source>Default duration</source>
-        <translation type="unfinished"></translation>
+        <translation>المدة الافتراضية</translation>
     </message>
     <message>
         <source>ms</source>
-        <translation type="unfinished">م.ث</translation>
+        <translation>م.ث</translation>
     </message>
 </context>
 <context>
     <name>ForgeGraphPanel</name>
     <message>
         <source>Forge node graph</source>
-        <translation type="unfinished"></translation>
+        <translation>مخطط عقد Forge</translation>
     </message>
     <message>
         <source>Effect</source>
-        <translation type="unfinished">تأثير</translation>
+        <translation>تأثير</translation>
     </message>
     <message>
         <source>Transition</source>
-        <translation type="unfinished"></translation>
+        <translation>انتقال</translation>
     </message>
     <message>
         <source>Animation</source>
-        <translation type="unfinished"></translation>
+        <translation>تحريك</translation>
     </message>
     <message>
         <source>New %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 جديد</translation>
     </message>
     <message>
         <source>Open a saved Forge project</source>
-        <translation type="unfinished"></translation>
+        <translation>فتح مشروع Forge محفوظ</translation>
     </message>
     <message>
         <source>Undo</source>
-        <translation type="unfinished">تراجع</translation>
+        <translation>تراجع</translation>
     </message>
     <message>
         <source>Redo</source>
-        <translation type="unfinished">إعادة</translation>
+        <translation>إعادة</translation>
     </message>
     <message>
         <source>Install</source>
-        <translation type="unfinished">تثبيت</translation>
+        <translation>تثبيت</translation>
     </message>
     <message>
         <source>Install it into the effect, transition or animation browsers</source>
-        <translation type="unfinished"></translation>
+        <translation>تثبيته في متصفحات التأثيرات أو الانتقالات أو التحريك</translation>
     </message>
     <message>
         <source>Export</source>
-        <translation type="unfinished">تصدير</translation>
+        <translation>تصدير</translation>
     </message>
     <message>
         <source>Installed “%1”</source>
-        <translation type="unfinished">تم تثبيت ”%1“</translation>
+        <translation>تم تثبيت ”%1“</translation>
     </message>
     <message>
         <source>Replace existing?</source>
-        <translation type="unfinished"></translation>
+        <translation>استبدال الموجود؟</translation>
     </message>
     <message>
         <source>Replace</source>
-        <translation type="unfinished">استبدال</translation>
+        <translation>استبدال</translation>
     </message>
     <message>
         <source>“%1” is already installed. Replace it with this version?</source>
-        <translation type="unfinished"></translation>
+        <translation>“%1” مثبت بالفعل. هل تريد استبداله بهذا الإصدار؟</translation>
     </message>
     <message>
         <source>Export .driftfx…</source>
-        <translation type="unfinished"></translation>
+        <translation>تصدير .driftfx…</translation>
     </message>
     <message>
         <source>Export .driftfx</source>
-        <translation type="unfinished"></translation>
+        <translation>تصدير .driftfx</translation>
     </message>
     <message>
         <source>Drift package (*.driftfx)</source>
-        <translation type="unfinished"></translation>
+        <translation>حزمة Drift (*.driftfx)</translation>
     </message>
     <message>
         <source>Exported to %1</source>
-        <translation type="unfinished">تم التصدير إلى %1</translation>
+        <translation>تم التصدير إلى %1</translation>
     </message>
     <message>
         <source>Export folder…</source>
-        <translation type="unfinished"></translation>
+        <translation>تصدير مجلد…</translation>
     </message>
     <message>
         <source>Export folder</source>
-        <translation type="unfinished"></translation>
+        <translation>تصدير مجلد</translation>
     </message>
     <message>
         <source>No saved projects yet</source>
-        <translation type="unfinished"></translation>
+        <translation>لا توجد مشاريع محفوظة بعد</translation>
     </message>
 </context>
 <context>
     <name>ForgeInspectorPanel</name>
     <message>
         <source>Forge inspector</source>
-        <translation type="unfinished"></translation>
+        <translation>فاحص Forge</translation>
     </message>
     <message>
         <source>Node</source>
-        <translation type="unfinished"></translation>
+        <translation>عقدة</translation>
     </message>
     <message>
         <source>Sliders</source>
-        <translation type="unfinished"></translation>
+        <translation>أشرطة التمرير</translation>
     </message>
     <message>
         <source>Details</source>
-        <translation type="unfinished">التفاصيل</translation>
+        <translation>التفاصيل</translation>
     </message>
     <message>
         <source>Code</source>
-        <translation type="unfinished"></translation>
+        <translation>الشيفرة البرمجية</translation>
     </message>
 </context>
 <context>
     <name>ForgeNodeTab</name>
     <message>
         <source>Slider: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>شريط التمرير: %1</translation>
     </message>
     <message>
         <source>Select a single node in the graph to edit its settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>حدد عقدة واحدة في المخطط لتعديل إعداداتها.</translation>
     </message>
     <message>
         <source>Connected</source>
-        <translation type="unfinished"></translation>
+        <translation>متصل</translation>
     </message>
     <message>
         <source>Expose</source>
-        <translation type="unfinished"></translation>
+        <translation>كشف</translation>
     </message>
     <message>
         <source>Unexpose</source>
-        <translation type="unfinished"></translation>
+        <translation>إلغاء الكشف</translation>
     </message>
     <message>
         <source>Comma-separated choices</source>
-        <translation type="unfinished"></translation>
+        <translation>خيارات مفصولة بفواصل</translation>
     </message>
     <message>
         <source>Not exposed</source>
-        <translation type="unfinished"></translation>
+        <translation>غير مكشوف</translation>
     </message>
 </context>
 <context>
     <name>ForgePalettePanel</name>
     <message>
         <source>Forge node palette</source>
-        <translation type="unfinished"></translation>
+        <translation>لوحة عقد Forge</translation>
     </message>
     <message>
         <source>Search nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>البحث في العقد</translation>
     </message>
 </context>
 <context>
     <name>ForgePreviewBar</name>
     <message>
         <source>Plays across the cut; Loop repeats the transition window.</source>
-        <translation type="unfinished"></translation>
+        <translation>يُشغَّل عبر موضع القطع؛ يكرر التشغيل المتكرر نافذة الانتقال.</translation>
     </message>
     <message>
         <source>Loop repeats the in or out window of the clip.</source>
-        <translation type="unfinished"></translation>
+        <translation>يكرر التشغيل المتكرر نافذة الدخول أو الخروج للمقطع.</translation>
     </message>
     <message>
         <source>Shown on the target clip with the current slider values.</source>
-        <translation type="unfinished"></translation>
+        <translation>يُعرض على المقطع الهدف بقيم شريط التمرير الحالية.</translation>
     </message>
     <message>
         <source>Previewing a single node</source>
-        <translation type="unfinished"></translation>
+        <translation>معاينة عقدة واحدة</translation>
     </message>
     <message>
         <source>Compiles</source>
-        <translation type="unfinished"></translation>
+        <translation>تم التصريف</translation>
     </message>
     <message numerus="yes">
         <source>%n error(s)</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>%n خطأ</numerusform>
             <numerusform>خطأ واحد</numerusform>
             <numerusform>خطآن</numerusform>
@@ -11688,114 +13618,114 @@
     </message>
     <message>
         <source>Use selection</source>
-        <translation type="unfinished"></translation>
+        <translation>استخدام التحديد</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation type="unfinished">إيقاف</translation>
+        <translation>إيقاف</translation>
     </message>
     <message>
         <source>Loop play</source>
-        <translation type="unfinished"></translation>
+        <translation>تشغيل متكرر</translation>
     </message>
     <message>
         <source>Preview output</source>
-        <translation type="unfinished"></translation>
+        <translation>معاينة المخرجات</translation>
     </message>
     <message>
         <source>Follow selection</source>
-        <translation type="unfinished"></translation>
+        <translation>متابعة التحديد</translation>
     </message>
     <message>
         <source>In</source>
-        <translation type="unfinished">دخول</translation>
+        <translation>دخول</translation>
     </message>
     <message>
         <source>Out</source>
-        <translation type="unfinished">خروج</translation>
+        <translation>خروج</translation>
     </message>
     <message>
         <source>ms</source>
-        <translation type="unfinished">م.ث</translation>
+        <translation>م.ث</translation>
     </message>
 </context>
 <context>
     <name>ForgeSlidersTab</name>
     <message>
         <source>Reset values</source>
-        <translation type="unfinished"></translation>
+        <translation>إعادة ضبط القيم</translation>
     </message>
     <message>
         <source>Preset name</source>
-        <translation type="unfinished"></translation>
+        <translation>اسم الإعداد المسبق</translation>
     </message>
     <message>
         <source>Save preset</source>
-        <translation type="unfinished"></translation>
+        <translation>حفظ الإعداد المسبق</translation>
     </message>
     <message>
         <source>Delete preset</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف الإعداد المسبق</translation>
     </message>
     <message>
         <source>No sliders yet. Right-click a node and choose Expose as slider, or use Expose in the Node tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>لا توجد أشرطة تمرير بعد. انقر بزر الفأرة الأيمن على عقدة واختر «كشف كشريط تمرير»، أو استخدم «كشف» في تبويب «عقدة».</translation>
     </message>
     <message>
         <source>Label</source>
-        <translation type="unfinished">التسمية</translation>
+        <translation>التسمية</translation>
     </message>
     <message>
         <source>Move up</source>
-        <translation type="unfinished">تحريك لأعلى</translation>
+        <translation>تحريك لأعلى</translation>
     </message>
     <message>
         <source>Move down</source>
-        <translation type="unfinished">تحريك لأسفل</translation>
+        <translation>تحريك لأسفل</translation>
     </message>
     <message>
         <source>Remove slider</source>
-        <translation type="unfinished"></translation>
+        <translation>إزالة شريط التمرير</translation>
     </message>
     <message>
         <source>identifier</source>
-        <translation type="unfinished"></translation>
+        <translation>المعرّف</translation>
     </message>
     <message>
         <source>Min</source>
-        <translation type="unfinished"></translation>
+        <translation>الحد الأدنى</translation>
     </message>
     <message>
         <source>Max</source>
-        <translation type="unfinished"></translation>
+        <translation>الحد الأقصى</translation>
     </message>
     <message>
         <source>Default</source>
-        <translation type="unfinished">افتراضي</translation>
+        <translation>افتراضي</translation>
     </message>
     <message>
         <source>On by default</source>
-        <translation type="unfinished"></translation>
+        <translation>مفعّل افتراضيًا</translation>
     </message>
     <message>
         <source>Default color</source>
-        <translation type="unfinished"></translation>
+        <translation>اللون الافتراضي</translation>
     </message>
     <message>
         <source>Comma-separated options</source>
-        <translation type="unfinished"></translation>
+        <translation>خيارات مفصولة بفواصل</translation>
     </message>
     <message>
         <source>Group</source>
-        <translation type="unfinished"></translation>
+        <translation>مجموعة</translation>
     </message>
     <message>
         <source>Preview</source>
-        <translation type="unfinished">معاينة</translation>
+        <translation>معاينة</translation>
     </message>
     <message>
         <source>Nothing uses this slider.</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يوجد شيء يستخدم شريط التمرير هذا.</translation>
     </message>
 </context>
 <context>
@@ -11867,6 +13797,10 @@
     <message>
         <source>Straighten</source>
         <translation>تسوية</translation>
+    </message>
+    <message>
+        <source>Crop on canvas</source>
+        <translation>القص على اللوحة</translation>
     </message>
     <message>
         <source>Starts at</source>
@@ -11958,6 +13892,59 @@
     </message>
 </context>
 <context>
+    <name>GeneratorCard</name>
+    <message>
+        <source>Couldn’t add the generator.</source>
+        <translation>تعذرت إضافة المولّد.</translation>
+    </message>
+    <message>
+        <source>%1 — click to add at the playhead</source>
+        <translation>%1 — انقر للإضافة عند مؤشر التشغيل</translation>
+    </message>
+    <message>
+        <source>Add at playhead</source>
+        <translation>إضافة عند مؤشر التشغيل</translation>
+    </message>
+</context>
+<context>
+    <name>GeneratorInspector</name>
+    <message>
+        <source>Generator</source>
+        <translation>المولّد</translation>
+    </message>
+    <message>
+        <source>Seed</source>
+        <translation>البذرة</translation>
+    </message>
+    <message>
+        <source>Generator seed</source>
+        <translation>بذرة المولّد</translation>
+    </message>
+    <message>
+        <source>Parameters</source>
+        <translation>المعلمات</translation>
+    </message>
+    <message>
+        <source>Generator parameters</source>
+        <translation>معاملات المولّد</translation>
+    </message>
+    <message>
+        <source>Emoji or path to an image</source>
+        <translation>رمز تعبيري أو مسار إلى صورة</translation>
+    </message>
+</context>
+<context>
+    <name>GeneratorsTab</name>
+    <message>
+        <source>Search generators</source>
+        <translation>البحث في المولّدات</translation>
+    </message>
+    <message>
+        <source>No generators match “%1”.</source>
+        <translation>لا توجد مولّدات تطابق “%1”.</translation>
+    </message>
+</context>
+<context>
     <name>GlobalSearchPopup</name>
     <message>
         <source>Action</source>
@@ -12016,8 +14003,48 @@
         <translation>عنصر تحكم</translation>
     </message>
     <message>
+        <source>Ask</source>
+        <translation>السؤال دائمًا</translation>
+    </message>
+    <message>
+        <source>Suggestion</source>
+        <translation>اقتراح</translation>
+    </message>
+    <message>
         <source>No matches</source>
         <translation>لا توجد نتائج مطابقة</translation>
+    </message>
+    <message>
+        <source>No matches for “%1”</source>
+        <translation>لا توجد نتائج مطابقة لـ “%1”</translation>
+    </message>
+    <message>
+        <source>Popular searches</source>
+        <translation>عمليات البحث الشائعة</translation>
+    </message>
+    <message>
+        <source>Captions</source>
+        <translation>الترجمات التوضيحية</translation>
+    </message>
+    <message>
+        <source>Remove background</source>
+        <translation>إزالة الخلفية</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>السرعة</translation>
+    </message>
+    <message>
+        <source>Crop</source>
+        <translation>اقتصاص</translation>
+    </message>
+    <message>
+        <source>Stabilize</source>
+        <translation>تثبيت الاهتزاز</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>تصدير</translation>
     </message>
 </context>
 <context>
@@ -12161,6 +14188,10 @@
     <message>
         <source>Release to remove</source>
         <translation>أفلت للإزالة</translation>
+    </message>
+    <message>
+        <source>Move guide</source>
+        <translation>تحريك الدليل</translation>
     </message>
 </context>
 <context>
@@ -12382,24 +14413,24 @@
     </message>
     <message numerus="yes">
         <source>%n step(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n خطوة</numerusform>
+            <numerusform>%n خطوة</numerusform>
+            <numerusform>%n خطوتان</numerusform>
+            <numerusform>%n خطوات</numerusform>
+            <numerusform>%n خطوةً</numerusform>
+            <numerusform>%n خطوة</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n state(s) in memory</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n حالة في الذاكرة</numerusform>
+            <numerusform>%n حالة في الذاكرة</numerusform>
+            <numerusform>%n حالتان في الذاكرة</numerusform>
+            <numerusform>%n حالات في الذاكرة</numerusform>
+            <numerusform>%n حالةً في الذاكرة</numerusform>
+            <numerusform>%n حالة في الذاكرة</numerusform>
         </translation>
     </message>
     <message>
@@ -12408,95 +14439,95 @@
     </message>
     <message>
         <source>Clear history…</source>
-        <translation type="unfinished"></translation>
+        <translation>مسح السجل…</translation>
     </message>
     <message>
         <source>Clear history</source>
-        <translation type="unfinished"></translation>
+        <translation>مسح السجل</translation>
     </message>
     <message>
         <source>Clear</source>
-        <translation type="unfinished">مسح</translation>
+        <translation>مسح</translation>
     </message>
     <message>
         <source>Frees undo memory. Undone steps (redo) are dropped too, and cleared steps can&apos;t be restored.</source>
-        <translation type="unfinished"></translation>
+        <translation>يحرر ذاكرة التراجع. تُحذف الخطوات المتراجَع عنها (الإعادة) أيضًا، ولا يمكن استعادة الخطوات الممسوحة.</translation>
     </message>
     <message>
         <source>Keep last steps</source>
-        <translation type="unfinished"></translation>
+        <translation>الاحتفاظ بآخر الخطوات</translation>
     </message>
     <message>
         <source>Snapshots</source>
-        <translation type="unfinished"></translation>
+        <translation>اللقطات الفورية</translation>
     </message>
     <message>
         <source>Named copies of the project at this step, kept outside the undo stack</source>
-        <translation type="unfinished"></translation>
+        <translation>نسخ مسماة من المشروع عند هذه الخطوة، محفوظة خارج مكدس التراجع</translation>
     </message>
     <message>
         <source>Save snapshot…</source>
-        <translation type="unfinished"></translation>
+        <translation>حفظ لقطة فورية…</translation>
     </message>
     <message>
         <source>Save snapshot</source>
-        <translation type="unfinished"></translation>
+        <translation>حفظ لقطة فورية</translation>
     </message>
     <message>
         <source>This project…</source>
-        <translation type="unfinished"></translation>
+        <translation>هذا المشروع…</translation>
     </message>
     <message>
         <source>Undo history settings for this project</source>
-        <translation type="unfinished"></translation>
+        <translation>إعدادات سجل التراجع لهذا المشروع</translation>
     </message>
     <message>
         <source>No snapshots yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>لا توجد لقطات فورية بعد.</translation>
     </message>
     <message>
         <source>Restore</source>
-        <translation type="unfinished">استعادة</translation>
+        <translation>استعادة</translation>
     </message>
     <message>
         <source>Before colour pass</source>
-        <translation type="unfinished"></translation>
+        <translation>قبل تمريرة الألوان</translation>
     </message>
     <message>
         <source>Restore snapshot</source>
-        <translation type="unfinished"></translation>
+        <translation>استعادة اللقطة الفورية</translation>
     </message>
     <message>
         <source>Replaces the project with this snapshot. A snapshot that is no longer in the undo history starts a new history, so steps after it can&apos;t be restored.</source>
-        <translation type="unfinished"></translation>
+        <translation>يستبدل المشروع بهذه اللقطة الفورية. اللقطة التي لم تعد في سجل التراجع تبدأ سجلاً جديدًا، لذا لا يمكن استعادة الخطوات التي تليها.</translation>
     </message>
     <message>
         <source>History settings for this project</source>
-        <translation type="unfinished"></translation>
+        <translation>إعدادات السجل لهذا المشروع</translation>
     </message>
     <message>
         <source>Apply</source>
-        <translation type="unfinished">تطبيق</translation>
+        <translation>تطبيق</translation>
     </message>
     <message>
         <source>This project overrides the app&apos;s undo history settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>يتجاوز هذا المشروع إعدادات سجل التراجع الخاصة بالتطبيق.</translation>
     </message>
     <message>
         <source>Following the app&apos;s undo history settings (Settings, General).</source>
-        <translation type="unfinished"></translation>
+        <translation>يتبع إعدادات سجل التراجع الخاصة بالتطبيق (الإعدادات، عام).</translation>
     </message>
     <message>
         <source>Undo steps kept (-1 unlimited, 0 off)</source>
-        <translation type="unfinished"></translation>
+        <translation>خطوات التراجع المحتفظ بها (-1 بلا حدود، 0 متوقف)</translation>
     </message>
     <message>
         <source>Save history with the project</source>
-        <translation type="unfinished"></translation>
+        <translation>حفظ السجل مع المشروع</translation>
     </message>
     <message>
         <source>Use app settings</source>
-        <translation type="unfinished"></translation>
+        <translation>استخدام إعدادات التطبيق</translation>
     </message>
     <message>
         <source>Nothing to undo yet. Your edits will be listed here.</source>
@@ -12623,6 +14654,459 @@
     <message>
         <source>Close</source>
         <translation>إغلاق</translation>
+    </message>
+</context>
+<context>
+    <name>InlineTip</name>
+    <message>
+        <source>Hide this tip</source>
+        <translation>إخفاء هذا التلميح</translation>
+    </message>
+</context>
+<context>
+    <name>Interchange</name>
+    <message>
+        <source>Sony/MAGIX VEGAS Pro</source>
+        <translation>Sony/MAGIX VEGAS Pro</translation>
+    </message>
+    <message>
+        <source>Effects other than Levels, Color Corrector and Sharpen are dropped.</source>
+        <translation>تُستبعد التأثيرات غير Levels وColor Corrector وSharpen.</translation>
+    </message>
+    <message>
+        <source>Envelopes and keyframes are not read.</source>
+        <translation>لا تُقرأ المغلفات والإطارات المفتاحية.</translation>
+    </message>
+    <message>
+        <source>Nested projects that cannot be opened are left out.</source>
+        <translation>تُترك المشاريع المتداخلة التي يتعذر فتحها.</translation>
+    </message>
+    <message>
+        <source>Adobe Premiere Pro</source>
+        <translation>Adobe Premiere Pro</translation>
+    </message>
+    <message>
+        <source>Transitions are dropped.</source>
+        <translation>تُستبعد الانتقالات.</translation>
+    </message>
+    <message>
+        <source>Effects and keyframes are dropped.</source>
+        <translation>تُستبعد التأثيرات والإطارات المفتاحية.</translation>
+    </message>
+    <message>
+        <source>Audio levels and opacity are not read.</source>
+        <translation>لا تُقرأ مستويات الصوت والشفافية.</translation>
+    </message>
+    <message>
+        <source>Only the first sequence is imported.</source>
+        <translation>يُستورد التسلسل الأول فقط.</translation>
+    </message>
+    <message>
+        <source>DaVinci Resolve / FCPXML</source>
+        <translation>DaVinci Resolve / FCPXML</translation>
+    </message>
+    <message>
+        <source>The timeline is flattened to one video track and one audio track.</source>
+        <translation>يُسطّح المخطط الزمني إلى مسار فيديو واحد ومسار صوت واحد.</translation>
+    </message>
+    <message>
+        <source>Effects, transitions, keyframes, retiming and audio levels are dropped.</source>
+        <translation>تُستبعد التأثيرات والانتقالات والإطارات المفتاحية وإعادة التوقيت ومستويات الصوت.</translation>
+    </message>
+    <message>
+        <source>Markers and compound or multicam clips are dropped.</source>
+        <translation>تُستبعد العلامات والمقاطع المركبة ومتعددة الكاميرات.</translation>
+    </message>
+    <message>
+        <source>A .drp project is always opened at 1080p 24 fps.</source>
+        <translation>يُفتح مشروع .drp دائمًا بدقة 1080p ومعدل 24 إطارًا/ثانية.</translation>
+    </message>
+    <message>
+        <source>When the chosen timeline is not found, the default timeline is used.</source>
+        <translation>عندما لا يُعثر على المخطط الزمني المختار، يُستخدم المخطط الزمني الافتراضي.</translation>
+    </message>
+    <message>
+        <source>Kdenlive / Shotcut (MLT)</source>
+        <translation>Kdenlive / Shotcut (MLT)</translation>
+    </message>
+    <message>
+        <source>Guides and markers are not read.</source>
+        <translation>لا تُقرأ الأدلة والعلامات.</translation>
+    </message>
+    <message>
+        <source>Only the last sequence is imported; earlier ones are ignored.</source>
+        <translation>يُستورد التسلسل الأخير فقط؛ وتُتجاهل التسلسلات الأقدم.</translation>
+    </message>
+    <message>
+        <source>Filters and transitions are dropped, including their keyframes.</source>
+        <translation>تُستبعد المرشحات والانتقالات، بما في ذلك إطاراتها المفتاحية.</translation>
+    </message>
+    <message>
+        <source>Colour, noise and count generators are left as gaps.</source>
+        <translation>تُترك مولّدات اللون والضوضاء والعد كفجوات.</translation>
+    </message>
+    <message>
+        <source>Volume and pan are not read.</source>
+        <translation>لا يُقرأ مستوى الصوت والتوزيع السمعي (Pan).</translation>
+    </message>
+    <message>
+        <source>Motion Graphics Template</source>
+        <translation>قالب Motion Graphics</translation>
+    </message>
+    <message>
+        <source>Imported as a single clip inserted into the current project.</source>
+        <translation>يُستورد كمقطع واحد مُدرج في المشروع الحالي.</translation>
+    </message>
+    <message>
+        <source>Only the properties the template exposes are carried over.</source>
+        <translation>تُنقل فقط الخصائص التي يكشفها القالب.</translation>
+    </message>
+    <message>
+        <source>CMX 3600 EDL</source>
+        <translation>CMX 3600 EDL</translation>
+    </message>
+    <message>
+        <source>Speed changes (M2) and retiming are dropped.</source>
+        <translation>تُستبعد تغييرات السرعة (M2) وإعادة التوقيت.</translation>
+    </message>
+    <message>
+        <source>Clips and tracks are not written; only markers are exported.</source>
+        <translation>لا تُكتب المقاطع والمسارات؛ تُصدّر العلامات فقط.</translation>
+    </message>
+    <message>
+        <source>Adjustment tracks are not written.</source>
+        <translation>لا تُكتب مسارات الضبط.</translation>
+    </message>
+    <message>
+        <source>Hidden tracks are not written.</source>
+        <translation>لا تُكتب المسارات المخفية.</translation>
+    </message>
+    <message>
+        <source>Disabled clips are not written.</source>
+        <translation>لا تُكتب المقاطع المعطلة.</translation>
+    </message>
+    <message>
+        <source>Text clips are not written with their text.</source>
+        <translation>لا تُكتب المقاطع النصية مع نصوصها.</translation>
+    </message>
+    <message>
+        <source>Nested sequence clips are not written.</source>
+        <translation>لا تُكتب مقاطع التسلسلات المتداخلة.</translation>
+    </message>
+    <message>
+        <source>Effects are not written.</source>
+        <translation>لا تُكتب التأثيرات.</translation>
+    </message>
+    <message>
+        <source>Speed changes are not written; the clip plays at normal speed.</source>
+        <translation>لا تُكتب تغييرات السرعة؛ يُشغَّل المقطع بالسرعة العادية.</translation>
+    </message>
+    <message>
+        <source>Keyframes are not written.</source>
+        <translation>لا تُكتب الإطارات المفتاحية.</translation>
+    </message>
+    <message>
+        <source>Transitions are not written.</source>
+        <translation>لا تُكتب الانتقالات.</translation>
+    </message>
+    <message>
+        <source>Only the open timeline is written; other sequences are left out.</source>
+        <translation>يُكتب المخطط الزمني المفتوح فقط؛ وتُترك التسلسلات الأخرى.</translation>
+    </message>
+    <message>
+        <source>OpenTimelineIO</source>
+        <translation>OpenTimelineIO</translation>
+    </message>
+    <message>
+        <source>Marker colours are dropped.</source>
+        <translation>تُستبعد ألوان العلامات.</translation>
+    </message>
+    <message>
+        <source>Effects other than a constant speed change are dropped.</source>
+        <translation>تُستبعد التأثيرات باستثناء تغيير السرعة الثابت.</translation>
+    </message>
+    <message>
+        <source>Nested stacks and generator references are left as gaps.</source>
+        <translation>تُترك المكدسات المتداخلة ومراجع المولّدات كفجوات.</translation>
+    </message>
+    <message>
+        <source>Only the first stack is read.</source>
+        <translation>يُقرأ المكدس الأول فقط.</translation>
+    </message>
+    <message>
+        <source>Resolution and frame rate are guessed when the file does not say.</source>
+        <translation>تُخمَّن الدقة ومعدل الإطارات عندما لا يحددها الملف.</translation>
+    </message>
+    <message>
+        <source>Effects, transitions and keyframes are not written.</source>
+        <translation>لا تُكتب التأثيرات والانتقالات والإطارات المفتاحية.</translation>
+    </message>
+    <message>
+        <source>Speed changes and text clips are not written.</source>
+        <translation>لا تُكتب تغييرات السرعة والمقاطع النصية.</translation>
+    </message>
+    <message>
+        <source>Nested sequences and other sequences are not written.</source>
+        <translation>لا تُكتب التسلسلات المتداخلة والتسلسلات الأخرى.</translation>
+    </message>
+    <message>
+        <source>Final Cut Pro XML</source>
+        <translation>Final Cut Pro XML</translation>
+    </message>
+    <message>
+        <source>Disabled clips are dropped.</source>
+        <translation>تُستبعد المقاطع المعطلة.</translation>
+    </message>
+    <message>
+        <source>VEGAS markers (TSV)</source>
+        <translation>علامات VEGAS (TSV)</translation>
+    </message>
+    <message>
+        <source>Only markers and regions are written; clips are not exported.</source>
+        <translation>تُكتب العلامات والمناطق فقط؛ لا تُصدّر المقاطع.</translation>
+    </message>
+    <message>
+        <source>This VEGAS plugin is not supported and was dropped.</source>
+        <translation>ملحق VEGAS هذا غير مدعوم وتم استبعاده.</translation>
+    </message>
+    <message>
+        <source>A nested VEGAS project could not be imported.</source>
+        <translation>تعذر استيراد مشروع VEGAS متداخل.</translation>
+    </message>
+</context>
+<context>
+    <name>InterchangeController</name>
+    <message>
+        <source>That file location isn’t valid</source>
+        <translation>موقع الملف هذا غير صالح</translation>
+    </message>
+    <message>
+        <source>Drift doesn’t recognise this file as an importable format.</source>
+        <translation>لا يتعرف Drift على هذا الملف كتنسيق قابل للاستيراد.</translation>
+    </message>
+    <message>
+        <source>Failed to read the Motion Graphics Template</source>
+        <translation>فشلت قراءة قالب Motion Graphics</translation>
+    </message>
+    <message>
+        <source>Failed to read this file</source>
+        <translation>فشلت قراءة هذا الملف</translation>
+    </message>
+    <message>
+        <source>Failed to unpack Motion Graphics Template</source>
+        <translation>فشل فك حزمة Motion Graphics Template</translation>
+    </message>
+    <message>
+        <source>Failed to apply template to project</source>
+        <translation>فشل تطبيق القالب على المشروع</translation>
+    </message>
+    <message>
+        <source>Import template: %1</source>
+        <translation>استيراد القالب: %1</translation>
+    </message>
+    <message>
+        <source>Template imported: %1</source>
+        <translation>تم استيراد القالب: %1</translation>
+    </message>
+    <message>
+        <source>That export location isn’t valid</source>
+        <translation>موقع التصدير هذا غير صالح</translation>
+    </message>
+    <message>
+        <source>Export failed</source>
+        <translation>فشل التصدير</translation>
+    </message>
+    <message>
+        <source>Exported %1</source>
+        <translation>تم تصدير %1</translation>
+    </message>
+</context>
+<context>
+    <name>InterchangeGapList</name>
+    <message>
+        <source>Known limitations</source>
+        <translation>القيود المعروفة</translation>
+    </message>
+</context>
+<context>
+    <name>InterchangeReportView</name>
+    <message>
+        <source>Nothing is lost.</source>
+        <translation>لم يُفقد شيء.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>خطأ</translation>
+    </message>
+    <message>
+        <source>Dropped</source>
+        <translation>مستبعد</translation>
+    </message>
+    <message>
+        <source>Degraded</source>
+        <translation>مُخفَّض الدقة</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>معلومات</translation>
+    </message>
+    <message>
+        <source>Transitions</source>
+        <translation>الانتقالات</translation>
+    </message>
+    <message>
+        <source>Effects</source>
+        <translation>التأثيرات</translation>
+    </message>
+    <message>
+        <source>Speed changes</source>
+        <translation>تغييرات السرعة</translation>
+    </message>
+    <message>
+        <source>Keyframes</source>
+        <translation>إطارات مفتاحية</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>النص</translation>
+    </message>
+    <message>
+        <source>Nested sequences</source>
+        <translation>التسلسلات المتداخلة</translation>
+    </message>
+    <message>
+        <source>Sequences</source>
+        <translation>التسلسلات</translation>
+    </message>
+    <message>
+        <source>Markers</source>
+        <translation>علامات</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>الصوت</translation>
+    </message>
+    <message>
+        <source>Generators</source>
+        <translation>المولّدات</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>الوسائط</translation>
+    </message>
+    <message>
+        <source>Format</source>
+        <translation>التنسيق</translation>
+    </message>
+    <message>
+        <source>Tracks</source>
+        <translation>المسارات</translation>
+    </message>
+    <message>
+        <source>Disabled clips</source>
+        <translation>المقاطع المعطلة</translation>
+    </message>
+    <message>
+        <source>Clips</source>
+        <translation>المقاطع</translation>
+    </message>
+    <message>
+        <source>Assets</source>
+        <translation>العناصر</translation>
+    </message>
+    <message>
+        <source>Missing assets</source>
+        <translation>الأصول المفقودة</translation>
+    </message>
+</context>
+<context>
+    <name>InterchangeStabilityChip</name>
+    <message>
+        <source>Stable</source>
+        <translation>مستقر</translation>
+    </message>
+    <message>
+        <source>Beta</source>
+        <translation>تجريبي (Beta)</translation>
+    </message>
+    <message>
+        <source>Experimental</source>
+        <translation>اختباري</translation>
+    </message>
+</context>
+<context>
+    <name>InterchangeWindow</name>
+    <message>
+        <source>Import / Export</source>
+        <translation>استيراد / تصدير</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>All supported (%1)</source>
+        <translation>كل المدعومة (%1)</translation>
+    </message>
+    <message>
+        <source>Choose a file to import</source>
+        <translation>اختر ملفًا للاستيراد</translation>
+    </message>
+    <message>
+        <source>Export %1</source>
+        <translation>تصدير %1</translation>
+    </message>
+    <message>
+        <source>Import a project from another editor</source>
+        <translation>استيراد مشروع من محرر آخر</translation>
+    </message>
+    <message>
+        <source>Export the timeline for another editor</source>
+        <translation>تصدير المخطط الزمني لمحرر آخر</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>استيراد</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>تصدير</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>اختيار ملف…</translation>
+    </message>
+    <message>
+        <source>Choose another file…</source>
+        <translation>اختيار ملف آخر…</translation>
+    </message>
+    <message>
+        <source>Nothing is lost in this import.</source>
+        <translation>لم يُفقد شيء في هذا الاستيراد.</translation>
+    </message>
+    <message>
+        <source>Imported. The report stays here for reference.</source>
+        <translation>تم الاستيراد. يبقى التقرير هنا للرجوع إليه.</translation>
+    </message>
+    <message>
+        <source>Adds to the current project</source>
+        <translation>يُضاف إلى المشروع الحالي</translation>
+    </message>
+    <message>
+        <source>Opens as a new untitled project</source>
+        <translation>يُفتح كمشروع جديد بدون عنوان</translation>
+    </message>
+    <message>
+        <source>Insert at playhead</source>
+        <translation>إدراج عند مؤشر التشغيل</translation>
+    </message>
+    <message>
+        <source>Nothing is lost in this export.</source>
+        <translation>لم يُفقد شيء في هذا التصدير.</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>تصدير…</translation>
     </message>
 </context>
 <context>
@@ -12803,10 +15287,6 @@
         <translation>تم مسح الإطارات المفتاحية</translation>
     </message>
     <message>
-        <source>Nudge keyframes</source>
-        <translation>تحريك الإطارات المفتاحية قليلاً</translation>
-    </message>
-    <message>
         <source>Move keyframes</source>
         <translation>تحريك الإطارات المفتاحية</translation>
     </message>
@@ -12958,11 +15438,11 @@
     </message>
     <message>
         <source>Auto-smooth keyframes</source>
-        <translation type="unfinished"></translation>
+        <translation>تنعيم تلقائي للإطارات المفتاحية</translation>
     </message>
     <message>
-        <source>Edit keyframe curve</source>
-        <translation>تعديل منحنى الإطار المفتاحي</translation>
+        <source>No keyframes on this clip</source>
+        <translation>لا توجد إطارات مفتاحية في هذا المقطع</translation>
     </message>
     <message>
         <source>%1 (keyframes off)</source>
@@ -12981,8 +15461,20 @@
         <translation>التخفيف الخاص بي %1</translation>
     </message>
     <message>
+        <source>Interpolation</source>
+        <translation>الاستيفاء</translation>
+    </message>
+    <message>
+        <source>Smooth</source>
+        <translation>سلس</translation>
+    </message>
+    <message>
         <source>Straight</source>
         <translation>مستقيم</translation>
+    </message>
+    <message>
+        <source>Hold</source>
+        <translation>ثبات</translation>
     </message>
     <message>
         <source>Easing…</source>
@@ -12991,10 +15483,6 @@
     <message>
         <source>Save curve as preset…</source>
         <translation>حفظ المنحنى كإعداد مسبق…</translation>
-    </message>
-    <message>
-        <source>Jump</source>
-        <translation>قفز</translation>
     </message>
 </context>
 <context>
@@ -13041,26 +15529,19 @@
     </message>
     <message>
         <source>Add timeline markers at the detected beats</source>
-        <translation type="unfinished"></translation>
+        <translation>إضافة علامات على المخطط الزمني عند الإيقاعات المكتشفة</translation>
     </message>
     <message>
         <source>Auto-smooth the focused curve</source>
-        <translation type="unfinished"></translation>
+        <translation>تنعيم تلقائي للمنحنى المركّز عليه</translation>
     </message>
     <message>
         <source>Auto-smooth every shown curve</source>
-        <translation type="unfinished"></translation>
+        <translation>تنعيم تلقائي لكل منحنى معروض</translation>
     </message>
     <message>
         <source>More keyframe tools</source>
         <translation>المزيد من أدوات الإطارات المفتاحية</translation>
-    </message>
-</context>
-<context>
-    <name>KeyframeGraphKeyDot</name>
-    <message>
-        <source>Move keyframe</source>
-        <translation>تحريك الإطار المفتاحي</translation>
     </message>
 </context>
 <context>
@@ -13094,10 +15575,33 @@
     </message>
 </context>
 <context>
-    <name>KeyframeGraphTangentHandle</name>
+    <name>KeyframeInteraction</name>
+    <message numerus="yes">
+        <source>%n key(s)</source>
+        <translation>
+            <numerusform>%n إطار مفتاحي</numerusform>
+            <numerusform>%n إطار مفتاحي</numerusform>
+            <numerusform>%n إطاران مفتاحيان</numerusform>
+            <numerusform>%n إطارات مفتاحية</numerusform>
+            <numerusform>%n إطارًا مفتاحيًا</numerusform>
+            <numerusform>%n إطار مفتاحي</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move keyframes</source>
+        <translation>تحريك الإطارات المفتاحية</translation>
+    </message>
     <message>
         <source>Edit keyframe curve</source>
         <translation>تعديل منحنى الإطار المفتاحي</translation>
+    </message>
+    <message>
+        <source>Stretch keyframes</source>
+        <translation>تمديد الإطارات المفتاحية</translation>
+    </message>
+    <message>
+        <source>Nudge keyframes</source>
+        <translation>تحريك الإطارات المفتاحية قليلاً</translation>
     </message>
 </context>
 <context>
@@ -13107,8 +15611,16 @@
         <translation>مستقيم</translation>
     </message>
     <message>
-        <source>Jump</source>
-        <translation>قفز</translation>
+        <source>Interpolation</source>
+        <translation>الاستيفاء</translation>
+    </message>
+    <message>
+        <source>Smooth</source>
+        <translation>سلس</translation>
+    </message>
+    <message>
+        <source>Hold</source>
+        <translation>ثبات</translation>
     </message>
     <message>
         <source>Easing…</source>
@@ -13136,35 +15648,6 @@
     </message>
 </context>
 <context>
-    <name>KeyframesCurvesInteraction</name>
-    <message>
-        <source>Move keyframes</source>
-        <translation>تحريك الإطارات المفتاحية</translation>
-    </message>
-    <message>
-        <source>Edit keyframe curve</source>
-        <translation>تعديل منحنى الإطار المفتاحي</translation>
-    </message>
-</context>
-<context>
-    <name>KeyframesInteractionSurface</name>
-    <message>
-        <source>Move keyframes</source>
-        <translation>تحريك الإطارات المفتاحية</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n key(s)</source>
-        <translation>
-            <numerusform>%n إطار مفتاحي</numerusform>
-            <numerusform>%n إطار مفتاحي</numerusform>
-            <numerusform>%n إطاران مفتاحيان</numerusform>
-            <numerusform>%n إطارات مفتاحية</numerusform>
-            <numerusform>%n إطارًا مفتاحيًا</numerusform>
-            <numerusform>%n إطار مفتاحي</numerusform>
-        </translation>
-    </message>
-</context>
-<context>
     <name>KeyframesPanel</name>
     <message>
         <source>Keyframe editor</source>
@@ -13172,7 +15655,7 @@
     </message>
     <message>
         <source>Auto-smooth keyframes</source>
-        <translation type="unfinished"></translation>
+        <translation>تنعيم تلقائي للإطارات المفتاحية</translation>
     </message>
     <message>
         <source>Scale</source>
@@ -13193,13 +15676,6 @@
     <message>
         <source>This clip has no animatable properties</source>
         <translation>لا يحتوي هذا المقطع على خصائص قابلة للتحريك</translation>
-    </message>
-</context>
-<context>
-    <name>KeyframesStretchBox</name>
-    <message>
-        <source>Stretch keyframes</source>
-        <translation>تمديد الإطارات المفتاحية</translation>
     </message>
 </context>
 <context>
@@ -13226,7 +15702,7 @@
     </message>
     <message>
         <source>Auto-smooth the selected keyframes, or every key of the selected properties</source>
-        <translation type="unfinished"></translation>
+        <translation>تنعيم تلقائي للإطارات المفتاحية المحددة، أو لكل مفتاح في الخصائص المحددة</translation>
     </message>
     <message>
         <source>Lanes</source>
@@ -13320,6 +15796,113 @@
     </message>
 </context>
 <context>
+    <name>Keymap</name>
+    <message>
+        <source>File &amp; app</source>
+        <translation>الملف والتطبيق</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>تحرير</translation>
+    </message>
+    <message>
+        <source>Playback</source>
+        <translation>التشغيل</translation>
+    </message>
+    <message>
+        <source>Navigation</source>
+        <translation>التنقل</translation>
+    </message>
+    <message>
+        <source>Marking &amp; work area</source>
+        <translation>التحديد ومنطقة العمل</translation>
+    </message>
+    <message>
+        <source>Markers</source>
+        <translation>علامات</translation>
+    </message>
+    <message>
+        <source>Timeline editing</source>
+        <translation>تحرير المخطط الزمني</translation>
+    </message>
+    <message>
+        <source>Clips</source>
+        <translation>المقاطع</translation>
+    </message>
+    <message>
+        <source>Tracks &amp; audio</source>
+        <translation>المسارات والصوت</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>الأدوات</translation>
+    </message>
+    <message>
+        <source>Preview &amp; view</source>
+        <translation>المعاينة والعرض</translation>
+    </message>
+    <message>
+        <source>Workspaces</source>
+        <translation>مساحات العمل</translation>
+    </message>
+    <message>
+        <source>Keyframes panel</source>
+        <translation>لوحة الإطارات المفتاحية</translation>
+    </message>
+    <message>
+        <source>Masking</source>
+        <translation>الأقنعة</translation>
+    </message>
+    <message>
+        <source>Path editing</source>
+        <translation>تحرير المسار</translation>
+    </message>
+    <message>
+        <source>Tracking</source>
+        <translation>التتبع</translation>
+    </message>
+    <message>
+        <source>Subtitles</source>
+        <translation>الترجمة</translation>
+    </message>
+    <message>
+        <source>Source Lab viewer</source>
+        <translation>عارض مختبر المصدر</translation>
+    </message>
+    <message>
+        <source>Source Lab ranges</source>
+        <translation>نطاقات مختبر المصدر</translation>
+    </message>
+    <message>
+        <source>Color panel</source>
+        <translation>لوحة الألوان</translation>
+    </message>
+    <message>
+        <source>3D viewport</source>
+        <translation>منظور ثلاثي الأبعاد</translation>
+    </message>
+    <message>
+        <source>3D fly mode</source>
+        <translation>وضع الطيران ثلاثي الأبعاد</translation>
+    </message>
+    <message>
+        <source>Node editor</source>
+        <translation>محرر العقد</translation>
+    </message>
+    <message>
+        <source>Multicam window</source>
+        <translation>نافذة الكاميرات المتعددة</translation>
+    </message>
+    <message>
+        <source>Media preview</source>
+        <translation>معاينة الوسائط</translation>
+    </message>
+    <message>
+        <source>Drift</source>
+        <translation>Drift</translation>
+    </message>
+</context>
+<context>
     <name>LanguageChooserDialog</name>
     <message>
         <source>Choose your language</source>
@@ -13369,8 +15952,8 @@
         <translation>اختر قالب المنصة والجودة. يؤدي هذا إلى تحديث حجم فيديو المشروع.</translation>
     </message>
     <message>
-        <source>Pick a category, then a template and quality. You can change this anytime in Settings → Choose layout.</source>
-        <translation>اختر فئة، ثم قالبًا وجودة. يمكنك تغيير هذا في أي وقت من الإعدادات ← اختيار التخطيط.</translation>
+        <source>Pick a category, then a template and quality. You can change this anytime from Video → Size, aspect &amp; frame rate….</source>
+        <translation>اختر فئة، ثم قالبًا وجودة. يمكنك تغيير ذلك في أي وقت من فيديو ← الحجم والنسبة ومعدل الإطارات….</translation>
     </message>
     <message>
         <source>Favorites</source>
@@ -13523,10 +16106,6 @@
         <translation>إزالة</translation>
     </message>
     <message>
-        <source>Color Grading LUTs</source>
-        <translation>ملفات LUT لتدرج الألوان</translation>
-    </message>
-    <message>
         <source>Import LUTs</source>
         <translation>استيراد ملفات LUT</translation>
     </message>
@@ -13545,6 +16124,10 @@
     <message>
         <source>Missing LUT</source>
         <translation>ملف LUT مفقود</translation>
+    </message>
+    <message>
+        <source>Looks</source>
+        <translation>المظاهر</translation>
     </message>
     <message>
         <source>LUT Intensity</source>
@@ -13629,6 +16212,10 @@
         <translation>اكتمل التصدير.</translation>
     </message>
     <message>
+        <source>Review captions</source>
+        <translation>مراجعة الترجمات</translation>
+    </message>
+    <message>
         <source>Couldn&apos;t create the shareable copy: %1</source>
         <translation>تعذر إنشاء النسخة القابلة للمشاركة: %1</translation>
     </message>
@@ -13692,8 +16279,8 @@
         <translation>&amp;تصدير الفيديو…</translation>
     </message>
     <message>
-        <source>&amp;Package Project…</source>
-        <translation>&amp;حزم المشروع…</translation>
+        <source>Save with &amp;Media…</source>
+        <translation>الحفظ مع ال&amp;وسائط…</translation>
     </message>
     <message>
         <source>&amp;Close Project</source>
@@ -13866,6 +16453,10 @@
     <message>
         <source>&amp;Help</source>
         <translation>مسا&amp;عدة</translation>
+    </message>
+    <message>
+        <source>Drift Help</source>
+        <translation>تعليمات Drift</translation>
     </message>
     <message>
         <source>Keyboard Shortcuts</source>
@@ -14448,6 +17039,22 @@
 <context>
     <name>MaskAiOverlay</name>
     <message>
+        <source>Tap the object to select it. Switch to Exclude to mark what to leave out.</source>
+        <translation>انقر على العنصر لتحديده. انتقل إلى «استبعاد» لتحديد ما تريد تركه.</translation>
+    </message>
+    <message>
+        <source>Click the object to select it. Right-click, Alt-click or X to exclude.</source>
+        <translation>انقر على العنصر لتحديده. انقر بزر الفأرة الأيمن أو Alt+نقر أو X للاستبعاد.</translation>
+    </message>
+    <message>
+        <source>Add points to refine, then press “Cut out through whole clip” in the Masking panel</source>
+        <translation>أضف نقاطًا للتحسين، ثم اضغط على «قص عبر المقطع بالكامل» في لوحة الأقنعة</translation>
+    </message>
+    <message>
+        <source>People are found automatically. Press “Cut out people” in the Masking panel</source>
+        <translation>يتم العثور على الأشخاص تلقائيًا. اضغط على «قص الأشخاص» في لوحة الأقنعة</translation>
+    </message>
+    <message>
         <source>Tracking object… %1%</source>
         <translation>جارٍ تتبع العنصر… %1%</translation>
     </message>
@@ -14464,51 +17071,59 @@
         <translation>حرّك مؤشر التشغيل فوق المقطع المحدد</translation>
     </message>
     <message>
-        <source>Click the object to select it · Right-click or Ctrl-click to exclude</source>
-        <translation>انقر فوق العنصر لتحديده · انقر بزر الماوس الأيمن أو Ctrl+النقر للاستبعاد</translation>
-    </message>
-    <message>
-        <source>Add points to refine · then press “Cut out through whole clip” in the Masking panel</source>
-        <translation>أضف نقاطًا للتحسين · ثم اضغط على “عزل عبر المقطع بأكمله” في لوحة الأقنعة</translation>
-    </message>
-    <message>
         <source>Install a cutout model in the Masking panel first</source>
         <translation>قم بتثبيت نموذج العزل في لوحة الأقنعة أولاً</translation>
-    </message>
-    <message>
-        <source>People are found automatically · press “Cut out people” in the Masking panel</source>
-        <translation>يتم العثور على الأشخاص تلقائيًا · اضغط على “عزل الأشخاص” في لوحة الأقنعة</translation>
     </message>
 </context>
 <context>
     <name>MaskBrushOverlay</name>
     <message>
-        <source>%1 %</source>
-        <translation>%1 %</translation>
-    </message>
-    <message>
-        <source>Drag to draw an outline, release to fill it · Right-drag or Alt to subtract</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Click along an edge to place points · Right-click or Alt to subtract</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>%1 points · Click the first point or Enter to close · Backspace to undo · Esc to cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Click to select a region of similar colour · Shift adds, Alt or right-click subtracts</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Paint to add · Right-drag or %1 to erase · [ ] or Shift-drag to resize · Ctrl+scroll to zoom</source>
-        <translation>ارسم للإضافة · اسحب بالزر الأيمن أو %1 للمسح · [ ] أو Shift+سحب لتغيير الحجم · Ctrl+تمرير للتكبير</translation>
-    </message>
-    <message>
         <source>Move the playhead over the selected clip</source>
         <translation>حرّك مؤشر التشغيل فوق المقطع المحدد</translation>
+    </message>
+    <message>
+        <source>Drag to draw an outline, release to fill it. Right-drag or Alt to subtract.</source>
+        <translation>اسحب لرسم مخطط تفصيلي، وأفلت لملئه. السحب بالزر الأيمن أو Alt للطرح.</translation>
+    </message>
+    <message>
+        <source>Click along an edge to place points. Right-click or Alt to subtract.</source>
+        <translation>انقر على طول الحافة لوضع النقاط. النقر بالزر الأيمن أو Alt للطرح.</translation>
+    </message>
+    <message>
+        <source>%1 points. Click the first point or Enter to close, Backspace to undo, Esc to cancel.</source>
+        <translation>%1 نقطة. انقر على النقطة الأولى أو Enter للإغلاق، Backspace للتراجع، Esc للإلغاء.</translation>
+    </message>
+    <message>
+        <source>Click to select a region of similar colour. Shift adds, Alt or right-click subtracts.</source>
+        <translation>انقر لتحديد منطقة بلون متشابه. يضيف Shift، ويطرح Alt أو النقر بالزر الأيمن.</translation>
+    </message>
+    <message>
+        <source>Paint with one finger, or switch to Navigate to pan. Two fingers always zoom and pan.</source>
+        <translation>ارسم بإصبع واحد، أو انتقل إلى «تنقل» للتحريك. إصبعان يقومان بالتكبير والتحريك دائمًا.</translation>
+    </message>
+    <message>
+        <source>Paint to add. Right-drag, Alt or %1 to subtract. [ ] sizes, Shift+[ ] sets hardness. Shift-drag or Alt+right-drag resizes.</source>
+        <translation>ارسم للإضافة. السحب بالزر الأيمن أو Alt أو %1 للطرح. [ ] للحجم، وShift+[ ] للصلابة. السحب مع Shift أو Alt+السحب بالزر الأيمن يغير الحجم.</translation>
+    </message>
+    <message>
+        <source>Size %1 %   Hardness %2 %</source>
+        <translation>الحجم %1 %   الصلابة %2 %</translation>
+    </message>
+    <message>
+        <source>Paint</source>
+        <translation>طلاء</translation>
+    </message>
+    <message>
+        <source>One finger paints. Two fingers always zoom and pan</source>
+        <translation>إصبع واحد يرسم. إصبعان يقومان بالتكبير والتحريك دائمًا</translation>
+    </message>
+    <message>
+        <source>Navigate</source>
+        <translation>تنقل</translation>
+    </message>
+    <message>
+        <source>One finger pans the preview. A stylus still paints</source>
+        <translation>إصبع واحد يحرك المعاينة. القلم الإلكتروني لا يزال يرسم</translation>
     </message>
     <message>
         <source>Select a video or image clip to paint a mask</source>
@@ -14526,16 +17141,12 @@
         <translation>حرّك مؤشر التشغيل فوق المقطع المحدد</translation>
     </message>
     <message>
-        <source>Click to place points. Click the first point or press Enter to close.</source>
-        <translation>انقر لوضع النقاط. انقر على النقطة الأولى أو اضغط Enter للإغلاق.</translation>
-    </message>
-    <message>
-        <source>%1 points · Enter to close · Backspace to undo · Esc to cancel</source>
-        <translation>%1 نقطة · اضغط Enter للإغلاق · Backspace للتراجع · Esc للإلغاء</translation>
-    </message>
-    <message>
         <source>Drawing replaces this layer&apos;s mask</source>
         <translation>الرسم يستبدل قناع هذه الطبقة</translation>
+    </message>
+    <message>
+        <source>Drag on the picture to draw</source>
+        <translation>اسحب على الصورة للرسم</translation>
     </message>
     <message>
         <source>Drag to draw · Shift for square/circle · Alt from centre</source>
@@ -14550,6 +17161,25 @@
     </message>
 </context>
 <context>
+    <name>MaskModeChips</name>
+    <message>
+        <source>Include</source>
+        <translation>تضمين</translation>
+    </message>
+    <message>
+        <source>Add to the mask</source>
+        <translation>إضافة إلى القناع</translation>
+    </message>
+    <message>
+        <source>Exclude</source>
+        <translation>استبعاد</translation>
+    </message>
+    <message>
+        <source>Take away from the mask. Alt or right-drag does this for one stroke</source>
+        <translation>الطرح من القناع. يفعل Alt أو السحب بالزر الأيمن ذلك لضربة واحدة</translation>
+    </message>
+</context>
+<context>
     <name>MaskOverlay</name>
     <message>
         <source>Unlock aspect ratio</source>
@@ -14558,14 +17188,6 @@
     <message>
         <source>Lock aspect ratio</source>
         <translation>قفل نسبة الارتفاع إلى العرض</translation>
-    </message>
-    <message>
-        <source>Drag points to reshape · Tap ○ on an edge to add a point · Hold a point to delete</source>
-        <translation>اسحب النقاط لتغيير الشكل · اضغط على ○ على الحافة لإضافة نقطة · اضغط مطولاً على نقطة لحذفها</translation>
-    </message>
-    <message>
-        <source>Drag points to reshape · Click ○ on an edge to add a point · Right-click a point to delete</source>
-        <translation>اسحب النقاط لتغيير الشكل · انقر فوق ○ على الحافة لإضافة نقطة · انقر بزر الماوس الأيمن على نقطة لحذفها</translation>
     </message>
 </context>
 <context>
@@ -14592,6 +17214,28 @@
     <message>
         <source>Feather</source>
         <translation>تنعيم الحواف</translation>
+    </message>
+</context>
+<context>
+    <name>MaskOverlayResizeGrip</name>
+    <message>
+        <source>Edit %1</source>
+        <translation>تعديل %1</translation>
+    </message>
+    <message>
+        <source>Mask</source>
+        <translation>قناع</translation>
+    </message>
+</context>
+<context>
+    <name>MaskOverlayRotateHandle</name>
+    <message>
+        <source>Edit %1</source>
+        <translation>تعديل %1</translation>
+    </message>
+    <message>
+        <source>Mask</source>
+        <translation>قناع</translation>
     </message>
 </context>
 <context>
@@ -14626,6 +17270,18 @@
 </context>
 <context>
     <name>MaskingController</name>
+    <message>
+        <source>Hard</source>
+        <translation>حاد</translation>
+    </message>
+    <message>
+        <source>Soft</source>
+        <translation>ناعم</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>تفاصيل</translation>
+    </message>
     <message>
         <source>Use as mask</source>
         <translation>استخدام كقناع</translation>
@@ -14720,23 +17376,23 @@
     </message>
     <message>
         <source>Lasso selection</source>
-        <translation type="unfinished"></translation>
+        <translation>تحديد حر (Lasso)</translation>
     </message>
     <message>
         <source>Scissors selection</source>
-        <translation type="unfinished"></translation>
+        <translation>تحديد بالمقص</translation>
     </message>
     <message>
         <source>This clip has no picture to follow edges on</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يحتوي هذا المقطع على صورة لتتبع الحواف عليها</translation>
     </message>
     <message>
         <source>This clip has no picture to select from</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يحتوي هذا المقطع على صورة للتحديد منها</translation>
     </message>
     <message>
         <source>Magic wand</source>
-        <translation type="unfinished"></translation>
+        <translation>العصا السحرية</translation>
     </message>
     <message>
         <source>Could not save the brush mask. The next stroke will try again</source>
@@ -14772,11 +17428,11 @@
     </message>
     <message>
         <source>Reset mask</source>
-        <translation type="unfinished"></translation>
+        <translation>إعادة ضبط القناع</translation>
     </message>
     <message>
         <source>Mask reset</source>
-        <translation type="unfinished"></translation>
+        <translation>تمت إعادة ضبط القناع</translation>
     </message>
     <message>
         <source>Draw polygon mask</source>
@@ -14903,15 +17559,15 @@
     </message>
     <message>
         <source>Lasso</source>
-        <translation type="unfinished"></translation>
+        <translation>التحديد الحر</translation>
     </message>
     <message>
         <source>Scissors</source>
-        <translation type="unfinished"></translation>
+        <translation>المقص</translation>
     </message>
     <message>
         <source>Magic wand</source>
-        <translation type="unfinished"></translation>
+        <translation>العصا السحرية</translation>
     </message>
     <message>
         <source>AI object</source>
@@ -14922,44 +17578,44 @@
         <translation>المتتبع</translation>
     </message>
     <message>
-        <source>%1 (%2)</source>
-        <translation>%1 (%2)</translation>
-    </message>
-    <message>
         <source>Off</source>
         <translation>إيقاف</translation>
     </message>
     <message>
         <source>Click to select the region of similar colour. It is added to the same still mask the Brush paints.</source>
-        <translation type="unfinished"></translation>
+        <translation>انقر لتحديد المنطقة ذات اللون المتشابه. تُضاف إلى نفس القناع الثابت الذي ترسمه الفرشاة.</translation>
     </message>
     <message>
         <source>Drag around an area to fill it into the same still mask the Brush paints.</source>
-        <translation type="unfinished"></translation>
+        <translation>اسحب حول منطقة لملئها في نفس القناع الثابت الذي ترسمه الفرشاة.</translation>
     </message>
     <message>
         <source>Click along an object&apos;s edge; the outline snaps to it. Close the outline to fill it into the same still mask the Brush paints.</source>
-        <translation type="unfinished"></translation>
+        <translation>انقر على طول حافة العنصر؛ ينجذب المخطط التفصيلي إليها. أغلق المخطط التفصيلي لملئه في نفس القناع الثابت الذي ترسمه الفرشاة.</translation>
     </message>
     <message>
         <source>Tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation>التسامح</translation>
     </message>
     <message>
         <source>Wand tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation>تسامح العصا السحرية</translation>
     </message>
     <message>
         <source>Contiguous</source>
-        <translation type="unfinished"></translation>
+        <translation>متصل</translation>
     </message>
     <message>
         <source>Click adds to the mask. Shift also adds</source>
-        <translation type="unfinished"></translation>
+        <translation>النقر يضيف إلى القناع. يضيف Shift أيضًا</translation>
     </message>
     <message>
         <source>Click removes from the mask. Alt or right-click also subtracts</source>
-        <translation type="unfinished"></translation>
+        <translation>النقر يزيل من القناع. يطرح Alt أو النقر بالزر الأيمن أيضًا</translation>
+    </message>
+    <message>
+        <source>%1 brush: %2 % size, %3 % hardness</source>
+        <translation>فرشاة %1: الحجم %2 %، الصلابة %3 %</translation>
     </message>
     <message>
         <source>Size</source>
@@ -14986,6 +17642,14 @@
         <translation>عتامة الفرشاة</translation>
     </message>
     <message>
+        <source>Smoothing</source>
+        <translation>التنعيم</translation>
+    </message>
+    <message>
+        <source>Brush smoothing</source>
+        <translation>تنعيم الفرشاة</translation>
+    </message>
+    <message>
         <source>Paint</source>
         <translation>طلاء</translation>
     </message>
@@ -15003,7 +17667,7 @@
     </message>
     <message>
         <source>Fill closed loops</source>
-        <translation type="unfinished"></translation>
+        <translation>ملء الحلقات المغلقة</translation>
     </message>
     <message>
         <source>Pressure changes size</source>
@@ -15114,6 +17778,10 @@
     <message>
         <source>Refine selected mask</source>
         <translation>تحسين القناع المحدد</translation>
+    </message>
+    <message>
+        <source>Needs AI Engine</source>
+        <translation>يتطلب محرك الذكاء الاصطناعي</translation>
     </message>
     <message>
         <source>Invert</source>
@@ -15234,6 +17902,50 @@
     <message>
         <source>Add</source>
         <translation>إضافة</translation>
+    </message>
+    <message>
+        <source>Remove background</source>
+        <translation>إزالة الخلفية</translation>
+    </message>
+    <message>
+        <source>Move and reshape masks you have already drawn.</source>
+        <translation>تحريك وإعادة تشكيل الأقنعة التي رسمتها بالفعل.</translation>
+    </message>
+    <message>
+        <source>Draw a rectangular mask to keep or hide a box-shaped area.</source>
+        <translation>ارسم قناعًا مستطيلاً للاحتفاظ بمنطقة مربعة الشكل أو إخفائها.</translation>
+    </message>
+    <message>
+        <source>Draw an oval mask, such as a spotlight or a vignette.</source>
+        <translation>ارسم قناعًا بيضاويًا، مثل بقعة ضوء أو تظليل الحواف.</translation>
+    </message>
+    <message>
+        <source>Click out a shape point by point for precise edges.</source>
+        <translation>انقر لإنشاء شكل نقطة بنقطة للحصول على حواف دقيقة.</translation>
+    </message>
+    <message>
+        <source>Paint the mask by hand and fix the edges.</source>
+        <translation>ارسم القناع يدويًا وأصلح الحواف.</translation>
+    </message>
+    <message>
+        <source>Draw around an object freehand to select it.</source>
+        <translation>ارسم حول عنصر يدويًا بحرية لتحديده.</translation>
+    </message>
+    <message>
+        <source>Click along an edge and it snaps to the outline.</source>
+        <translation>انقر على طول حافة وسينجذب إلى المخطط التفصيلي.</translation>
+    </message>
+    <message>
+        <source>Click a colour to select all similar pixels next to it.</source>
+        <translation>انقر على لون لتحديد جميع وحدات البكسل المتشابهة المجاورة له.</translation>
+    </message>
+    <message>
+        <source>Click what you want and AI finds its outline. Use it to remove a background.</source>
+        <translation>انقر على ما تريد وسيجد الذكاء الاصطناعي مخططه التفصيلي. استخدمه لإزالة الخلفية.</translation>
+    </message>
+    <message>
+        <source>Pin a point to something moving so a mask or object can follow it.</source>
+        <translation>ثبّت نقطة على شيء متحرك ليتمكن القناع أو العنصر من تتبعه.</translation>
     </message>
     <message>
         <source>Subtract</source>
@@ -15394,6 +18106,10 @@
         <translation>الشكل</translation>
     </message>
     <message>
+        <source>Draw &amp; track ↗</source>
+        <translation>الرسم والتتبع ↗</translation>
+    </message>
+    <message>
         <source>Rectangle</source>
         <translation>مستطيل</translation>
     </message>
@@ -15435,11 +18151,11 @@
     </message>
     <message>
         <source>Reset mask</source>
-        <translation type="unfinished"></translation>
+        <translation>إعادة ضبط القناع</translation>
     </message>
     <message>
         <source>Restore the default mask settings without deleting the mask</source>
-        <translation type="unfinished"></translation>
+        <translation>استعادة إعدادات القناع الافتراضية دون حذف القناع</translation>
     </message>
     <message>
         <source>Remove cutout layer</source>
@@ -15533,8 +18249,8 @@
         <translation>العنصر</translation>
     </message>
     <message>
-        <source>Cut out subject…</source>
-        <translation>اقتطاع العنصر…</translation>
+        <source>Remove background…</source>
+        <translation>إزالة الخلفية…</translation>
     </message>
     <message>
         <source>Trace the subject and pin the result as a mask layer</source>
@@ -15542,7 +18258,7 @@
     </message>
     <message>
         <source>Select a video or image clip first</source>
-        <translation type="unfinished"></translation>
+        <translation>حدد مقطع فيديو أو صورة أولاً</translation>
     </message>
     <message>
         <source>Download people cutout (about 20 MB)</source>
@@ -15730,12 +18446,12 @@
         <translation>إضافة إلى المخطط الزمني</translation>
     </message>
     <message>
-        <source>Trim, crop and upscale…</source>
-        <translation>تقليم واقتصاص وترقية الدقة…</translation>
-    </message>
-    <message>
         <source>Preview and edit…</source>
         <translation>معاينة وتحرير…</translation>
+    </message>
+    <message>
+        <source>Preview and trim…</source>
+        <translation>معاينة وقص…</translation>
     </message>
     <message>
         <source>Rename…</source>
@@ -15747,11 +18463,34 @@
     </message>
     <message>
         <source>Reload from disk</source>
-        <translation type="unfinished"></translation>
+        <translation>إعادة التحميل من القرص</translation>
     </message>
     <message>
         <source>Couldn’t reload this media. It may not be a file on disk, or is already being read.</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذرت إعادة تحميل هذه الوسائط. قد لا تكون ملفًا على القرص، أو أنها قيد القراءة بالفعل.</translation>
+    </message>
+    <message>
+        <source>Prepare in Source Lab…</source>
+        <translation>تحضير في مختبر المصدر…</translation>
+    </message>
+    <message>
+        <source>Save a copy…</source>
+        <translation>حفظ نسخة…</translation>
+    </message>
+    <message>
+        <source>Playback</source>
+        <translation>التشغيل</translation>
+    </message>
+    <message numerus="yes">
+        <source>Convert %n clips to Apple ProRes 422…</source>
+        <translation>
+            <numerusform>تحويل %n مقطع إلى Apple ProRes 422…</numerusform>
+            <numerusform>تحويل %n مقطع إلى Apple ProRes 422…</numerusform>
+            <numerusform>تحويل %n مقطعين إلى Apple ProRes 422…</numerusform>
+            <numerusform>تحويل %n مقاطع إلى Apple ProRes 422…</numerusform>
+            <numerusform>تحويل %n مقطعًا إلى Apple ProRes 422…</numerusform>
+            <numerusform>تحويل %n مقطع إلى Apple ProRes 422…</numerusform>
+        </translation>
     </message>
     <message>
         <source>Use as mask</source>
@@ -15819,16 +18558,16 @@
         <translation>إزالة ملف وكيل</translation>
     </message>
     <message>
+        <source>Convert to Apple ProRes 422…</source>
+        <translation>تحويل إلى Apple ProRes 422…</translation>
+    </message>
+    <message>
         <source>Convert to edit-friendly format</source>
         <translation>تحويل إلى تنسيق مناسب للتحرير</translation>
     </message>
     <message>
         <source>Export image…</source>
         <translation>تصدير صورة…</translation>
-    </message>
-    <message>
-        <source>Save As…</source>
-        <translation>حفظ باسم…</translation>
     </message>
     <message numerus="yes">
         <source>Remove %n items from project</source>
@@ -15915,19 +18654,19 @@
     </message>
     <message>
         <source>Search by sound, e.g. heavy rain</source>
-        <translation type="unfinished"></translation>
+        <translation>البحث بالصوت، مثل مطر غزير</translation>
     </message>
     <message>
         <source>Search by sound</source>
-        <translation type="unfinished"></translation>
+        <translation>البحث بالصوت</translation>
     </message>
     <message>
         <source>Search by sound needs the audio tagging add-on. Click to get it.</source>
-        <translation type="unfinished"></translation>
+        <translation>يتطلب البحث بالصوت ملحق وسم الصوت. انقر للحصول عليه.</translation>
     </message>
     <message>
         <source>Clear search</source>
-        <translation type="unfinished">مسح البحث</translation>
+        <translation>مسح البحث</translation>
     </message>
     <message>
         <source>Expand all</source>
@@ -15971,19 +18710,19 @@
     </message>
     <message>
         <source>Listening to the bin…</source>
-        <translation type="unfinished"></translation>
+        <translation>جارٍ الاستماع إلى سلة الوسائط…</translation>
     </message>
     <message>
         <source>Type a sound, like heavy rain or applause, and press Enter.</source>
-        <translation type="unfinished"></translation>
+        <translation>اكتب صوتًا، مثل مطر غزير أو تصفيق، واضغط Enter.</translation>
     </message>
     <message>
         <source>Not a sound Drift knows. Closest: %1</source>
-        <translation type="unfinished">ليس صوتًا يتعرف عليه Drift. الأقرب: %1</translation>
+        <translation>ليس صوتًا يتعرف عليه Drift. الأقرب: %1</translation>
     </message>
     <message>
         <source>Nothing in the bin sounds like that.</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يوجد شيء في سلة الوسائط يشبه ذلك الصوت.</translation>
     </message>
     <message>
         <source>Drag media here, or import more.</source>
@@ -15992,6 +18731,18 @@
 </context>
 <context>
     <name>MediaAssetsViewToolbar</name>
+    <message>
+        <source>Switch to list view</source>
+        <translation>التبديل إلى عرض القائمة</translation>
+    </message>
+    <message>
+        <source>Switch to tree view</source>
+        <translation>التبديل إلى العرض الشجري</translation>
+    </message>
+    <message>
+        <source>Switch to grid view</source>
+        <translation>التبديل إلى عرض الشبكة</translation>
+    </message>
     <message>
         <source>Grid view</source>
         <translation>عرض الشبكة</translation>
@@ -16107,6 +18858,37 @@
         <translation>%1 (%2)</translation>
     </message>
     <message>
+        <source>Another conversion or media edit is currently running</source>
+        <translation>هناك تحويل أو تعديل وسائط آخر قيد التشغيل حاليًا</translation>
+    </message>
+    <message>
+        <source>Could not create the folder %1</source>
+        <translation>تعذر إنشاء المجلد %1</translation>
+    </message>
+    <message>
+        <source>Those clips are already Apple ProRes</source>
+        <translation>هذه المقاطع بصيغة Apple ProRes بالفعل</translation>
+    </message>
+    <message>
+        <source>No valid video files to transcode</source>
+        <translation>لا توجد ملفات فيديو صالحة للتحويل</translation>
+    </message>
+    <message numerus="yes">
+        <source>Transcoded %n clip(s) to Apple ProRes 422 and relinked</source>
+        <translation>
+            <numerusform>تم تحويل %n مقطع إلى Apple ProRes 422 وإعادة ربطه</numerusform>
+            <numerusform>تم تحويل %n مقطع إلى Apple ProRes 422 وإعادة ربطه</numerusform>
+            <numerusform>تم تحويل %n مقطعين إلى Apple ProRes 422 وإعادة ربطهما</numerusform>
+            <numerusform>تم تحويل %n مقاطع إلى Apple ProRes 422 وإعادة ربطها</numerusform>
+            <numerusform>تم تحويل %n مقطعًا إلى Apple ProRes 422 وإعادة ربطها</numerusform>
+            <numerusform>تم تحويل %n مقطع إلى Apple ProRes 422 وإعادة ربطه</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>ProRes transcoding failed</source>
+        <translation>فشل التحويل إلى ProRes</translation>
+    </message>
+    <message>
         <source>The project was closed before the replace landed</source>
         <translation>أُغلق المشروع قبل إتمام الاستبدال</translation>
     </message>
@@ -16160,6 +18942,36 @@
     <message>
         <source>Couldn’t update the library</source>
         <translation>تعذر تحديث المكتبة</translation>
+    </message>
+    <message>
+        <source>Transcoding to Apple ProRes 422 (%1/%2)…</source>
+        <translation>جارٍ التحويل إلى Apple ProRes 422 (%1/%2)…</translation>
+    </message>
+    <message numerus="yes">
+        <source>ProRes transcoding cancelled after %n clip(s)</source>
+        <translation>
+            <numerusform>تم إلغاء تحويل ProRes بعد %n مقطع</numerusform>
+            <numerusform>تم إلغاء تحويل ProRes بعد %n مقطع</numerusform>
+            <numerusform>تم إلغاء تحويل ProRes بعد %n مقطعين</numerusform>
+            <numerusform>تم إلغاء تحويل ProRes بعد %n مقاطع</numerusform>
+            <numerusform>تم إلغاء تحويل ProRes بعد %n مقطعًا</numerusform>
+            <numerusform>تم إلغاء تحويل ProRes بعد %n مقطع</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Transcoded %n clip(s) to Apple ProRes 422, %1 failed</source>
+        <translation>
+            <numerusform>تم تحويل %n مقطع إلى Apple ProRes 422، وفشل %1</numerusform>
+            <numerusform>تم تحويل %n مقطع إلى Apple ProRes 422، وفشل %1</numerusform>
+            <numerusform>تم تحويل %n مقطعين إلى Apple ProRes 422، وفشل %1</numerusform>
+            <numerusform>تم تحويل %n مقاطع إلى Apple ProRes 422، وفشل %1</numerusform>
+            <numerusform>تم تحويل %n مقطعًا إلى Apple ProRes 422، وفشل %1</numerusform>
+            <numerusform>تم تحويل %n مقطع إلى Apple ProRes 422، وفشل %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>ProRes transcoding failed: %1</source>
+        <translation>فشل التحويل إلى ProRes: %1</translation>
     </message>
     <message>
         <source>Could not refresh “%1”: %2</source>
@@ -16316,11 +19128,11 @@
     </message>
     <message>
         <source>Auto-fit</source>
-        <translation type="unfinished"></translation>
+        <translation>ملاءمة تلقائية</translation>
     </message>
     <message>
         <source>The crop box shrinks to stay inside the straightened picture</source>
-        <translation type="unfinished"></translation>
+        <translation>يتقلص مربع القص للبقاء داخل الصورة المُسوّاة</translation>
     </message>
     <message>
         <source>Pause</source>
@@ -16467,6 +19279,93 @@
     </message>
 </context>
 <context>
+    <name>MidiProtocol</name>
+    <message>
+        <source>Mackie Control</source>
+        <translation>Mackie Control</translation>
+    </message>
+    <message>
+        <source>HUI</source>
+        <translation>HUI</translation>
+    </message>
+    <message>
+        <source>Generic MIDI</source>
+        <translation>Generic MIDI</translation>
+    </message>
+    <message>
+        <source>Bank left</source>
+        <translation>المجموعة لليسار</translation>
+    </message>
+    <message>
+        <source>Bank right</source>
+        <translation>المجموعة لليمين</translation>
+    </message>
+    <message>
+        <source>Rewind</source>
+        <translation>ترجيع</translation>
+    </message>
+    <message>
+        <source>Fast forward</source>
+        <translation>تقديم سريع</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>تشغيل</translation>
+    </message>
+    <message>
+        <source>Record</source>
+        <translation>تسجيل</translation>
+    </message>
+    <message>
+        <source>Cursor up</source>
+        <translation>المؤشر لأعلى</translation>
+    </message>
+    <message>
+        <source>Cursor down</source>
+        <translation>المؤشر لأسفل</translation>
+    </message>
+    <message>
+        <source>Cursor left</source>
+        <translation>المؤشر لليسار</translation>
+    </message>
+    <message>
+        <source>Cursor right</source>
+        <translation>المؤشر لليمين</translation>
+    </message>
+    <message>
+        <source>Zoom</source>
+        <translation>تكبير</translation>
+    </message>
+    <message>
+        <source>Scrub</source>
+        <translation>تمرير دقيق (Scrub)</translation>
+    </message>
+    <message>
+        <source>Rec %1</source>
+        <translation>تسجيل %1</translation>
+    </message>
+    <message>
+        <source>Solo %1</source>
+        <translation>انفراد %1</translation>
+    </message>
+    <message>
+        <source>Mute %1</source>
+        <translation>كتم %1</translation>
+    </message>
+    <message>
+        <source>Select %1</source>
+        <translation>تحديد %1</translation>
+    </message>
+    <message>
+        <source>V-pot press %1</source>
+        <translation>ضغط V-pot %1</translation>
+    </message>
+</context>
+<context>
     <name>MissingAddonsDialog</name>
     <message>
         <source>Extra packs needed</source>
@@ -16548,6 +19447,10 @@
     <message>
         <source>Record voiceover on %1</source>
         <translation>تسجيل تعليق صوتي على %1</translation>
+    </message>
+    <message>
+        <source>%1 volume</source>
+        <translation>مستوى صوت %1</translation>
     </message>
 </context>
 <context>
@@ -16954,73 +19857,73 @@
     <name>NodeGraphEditor</name>
     <message>
         <source>Zoom out</source>
-        <translation type="unfinished">تصغير</translation>
+        <translation>تصغير</translation>
     </message>
     <message>
         <source>Zoom in</source>
-        <translation type="unfinished">تكبير</translation>
+        <translation>تكبير</translation>
     </message>
     <message>
         <source>Fit all</source>
-        <translation type="unfinished"></translation>
+        <translation>ملاءمة الكل</translation>
     </message>
     <message>
         <source>Minimap</source>
-        <translation type="unfinished"></translation>
+        <translation>خريطة مصغرة</translation>
     </message>
     <message>
         <source>Add node…</source>
-        <translation type="unfinished"></translation>
+        <translation>إضافة عقدة…</translation>
     </message>
     <message>
         <source>Paste</source>
-        <translation type="unfinished">لصق</translation>
+        <translation>لصق</translation>
     </message>
     <message>
         <source>Disconnect</source>
-        <translation type="unfinished"></translation>
+        <translation>قطع الاتصال</translation>
     </message>
     <message>
         <source>Select all</source>
-        <translation type="unfinished">تحديد الكل</translation>
+        <translation>تحديد الكل</translation>
     </message>
     <message>
         <source>Undo</source>
-        <translation type="unfinished">تراجع</translation>
+        <translation>تراجع</translation>
     </message>
     <message>
         <source>Redo</source>
-        <translation type="unfinished">إعادة</translation>
+        <translation>إعادة</translation>
     </message>
     <message>
         <source>Open inspector</source>
-        <translation type="unfinished"></translation>
+        <translation>فتح الفاحص</translation>
     </message>
     <message>
         <source>Copy</source>
-        <translation type="unfinished">نسخ</translation>
+        <translation>نسخ</translation>
     </message>
     <message>
         <source>Duplicate</source>
-        <translation type="unfinished">تكرار</translation>
+        <translation>تكرار</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">حذف</translation>
+        <translation>حذف</translation>
     </message>
 </context>
 <context>
     <name>NodeInputControl</name>
     <message>
         <source>Randomize</source>
-        <translation type="unfinished"></translation>
+        <translation>عشوائي</translation>
     </message>
 </context>
 <context>
     <name>NodeMinimap</name>
     <message>
         <source>Empty</source>
-        <translation type="unfinished"></translation>
+        <translation>فارغ</translation>
     </message>
 </context>
 <context>
@@ -17031,11 +19934,11 @@
     </message>
     <message>
         <source>Copied</source>
-        <translation type="unfinished">تم النسخ</translation>
+        <translation>تم النسخ</translation>
     </message>
     <message>
         <source>Copy message</source>
-        <translation type="unfinished"></translation>
+        <translation>نسخ الرسالة</translation>
     </message>
 </context>
 <context>
@@ -17051,6 +19954,14 @@
     <message>
         <source>No notifications yet.</source>
         <translation>لا توجد إشعارات بعد.</translation>
+    </message>
+    <message>
+        <source>No notifications yet</source>
+        <translation>لا توجد إشعارات بعد</translation>
+    </message>
+    <message>
+        <source>Messages about exports, downloads and errors show up here.</source>
+        <translation>تظهر هنا الرسائل المتعلقة بالتصدير والتنزيلات والأخطاء.</translation>
     </message>
 </context>
 <context>
@@ -17326,6 +20237,157 @@
     </message>
 </context>
 <context>
+    <name>PathActionChips</name>
+    <message>
+        <source>Pen</source>
+        <translation>قلم</translation>
+    </message>
+    <message>
+        <source>Open path</source>
+        <translation>مسار مفتوح</translation>
+    </message>
+    <message>
+        <source>Close path</source>
+        <translation>إغلاق المسار</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>تم</translation>
+    </message>
+</context>
+<context>
+    <name>PathEditSession</name>
+    <message>
+        <source>Close path</source>
+        <translation>إغلاق المسار</translation>
+    </message>
+    <message>
+        <source>Move point</source>
+        <translation>تحريك النقطة</translation>
+    </message>
+    <message>
+        <source>Edit handle</source>
+        <translation>تعديل المقبض</translation>
+    </message>
+    <message>
+        <source>Bend segment</source>
+        <translation>ثني المقطع</translation>
+    </message>
+    <message>
+        <source>Move path</source>
+        <translation>تحريك المسار</translation>
+    </message>
+    <message>
+        <source>Add point</source>
+        <translation>إضافة نقطة</translation>
+    </message>
+    <message>
+        <source>Convert point</source>
+        <translation>تحويل النقطة</translation>
+    </message>
+    <message>
+        <source>Delete point</source>
+        <translation>حذف النقطة</translation>
+    </message>
+    <message>
+        <source>Change point type</source>
+        <translation>تغيير نوع النقطة</translation>
+    </message>
+    <message>
+        <source>Change path</source>
+        <translation>تغيير المسار</translation>
+    </message>
+    <message>
+        <source>Remove point</source>
+        <translation>إزالة النقطة</translation>
+    </message>
+</context>
+<context>
+    <name>PathEditor</name>
+    <message>
+        <source>Nudge points</source>
+        <translation>إزاحة النقاط طفيفًا</translation>
+    </message>
+    <message>
+        <source>Tap for a corner point, drag for a smooth one. Tap the first point to close.</source>
+        <translation>انقر لنقطة زاوية، واسحب لنقطة ناعمة. انقر على النقطة الأولى للإغلاق.</translation>
+    </message>
+    <message>
+        <source>Click for a corner point, drag for a smooth one. Shift snaps to 45 degrees. Click the first point to close, Enter to finish, Esc to cancel.</source>
+        <translation>انقر لنقطة زاوية، واسحب لنقطة ناعمة. يحاذي Shift إلى 45 درجة. انقر على النقطة الأولى للإغلاق، أو Enter للإنهاء، أو Esc للإلغاء.</translation>
+    </message>
+    <message>
+        <source>Click or drag to extend the path. Enter or Esc ends it, Backspace removes the last point.</source>
+        <translation>انقر أو اسحب لتمديد المسار. ينهيه Enter أو Esc، ويزيل Backspace النقطة الأخيرة.</translation>
+    </message>
+    <message>
+        <source>Drag points and handles. Tap an edge to add a point, hold a point for more.</source>
+        <translation>اسحب النقاط والمقابض. انقر على حافة لإضافة نقطة، واضغط مطولاً على نقطة للمزيد.</translation>
+    </message>
+    <message>
+        <source>Drag points and handles. Click an edge to add a point, Alt-click a point to switch corner and smooth, Alt-drag a handle to break it, Delete heals.</source>
+        <translation>اسحب النقاط والمقابض. انقر على حافة لإضافة نقطة، أو Alt+نقر على نقطة للتبديل بين زاوية وناعمة، أو Alt+سحب لمقبض لكسره، وDelete لإصلاح المسار.</translation>
+    </message>
+    <message>
+        <source>This path is keyframed: edits are stored as a key at the playhead.</source>
+        <translation>هذا المسار مرتبط بإطارات مفتاحية: تُحفظ التعديلات كمفتاح عند مؤشر التشغيل.</translation>
+    </message>
+    <message>
+        <source>Move the playhead over the selected clip</source>
+        <translation>حرّك مؤشر التشغيل فوق المقطع المحدد</translation>
+    </message>
+</context>
+<context>
+    <name>PathPointBar</name>
+    <message>
+        <source>Delete</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Smooth</source>
+        <translation>سلس</translation>
+    </message>
+    <message>
+        <source>Corner</source>
+        <translation>زاوية</translation>
+    </message>
+    <message>
+        <source>Break handles</source>
+        <translation>كسر المقابض</translation>
+    </message>
+    <message>
+        <source>Heal</source>
+        <translation>إصلاح</translation>
+    </message>
+</context>
+<context>
+    <name>PathPointModeRow</name>
+    <message>
+        <source>Point type</source>
+        <translation>نوع النقطة</translation>
+    </message>
+    <message>
+        <source>Corner</source>
+        <translation>زاوية</translation>
+    </message>
+    <message>
+        <source>Mirrored</source>
+        <translation>متناظر</translation>
+    </message>
+    <message>
+        <source>Aligned</source>
+        <translation>محاذي</translation>
+    </message>
+    <message>
+        <source>Free</source>
+        <translation>حر</translation>
+    </message>
+    <message>
+        <source>Smooth</source>
+        <translation>سلس</translation>
+    </message>
+</context>
+<context>
     <name>PdfClipRenderer</name>
     <message>
         <source>Install the PDF viewer addon to show this PDF</source>
@@ -17524,26 +20586,41 @@
     </message>
 </context>
 <context>
+    <name>PortalScreenCapture</name>
+    <message>
+        <source>The desktop refused to share the screen.</source>
+        <translation>رفض سطح المكتب مشاركة الشاشة.</translation>
+    </message>
+    <message>
+        <source>The desktop shared nothing to record.</source>
+        <translation>لم يشارك سطح المكتب شيئًا لتسجيله.</translation>
+    </message>
+    <message>
+        <source>The desktop would not open the screen-sharing stream.</source>
+        <translation>لم يفتح سطح المكتب بث مشاركة الشاشة.</translation>
+    </message>
+</context>
+<context>
     <name>PreferencesController</name>
     <message>
         <source>Choosing a folder isn’t supported on this device.</source>
-        <translation type="unfinished"></translation>
+        <translation>اختيار مجلد غير مدعوم على هذا الجهاز.</translation>
     </message>
     <message>
         <source>Choose a folder by its full path.</source>
-        <translation type="unfinished"></translation>
+        <translation>اختر مجلدًا بمساره الكامل.</translation>
     </message>
     <message>
         <source>That folder doesn’t exist.</source>
-        <translation type="unfinished"></translation>
+        <translation>هذا المجلد غير موجود.</translation>
     </message>
     <message>
         <source>That is Drift’s own cache. Choose another folder, or pick “In Drift’s cache”.</source>
-        <translation type="unfinished"></translation>
+        <translation>هذه هي ذاكرة Drift المؤقتة نفسها. اختر مجلدًا آخر، أو اختر “في ذاكرة Drift المؤقتة”.</translation>
     </message>
     <message>
         <source>Drift can’t write to that folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يستطيع Drift الكتابة في هذا المجلد.</translation>
     </message>
     <message>
         <source>Faster preview takes effect after you restart Drift.</source>
@@ -17580,6 +20657,10 @@
 </context>
 <context>
     <name>Preview3DMode</name>
+    <message>
+        <source>Mouse looks · W/A/S/D move · Q/E down/up · Shift faster · Wheel speed (%1×) · Esc or click to finish</source>
+        <translation>الفأرة للنظر · W/A/S/D للتحرك · Q/E لأسفل/أعلى · Shift للسرعة · العجلة للسرعة (%1×) · Esc أو انقر للإنهاء</translation>
+    </message>
     <message>
         <source>W/A/S/D move · Q/E down/up · Shift faster · Wheel speed (%1×) · Esc or click to finish</source>
         <translation>W/A/S/D للتحريك · Q/E للأسفل/للأعلى · Shift للسرعة · العجلة للسرعة (%1×) · Esc أو النقر للإنهاء</translation>
@@ -17705,8 +20786,12 @@ If playback stutters, try another.</source>
 <context>
     <name>PreviewOsdGuidesButton</name>
     <message>
-        <source>Toggle guides</source>
-        <translation>تبديل الخطوط الإرشادية</translation>
+        <source>Guides</source>
+        <translation>خطوط إرشادية</translation>
+    </message>
+    <message>
+        <source>Overlay safe areas and grids so titles and subjects stay framed.</source>
+        <translation>عرض مناطق الأمان والشبكات فوق المعاينة لتبقى العناوين والعناصر داخل الإطار.</translation>
     </message>
 </context>
 <context>
@@ -17730,6 +20815,10 @@ If playback stutters, try another.</source>
         <source>Zoom in</source>
         <translation>تكبير</translation>
     </message>
+    <message>
+        <source>Fit and centre</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>PreviewPanel</name>
@@ -17745,12 +20834,12 @@ If playback stutters, try another.</source>
 <context>
     <name>PreviewStatusLayer</name>
     <message>
-        <source>Stale bake</source>
+        <source>Stale pre-render</source>
         <translation>معالجة مسبقة قديمة</translation>
     </message>
     <message>
-        <source>Baked</source>
-        <translation>تمت معالجته مسبقًا</translation>
+        <source>Pre-rendered</source>
+        <translation>مُعالَج مسبقًا</translation>
     </message>
     <message>
         <source>Nothing to preview yet</source>
@@ -17787,10 +20876,6 @@ If playback stutters, try another.</source>
 </context>
 <context>
     <name>PreviewTransportBar</name>
-    <message>
-        <source>%1 (%2)</source>
-        <translation>%1 (%2)</translation>
-    </message>
     <message>
         <source>Go to start</source>
         <translation>الانتقال إلى البداية</translation>
@@ -18113,6 +21198,10 @@ If playback stutters, try another.</source>
         <translation>الحزمة ”%1“ غير مثبتة؛ لن يعالج المقطع أي شيء حتى تتوفر الحزمة مجددًا.</translation>
     </message>
     <message>
+        <source>Edit package ↗</source>
+        <translation>تعديل الحزمة ↗</translation>
+    </message>
+    <message>
         <source>Package</source>
         <translation>الحزمة</translation>
     </message>
@@ -18357,6 +21446,17 @@ If playback stutters, try another.</source>
         <translation>ما زال فتح المشروع جاريًا — حاول مرة أخرى بعد قليل.</translation>
     </message>
     <message numerus="yes">
+        <source>Relinked %n clip(s) to ProRes transcodes</source>
+        <translation>
+            <numerusform>تمت إعادة ربط %n مقطع بتحويلات ProRes</numerusform>
+            <numerusform>تمت إعادة ربط %n مقطع بتحويلات ProRes</numerusform>
+            <numerusform>تمت إعادة ربط %n مقطعين بتحويلات ProRes</numerusform>
+            <numerusform>تمت إعادة ربط %n مقاطع بتحويلات ProRes</numerusform>
+            <numerusform>تمت إعادة ربط %n مقطعًا بتحويلات ProRes</numerusform>
+            <numerusform>تمت إعادة ربط %n مقطع بتحويلات ProRes</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Project JSON loaded, but %n media file(s) could not be found</source>
         <translation>
             <numerusform>تم تحميل JSON للمشروع، ولكن تعذر العثور على %n ملف وسائط</numerusform>
@@ -18372,12 +21472,24 @@ If playback stutters, try another.</source>
         <translation>تم تحميل JSON المشروع</translation>
     </message>
     <message>
-        <source>Failed to open Premiere Pro project</source>
-        <translation>فشل فتح مشروع Premiere Pro</translation>
+        <source>This project uses %1 effects, transitions or animations that aren’t installed (%2%3) — they won’t show. Open Extras to install them.</source>
+        <translation>يستخدم هذا المشروع %1 من التأثيرات أو الانتقالات أو التحريكات غير المثبتة (%2%3) — ولن تظهر. افتح الإضافات لتثبيتها.</translation>
     </message>
     <message>
-        <source>This project uses %1 effects, transitions or animations that aren’t installed (%2%3) — they won’t show. Open Extras to install them.</source>
-        <translation type="unfinished"></translation>
+        <source>Not enough memory to save the project</source>
+        <translation>لا توجد ذاكرة كافية لحفظ المشروع</translation>
+    </message>
+    <message>
+        <source>Couldn’t save the project: %1</source>
+        <translation>تعذر حفظ المشروع: %1</translation>
+    </message>
+    <message>
+        <source>Couldn’t save the project</source>
+        <translation>تعذر حفظ المشروع</translation>
+    </message>
+    <message>
+        <source>Project saved without its undo history: the history was too large to save</source>
+        <translation>تم حفظ المشروع بدون سجل التراجع الخاص به: كان السجل كبيرًا جدًا للحفظ</translation>
     </message>
     <message>
         <source>Couldn’t write %1</source>
@@ -18386,62 +21498,6 @@ If playback stutters, try another.</source>
     <message>
         <source>Couldn’t read %1</source>
         <translation>تعذر قراءة %1</translation>
-    </message>
-    <message>
-        <source>Premiere Pro project imported: %1</source>
-        <translation>تم استيراد مشروع Premiere Pro: %1</translation>
-    </message>
-    <message>
-        <source>That template location isn’t valid</source>
-        <translation>موقع القالب هذا غير صالح</translation>
-    </message>
-    <message>
-        <source>Failed to unpack Motion Graphics Template</source>
-        <translation>فشل فك حزمة Motion Graphics Template</translation>
-    </message>
-    <message>
-        <source>Failed to apply template to project</source>
-        <translation>فشل تطبيق القالب على المشروع</translation>
-    </message>
-    <message>
-        <source>Import template: %1</source>
-        <translation>استيراد القالب: %1</translation>
-    </message>
-    <message>
-        <source>Template imported: %1</source>
-        <translation>تم استيراد القالب: %1</translation>
-    </message>
-    <message>
-        <source>Failed to open Kdenlive / MLT project</source>
-        <translation>فشل فتح مشروع Kdenlive / MLT</translation>
-    </message>
-    <message>
-        <source>Kdenlive project imported: %1</source>
-        <translation>تم استيراد مشروع Kdenlive: %1</translation>
-    </message>
-    <message>
-        <source>Failed to open DaVinci Resolve project / timeline</source>
-        <translation>فشل فتح مشروع / مخطط زمني DaVinci Resolve</translation>
-    </message>
-    <message>
-        <source>DaVinci Resolve project imported: %1</source>
-        <translation>تم استيراد مشروع DaVinci Resolve: %1</translation>
-    </message>
-    <message>
-        <source>Failed to open Edit Decision List (.edl)</source>
-        <translation>فشل فتح Edit Decision List (.edl)</translation>
-    </message>
-    <message>
-        <source>EDL imported: %1</source>
-        <translation>تم استيراد EDL: %1</translation>
-    </message>
-    <message>
-        <source>Failed to open OpenTimelineIO (.otio) sequence</source>
-        <translation>فشل فتح تسلسل OpenTimelineIO (.otio)</translation>
-    </message>
-    <message>
-        <source>OpenTimelineIO imported: %1</source>
-        <translation>تم استيراد OpenTimelineIO: %1</translation>
     </message>
     <message>
         <source>That folder isn’t valid</source>
@@ -18514,6 +21570,67 @@ If playback stutters, try another.</source>
         <translation>جارٍ فك وسائط المشروع…</translation>
     </message>
     <message>
+        <source>%1 files open from File › Import/Export…</source>
+        <translation>تُفتح ملفات %1 من ملف › استيراد/تصدير…</translation>
+    </message>
+    <message numerus="yes">
+        <source>Imported %1 — %n item(s) left out. See Import/Export for details.</source>
+        <translation>
+            <numerusform>تم استيراد %1 — تم استبعاد %n عنصر. راجع استيراد/تصدير للتفاصيل.</numerusform>
+            <numerusform>تم استيراد %1 — تم استبعاد %n عنصر. راجع استيراد/تصدير للتفاصيل.</numerusform>
+            <numerusform>تم استيراد %1 — تم استبعاد %n عنصرين. راجع استيراد/تصدير للتفاصيل.</numerusform>
+            <numerusform>تم استيراد %1 — تم استبعاد %n عناصر. راجع استيراد/تصدير للتفاصيل.</numerusform>
+            <numerusform>تم استيراد %1 — تم استبعاد %n عنصرًا. راجع استيراد/تصدير للتفاصيل.</numerusform>
+            <numerusform>تم استيراد %1 — تم استبعاد %n عنصر. راجع استيراد/تصدير للتفاصيل.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Imported %1</source>
+        <translation>تم استيراد %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n media file(s) could not be found.</source>
+        <translation>
+            <numerusform>تعذر العثور على %n ملف وسائط.</numerusform>
+            <numerusform>تعذر العثور على %n ملف وسائط.</numerusform>
+            <numerusform>تعذر العثور على %n ملفي وسائط.</numerusform>
+            <numerusform>تعذر العثور على %n ملفات وسائط.</numerusform>
+            <numerusform>تعذر العثور على %n ملف وسائط.</numerusform>
+            <numerusform>تعذر العثور على %n ملف وسائط.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 isn’t a project folder (there is no project.json in it)</source>
+        <translation>%1 ليس مجلد مشروع (لا يوجد ملف project.json بداخله)</translation>
+    </message>
+    <message numerus="yes">
+        <source>Project folder loaded, but %n media file(s) could not be found</source>
+        <translation>
+            <numerusform>تم تحميل مجلد المشروع، لكن تعذر العثور على %n ملف وسائط</numerusform>
+            <numerusform>تم تحميل مجلد المشروع، لكن تعذر العثور على %n ملف وسائط</numerusform>
+            <numerusform>تم تحميل مجلد المشروع، لكن تعذر العثور على %n ملفي وسائط</numerusform>
+            <numerusform>تم تحميل مجلد المشروع، لكن تعذر العثور على %n ملفات وسائط</numerusform>
+            <numerusform>تم تحميل مجلد المشروع، لكن تعذر العثور على %n ملف وسائط</numerusform>
+            <numerusform>تم تحميل مجلد المشروع، لكن تعذر العثور على %n ملف وسائط</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Project folder loaded</source>
+        <translation>تم تحميل مجلد المشروع</translation>
+    </message>
+    <message>
+        <source>Detach generated items</source>
+        <translation>فصل العناصر المولّدة</translation>
+    </message>
+    <message>
+        <source>Detach clip</source>
+        <translation>فصل المقطع</translation>
+    </message>
+    <message>
+        <source>Exported %1</source>
+        <translation>تم تصدير %1</translation>
+    </message>
+    <message>
         <source>No recovery file found</source>
         <translation>لم يتم العثور على ملف استرداد</translation>
     </message>
@@ -18527,69 +21644,130 @@ If playback stutters, try another.</source>
     </message>
 </context>
 <context>
+    <name>ProjectFolderBanner</name>
+    <message>
+        <source>Project folder — %1</source>
+        <translation>مجلد المشروع — %1</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>تجاهل</translation>
+    </message>
+</context>
+<context>
+    <name>ProjectFolderController</name>
+    <message>
+        <source>%1 was changed on disk while you edited it; the version on disk was kept and yours is in .drift/conflicts</source>
+        <translation>تم تغيير %1 على القرص أثناء تعديلك له؛ تم الاحتفاظ بالنسخة الموجودة على القرص ونسختك موجودة في .drift/conflicts</translation>
+    </message>
+    <message numerus="yes">
+        <source> and %n more</source>
+        <translation>
+            <numerusform> و%n آخر</numerusform>
+            <numerusform> و%n آخر</numerusform>
+            <numerusform> و%n آخران</numerusform>
+            <numerusform> و%n آخرين</numerusform>
+            <numerusform> و%n آخر</numerusform>
+            <numerusform> و%n آخر</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>The project folder has no project.json (moved or deleted?)</source>
+        <translation>لا يحتوي مجلد المشروع على project.json (هل نُقل أو حُذف؟)</translation>
+    </message>
+    <message>
+        <source>External edit: %1</source>
+        <translation>تعديل خارجي: %1</translation>
+    </message>
+    <message>
+        <source>Template render finished</source>
+        <translation>اكتمل تصيير القالب</translation>
+    </message>
+    <message>
+        <source>Template render failed</source>
+        <translation>فشل تصيير القالب</translation>
+    </message>
+    <message>
+        <source>Could not start the renderer</source>
+        <translation>تعذر بدء المصيّر</translation>
+    </message>
+    <message>
+        <source>Rendering a template needs a desktop build</source>
+        <translation>يتطلب تصيير القالب إصدار سطح المكتب</translation>
+    </message>
+    <message>
+        <source>%1 already exists and isn’t empty</source>
+        <translation>%1 موجود بالفعل وليس فارغًا</translation>
+    </message>
+    <message>
+        <source>Saved as project folder %1</source>
+        <translation>تم الحفظ كمجلد مشروع %1</translation>
+    </message>
+</context>
+<context>
     <name>ProjectHealthDialog</name>
     <message>
         <source>Missing media</source>
-        <translation type="unfinished"></translation>
+        <translation>وسائط مفقودة</translation>
     </message>
     <message>
         <source>Missing asset</source>
-        <translation type="unfinished"></translation>
+        <translation>أصل مفقود</translation>
     </message>
     <message>
         <source>Asset mismatch</source>
-        <translation type="unfinished"></translation>
+        <translation>عدم تطابق الأصل</translation>
     </message>
     <message>
         <source>Past end of media</source>
-        <translation type="unfinished"></translation>
+        <translation>تجاوز نهاية الوسائط</translation>
     </message>
     <message>
         <source>Orphaned effect</source>
-        <translation type="unfinished"></translation>
+        <translation>تأثير يتيم</translation>
     </message>
     <message>
         <source>Broken link</source>
-        <translation type="unfinished"></translation>
+        <translation>رابط معطوب</translation>
     </message>
     <message>
         <source>Dangling transition</source>
-        <translation type="unfinished"></translation>
+        <translation>انتقال معلق</translation>
     </message>
     <message>
         <source>Empty lane</source>
-        <translation type="unfinished"></translation>
+        <translation>مسار فرعي فارغ</translation>
     </message>
     <message>
         <source>Overlap</source>
-        <translation type="unfinished">تراكب</translation>
+        <translation>تراكب</translation>
     </message>
     <message>
         <source>Unused asset</source>
-        <translation type="unfinished"></translation>
+        <translation>أصل غير مستخدم</translation>
     </message>
     <message>
         <source>Project health</source>
-        <translation type="unfinished"></translation>
+        <translation>صحة المشروع</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished">إغلاق</translation>
+        <translation>إغلاق</translation>
     </message>
     <message numerus="yes">
         <source>Relinked %n file(s), %1 still missing</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>تمت إعادة ربط %n ملف، ولا يزال %1 مفقودًا</numerusform>
+            <numerusform>تمت إعادة ربط %n ملف، ولا يزال %1 مفقودًا</numerusform>
+            <numerusform>تمت إعادة ربط %n ملفين، ولا يزال %1 مفقودًا</numerusform>
+            <numerusform>تمت إعادة ربط %n ملفات، ولا يزال %1 مفقودًا</numerusform>
+            <numerusform>تمت إعادة ربط %n ملفًا، ولا يزال %1 مفقودًا</numerusform>
+            <numerusform>تمت إعادة ربط %n ملف، ولا يزال %1 مفقودًا</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>Relinked %n file(s)</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>تمت إعادة ربط %n ملف</numerusform>
             <numerusform>تمت إعادة ربط %n ملف</numerusform>
             <numerusform>تمت إعادة ربط %n ملفين</numerusform>
@@ -18600,96 +21778,96 @@ If playback stutters, try another.</source>
     </message>
     <message>
         <source>Search folder for missing media</source>
-        <translation type="unfinished"></translation>
+        <translation>البحث في مجلد عن الوسائط المفقودة</translation>
     </message>
     <message>
         <source>Remove unused assets</source>
-        <translation type="unfinished"></translation>
+        <translation>إزالة الأصول غير المستخدمة</translation>
     </message>
     <message>
         <source>Remove</source>
-        <translation type="unfinished">إزالة</translation>
+        <translation>إزالة</translation>
     </message>
     <message numerus="yes">
         <source>Removed %n asset(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>تمت إزالة %n أصل</numerusform>
+            <numerusform>تمت إزالة %n أصل</numerusform>
+            <numerusform>تمت إزالة %n أصلين</numerusform>
+            <numerusform>تمت إزالة %n أصول</numerusform>
+            <numerusform>تمت إزالة %n أصلاً</numerusform>
+            <numerusform>تمت إزالة %n أصل</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>These %n asset(s) are not used by any clip. Removing them can be undone.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>هذا الأصل (%n) غير مستخدم في أي مقطع. يمكن التراجع عن إزالته.</numerusform>
+            <numerusform>هذا الأصل (%n) غير مستخدم في أي مقطع. يمكن التراجع عن إزالته.</numerusform>
+            <numerusform>هذان الأصلان (%n) غير مستخدمين في أي مقطع. يمكن التراجع عن إزالتهما.</numerusform>
+            <numerusform>هذه الأصول (%n) غير مستخدمة في أي مقطع. يمكن التراجع عن إزالتها.</numerusform>
+            <numerusform>هذه الأصول (%n) غير مستخدمة في أي مقطع. يمكن التراجع عن إزالتها.</numerusform>
+            <numerusform>هذه الأصول (%n) غير مستخدمة في أي مقطع. يمكن التراجع عن إزالتها.</numerusform>
         </translation>
     </message>
     <message>
         <source>Relink folder</source>
-        <translation type="unfinished"></translation>
+        <translation>إعادة ربط المجلد</translation>
     </message>
     <message>
         <source>Relink</source>
-        <translation type="unfinished">إعادة الربط</translation>
+        <translation>إعادة الربط</translation>
     </message>
     <message>
         <source>Missing files under the old folder are pointed at the same place under the new one.</source>
-        <translation type="unfinished"></translation>
+        <translation>يتم توجيه الملفات المفقودة تحت المجلد القديم إلى نفس الموضع تحت المجلد الجديد.</translation>
     </message>
     <message>
         <source>Old folder</source>
-        <translation type="unfinished"></translation>
+        <translation>المجلد القديم</translation>
     </message>
     <message>
         <source>D:/footage</source>
-        <translation type="unfinished"></translation>
+        <translation>D:/footage</translation>
     </message>
     <message>
         <source>New folder</source>
-        <translation type="unfinished">مجلد جديد</translation>
+        <translation>مجلد جديد</translation>
     </message>
     <message>
         <source>Browse…</source>
-        <translation type="unfinished"></translation>
+        <translation>استعراض…</translation>
     </message>
     <message>
         <source>No problems found.</source>
-        <translation type="unfinished"></translation>
+        <translation>لم يُعثر على أي مشاكل.</translation>
     </message>
     <message numerus="yes">
         <source>%n finding(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n نتيجة</numerusform>
+            <numerusform>%n نتيجة</numerusform>
+            <numerusform>%n نتيجتان</numerusform>
+            <numerusform>%n نتائج</numerusform>
+            <numerusform>%n نتيجةً</numerusform>
+            <numerusform>%n نتيجة</numerusform>
         </translation>
     </message>
     <message>
         <source>(first %1 listed)</source>
-        <translation type="unfinished"></translation>
+        <translation>(أول %1 مدرجة)</translation>
     </message>
     <message>
         <source>Remove unused assets…</source>
-        <translation type="unfinished"></translation>
+        <translation>إزالة الأصول غير المستخدمة…</translation>
     </message>
     <message>
         <source>Relink folder…</source>
-        <translation type="unfinished"></translation>
+        <translation>إعادة ربط المجلد…</translation>
     </message>
     <message>
         <source>Search folder for missing media…</source>
-        <translation type="unfinished"></translation>
+        <translation>البحث في مجلد عن الوسائط المفقودة…</translation>
     </message>
 </context>
 <context>
@@ -18812,8 +21990,48 @@ If playback stutters, try another.</source>
         <translation>اضغط على مقطع في المخطط الزمني لتعديل خصائصه</translation>
     </message>
     <message>
-        <source>Click a clip on the timeline to edit its properties</source>
-        <translation>انقر على مقطع في المخطط الزمني لتعديل خصائصه</translation>
+        <source>Select a clip to…</source>
+        <translation>حدد مقطعًا لـ…</translation>
+    </message>
+    <message>
+        <source>Captions</source>
+        <translation>الترجمات التوضيحية</translation>
+    </message>
+    <message>
+        <source>Open the subtitle cues to generate or edit captions</source>
+        <translation>افتح إشارات الترجمة لإنشاء أو تعديل الترجمات التوضيحية</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>السرعة</translation>
+    </message>
+    <message>
+        <source>Select the clip at the playhead and open its Speed tab</source>
+        <translation>حدد المقطع عند مؤشر التشغيل وافتح تبويب السرعة الخاص به</translation>
+    </message>
+    <message>
+        <source>Look</source>
+        <translation>المظهر</translation>
+    </message>
+    <message>
+        <source>Select the clip at the playhead and open its Effects tab</source>
+        <translation>حدد المقطع عند مؤشر التشغيل وافتح تبويب التأثيرات الخاص به</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>النص</translation>
+    </message>
+    <message>
+        <source>Select the clip at the playhead and open its Text tab</source>
+        <translation>حدد المقطع عند مؤشر التشغيل وافتح تبويب النص الخاص به</translation>
+    </message>
+    <message>
+        <source>Background</source>
+        <translation>خلفية</translation>
+    </message>
+    <message>
+        <source>Open Masking to remove or replace the background</source>
+        <translation>افتح الأقنعة لإزالة الخلفية أو استبدالها</translation>
     </message>
 </context>
 <context>
@@ -18823,76 +22041,168 @@ If playback stutters, try another.</source>
         <translation>عام</translation>
     </message>
     <message>
+        <source>Name, notes and basic details of the clip.</source>
+        <translation>الاسم والملاحظات والتفاصيل الأساسية للمقطع.</translation>
+    </message>
+    <message>
         <source>Text</source>
         <translation>نص</translation>
+    </message>
+    <message>
+        <source>Edit the words, font, colour and animation.</source>
+        <translation>تعديل الكلمات والخط واللون والتحريك.</translation>
     </message>
     <message>
         <source>Shape</source>
         <translation>شكل</translation>
     </message>
     <message>
+        <source>Fill, outline and corners of the shape.</source>
+        <translation>التعبئة والمخطط التفصيلي وزوايا الشكل.</translation>
+    </message>
+    <message>
         <source>Motion</source>
         <translation>الحركة</translation>
+    </message>
+    <message>
+        <source>Edit the animated vector graphic.</source>
+        <translation>تعديل الرسوميات المتجهة المتحركة.</translation>
     </message>
     <message>
         <source>3D Model</source>
         <translation>نموذج ثلاثي الأبعاد</translation>
     </message>
     <message>
+        <source>Position and light the 3D model.</source>
+        <translation>موضع وإضاءة النموذج ثلاثي الأبعاد.</translation>
+    </message>
+    <message>
         <source>PDF</source>
         <translation>PDF</translation>
+    </message>
+    <message>
+        <source>Choose the pages to show.</source>
+        <translation>اختر الصفحات المراد إظهارها.</translation>
     </message>
     <message>
         <source>Procedural</source>
         <translation>إجرائي</translation>
     </message>
     <message>
+        <source>Adjust the generated visual.</source>
+        <translation>ضبط العنصر المرئي المولّد.</translation>
+    </message>
+    <message>
+        <source>Generator</source>
+        <translation>المولّد</translation>
+    </message>
+    <message>
+        <source>Adjust the generated picture.</source>
+        <translation>ضبط الصورة المولّدة.</translation>
+    </message>
+    <message>
         <source>Subtitles</source>
         <translation>الترجمة</translation>
+    </message>
+    <message>
+        <source>Edit caption lines and their timing.</source>
+        <translation>تعديل سطور الترجمة التوضيحية وتوقيتها.</translation>
     </message>
     <message>
         <source>Transform</source>
         <translation>التحويل</translation>
     </message>
     <message>
+        <source>Move, scale, rotate and crop the clip on the canvas.</source>
+        <translation>تحريك المقطع وتغيير حجمه وتدويره وقصه على اللوحة.</translation>
+    </message>
+    <message>
         <source>Camera</source>
         <translation>كاميرا</translation>
+    </message>
+    <message>
+        <source>Pan, zoom and move the viewpoint.</source>
+        <translation>التحريك الأفقي والتكبير وتغيير نقطة النظر.</translation>
     </message>
     <message>
         <source>Stabilization</source>
         <translation>تثبيت الصورة</translation>
     </message>
     <message>
+        <source>Smooth out shaky handheld footage.</source>
+        <translation>تنعيم اللقطات المهتزة المصورة باليد.</translation>
+    </message>
+    <message>
         <source>Animation</source>
         <translation>حركة</translation>
+    </message>
+    <message>
+        <source>Add intro, outro and looping motion.</source>
+        <translation>إضافة حركة دخول وخروج وحركة متكررة.</translation>
     </message>
     <message>
         <source>Audio</source>
         <translation>الصوت</translation>
     </message>
     <message>
+        <source>Volume, fades, noise removal and ducking.</source>
+        <translation>مستوى الصوت والتلاشي وإزالة الضوضاء وخفض الصوت.</translation>
+    </message>
+    <message>
         <source>Speed</source>
         <translation>السرعة</translation>
+    </message>
+    <message>
+        <source>Slow down, speed up, reverse or ramp the speed.</source>
+        <translation>إبطاء أو تسريع أو عكس أو تدرج السرعة.</translation>
     </message>
     <message>
         <source>Blending</source>
         <translation>المزج</translation>
     </message>
     <message>
+        <source>Opacity and how the clip mixes with layers below.</source>
+        <translation>الشفافية وكيفية مزج المقطع مع الطبقات التي تحته.</translation>
+    </message>
+    <message>
         <source>Masks</source>
         <translation>الأقنعة</translation>
+    </message>
+    <message>
+        <source>Show only part of the clip, or remove its background.</source>
+        <translation>إظهار جزء فقط من المقطع، أو إزالة خلفيته.</translation>
     </message>
     <message>
         <source>Effects</source>
         <translation>التأثيرات</translation>
     </message>
     <message>
+        <source>Filters, blurs and colour looks on this clip.</source>
+        <translation>المرشحات والتمويه ومظاهر الألوان على هذا المقطع.</translation>
+    </message>
+    <message>
         <source>Audio FX</source>
         <translation>تأثيرات الصوت</translation>
     </message>
     <message>
+        <source>Echo, EQ and other sound effects.</source>
+        <translation>الصدى ومعادل الصوت والمؤثرات الصوتية الأخرى.</translation>
+    </message>
+    <message>
         <source>Transition</source>
         <translation>الانتقال</translation>
+    </message>
+    <message>
+        <source>How this clip blends into the next one.</source>
+        <translation>كيفية انتقال هذا المقطع إلى المقطع التالي.</translation>
+    </message>
+    <message>
+        <source>Move the playhead over a clip first</source>
+        <translation>حرّك مؤشر التشغيل فوق مقطع أولاً</translation>
+    </message>
+    <message>
+        <source>The clip at the playhead has no %1 tab</source>
+        <translation>المقطع عند مؤشر التشغيل لا يحتوي على تبويب %1</translation>
     </message>
     <message>
         <source>Select a clip to edit its %1</source>
@@ -18916,6 +22226,17 @@ If playback stutters, try another.</source>
     </message>
 </context>
 <context>
+    <name>PropertiesSuggestionStrip</name>
+    <message>
+        <source>Do it</source>
+        <translation>نفّذ</translation>
+    </message>
+    <message>
+        <source>Not now</source>
+        <translation>ليس الآن</translation>
+    </message>
+</context>
+<context>
     <name>PropertyKeyframeRow</name>
     <message>
         <source>%1 has no keyframes yet</source>
@@ -18932,6 +22253,10 @@ If playback stutters, try another.</source>
     <message>
         <source>Custom</source>
         <translation>مخصص</translation>
+    </message>
+    <message>
+        <source>Reset %1</source>
+        <translation>إعادة تعيين %1</translation>
     </message>
     <message>
         <source>Easing: %1 — click to change</source>
@@ -19196,6 +22521,54 @@ If playback stutters, try another.</source>
         <translation>أرشيف MOGRT فارغ أو غير صالح</translation>
     </message>
     <message>
+        <source>The archive has no definition.json or manifest.xml, so it is not a Premiere motion graphics template.</source>
+        <translation>لا يحتوي الأرشيف على definition.json أو manifest.xml، لذا فهو ليس قالب motion graphics لبرنامج Premiere.</translation>
+    </message>
+    <message>
+        <source>The template size was not found; 1920x1080 was assumed.</source>
+        <translation>لم يُعثر على حجم القالب؛ تم افتراض 1920x1080.</translation>
+    </message>
+    <message>
+        <source>The template frame rate was not found; 30 fps was assumed.</source>
+        <translation>لم يُعثر على معدل إطارات القالب؛ تم افتراض 30 إطارًا/ثانية.</translation>
+    </message>
+    <message>
+        <source>The template duration was not found; 5 seconds was assumed.</source>
+        <translation>لم يُعثر على مدة القالب؛ تم افتراض 5 ثوانٍ.</translation>
+    </message>
+    <message>
+        <source>The bundled Premiere project is imported as tracks. Its effects, transitions and keyframes are not reproduced.</source>
+        <translation>يُستورد مشروع Premiere المضمن كمسارات. لا تُستنسخ تأثيراته وانتقالاته وإطاراته المفتاحية.</translation>
+    </message>
+    <message>
+        <source>Text properties are not applied when the template bundles a Premiere project.</source>
+        <translation>لا تُطبّق خصائص النص عندما يضمّن القالب مشروع Premiere.</translation>
+    </message>
+    <message>
+        <source>Media files are added to the bin only, not placed on the timeline.</source>
+        <translation>تُضاف ملفات الوسائط إلى السلة فقط، ولا تُوضع على المخطط الزمني.</translation>
+    </message>
+    <message>
+        <source>Text is placed at a guessed position and size. The template&apos;s layout, font weight and animation are not reproduced.</source>
+        <translation>يُوضع النص بموضع وحجم مُخمّنين. لا يُستنسخ تخطيط القالب ووزن الخط والتحريك.</translation>
+    </message>
+    <message>
+        <source>Image controls are not applied.</source>
+        <translation>لا تُطبّق عناصر التحكم في الصور.</translation>
+    </message>
+    <message>
+        <source>Controls of type &quot;%1&quot; are not applied.</source>
+        <translation>لا تُطبّق عناصر التحكم من النوع &quot;%1&quot;.</translation>
+    </message>
+    <message>
+        <source>The template size and frame rate are applied only to an empty project.</source>
+        <translation>يُطبّق حجم القالب ومعدل إطاراته على مشروع فارغ فقط.</translation>
+    </message>
+    <message>
+        <source>The template has no text or media that this import can use.</source>
+        <translation>لا يحتوي القالب على نصوص أو وسائط يمكن لهذا الاستيراد استخدامها.</translation>
+    </message>
+    <message>
         <source>Could not open file: %1</source>
         <translation>تعذر فتح الملف: %1</translation>
     </message>
@@ -19218,14 +22591,6 @@ If playback stutters, try another.</source>
     <message>
         <source>Root element is &lt;%1&gt;, expected &lt;fcpxml&gt;</source>
         <translation>العنصر الجذري هو &lt;%1&gt;، والمتوقع &lt;fcpxml&gt;</translation>
-    </message>
-    <message>
-        <source>Cannot open DaVinci Resolve project archive: %1</source>
-        <translation>لا يمكن فتح أرشيف مشروع DaVinci Resolve: %1</translation>
-    </message>
-    <message>
-        <source>DaVinci Resolve project archive is empty or invalid</source>
-        <translation>أرشيف مشروع DaVinci Resolve فارغ أو غير صالح</translation>
     </message>
     <message>
         <source>No edit events found in EDL</source>
@@ -19291,20 +22656,140 @@ If playback stutters, try another.</source>
         <source>Balanced</source>
         <translation>متوازن</translation>
     </message>
+    <message>
+        <source>Release to delete</source>
+        <translation>أفلت للحذف</translation>
+    </message>
+    <message>
+        <source>In %1 → Out %2</source>
+        <translation>الدخل %1 ← الخرج %2</translation>
+    </message>
+    <message>
+        <source>Note %1 (ch %2)</source>
+        <translation>النغمة %1 (القناة %2)</translation>
+    </message>
+    <message>
+        <source>Pitch bend (ch %1)</source>
+        <translation>انحناء النغمة (القناة %1)</translation>
+    </message>
+    <message>
+        <source>NRPN %1 (ch %2)</source>
+        <translation>NRPN %1 (القناة %2)</translation>
+    </message>
+    <message>
+        <source>CC %1 fine (ch %2)</source>
+        <translation>CC %1 دقيق (القناة %2)</translation>
+    </message>
+    <message>
+        <source>CC %1 (ch %2)</source>
+        <translation>CC %1 (القناة %2)</translation>
+    </message>
+    <message>
+        <source>Fader %1</source>
+        <translation>الخافت %1</translation>
+    </message>
+    <message>
+        <source>V-pot %1</source>
+        <translation>V-pot %1</translation>
+    </message>
+    <message>
+        <source>Master fader</source>
+        <translation>الخافت الرئيسي</translation>
+    </message>
+    <message>
+        <source>Jog wheel</source>
+        <translation>عجلة التمرير (Jog wheel)</translation>
+    </message>
+    <message>
+        <source>Select %1</source>
+        <translation>تحديد %1</translation>
+    </message>
+    <message>
+        <source>Mute %1</source>
+        <translation>كتم %1</translation>
+    </message>
+    <message>
+        <source>Solo %1</source>
+        <translation>انفراد %1</translation>
+    </message>
+    <message>
+        <source>Rec %1</source>
+        <translation>تسجيل %1</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>تشغيل</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message>
+        <source>Step back</source>
+        <translation>خطوة للخلف</translation>
+    </message>
+    <message>
+        <source>Step forward</source>
+        <translation>خطوة للأمام</translation>
+    </message>
+    <message>
+        <source>%1 trackball X</source>
+        <translation>كرة التتبع %1 X</translation>
+    </message>
+    <message>
+        <source>%1 trackball Y</source>
+        <translation>كرة التتبع %1 Y</translation>
+    </message>
+    <message>
+        <source>%1 ring</source>
+        <translation>حلقة %1</translation>
+    </message>
+    <message>
+        <source>Look pad X</source>
+        <translation>لوحة النظر X</translation>
+    </message>
+    <message>
+        <source>Look pad Y</source>
+        <translation>لوحة النظر Y</translation>
+    </message>
+    <message>
+        <source>Gyro yaw</source>
+        <translation>انعراج الجيروسكوب (Yaw)</translation>
+    </message>
+    <message>
+        <source>Gyro pitch</source>
+        <translation>ميلان الجيروسكوب (Pitch)</translation>
+    </message>
+    <message>
+        <source>Not a valid VEGAS Pro project file</source>
+        <translation>ليس ملف مشروع VEGAS Pro صالحًا</translation>
+    </message>
+    <message>
+        <source>The VEGAS Pro project header is corrupted</source>
+        <translation>ترويسة مشروع VEGAS Pro تالفة</translation>
+    </message>
+    <message>
+        <source>No timeline tracks found in the VEGAS Pro project</source>
+        <translation>لم يُعثر على مسارات مخطط زمني في مشروع VEGAS Pro</translation>
+    </message>
+    <message>
+        <source>ZIP archive is empty</source>
+        <translation>أرشيف ZIP فارغ</translation>
+    </message>
 </context>
 <context>
     <name>QuickAddPopup</name>
     <message>
         <source>Add and connect…</source>
-        <translation type="unfinished"></translation>
+        <translation>إضافة وتوصيل…</translation>
     </message>
     <message>
         <source>Search nodes…</source>
-        <translation type="unfinished"></translation>
+        <translation>البحث في العقد…</translation>
     </message>
     <message>
         <source>No matching nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>لا توجد عقد مطابقة</translation>
     </message>
 </context>
 <context>
@@ -19354,15 +22839,42 @@ If playback stutters, try another.</source>
     </message>
 </context>
 <context>
-    <name>QuickSetupAddonsPage</name>
+    <name>QuickSetupAgenticPage</name>
     <message>
-        <source>Install the essentials</source>
-        <translation>تثبيت الأساسيات</translation>
+        <source>None</source>
+        <translation>بلا</translation>
     </message>
     <message>
-        <source>Drift&apos;s basic effects, transitions, audio effects, fonts and color grading LUTs come as add-ons. Without them the editor will be missing most of what you expect, so they are installed now.</source>
-        <translation>تأتي تأثيرات Drift الأساسية، والانتقالات، والتأثيرات الصوتية، والخطوط، وجداول LUT لتدرج الألوان كإضافات. وبدونها سيفقد المحرر معظم ما تتوقعه، لذا يتم تثبيتها الآن.</translation>
+        <source>Hide the AI workspaces and the Ask button</source>
+        <translation>إخفاء مساحات عمل الذكاء الاصطناعي وزر «اسأل»</translation>
     </message>
+    <message>
+        <source>Some</source>
+        <translation>قليلاً</translation>
+    </message>
+    <message>
+        <source>Keep AI tools and Ask within reach</source>
+        <translation>إبقاء أدوات الذكاء الاصطناعي و«اسأل» في متناول اليد</translation>
+    </message>
+    <message>
+        <source>Lots</source>
+        <translation>كثيرًا</translation>
+    </message>
+    <message>
+        <source>AI agents are part of how I edit</source>
+        <translation>وكلاء الذكاء الاصطناعي جزء من طريقتي في التحرير</translation>
+    </message>
+    <message>
+        <source>Will you work with AI agents?</source>
+        <translation>هل ستعمل مع وكلاء الذكاء الاصطناعي؟</translation>
+    </message>
+    <message>
+        <source>Drift can be driven by assistants such as Claude through MCP. Choose how much of that to show.</source>
+        <translation>يمكن قيادة Drift بواسطة مساعدين مثل Claude عبر MCP. اختر مقدار ما تريد إظهاره من ذلك.</translation>
+    </message>
+</context>
+<context>
+    <name>QuickSetupDownloads</name>
     <message>
         <source>Needs a newer version of Drift.</source>
         <translation>يتطلب إصدارًا أحدث من Drift.</translation>
@@ -19375,9 +22887,119 @@ If playback stutters, try another.</source>
         <source>The download failed.</source>
         <translation>فشل التنزيل.</translation>
     </message>
+</context>
+<context>
+    <name>QuickSetupExperiencePage</name>
     <message>
-        <source>%1 of %2 installed</source>
-        <translation>تم تثبيت %1 من %2</translation>
+        <source>First time</source>
+        <translation>أول مرة</translation>
+    </message>
+    <message>
+        <source>Fewer workspaces, labelled tabs and hints as you go</source>
+        <translation>مساحات عمل أقل، وتبويبات مسماة، وتلميحات أثناء العمل</translation>
+    </message>
+    <message>
+        <source>Some experience</source>
+        <translation>بعض الخبرة</translation>
+    </message>
+    <message>
+        <source>All the usual tools, labels and hints</source>
+        <translation>كل الأدوات المعتادة والتسميات والتلميحات</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>محترف</translation>
+    </message>
+    <message>
+        <source>Every workspace, compact tabs and no hints</source>
+        <translation>كل مساحات العمل، وتبويبات مدمجة، وبدون تلميحات</translation>
+    </message>
+    <message>
+        <source>How much editing have you done?</source>
+        <translation>ما مقدار خبرتك في المونتاج؟</translation>
+    </message>
+    <message>
+        <source>This decides how much Drift shows at first. Anything hidden stays reachable from search (Ctrl+K) and in Settings.</source>
+        <translation>يحدد هذا مقدار ما يعرضه Drift في البداية. أي شيء مخفي يظل قابلاً للوصول عبر البحث (Ctrl+K) وفي الإعدادات.</translation>
+    </message>
+</context>
+<context>
+    <name>QuickSetupFinishPage</name>
+    <message>
+        <source>YouTube</source>
+        <translation>YouTube</translation>
+    </message>
+    <message>
+        <source>Shorts</source>
+        <translation>مقاطع قصيرة</translation>
+    </message>
+    <message>
+        <source>Films</source>
+        <translation>أفلام</translation>
+    </message>
+    <message>
+        <source>Podcasts</source>
+        <translation>بودكاست</translation>
+    </message>
+    <message>
+        <source>Tutorials</source>
+        <translation>شروحات</translation>
+    </message>
+    <message>
+        <source>First time</source>
+        <translation>أول مرة</translation>
+    </message>
+    <message>
+        <source>Some experience</source>
+        <translation>بعض الخبرة</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>محترف</translation>
+    </message>
+    <message>
+        <source>Start a YouTube project</source>
+        <translation>بدء مشروع YouTube</translation>
+    </message>
+    <message>
+        <source>Start a vertical project</source>
+        <translation>بدء مشروع رأسي</translation>
+    </message>
+    <message>
+        <source>Start a widescreen project</source>
+        <translation>بدء مشروع شاشة عريضة</translation>
+    </message>
+    <message>
+        <source>Start a podcast project</source>
+        <translation>بدء مشروع بودكاست</translation>
+    </message>
+    <message>
+        <source>Start a tutorial project</source>
+        <translation>بدء مشروع شرح تعليمي</translation>
+    </message>
+    <message>
+        <source>You&apos;re all set</source>
+        <translation>أنت جاهز تمامًا</translation>
+    </message>
+    <message>
+        <source>Your Drift: %1</source>
+        <translation>إعداد Drift الخاص بك: %1</translation>
+    </message>
+    <message>
+        <source>Open the editor</source>
+        <translation>فتح المحرر</translation>
+    </message>
+    <message>
+        <source>Add-ons installed</source>
+        <translation>تم تثبيت الملحقات</translation>
+    </message>
+    <message>
+        <source>Installing add-ons: %1 of %2</source>
+        <translation>جارٍ تثبيت الملحقات: %1 من %2</translation>
+    </message>
+    <message>
+        <source>You can continue now. Downloads carry on in the editor.</source>
+        <translation>يمكنك المتابعة الآن. تستمر التنزيلات في المحرر.</translation>
     </message>
     <message>
         <source>Couldn&apos;t reach the download store. Until the essentials are installed the editor will be missing basic effects, transitions and fonts. You can install them later from Extras.</source>
@@ -19388,63 +23010,99 @@ If playback stutters, try another.</source>
         <translation>لم يتم تثبيت بعض الحزم. وحتى يتم تثبيتها، سيفقد المحرر التأثيرات والانتقالات والخطوط الأساسية. يمكنك تثبيتها لاحقًا من الإضافات.</translation>
     </message>
     <message>
-        <source>Optional</source>
-        <translation>اختياري</translation>
-    </message>
-    <message>
         <source>Retry</source>
         <translation>إعادة المحاولة</translation>
     </message>
     <message>
-        <source>Skip for now</source>
-        <translation>تخطي الآن</translation>
+        <source>Hide details</source>
+        <translation>إخفاء التفاصيل</translation>
     </message>
     <message>
-        <source>Continue without the essentials?</source>
-        <translation>المتابعة بدون الأساسيات؟</translation>
+        <source>Show details</source>
+        <translation>إظهار التفاصيل</translation>
     </message>
     <message>
-        <source>Continue</source>
-        <translation>متابعة</translation>
+        <source>Optional</source>
+        <translation>اختياري</translation>
     </message>
     <message>
-        <source>Cancel</source>
-        <translation>إلغاء</translation>
+        <source>Drift will restart to apply the interface size. Downloads still running will stop and can be resumed from Extras.</source>
+        <translation>سيعيد Drift التشغيل لتطبيق حجم الواجهة. ستتوقف التنزيلات الجارية ويمكن استئنافها من الإضافات.</translation>
     </message>
     <message>
-        <source>You can find more effects, models and stickers later in Extras.</source>
-        <translation>يمكنك العثور على مزيد من التأثيرات والنماذج والملصقات لاحقًا في الإضافات.</translation>
-    </message>
-</context>
-<context>
-    <name>QuickSetupCommunityPage</name>
-    <message>
-        <source>You&apos;re all set</source>
-        <translation>أنت جاهز تمامًا</translation>
+        <source>Drift will restart to apply the interface size.</source>
+        <translation>سيعيد Drift التشغيل لتطبيق حجم الواجهة.</translation>
     </message>
     <message>
-        <source>Need help or have an idea? We&apos;d love to hear from you.</source>
-        <translation>هل تحتاج إلى مساعدة أو لديك فكرة؟ يسعدنا التواصل معك.</translation>
+        <source>Just open the editor</source>
+        <translation>فقط افتح المحرر</translation>
     </message>
     <message>
-        <source>Finish</source>
-        <translation>إنهاء</translation>
+        <source>Questions or ideas?</source>
+        <translation>أسئلة أو أفكار؟</translation>
     </message>
     <message>
         <source>Join our Discord</source>
         <translation>انضم إلى Discord الخاص بنا</translation>
     </message>
     <message>
-        <source>Copied</source>
-        <translation>تم النسخ</translation>
-    </message>
-    <message>
-        <source>Copy email address</source>
-        <translation>نسخ عنوان البريد الإلكتروني</translation>
-    </message>
-    <message>
         <source>If Drift crashes, it sends an error report to help fix it. No project files or media are included. You can turn this off in Settings.</source>
         <translation>إذا تعطل Drift، فإنه يرسل تقرير خطأ للمساعدة في إصلاحه. لا يتم تضمين أي ملفات مشروع أو وسائط. يمكنك إيقاف هذا في الإعدادات.</translation>
+    </message>
+</context>
+<context>
+    <name>QuickSetupMakePage</name>
+    <message>
+        <source>YouTube videos</source>
+        <translation>فيديوهات YouTube</translation>
+    </message>
+    <message>
+        <source>Long videos in widescreen</source>
+        <translation>فيديوهات طويلة بشاشة عريضة</translation>
+    </message>
+    <message>
+        <source>Shorts and Reels</source>
+        <translation>Shorts وReels</translation>
+    </message>
+    <message>
+        <source>Vertical videos for phones</source>
+        <translation>فيديوهات رأسية للهواتف</translation>
+    </message>
+    <message>
+        <source>Films</source>
+        <translation>أفلام</translation>
+    </message>
+    <message>
+        <source>Cinematic edits and color grading</source>
+        <translation>مونتاج سينمائي وتدرج ألوان</translation>
+    </message>
+    <message>
+        <source>Podcasts</source>
+        <translation>بودكاست</translation>
+    </message>
+    <message>
+        <source>Talking heads, captions and clean audio</source>
+        <translation>متحدثون أمام الكاميرا، وترجمات توضيحية، وصوت نقي</translation>
+    </message>
+    <message>
+        <source>Tutorials</source>
+        <translation>شروحات</translation>
+    </message>
+    <message>
+        <source>Screen recordings and walkthroughs</source>
+        <translation>تسجيلات شاشة وإرشادات تفصيلية</translation>
+    </message>
+    <message>
+        <source>What do you make?</source>
+        <translation>ماذا تصنع؟</translation>
+    </message>
+    <message>
+        <source>Drift sets up new projects, the workspace and suggested add-ons to match. You can skip this and change it later in Settings.</source>
+        <translation>يهيئ Drift المشاريع الجديدة ومساحة العمل والملحقات المقترحة لتناسبك. يمكنك تخطي هذا وتغييره لاحقًا في الإعدادات.</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <translation>تخطي</translation>
     </message>
 </context>
 <context>
@@ -19465,8 +23123,8 @@ If playback stutters, try another.</source>
         <translation>حجم الواجهة</translation>
     </message>
     <message>
-        <source>Make buttons, text and icons larger or smaller.</source>
-        <translation>تكبير أو تصغير الأزرار والنصوص والأيقونات.</translation>
+        <source>Drift looks cramped or oversized at this screen resolution. We picked a size that fits; change it if you like.</source>
+        <translation>يبدو Drift ضيقًا أو كبيرًا جدًا عند دقة الشاشة هذه. اخترنا حجمًا مناسبًا؛ غيّره إذا أردت.</translation>
     </message>
     <message>
         <source>Windows</source>
@@ -19495,8 +23153,8 @@ If playback stutters, try another.</source>
         <translation>اختر مظهرًا</translation>
     </message>
     <message>
-        <source>Choose how Drift looks. You can change this any time in Settings.</source>
-        <translation>اختر مظهر Drift. يمكنك تغيير هذا في أي وقت من الإعدادات.</translation>
+        <source>Choose how Drift looks, and an accent colour. You can change both any time in Settings.</source>
+        <translation>اختر مظهر Drift ولون التمييز. يمكنك تغيير كليهما في أي وقت من الإعدادات.</translation>
     </message>
     <message>
         <source>Match system</source>
@@ -19518,179 +23176,9 @@ If playback stutters, try another.</source>
         <source>Dark</source>
         <translation>داكن</translation>
     </message>
-</context>
-<context>
-    <name>QuickSetupTipArt</name>
     <message>
-        <source>Edit</source>
-        <translation>تحرير</translation>
-    </message>
-    <message>
-        <source>Color</source>
-        <translation>اللون</translation>
-    </message>
-    <message>
-        <source>Keyframes</source>
-        <translation>إطارات مفتاحية</translation>
-    </message>
-    <message>
-        <source>Subtitles</source>
-        <translation>الترجمة</translation>
-    </message>
-    <message>
-        <source>Effects</source>
-        <translation>التأثيرات</translation>
-    </message>
-    <message>
-        <source>Transitions</source>
-        <translation>الانتقالات</translation>
-    </message>
-    <message>
-        <source>LUTs</source>
-        <translation>جداول LUT</translation>
-    </message>
-    <message>
-        <source>Fonts</source>
-        <translation>الخطوط</translation>
-    </message>
-    <message>
-        <source>Stickers</source>
-        <translation>الملصقات</translation>
-    </message>
-    <message>
-        <source>AI tools</source>
-        <translation>أدوات الذكاء الاصطناعي</translation>
-    </message>
-    <message>
-        <source>color</source>
-        <translation>اللون</translation>
-    </message>
-    <message>
-        <source>Color workspace</source>
-        <translation>مساحة عمل الألوان</translation>
-    </message>
-    <message>
-        <source>Color grade effect</source>
-        <translation>تأثير تدرج الألوان</translation>
-    </message>
-    <message>
-        <source>Appearance settings</source>
-        <translation>إعدادات المظهر</translation>
-    </message>
-    <message>
-        <source>Auto subtitles</source>
-        <translation>ترجمة تلقائية</translation>
-    </message>
-    <message>
-        <source>People cutout</source>
-        <translation>قص الأشخاص</translation>
-    </message>
-    <message>
-        <source>Find scenes</source>
-        <translation>البحث عن المشاهد</translation>
-    </message>
-    <message>
-        <source>Hello and welcome back</source>
-        <translation>مرحبًا بك مجددًا</translation>
-    </message>
-    <message>
-        <source>Select multiple</source>
-        <translation>تحديد متعدد</translation>
-    </message>
-</context>
-<context>
-    <name>QuickSetupTipsPage</name>
-    <message>
-        <source>Search anything</source>
-        <translation>البحث عن أي شيء</translation>
-    </message>
-    <message>
-        <source>Press %1 to search actions, workspaces, add-ons, themes and settings from anywhere, then jump straight to the result.</source>
-        <translation>اضغط على %1 للبحث عن الإجراءات ومساحات العمل والإضافات والسمات والإعدادات من أي مكان، ثم الانتقال مباشرةً إلى النتيجة.</translation>
-    </message>
-    <message>
-        <source>Use the search field in the header to find actions, workspaces, add-ons, themes and settings, then jump straight to the result.</source>
-        <translation>استخدم حقل البحث في الشريط العلوي للعثور على الإجراءات ومساحات العمل والإضافات والسمات والإعدادات، ثم الانتقال مباشرةً إلى النتيجة.</translation>
-    </message>
-    <message>
-        <source>Switch workspaces</source>
-        <translation>تبديل مساحات العمل</translation>
-    </message>
-    <message>
-        <source>Each workspace arranges the panels for a job, such as Edit, Color, Keyframes or Subtitles. Open the Workspace menu in the header, or press %1 to %2 to jump to one.</source>
-        <translation>ترتب كل مساحة عمل اللوحات لمهمة معينة، مثل التحرير أو الألوان أو الإطارات المفتاحية أو الترجمة. افتح قائمة مساحة العمل في الشريط العلوي، أو اضغط من %1 إلى %2 للانتقال إلى إحداها.</translation>
-    </message>
-    <message>
-        <source>Each workspace arranges the panels for a job, such as Edit, Color, Keyframes or Subtitles. Open the Workspace menu in the header to switch.</source>
-        <translation>ترتب كل مساحة عمل اللوحات لمهمة معينة، مثل التحرير أو الألوان أو الإطارات المفتاحية أو الترجمة. افتح قائمة مساحة العمل في الشريط العلوي للتبديل.</translation>
-    </message>
-    <message>
-        <source>Get more from Extras</source>
-        <translation>الحصول على المزيد من الإضافات</translation>
-    </message>
-    <message>
-        <source>More effects, transitions, color grading LUTs, fonts, stickers and AI models are installed from Extras, in the top bar.</source>
-        <translation>يتم تثبيت المزيد من التأثيرات والانتقالات وجداول LUT لتدرج الألوان والخطوط والملصقات ونماذج الذكاء الاصطناعي من الإضافات، في الشريط العلوي.</translation>
-    </message>
-    <message>
-        <source>More effects, transitions, color grading LUTs, fonts, stickers and AI models are installed from Extras, in the header.</source>
-        <translation>يتم تثبيت المزيد من التأثيرات والانتقالات وجداول LUT لتدرج الألوان والخطوط والملصقات ونماذج الذكاء الاصطناعي من الإضافات، في الشريط العلوي.</translation>
-    </message>
-    <message>
-        <source>Use your fingers</source>
-        <translation>استخدم أصابعك</translation>
-    </message>
-    <message>
-        <source>Pinch the timeline to zoom it, and pinch the preview to zoom and pan the picture. Long-press a clip and choose Select multiple to pick several clips at once.</source>
-        <translation>قم بضم أو مباعدة أصابعك على المخطط الزمني لتكبيره، وعلى المعاينة لتكبير الصورة وتحريكها. اضغط مطولاً على مقطع واختر تحديد متعدد لاختيار عدة مقاطع دفعة واحدة.</translation>
-    </message>
-    <message>
-        <source>Play/Pause</source>
-        <translation>تشغيل/إيقاف مؤقت</translation>
-    </message>
-    <message>
-        <source>Split at current time</source>
-        <translation>تقسيم عند الوقت الحالي</translation>
-    </message>
-    <message>
-        <source>Delete selection</source>
-        <translation>حذف التحديد</translation>
-    </message>
-    <message>
-        <source>Undo</source>
-        <translation>تراجع</translation>
-    </message>
-    <message>
-        <source>Edit from the keyboard</source>
-        <translation>التحرير من لوحة المفاتيح</translation>
-    </message>
-    <message>
-        <source>A few shortcuts cover most of an edit. See and change every shortcut in Settings, under Keyboard shortcuts.</source>
-        <translation>تغطي بعض الاختصارات معظم عمليات التحرير. اعرض وغيّر كل اختصار في الإعدادات، ضمن اختصارات لوحة المفاتيح.</translation>
-    </message>
-    <message>
-        <source>AI tools on your device</source>
-        <translation>أدوات الذكاء الاصطناعي على جهازك</translation>
-    </message>
-    <message>
-        <source>Auto subtitles, people cutout and scene finding run locally. Install their add-ons from Extras, under AI tools.</source>
-        <translation>تعمل الترجمة التلقائية وقص الأشخاص والعثور على المشاهد محليًا. ثبّت إضافاتها من الإضافات، ضمن أدوات الذكاء الاصطناعي.</translation>
-    </message>
-    <message>
-        <source>A few tips before you start</source>
-        <translation>بعض النصائح قبل أن تبدأ</translation>
-    </message>
-    <message>
-        <source>Quick pointers to the parts of Drift people tend to miss.</source>
-        <translation>إرشادات سريعة لأجزاء في Drift قد يغفل عنها المستخدمون.</translation>
-    </message>
-    <message>
-        <source>Previous tip</source>
-        <translation>النصيحة السابقة</translation>
-    </message>
-    <message>
-        <source>Next tip</source>
-        <translation>النصيحة التالية</translation>
+        <source>Accent colour</source>
+        <translation>لون الإبراز</translation>
     </message>
 </context>
 <context>
@@ -19733,12 +23221,56 @@ If playback stutters, try another.</source>
 %1</translation>
     </message>
     <message>
-        <source>Initialize new project</source>
-        <translation>تهيئة مشروع جديد</translation>
+        <source>New project</source>
+        <translation>مشروع جديد</translation>
     </message>
     <message>
-        <source>Open project…</source>
-        <translation>فتح مشروع…</translation>
+        <source>Open…</source>
+        <translation>فتح…</translation>
+    </message>
+    <message>
+        <source>Export video…</source>
+        <translation>تصدير فيديو…</translation>
+    </message>
+    <message>
+        <source>Render queue…</source>
+        <translation>قائمة انتظار التصيير…</translation>
+    </message>
+    <message>
+        <source>Import / Export</source>
+        <translation>استيراد / تصدير</translation>
+    </message>
+    <message>
+        <source>Save project as JSON…</source>
+        <translation>حفظ المشروع بصيغة JSON…</translation>
+    </message>
+    <message>
+        <source>Open project from JSON…</source>
+        <translation>فتح مشروع من JSON…</translation>
+    </message>
+    <message>
+        <source>Open project folder…</source>
+        <translation>فتح مجلد المشروع…</translation>
+    </message>
+    <message>
+        <source>Save as project folder…</source>
+        <translation>حفظ كمجلد مشروع…</translation>
+    </message>
+    <message>
+        <source>Export .drift bundle…</source>
+        <translation>تصدير حزمة .drift…</translation>
+    </message>
+    <message>
+        <source>Render with data…</source>
+        <translation>تصيير مع البيانات…</translation>
+    </message>
+    <message>
+        <source>Import/Export…</source>
+        <translation>استيراد/تصدير…</translation>
+    </message>
+    <message>
+        <source>Check for missing media…</source>
+        <translation>التحقق من الوسائط المفقودة…</translation>
     </message>
     <message>
         <source>Save as…</source>
@@ -19749,20 +23281,8 @@ If playback stutters, try another.</source>
         <translation>حفظ مع الوسائط…</translation>
     </message>
     <message>
-        <source>Save as JSON…</source>
-        <translation>حفظ بتنسيق JSON…</translation>
-    </message>
-    <message>
-        <source>Open JSON…</source>
-        <translation>فتح JSON…</translation>
-    </message>
-    <message>
         <source>Project properties…</source>
         <translation>خصائص المشروع…</translation>
-    </message>
-    <message>
-        <source>Project health…</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Close project</source>
@@ -19852,6 +23372,164 @@ If playback stutters, try another.</source>
     <message>
         <source>Auto-saved: %1</source>
         <translation>تم الحفظ تلقائيًا: %1</translation>
+    </message>
+</context>
+<context>
+    <name>RenderQueueDialog</name>
+    <message>
+        <source>Render queue</source>
+        <translation>قائمة انتظار التصيير</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>إغلاق</translation>
+    </message>
+    <message>
+        <source>Waiting</source>
+        <translation>في الانتظار</translation>
+    </message>
+    <message>
+        <source>Queued</source>
+        <translation>في قائمة الانتظار</translation>
+    </message>
+    <message>
+        <source>Rendering</source>
+        <translation>جارٍ التصيير</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>تم</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>فشل</translation>
+    </message>
+    <message>
+        <source>Cancelled</source>
+        <translation>تم الإلغاء</translation>
+    </message>
+    <message>
+        <source>Queue</source>
+        <translation>قائمة الانتظار</translation>
+    </message>
+    <message>
+        <source>Farm</source>
+        <translation>المزرعة</translation>
+    </message>
+    <message>
+        <source>Start all</source>
+        <translation>بدء الكل</translation>
+    </message>
+    <message>
+        <source>Resume</source>
+        <translation>استئناف</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>إيقاف مؤقت</translation>
+    </message>
+    <message>
+        <source>Finish the current render, then hold the rest</source>
+        <translation>إنهاء التصيير الحالي، ثم تعليق الباقي</translation>
+    </message>
+    <message>
+        <source>Clear finished</source>
+        <translation>مسح المكتملة</translation>
+    </message>
+    <message>
+        <source>Start immediately</source>
+        <translation>البدء فورًا</translation>
+    </message>
+    <message>
+        <source>Render in a separate process</source>
+        <translation>التصيير في عملية منفصلة</translation>
+    </message>
+    <message>
+        <source>Nothing queued. Choose Add to queue in the Export dialog to render in the background.</source>
+        <translation>لا يوجد شيء في قائمة الانتظار. اختر «إضافة إلى القائمة» في مربع حوار التصدير للتصيير في الخلفية.</translation>
+    </message>
+    <message>
+        <source>%1 %2%</source>
+        <translation>%1 %2%</translation>
+    </message>
+    <message>
+        <source>Farm %1/%2</source>
+        <translation>المزرعة %1/%2</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>البداية</translation>
+    </message>
+    <message>
+        <source>Hold</source>
+        <translation>ثبات</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>إعادة المحاولة</translation>
+    </message>
+    <message>
+        <source>Show the file</source>
+        <translation>إظهار الملف</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>تحريك لأعلى</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>تحريك لأسفل</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>إزالة</translation>
+    </message>
+    <message>
+        <source>Coordinator listening on %1</source>
+        <translation>المنسّق يستمع على %1</translation>
+    </message>
+    <message>
+        <source>The render farm is off. Turn it on in Settings, Render farm.</source>
+        <translation>مزرعة التصيير متوقفة. فعّلها في الإعدادات، مزرعة التصيير.</translation>
+    </message>
+    <message>
+        <source>Token: %1</source>
+        <translation>الرمز المميز: %1</translation>
+    </message>
+    <message>
+        <source>Copy token</source>
+        <translation>نسخ الرمز المميز</translation>
+    </message>
+    <message>
+        <source>No workers yet. On another computer run: drift --headless --farm-worker %1 --token &lt;token&gt;</source>
+        <translation>لا يوجد عمال بعد. على جهاز كمبيوتر آخر شغّل: drift --headless --farm-worker %1 --token &lt;token&gt;</translation>
+    </message>
+    <message>
+        <source>%1 · %2%</source>
+        <translation>%1 · %2%</translation>
+    </message>
+    <message>
+        <source>Idle</source>
+        <translation>خامل</translation>
+    </message>
+    <message>
+        <source>%1 fps</source>
+        <translation>%1 إطار/ث</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n done</source>
+        <translation>
+            <numerusform>اكتمل %n</numerusform>
+            <numerusform>اكتمل %n</numerusform>
+            <numerusform>اكتمل %n</numerusform>
+            <numerusform>اكتملت %n</numerusform>
+            <numerusform>اكتمل %n</numerusform>
+            <numerusform>اكتمل %n</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -20178,37 +23856,37 @@ If playback stutters, try another.</source>
     </message>
     <message>
         <source>No scene cuts fall inside this clip</source>
-        <translation type="unfinished"></translation>
+        <translation>لا تقع أي قطوعات مشاهد داخل هذا المقطع</translation>
     </message>
     <message numerus="yes">
         <source>Split into %n scene(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>تم التقسيم إلى %n مشهد</numerusform>
+            <numerusform>تم التقسيم إلى %n مشهد</numerusform>
+            <numerusform>تم التقسيم إلى %n مشهدين</numerusform>
+            <numerusform>تم التقسيم إلى %n مشاهد</numerusform>
+            <numerusform>تم التقسيم إلى %n مشهدًا</numerusform>
+            <numerusform>تم التقسيم إلى %n مشهد</numerusform>
         </translation>
     </message>
     <message>
         <source>Scene</source>
-        <translation type="unfinished"></translation>
+        <translation>مشهد</translation>
     </message>
     <message numerus="yes">
         <source>Added %n marker(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>تمت إضافة %n علامة</numerusform>
+            <numerusform>تمت إضافة %n علامة</numerusform>
+            <numerusform>تمت إضافة %n علامتين</numerusform>
+            <numerusform>تمت إضافة %n علامات</numerusform>
+            <numerusform>تمت إضافة %n علامةً</numerusform>
+            <numerusform>تمت إضافة %n علامة</numerusform>
         </translation>
     </message>
     <message>
         <source>No new markers to add</source>
-        <translation type="unfinished"></translation>
+        <translation>لا توجد علامات جديدة لإضافتها</translation>
     </message>
 </context>
 <context>
@@ -20246,19 +23924,19 @@ If playback stutters, try another.</source>
     </message>
     <message>
         <source>Split at scenes</source>
-        <translation type="unfinished"></translation>
+        <translation>تقسيم عند المشاهد</translation>
     </message>
     <message>
         <source>Cut the selected clip at every detected shot boundary</source>
-        <translation type="unfinished"></translation>
+        <translation>قص المقطع المحدد عند كل حد لقطة مكتشف</translation>
     </message>
     <message>
         <source>Add markers at scenes</source>
-        <translation type="unfinished"></translation>
+        <translation>إضافة علامات عند المشاهد</translation>
     </message>
     <message>
         <source>Drop a timeline marker at every detected shot boundary</source>
-        <translation type="unfinished"></translation>
+        <translation>إسقاط علامة على المخطط الزمني عند كل حد لقطة مكتشف</translation>
     </message>
     <message>
         <source>Identify objects</source>
@@ -20367,6 +24045,66 @@ If playback stutters, try another.</source>
 <context>
     <name>SearchIndex</name>
     <message>
+        <source>Ask: “%1”</source>
+        <translation>اسأل: “%1”</translation>
+    </message>
+    <message>
+        <source>Run as an editing command</source>
+        <translation>تشغيل كأمر تحرير</translation>
+    </message>
+    <message>
+        <source>Install the Command Bar Model to run commands like this</source>
+        <translation>ثبّت نموذج شريط الأوامر لتشغيل أوامر مثل هذا</translation>
+    </message>
+    <message>
+        <source>Install the Command Bar Model to run editing commands</source>
+        <translation>ثبّت نموذج شريط الأوامر لتشغيل أوامر التحرير</translation>
+    </message>
+    <message>
+        <source>A small local model, about 490 MB</source>
+        <translation>نموذج محلي صغير، حوالي 490 ميجابايت</translation>
+    </message>
+    <message>
+        <source>Split it at the playhead</source>
+        <translation>قسّمه عند مؤشر التشغيل</translation>
+    </message>
+    <message>
+        <source>Fade in over half a second</source>
+        <translation>تلاشي للداخل خلال نصف ثانية</translation>
+    </message>
+    <message>
+        <source>Fade out for 1.5 seconds</source>
+        <translation>تلاشي للخارج لمدة 1.5 ثانية</translation>
+    </message>
+    <message>
+        <source>Make it black and white</source>
+        <translation>اجعله بالأبيض والأسود</translation>
+    </message>
+    <message>
+        <source>Speed this up to 1.5x</source>
+        <translation>سرّع هذا إلى 1.5x</translation>
+    </message>
+    <message>
+        <source>Set the volume to 50%</source>
+        <translation>اضبط مستوى الصوت على 50%</translation>
+    </message>
+    <message>
+        <source>Mute this clip</source>
+        <translation>اكتم صوت هذا المقطع</translation>
+    </message>
+    <message>
+        <source>Add a title that says Hello</source>
+        <translation>أضف عنوانًا يقول مرحبًا</translation>
+    </message>
+    <message>
+        <source>Go to 10 seconds</source>
+        <translation>انتقل إلى 10 ثوانٍ</translation>
+    </message>
+    <message>
+        <source>Jump to the start</source>
+        <translation>اقفز إلى البداية</translation>
+    </message>
+    <message>
         <source>Not available now</source>
         <translation>غير متاح الآن</translation>
     </message>
@@ -20391,8 +24129,12 @@ If playback stutters, try another.</source>
         <translation>حجم الفيديو وتخطيطه</translation>
     </message>
     <message>
-        <source>Bakes</source>
-        <translation>المعالجات المسبقة</translation>
+        <source>Pre-rendered sections</source>
+        <translation>الأقسام المُعالَجة مسبقًا</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>تثبيت</translation>
     </message>
     <message>
         <source>Crop video</source>
@@ -20545,8 +24287,8 @@ If playback stutters, try another.</source>
         <translation>عزل وتطبيق التأثير</translation>
     </message>
     <message>
-        <source>Cut out subject</source>
-        <translation>عزل العنصر</translation>
+        <source>Remove background</source>
+        <translation>إزالة الخلفية</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -20596,6 +24338,10 @@ If playback stutters, try another.</source>
         <translation>المقطع قصير جدًا لعزله</translation>
     </message>
     <message>
+        <source>Remove background</source>
+        <translation>إزالة الخلفية</translation>
+    </message>
+    <message>
         <source>Could not create a cutout file</source>
         <translation>تعذر إنشاء ملف العزل</translation>
     </message>
@@ -20625,7 +24371,7 @@ If playback stutters, try another.</source>
     </message>
     <message>
         <source>Select a video or image clip to cut out</source>
-        <translation type="unfinished"></translation>
+        <translation>حدد مقطع فيديو أو صورة لقصه</translation>
     </message>
     <message>
         <source>That object mask changed while it was being refined</source>
@@ -20647,10 +24393,6 @@ If playback stutters, try another.</source>
         <source>Cutout</source>
         <translation>استقطاع</translation>
     </message>
-    <message>
-        <source>Cut out subject</source>
-        <translation>عزل العنصر</translation>
-    </message>
 </context>
 <context>
     <name>SegmentationFrameColumn</name>
@@ -20670,8 +24412,8 @@ If playback stutters, try another.</source>
 <context>
     <name>SegmentationWindow</name>
     <message>
-        <source>Cut out subject</source>
-        <translation>عزل العنصر</translation>
+        <source>Remove background</source>
+        <translation>إزالة الخلفية</translation>
     </message>
     <message>
         <source>Anything (click to pick)</source>
@@ -20761,18 +24503,6 @@ If playback stutters, try another.</source>
         <translation>التشغيل مجددًا</translation>
     </message>
     <message>
-        <source>About Drift</source>
-        <translation>حول Drift</translation>
-    </message>
-    <message>
-        <source>Open-source video editor by CutWire Studios.</source>
-        <translation>محرر فيديو مفتوح المصدر من CutWire Studios.</translation>
-    </message>
-    <message>
-        <source>Show about dialog</source>
-        <translation>إظهار مربع حوار حول التطبيق</translation>
-    </message>
-    <message>
         <source>Debug info</source>
         <translation>معلومات تصحيح الأخطاء</translation>
     </message>
@@ -20832,24 +24562,12 @@ If playback stutters, try another.</source>
         <translation>تشغيل وصول الوكيل تلقائيًا في المرة التالية التي تفتح فيها Drift. يؤدي إيقاف الوصول إلى إعادة تعيين هذا.</translation>
     </message>
     <message>
-        <source>Notifications for agent actions</source>
-        <translation>إشعارات لإجراءات الوكيل</translation>
+        <source>Commands in search (Ctrl+K)</source>
+        <translation>الأوامر في البحث (Ctrl+K)</translation>
     </message>
     <message>
-        <source>Which pop-ups an agent&apos;s own edits show you. Errors always show.</source>
-        <translation>النوافذ المنبثقة التي تظهر لك لتعديلات الوكيل. تظهر الأخطاء دائمًا.</translation>
-    </message>
-    <message>
-        <source>All</source>
-        <translation>الكل</translation>
-    </message>
-    <message>
-        <source>Problems only</source>
-        <translation>المشاكل فقط</translation>
-    </message>
-    <message>
-        <source>None (errors still show)</source>
-        <translation>بلا (ستستمر الأخطاء في الظهور)</translation>
+        <source>Type a sentence such as &quot;split at 12 seconds&quot; in search and run it as an editing command. Needs the Command Bar Model and llama.cpp runtime add-ons; runs on this device.</source>
+        <translation>اكتب جملة مثل &quot;split at 12 seconds&quot; في البحث وشغّلها كأمر تحرير. يتطلب نموذج شريط الأوامر وملحقات وقت تشغيل llama.cpp؛ ويعمل على هذا الجهاز.</translation>
     </message>
     <message>
         <source>Cloud</source>
@@ -21002,8 +24720,8 @@ If playback stutters, try another.</source>
         <translation>فاتح</translation>
     </message>
     <message>
-        <source>This theme has a dark and a light variant. The header toggle switches between them.</source>
-        <translation>تحتوي هذه السمة على متغيرين داكن وفاتح. التبديل في الشريط العلوي يبدل بينهما.</translation>
+        <source>This theme has a dark and a light variant, and follows your system’s light or dark setting.</source>
+        <translation>لهذه السمة نسخة داكنة وأخرى فاتحة، وتتبع إعداد الوضع الفاتح أو الداكن في نظامك.</translation>
     </message>
     <message>
         <source>Translucent windows</source>
@@ -21072,30 +24790,6 @@ If playback stutters, try another.</source>
     <message>
         <source>Restart now</source>
         <translation>إعادة التشغيل الآن</translation>
-    </message>
-    <message>
-        <source>Workspace</source>
-        <translation>مساحة العمل</translation>
-    </message>
-    <message>
-        <source>Workspace orientation</source>
-        <translation>اتجاه مساحة العمل</translation>
-    </message>
-    <message>
-        <source>Landscape or portrait workspace. Auto follows the shape of the canvas.</source>
-        <translation>مساحة عمل أفقية أو رأسية. يتبع الوضع التلقائي شكل لوحة العمل.</translation>
-    </message>
-    <message>
-        <source>Auto (follow canvas)</source>
-        <translation>تلقائي (اتّباع اللوحة)</translation>
-    </message>
-    <message>
-        <source>Landscape</source>
-        <translation>أفقي</translation>
-    </message>
-    <message>
-        <source>Portrait</source>
-        <translation>عمودي</translation>
     </message>
 </context>
 <context>
@@ -21216,6 +24910,121 @@ If playback stutters, try another.</source>
     </message>
 </context>
 <context>
+    <name>SettingsControllersPage</name>
+    <message>
+        <source>Controllers</source>
+        <translation>وحدات التحكم</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>الأجهزة</translation>
+    </message>
+    <message>
+        <source>Use game controllers</source>
+        <translation>استخدام وحدات تحكم الألعاب</translation>
+    </message>
+    <message>
+        <source>Fly the 3D view and drive the timeline from a gamepad.</source>
+        <translation>التحليق في العرض ثلاثي الأبعاد والتحكم بالمخطط الزمني من ذراع ألعاب.</translation>
+    </message>
+    <message>
+        <source>This build has no game controller support.</source>
+        <translation>لا يدعم هذا الإصدار وحدات تحكم الألعاب.</translation>
+    </message>
+    <message>
+        <source>Connected controllers</source>
+        <translation>وحدات التحكم المتصلة</translation>
+    </message>
+    <message>
+        <source>None found. Plug one in or pair it over Bluetooth.</source>
+        <translation>لم يُعثر على أي وحدة. وصّل واحدة بالسلك أو أقرنها عبر Bluetooth.</translation>
+    </message>
+    <message>
+        <source> · gyro</source>
+        <translation> · جيروسكوب</translation>
+    </message>
+    <message>
+        <source> · rumble</source>
+        <translation> · اهتزاز</translation>
+    </message>
+    <message>
+        <source>Test</source>
+        <translation>اختبار</translation>
+    </message>
+    <message>
+        <source>Move the sticks and press buttons to see what the editor receives.</source>
+        <translation>حرّك العصي واضغط على الأزرار لرؤية ما يستقبله المحرر.</translation>
+    </message>
+    <message>
+        <source>Sticks</source>
+        <translation>العصي</translation>
+    </message>
+    <message>
+        <source>Dead zone</source>
+        <translation>المنطقة الميتة</translation>
+    </message>
+    <message>
+        <source>How far a stick must move before it counts. Raise it if the view drifts on its own.</source>
+        <translation>المقدار الذي يجب أن تتحركه العصا قبل احتسابه. ارفعه إذا كان المنظور ينحرف من تلقاء نفسه.</translation>
+    </message>
+    <message>
+        <source>Response curve</source>
+        <translation>منحنى الاستجابة</translation>
+    </message>
+    <message>
+        <source>1 is linear. Higher values give finer control near the centre.</source>
+        <translation>1 خطي. القيم الأعلى تمنح تحكمًا أدق قرب المركز.</translation>
+    </message>
+    <message>
+        <source>Look speed</source>
+        <translation>سرعة النظر</translation>
+    </message>
+    <message>
+        <source>Degrees per second at full right-stick deflection in 3D fly mode.</source>
+        <translation>درجة في الثانية عند أقصى إمالة للعصا اليمنى في وضع الطيران ثلاثي الأبعاد.</translation>
+    </message>
+    <message>
+        <source>Motion and feedback</source>
+        <translation>الحركة والاستجابة</translation>
+    </message>
+    <message>
+        <source>Gyro aiming</source>
+        <translation>التصويب بالجيروسكوب</translation>
+    </message>
+    <message>
+        <source>Tilt the controller to aim the camera in 3D fly mode.</source>
+        <translation>أمِل وحدة التحكم لتوجيه الكاميرا في وضع الطيران ثلاثي الأبعاد.</translation>
+    </message>
+    <message>
+        <source>Gyro sensitivity</source>
+        <translation>حساسية الجيروسكوب</translation>
+    </message>
+    <message>
+        <source>Scales how far the view turns for a given tilt.</source>
+        <translation>تحدد مقدار دوران المنظور مقابل إمالة معينة.</translation>
+    </message>
+    <message>
+        <source>Rumble feedback</source>
+        <translation>الاستجابة بالاهتزاز</translation>
+    </message>
+    <message>
+        <source>A short pulse when scrubbing crosses a cut or marker and when a gizmo snaps.</source>
+        <translation>نبضة قصيرة عند عبور التمرير لقطع أو علامة وعند محاذاة أداة التحكم (Gizmo).</translation>
+    </message>
+    <message>
+        <source>Button bindings</source>
+        <translation>ربط الأزرار</translation>
+    </message>
+    <message>
+        <source>Gamepad buttons are bound like keys, in the Keyboard shortcuts page: add a binding and press a controller button.</source>
+        <translation>تُربط أزرار ذراع الألعاب مثل المفاتيح في صفحة اختصارات لوحة المفاتيح: أضف ارتباطًا واضغط على زر في وحدة التحكم.</translation>
+    </message>
+    <message>
+        <source>Open shortcuts</source>
+        <translation>فتح الاختصارات</translation>
+    </message>
+</context>
+<context>
     <name>SettingsDialog</name>
     <message>
         <source>Settings</source>
@@ -21227,18 +25036,96 @@ If playback stutters, try another.</source>
     </message>
 </context>
 <context>
+    <name>SettingsExportPage</name>
+    <message>
+        <source>Export</source>
+        <translation>تصدير</translation>
+    </message>
+    <message>
+        <source>Encoding</source>
+        <translation>الترميز</translation>
+    </message>
+    <message>
+        <source>Prefer hardware encoder for new exports</source>
+        <translation>تفضيل برنامج التشفير العتادي لعمليات التصدير الجديدة</translation>
+    </message>
+    <message>
+        <source>Start new exports on a GPU H.264 encoder when one is available. Faster, but quality per bitrate is usually lower than the default software encoder.</source>
+        <translation>بدء عمليات التصدير الجديدة باستخدام برنامج تشفير GPU H.264 عند توفره. أسرع، لكن الجودة بالنسبة لمعدل البت تكون عادةً أقل من برنامج التشفير البرمجي الافتراضي.</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsFarmPage</name>
+    <message>
+        <source>Render farm</source>
+        <translation>مزرعة التصيير</translation>
+    </message>
+    <message>
+        <source>Coordinator</source>
+        <translation>المنسّق</translation>
+    </message>
+    <message>
+        <source>Let other computers render for this one</source>
+        <translation>السماح لأجهزة كمبيوتر أخرى بالتصيير لهذا الجهاز</translation>
+    </message>
+    <message>
+        <source>Listens for render workers on your network. Jobs sent to the farm from the Export dialog are split up between them. Only turn this on in a network you trust.</source>
+        <translation>يستمع لعمال التصيير على شبكتك. تُقسّم المهام المرسلة إلى المزرعة من مربع حوار التصدير فيما بينهم. لا تُفعّل هذا إلا في شبكة تثق بها.</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>المنفذ</translation>
+    </message>
+    <message>
+        <source>The TCP port workers connect to.</source>
+        <translation>منفذ TCP الذي يتصل به العمال.</translation>
+    </message>
+    <message>
+        <source>Token</source>
+        <translation>الرمز المميز</translation>
+    </message>
+    <message>
+        <source>Workers need this to join %1. Paste it on the worker with --token.</source>
+        <translation>يحتاج العمال إلى هذا للانضمام إلى %1. الصقه على العامل باستخدام --token.</translation>
+    </message>
+    <message>
+        <source>Workers need this to join. Paste it on the worker with --token.</source>
+        <translation>يحتاج العمال إلى هذا للانضمام. الصقه على العامل باستخدام --token.</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>نسخ</translation>
+    </message>
+    <message>
+        <source>New token</source>
+        <translation>رمز مميز جديد</translation>
+    </message>
+    <message>
+        <source>Workers using the old token are turned away the next time they connect</source>
+        <translation>يُرفض العمال الذين يستخدمون الرمز القديم في المرة القادمة التي يتصلون فيها</translation>
+    </message>
+    <message>
+        <source>Worker</source>
+        <translation>العامل</translation>
+    </message>
+    <message>
+        <source>Media cache size</source>
+        <translation>حجم ذاكرة التخزين المؤقت للوسائط</translation>
+    </message>
+    <message>
+        <source>How much of a coordinator&apos;s media a worker started on this computer keeps for the next job, in GB. The least recently used files go first.</source>
+        <translation>مقدار وسائط المنسّق التي يحتفظ بها العامل الذي بدأ على هذا الكمبيوتر للمهمة التالية، بالجيجابايت. تُحذف الملفات الأقل استخدامًا أولاً.</translation>
+    </message>
+    <message>
+        <source>GB</source>
+        <translation>جيجابايت</translation>
+    </message>
+</context>
+<context>
     <name>SettingsGeneralPage</name>
     <message>
         <source>General</source>
         <translation>عام</translation>
-    </message>
-    <message>
-        <source>%1 GB</source>
-        <translation>%1 GB</translation>
-    </message>
-    <message>
-        <source>%1 MB</source>
-        <translation>%1 MB</translation>
     </message>
     <message>
         <source>Language &amp; region</source>
@@ -21341,26 +25228,6 @@ If playback stutters, try another.</source>
         <translation>50 خطوة</translation>
     </message>
     <message>
-        <source>Extras</source>
-        <translation>الإضافات</translation>
-    </message>
-    <message>
-        <source>Remind about essential packs</source>
-        <translation>التذكير بالحزم الأساسية</translation>
-    </message>
-    <message>
-        <source>Pulse the Extras icon when the video, transitions, and audio packs are not installed.</source>
-        <translation>وميض أيقونة الإضافات عند عدم تثبيت حزم الفيديو والانتقالات والصوت.</translation>
-    </message>
-    <message>
-        <source>Remind about pack updates</source>
-        <translation>التذكير بتحديثات الحزم</translation>
-    </message>
-    <message>
-        <source>Pulse the Extras icon when updates are available for packs you already have installed.</source>
-        <translation>وميض أيقونة الإضافات عند توفر تحديثات للحزم المثبتة لديك بالفعل.</translation>
-    </message>
-    <message>
         <source>Feedback</source>
         <translation>التعليقات والملاحظات</translation>
     </message>
@@ -21383,38 +25250,6 @@ If playback stutters, try another.</source>
     <message>
         <source>After a crash, send the error details, a short scrubbed log and your system and graphics information to help fix it. No project files or media.</source>
         <translation>بعد حدوث عطل، يتم إرسال تفاصيل الخطأ، وسجل موجز منقح، ومعلومات النظام والرسومات للمساعدة في الإصلاح. لا يتضمن ذلك أي ملفات مشروع أو وسائط.</translation>
-    </message>
-    <message>
-        <source>Storage</source>
-        <translation>التخزين</translation>
-    </message>
-    <message>
-        <source>Cache</source>
-        <translation>ذاكرة التخزين المؤقت</translation>
-    </message>
-    <message>
-        <source>%1 used</source>
-        <translation>تم استخدام %1</translation>
-    </message>
-    <message>
-        <source>Clear cache</source>
-        <translation>مسح ذاكرة التخزين المؤقت</translation>
-    </message>
-    <message>
-        <source>Cache location</source>
-        <translation>موقع ذاكرة التخزين المؤقت</translation>
-    </message>
-    <message>
-        <source>%1. Takes effect after restart.</source>
-        <translation>%1. يسري المفعول بعد إعادة التشغيل.</translation>
-    </message>
-    <message>
-        <source>Reset</source>
-        <translation>إعادة تعيين</translation>
-    </message>
-    <message>
-        <source>Change…</source>
-        <translation>تغيير…</translation>
     </message>
     <message>
         <source>Settings file</source>
@@ -21460,35 +25295,79 @@ If playback stutters, try another.</source>
         <translation>اختصارات لوحة المفاتيح</translation>
     </message>
     <message>
-        <source>Click a shortcut, then press the keys. Esc cancels, Backspace clears.</source>
-        <translation>انقر على اختصار، ثم اضغط على المفاتيح. Esc للإلغاء، وBackspace للمسح.</translation>
+        <source>%1 — only while it is in focus</source>
+        <translation>%1 — فقط أثناء تركيزه</translation>
     </message>
     <message>
-        <source>Reset to defaults</source>
-        <translation>إعادة التعيين إلى الإعدادات الافتراضية</translation>
+        <source>Click + to add a shortcut, × to remove. Esc cancels.</source>
+        <translation>انقر + لإضافة اختصار، و× للإزالة. يلغي Esc العملية.</translation>
     </message>
     <message>
-        <source>Restores every shortcut to its original key.</source>
-        <translation>يعيد كل اختصار إلى مفتاحه الأصلي.</translation>
+        <source>Shortcut preset</source>
+        <translation>إعداد الاختصارات المسبق</translation>
     </message>
     <message>
-        <source>Shortcuts reset to defaults.</source>
-        <translation>تمت إعادة تعيين الاختصارات إلى الإعدادات الافتراضية.</translation>
+        <source>The set of keys your changes are applied on top of.</source>
+        <translation>مجموعة المفاتيح التي تُطبّق تغييراتك فوقها.</translation>
+    </message>
+    <message>
+        <source>Reset to preset</source>
+        <translation>إعادة الضبط إلى الإعداد المسبق</translation>
+    </message>
+    <message>
+        <source>Removes every change you made and restores the preset&apos;s keys.</source>
+        <translation>يزيل كل تغيير أجريته ويستعيد مفاتيح الإعداد المسبق.</translation>
+    </message>
+    <message>
+        <source>Shortcuts reset to the preset.</source>
+        <translation>تمت إعادة ضبط الاختصارات إلى الإعداد المسبق.</translation>
+    </message>
+    <message>
+        <source>Modified</source>
+        <translation>تاريخ التعديل</translation>
+    </message>
+    <message>
+        <source>Reset this shortcut</source>
+        <translation>إعادة ضبط هذا الاختصار</translation>
+    </message>
+    <message>
+        <source>Reset shortcut for %1</source>
+        <translation>إعادة ضبط اختصار %1</translation>
+    </message>
+    <message>
+        <source>Switch preset</source>
+        <translation>تبديل الإعداد المسبق</translation>
+    </message>
+    <message>
+        <source>You have changed some shortcuts. Keep those changes on top of the new preset, or discard them?</source>
+        <translation>لقد غيّرت بعض الاختصارات. هل تحتفظ بتلك التغييرات فوق الإعداد المسبق الجديد، أم تتجاهلها؟</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Discard my changes</source>
+        <translation>تجاهل تغييراتي</translation>
+    </message>
+    <message>
+        <source>Keep my changes</source>
+        <translation>الاحتفاظ بتغييراتي</translation>
     </message>
 </context>
 <context>
     <name>SettingsNetworkPage</name>
     <message>
-        <source>Network</source>
-        <translation>الشبكة</translation>
-    </message>
-    <message>
         <source>Connection</source>
         <translation>الاتصال</translation>
     </message>
     <message>
-        <source>Proxy</source>
-        <translation>ملف وكيل</translation>
+        <source>Network &amp; internet</source>
+        <translation>الشبكة والإنترنت</translation>
+    </message>
+    <message>
+        <source>Internet proxy server</source>
+        <translation>خادم وكيل الإنترنت</translation>
     </message>
     <message>
         <source>How Drift reaches the internet for downloads, updates, and online services. Applies immediately.</source>
@@ -21511,8 +25390,8 @@ If playback stutters, try another.</source>
         <translation>وكيل SOCKS5</translation>
     </message>
     <message>
-        <source>Proxy server</source>
-        <translation>خادم الوكيل</translation>
+        <source>Proxy server details</source>
+        <translation>تفاصيل الخادم الوكيل</translation>
     </message>
     <message>
         <source>Host and port of the proxy. The username and password are optional.</source>
@@ -21536,10 +25415,65 @@ If playback stutters, try another.</source>
     </message>
 </context>
 <context>
+    <name>SettingsNotificationsPage</name>
+    <message>
+        <source>Notifications</source>
+        <translation>الإشعارات</translation>
+    </message>
+    <message>
+        <source>Extras</source>
+        <translation>الإضافات</translation>
+    </message>
+    <message>
+        <source>Remind about essential packs</source>
+        <translation>التذكير بالحزم الأساسية</translation>
+    </message>
+    <message>
+        <source>Pulse the Extras icon when the video, transitions, and audio packs are not installed.</source>
+        <translation>وميض أيقونة الإضافات عند عدم تثبيت حزم الفيديو والانتقالات والصوت.</translation>
+    </message>
+    <message>
+        <source>Remind about pack updates</source>
+        <translation>التذكير بتحديثات الحزم</translation>
+    </message>
+    <message>
+        <source>Pulse the Extras icon when updates are available for packs you already have installed.</source>
+        <translation>وميض أيقونة الإضافات عند توفر تحديثات للحزم المثبتة لديك بالفعل.</translation>
+    </message>
+    <message>
+        <source>Agents</source>
+        <translation>الوكلاء</translation>
+    </message>
+    <message>
+        <source>Notifications for agent actions</source>
+        <translation>إشعارات لإجراءات الوكيل</translation>
+    </message>
+    <message>
+        <source>Which pop-ups an agent&apos;s own edits show you. Errors always show.</source>
+        <translation>النوافذ المنبثقة التي تظهر لك لتعديلات الوكيل. تظهر الأخطاء دائمًا.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>الكل</translation>
+    </message>
+    <message>
+        <source>Problems only</source>
+        <translation>المشاكل فقط</translation>
+    </message>
+    <message>
+        <source>None (errors still show)</source>
+        <translation>بلا (ستستمر الأخطاء في الظهور)</translation>
+    </message>
+</context>
+<context>
     <name>SettingsPane</name>
     <message>
         <source>General</source>
         <translation>عام</translation>
+    </message>
+    <message>
+        <source>Personalize</source>
+        <translation>التخصيص</translation>
     </message>
     <message>
         <source>Appearance</source>
@@ -21554,20 +25488,36 @@ If playback stutters, try another.</source>
         <translation>المخطط الزمني</translation>
     </message>
     <message>
-        <source>Timeline toolbar</source>
-        <translation>شريط أدوات المخطط الزمني</translation>
-    </message>
-    <message>
         <source>Keyboard shortcuts</source>
         <translation>اختصارات لوحة المفاتيح</translation>
+    </message>
+    <message>
+        <source>Control surfaces</source>
+        <translation>وحدات التحكم السطحية</translation>
     </message>
     <message>
         <source>Preview</source>
         <translation>معاينة</translation>
     </message>
     <message>
+        <source>Controllers</source>
+        <translation>وحدات التحكم</translation>
+    </message>
+    <message>
         <source>Performance</source>
         <translation>الأداء</translation>
+    </message>
+    <message>
+        <source>Storage &amp; media</source>
+        <translation>التخزين والوسائط</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>تصدير</translation>
+    </message>
+    <message>
+        <source>Render farm</source>
+        <translation>مزرعة التصيير</translation>
     </message>
     <message>
         <source>Audio</source>
@@ -21578,8 +25528,12 @@ If playback stutters, try another.</source>
         <translation>الذكاء الاصطناعي والسحابة</translation>
     </message>
     <message>
-        <source>Network</source>
-        <translation>الشبكة</translation>
+        <source>Notifications</source>
+        <translation>الإشعارات</translation>
+    </message>
+    <message>
+        <source>Network &amp; internet</source>
+        <translation>الشبكة والإنترنت</translation>
     </message>
     <message>
         <source>About</source>
@@ -21599,14 +25553,6 @@ If playback stutters, try another.</source>
     <message>
         <source>Performance</source>
         <translation>الأداء</translation>
-    </message>
-    <message>
-        <source>For advanced users</source>
-        <translation>للمستخدمين المتقدمين</translation>
-    </message>
-    <message>
-        <source>These tune memory use and playback behaviour. The defaults suit most machines; changing them can make playback stutter or use far more memory. Most changes apply immediately.</source>
-        <translation>تضبط هذه الخيارات استخدام الذاكرة وسلوك التشغيل. الإعدادات الافتراضية تناسب معظم الأجهزة؛ وتغييرها قد يسبب تقطع التشغيل أو استهلاك ذاكرة أكبر بكثير. معظم التغييرات تُطبق فورًا.</translation>
     </message>
     <message>
         <source>Reset to defaults</source>
@@ -21641,20 +25587,108 @@ If playback stutters, try another.</source>
         <translation>Metal (الافتراضي لنظام macOS)</translation>
     </message>
     <message>
+        <source>Graphics</source>
+        <translation>الرسوميات</translation>
+    </message>
+    <message>
+        <source>Faster preview (experimental)</source>
+        <translation>معاينة أسرع (تجريبي)</translation>
+    </message>
+    <message>
+        <source>Can make playback smoother by keeping video on the graphics card. Turn it off if the picture looks wrong. Takes effect after restart.</source>
+        <translation>يمكن أن يجعل التشغيل أكثر سلاسة عن طريق إبقاء الفيديو على بطاقة الرسومات. أوقف تشغيله إذا ظهرت الصورة بشكل غير صحيح. يسري المفعول بعد إعادة التشغيل.</translation>
+    </message>
+    <message>
+        <source>Graphics card</source>
+        <translation>بطاقة الرسومات</translation>
+    </message>
+    <message>
+        <source>Which graphics card Drift runs on. High performance keeps video decoded on an NVIDIA card on that card; power saving uses less battery. Takes effect after restart.</source>
+        <translation>تحديد بطاقة الرسومات التي يعمل عليها Drift. يبقي الأداء العالي الفيديو الذي تم فك ترميزه على بطاقة NVIDIA عليها؛ بينما يستهلك وضع توفير الطاقة قدرًا أقل من البطارية. يسري المفعول بعد إعادة التشغيل.</translation>
+    </message>
+    <message>
+        <source>Windows default</source>
+        <translation>الافتراضي في Windows</translation>
+    </message>
+    <message>
+        <source>Power saving (integrated GPU)</source>
+        <translation>توفير الطاقة (GPU مدمج)</translation>
+    </message>
+    <message>
+        <source>High performance (discrete GPU)</source>
+        <translation>أداء عالٍ (GPU منفصل)</translation>
+    </message>
+    <message>
+        <source>Choose which graphics card Drift runs on in Windows Settings, under Display &gt; Graphics. Takes effect after restart.</source>
+        <translation>اختر بطاقة الرسومات التي يعمل عليها Drift في إعدادات Windows، ضمن شاشة العرض &gt; الرسومات. يسري المفعول بعد إعادة التشغيل.</translation>
+    </message>
+    <message>
+        <source>Open graphics settings</source>
+        <translation>فتح إعدادات الرسومات</translation>
+    </message>
+    <message>
+        <source>Advanced tuning</source>
+        <translation>ضبط متقدم</translation>
+    </message>
+    <message>
+        <source>Memory use and playback behaviour. The defaults suit most machines; changing them can make playback stutter or use far more memory. Most changes apply immediately.</source>
+        <translation>استخدام الذاكرة وسلوك التشغيل. الإعدادات الافتراضية تناسب معظم الأجهزة؛ تغييرها قد يسبب تقطع التشغيل أو استهلاك ذاكرة أكبر بكثير. معظم التغييرات تُطبّق فورًا.</translation>
+    </message>
+    <message>
+        <source>Hide</source>
+        <translation>إخفاء</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>إظهار</translation>
+    </message>
+    <message>
         <source>Playback</source>
         <translation>التشغيل</translation>
     </message>
     <message>
-        <source>Drop late frames</source>
-        <translation>إسقاط الإطارات المتأخرة</translation>
+        <source>Skip frames when playback falls behind</source>
+        <translation>تخطي الإطارات عندما يتأخر التشغيل</translation>
+    </message>
+    <message>
+        <source>Skip frames that are late by more than</source>
+        <translation>تخطي الإطارات المتأخرة بأكثر من</translation>
+    </message>
+    <message>
+        <source>Playback buffer</source>
+        <translation>ذاكرة التشغيل المؤقتة</translation>
+    </message>
+    <message>
+        <source>Keep the playback buffer full</source>
+        <translation>إبقاء ذاكرة التشغيل المؤقتة ممتلئة</translation>
+    </message>
+    <message>
+        <source>Preview memory</source>
+        <translation>ذاكرة المعاينة</translation>
+    </message>
+    <message>
+        <source>Scrubbing memory per clip</source>
+        <translation>ذاكرة التمرير الدقيق لكل مقطع</translation>
+    </message>
+    <message>
+        <source>Effects workspace: buffer count</source>
+        <translation>مساحة عمل التأثيرات: عدد المخازن المؤقتة</translation>
+    </message>
+    <message>
+        <source>Effects workspace: video memory limit</source>
+        <translation>مساحة عمل التأثيرات: حد ذاكرة الفيديو</translation>
+    </message>
+    <message>
+        <source>Graphics card image cache: image count</source>
+        <translation>ذاكرة صور بطاقة الرسوميات: عدد الصور</translation>
+    </message>
+    <message>
+        <source>Graphics card image cache: video memory limit</source>
+        <translation>ذاكرة صور بطاقة الرسوميات: حد ذاكرة الفيديو</translation>
     </message>
     <message>
         <source>Skip preview frames that finish this far behind the playhead, instead of showing them late. Can reduce slow-motion at clip cuts on slow machines. Off never drops a frame for being late.</source>
         <translation>تخطي إطارات المعاينة التي تتأخر عن مؤشر التشغيل بهذا المقدار بدلاً من عرضها متأخرة. يمكن أن يقلل الحركة البطيئة عند مواضع قطع المقاطع على الأجهزة البطيئة. عند التعطيل لا يتم إسقاط أي إطار لتأخره.</translation>
-    </message>
-    <message>
-        <source>Drop frames lagging behind playback by more than</source>
-        <translation>إسقاط الإطارات المتأخرة عن التشغيل بأكثر من</translation>
     </message>
     <message>
         <source>ms</source>
@@ -21665,16 +25699,8 @@ If playback stutters, try another.</source>
         <translation>إيقاف</translation>
     </message>
     <message>
-        <source>Read-ahead</source>
-        <translation>قراءة مسبقة</translation>
-    </message>
-    <message>
         <source>How much video each clip decodes ahead of the playhead during playback. More absorbs slow-to-decode footage but competes with the frames on screen. Default 2000 ms.</source>
         <translation>مقدار الفيديو الذي يفك كل مقطع ترميزه مسبقًا قبل مؤشر التشغيل أثناء التشغيل. المقدار الأكبر يستوعب اللقطات بطيئة فك الترميز ولكنه ينافس الإطارات المعروضة على الشاشة. القيمة الافتراضية 2000 م.ث.</translation>
-    </message>
-    <message>
-        <source>Continuous read-ahead</source>
-        <translation>قراءة مسبقة مستمرة</translation>
     </message>
     <message>
         <source>Keep decoding until the whole read-ahead window is full. Off decodes one frame ahead per displayed frame, which leaves more decoder time for the clip on screen but buffers less.</source>
@@ -21683,10 +25709,6 @@ If playback stutters, try another.</source>
     <message>
         <source>Memory &amp; caches</source>
         <translation>الذاكرة والمخازن المؤقتة</translation>
-    </message>
-    <message>
-        <source>Decoded frame cache</source>
-        <translation>ذاكرة التخزين المؤقت للإطارات المفكوكة الترميز</translation>
     </message>
     <message>
         <source>Memory shared by all clips for decoded preview frames. Automatic uses an eighth of system memory (a sixteenth on Android), at least 128 MiB.</source>
@@ -21701,20 +25723,12 @@ If playback stutters, try another.</source>
         <translation>تلقائي</translation>
     </message>
     <message>
-        <source>CPU frame history per clip</source>
-        <translation>سجل إطارات المعالج لكل مقطع</translation>
-    </message>
-    <message>
         <source>Limit the decoded images each clip keeps in memory for scrubbing and effects. Unlimited keeps up to 16 frames per clip, which is large for 4K footage.</source>
         <translation>تحديد عدد الصور مفكوكة الترميز التي يحتفظ بها كل مقطع في الذاكرة للتمرير والتأثيرات. يحتفظ الخيار غير المحدود بما يصل إلى 16 إطارًا لكل مقطع، وهو حجم كبير بالنسبة للقطات 4K.</translation>
     </message>
     <message>
         <source>Unlimited</source>
         <translation>غير محدود</translation>
-    </message>
-    <message>
-        <source>Render target pool: count</source>
-        <translation>مجمع أهداف العرض: العدد</translation>
     </message>
     <message>
         <source>Idle GPU render targets kept for reuse. Fewer saves video memory; more avoids reallocating while effects and transitions play.</source>
@@ -21725,16 +25739,8 @@ If playback stutters, try another.</source>
         <translation>أهداف</translation>
     </message>
     <message>
-        <source>Render target pool: size</source>
-        <translation>مجمع أهداف العرض: الحجم</translation>
-    </message>
-    <message>
         <source>Cap on the video memory held by idle render targets, in addition to the count.</source>
         <translation>الحد الأقصى لذاكرة الفيديو التي تشغلها أهداف العرض الخاملة، بالإضافة إلى العدد.</translation>
-    </message>
-    <message>
-        <source>Image upload cache: count</source>
-        <translation>ذاكرة التخزين المؤقت لرفع الصور: العدد</translation>
     </message>
     <message>
         <source>Stills and converted frames kept on the GPU so they are not uploaded again every frame.</source>
@@ -21745,24 +25751,151 @@ If playback stutters, try another.</source>
         <translation>صور</translation>
     </message>
     <message>
-        <source>Image upload cache: size</source>
-        <translation>ذاكرة التخزين المؤقت لرفع الصور: الحجم</translation>
-    </message>
-    <message>
         <source>Cap on the video memory used by the image upload cache, in addition to the count. 48 uploads of 4K frames take about 1.5 GiB.</source>
         <translation>الحد الأقصى لذاكرة الفيديو المستخدمة بواسطة ذاكرة رفع الصور المؤقتة، بالإضافة إلى العدد. 48 عملية رفع لإطارات 4K تستهلك حوالي 1.5 غيغابايت.</translation>
     </message>
+</context>
+<context>
+    <name>SettingsPersonalizePage</name>
     <message>
-        <source>Export</source>
-        <translation>تصدير</translation>
+        <source>Personalize</source>
+        <translation>التخصيص</translation>
     </message>
     <message>
-        <source>Prefer hardware encoder for new exports</source>
-        <translation>تفضيل برنامج التشفير العتادي لعمليات التصدير الجديدة</translation>
+        <source>About you</source>
+        <translation>نبذة عنك</translation>
     </message>
     <message>
-        <source>Start new exports on a GPU H.264 encoder when one is available. Faster, but quality per bitrate is usually lower than the default software encoder.</source>
-        <translation>بدء عمليات التصدير الجديدة باستخدام برنامج تشفير GPU H.264 عند توفره. أسرع، لكن الجودة بالنسبة لمعدل البت تكون عادةً أقل من برنامج التشفير البرمجي الافتراضي.</translation>
+        <source>What you make</source>
+        <translation>ماذا تصنع</translation>
+    </message>
+    <message>
+        <source>Used to suggest sensible defaults for new projects.</source>
+        <translation>يُستخدم لاقتراح إعدادات افتراضية مناسبة للمشاريع الجديدة.</translation>
+    </message>
+    <message>
+        <source>Not set</source>
+        <translation>غير محدد</translation>
+    </message>
+    <message>
+        <source>YouTube videos</source>
+        <translation>فيديوهات YouTube</translation>
+    </message>
+    <message>
+        <source>Shorts and Reels</source>
+        <translation>Shorts وReels</translation>
+    </message>
+    <message>
+        <source>Films</source>
+        <translation>أفلام</translation>
+    </message>
+    <message>
+        <source>Podcasts</source>
+        <translation>بودكاست</translation>
+    </message>
+    <message>
+        <source>Tutorials</source>
+        <translation>شروحات</translation>
+    </message>
+    <message>
+        <source>Experience with video editing</source>
+        <translation>الخبرة في مونتاج الفيديو</translation>
+    </message>
+    <message>
+        <source>First time hides the Studio workspaces. You can show any of them again below.</source>
+        <translation>يخفي خيار «أول مرة» مساحات عمل الاستوديو. يمكنك إظهار أي منها مجددًا أدناه.</translation>
+    </message>
+    <message>
+        <source>First time</source>
+        <translation>أول مرة</translation>
+    </message>
+    <message>
+        <source>Some experience</source>
+        <translation>بعض الخبرة</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>محترف</translation>
+    </message>
+    <message>
+        <source>Working with AI agents</source>
+        <translation>العمل مع وكلاء الذكاء الاصطناعي</translation>
+    </message>
+    <message>
+        <source>None hides the AI and Procedural workspaces and the Ask button in the header.</source>
+        <translation>يخفي خيار «لا شيء» مساحتي عمل الذكاء الاصطناعي والإجرائي وزر «اسأل» في الترويسة.</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>بلا</translation>
+    </message>
+    <message>
+        <source>Some</source>
+        <translation>قليلاً</translation>
+    </message>
+    <message>
+        <source>Lots</source>
+        <translation>كثيرًا</translation>
+    </message>
+    <message>
+        <source>Look</source>
+        <translation>المظهر</translation>
+    </message>
+    <message>
+        <source>Accent colour</source>
+        <translation>لون الإبراز</translation>
+    </message>
+    <message>
+        <source>Colours buttons, selections and highlights on top of the current theme.</source>
+        <translation>يلوّن الأزرار والتحديدات والتمييزات فوق السمة الحالية.</translation>
+    </message>
+    <message>
+        <source>Labels under panel tabs</source>
+        <translation>التسميات أسفل تبويبات اللوحات</translation>
+    </message>
+    <message>
+        <source>Show a name under each icon on the side tab rails.</source>
+        <translation>إظهار اسم أسفل كل أيقونة في أشرطة التبويب الجانبية.</translation>
+    </message>
+    <message>
+        <source>Hints</source>
+        <translation>التلميحات</translation>
+    </message>
+    <message>
+        <source>Show hints</source>
+        <translation>إظهار التلميحات</translation>
+    </message>
+    <message>
+        <source>Short tips and suggestions that appear as you work.</source>
+        <translation>نصائح واقتراحات قصيرة تظهر أثناء عملك.</translation>
+    </message>
+    <message>
+        <source>Reset dismissed tips</source>
+        <translation>إعادة ضبط التلميحات المُغلقة</translation>
+    </message>
+    <message>
+        <source>Bring back every tip and suggestion you closed. They reappear the next time you open the panel they belong to.</source>
+        <translation>إعادة كل نصيحة واقتراح أغلقته. ستظهر مجددًا في المرة التالية التي تفتح فيها اللوحة الخاصة بها.</translation>
+    </message>
+    <message>
+        <source>Reset tips</source>
+        <translation>إعادة ضبط التلميحات</translation>
+    </message>
+    <message>
+        <source>Tips will show again</source>
+        <translation>ستظهر التلميحات مجددًا</translation>
+    </message>
+    <message>
+        <source>Workspaces</source>
+        <translation>مساحات العمل</translation>
+    </message>
+    <message>
+        <source>Workspaces in the switcher</source>
+        <translation>مساحات العمل في المبدّل</translation>
+    </message>
+    <message>
+        <source>Hidden workspaces stay reachable from search (Ctrl+K) and their Alt+number shortcuts. Edit is always shown.</source>
+        <translation>تبقى مساحات العمل المخفية قابلة للوصول من البحث (Ctrl+K) واختصارات Alt+رقم الخاصة بها. يظهر وضع التحرير دائمًا.</translation>
     </message>
 </context>
 <context>
@@ -21868,56 +26001,95 @@ If playback stutters, try another.</source>
         <translation>كيفية فك ترميز الفيديو للمعاينة. فك الترميز البرمجي أكثر سلاسة لمعظم المقاطع ولكنه يستهلك قدرًا أكبر من المعالج. يناسب فك الترميز العتادي دقة 4K عالية الجودة.</translation>
     </message>
     <message>
-        <source>Faster preview (experimental)</source>
-        <translation>معاينة أسرع (تجريبي)</translation>
+        <source>3D view</source>
+        <translation>عرض ثلاثي الأبعاد</translation>
     </message>
     <message>
-        <source>Can make playback smoother by keeping video on the graphics card. Turn it off if the picture looks wrong. Takes effect after restart.</source>
-        <translation>يمكن أن يجعل التشغيل أكثر سلاسة عن طريق إبقاء الفيديو على بطاقة الرسومات. أوقف تشغيله إذا ظهرت الصورة بشكل غير صحيح. يسري المفعول بعد إعادة التشغيل.</translation>
+        <source>Fly look</source>
+        <translation>نظرة الطيران</translation>
     </message>
     <message>
-        <source>Graphics card</source>
-        <translation>بطاقة الرسومات</translation>
+        <source>How the mouse turns the view in fly mode. Mouse look locks the pointer; steering turns toward the pointer and suits touchpads.</source>
+        <translation>كيفية تدوير الفأرة للمنظور في وضع الطيران. يقفل «النظر بالفأرة» المؤشر؛ بينما يتجه «التوجيه» نحو المؤشر ويناسب لوحات اللمس.</translation>
     </message>
     <message>
-        <source>Which graphics card Drift runs on. High performance keeps video decoded on an NVIDIA card on that card; power saving uses less battery. Takes effect after restart.</source>
-        <translation>تحديد بطاقة الرسومات التي يعمل عليها Drift. يبقي الأداء العالي الفيديو الذي تم فك ترميزه على بطاقة NVIDIA عليها؛ بينما يستهلك وضع توفير الطاقة قدرًا أقل من البطارية. يسري المفعول بعد إعادة التشغيل.</translation>
+        <source>Mouse look (locked pointer)</source>
+        <translation>النظر بالفأرة (مؤشر مقفل)</translation>
     </message>
     <message>
-        <source>Windows default</source>
-        <translation>الافتراضي في Windows</translation>
+        <source>Steer toward pointer</source>
+        <translation>التوجيه نحو المؤشر</translation>
     </message>
     <message>
-        <source>Power saving (integrated GPU)</source>
-        <translation>توفير الطاقة (GPU مدمج)</translation>
+        <source>Recording smoothing</source>
+        <translation>تنعيم التسجيل</translation>
     </message>
     <message>
-        <source>High performance (discrete GPU)</source>
-        <translation>أداء عالٍ (GPU منفصل)</translation>
+        <source>How much a recorded camera flight or clip motion is thinned into keyframes. Higher gives fewer, smoother keys.</source>
+        <translation>مقدار اختصار مسار الكاميرا المسجّل أو حركة المقطع إلى إطارات مفتاحية. القيمة الأعلى تعطي مفاتيح أقل وأكثر سلاسة.</translation>
     </message>
     <message>
-        <source>Choose which graphics card Drift runs on in Windows Settings, under Display &gt; Graphics. Takes effect after restart.</source>
-        <translation>اختر بطاقة الرسومات التي يعمل عليها Drift في إعدادات Windows، ضمن شاشة العرض &gt; الرسومات. يسري المفعول بعد إعادة التشغيل.</translation>
+        <source>Smoothing</source>
+        <translation>التنعيم</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsStoragePage</name>
+    <message>
+        <source>Storage &amp; media</source>
+        <translation>التخزين والوسائط</translation>
     </message>
     <message>
-        <source>Open graphics settings</source>
-        <translation>فتح إعدادات الرسومات</translation>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
     </message>
     <message>
-        <source>Proxies</source>
-        <translation>ملفات وكيلة</translation>
+        <source>%1 MB</source>
+        <translation>%1 MB</translation>
     </message>
     <message>
-        <source>Use proxies for preview</source>
-        <translation>استخدام الملفات الوكيلة للمعاينة</translation>
+        <source>Cache</source>
+        <translation>ذاكرة التخزين المؤقت</translation>
     </message>
     <message>
-        <source>Play clips from their low-resolution proxies where one exists. Export always uses the original media.</source>
-        <translation>تشغيل المقاطع من ملفاتها الوكيلة منخفضة الدقة عند توفرها. يستخدم التصدير دائمًا الوسائط الأصلية.</translation>
+        <source>%1 used</source>
+        <translation>تم استخدام %1</translation>
     </message>
     <message>
-        <source>Suggest proxies on import</source>
-        <translation>اقتراح ملفات بروكسي عند الاستيراد</translation>
+        <source>Clear cache</source>
+        <translation>مسح ذاكرة التخزين المؤقت</translation>
+    </message>
+    <message>
+        <source>Cache location</source>
+        <translation>موقع ذاكرة التخزين المؤقت</translation>
+    </message>
+    <message>
+        <source>%1. Takes effect after restart.</source>
+        <translation>%1. يسري المفعول بعد إعادة التشغيل.</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>إعادة تعيين</translation>
+    </message>
+    <message>
+        <source>Change…</source>
+        <translation>تغيير…</translation>
+    </message>
+    <message>
+        <source>Preview copies (proxies)</source>
+        <translation>نسخ المعاينة (الملفات الوكيلة)</translation>
+    </message>
+    <message>
+        <source>Use preview copies for playback</source>
+        <translation>استخدام نسخ المعاينة للتشغيل</translation>
+    </message>
+    <message>
+        <source>Play clips from their low-resolution preview copies (proxies) where one exists. Export always uses the original media.</source>
+        <translation>تشغيل المقاطع من نسخ المعاينة منخفضة الدقة (الملفات الوكيلة) عند توفرها. يستخدم التصدير الوسائط الأصلية دائمًا.</translation>
+    </message>
+    <message>
+        <source>Suggest preview copies on import</source>
+        <translation>اقتراح نسخ المعاينة عند الاستيراد</translation>
     </message>
     <message>
         <source>What to do when imported footage may preview slowly.</source>
@@ -21928,64 +26100,20 @@ If playback stutters, try another.</source>
         <translation>السؤال دائمًا</translation>
     </message>
     <message>
-        <source>Always create proxies</source>
-        <translation>إنشاء ملفات بروكسي دائمًا</translation>
+        <source>Always create preview copies</source>
+        <translation>إنشاء نسخ معاينة دائمًا</translation>
     </message>
     <message>
         <source>Never ask</source>
         <translation>عدم السؤال أبدًا</translation>
     </message>
     <message>
-        <source>Proxy resolution</source>
-        <translation>دقة الملف الوكيل</translation>
+        <source>Preview copy resolution</source>
+        <translation>دقة نسخة المعاينة</translation>
     </message>
     <message>
-        <source>Save proxies and reversed clips</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Where Drift saves the files it makes from your media. Changing the folder doesn’t move or delete anything. Proxies in the previous folder are no longer found; choosing that folder again finds them.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Folder for proxies</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Beside the original</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>In Drift’s cache</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>In this folder…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No folder chosen</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Drift’s files in this folder: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>0 B</source>
-        <translation type="unfinished">0 ب</translation>
-    </message>
-    <message>
-        <source>Drift’s cache is pruned when it passes its size limit.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Size of new proxies. Proxies made at another size are not used until you create them again.</source>
-        <translation>حجم الملفات الوكيلة الجديدة. لا تُستخدم الملفات الوكيلة التي تم إنشاؤها بحجم آخر حتى تعيد إنشاءها.</translation>
+        <source>Size of new preview copies. Copies made at another size are not used until you create them again.</source>
+        <translation>حجم نسخ المعاينة الجديدة. لا تُستخدم النسخ المُنشأة بحجم آخر حتى تعيد إنشاءها.</translation>
     </message>
     <message>
         <source>360p</source>
@@ -22004,8 +26132,76 @@ If playback stutters, try another.</source>
         <translation>1080p</translation>
     </message>
     <message>
-        <source>Proxy name patterns</source>
-        <translation>أنماط أسماء الملفات الوكيلة</translation>
+        <source>Save screen and camera recordings</source>
+        <translation>حفظ تسجيلات الشاشة والكاميرا</translation>
+    </message>
+    <message>
+        <source>Where Drift puts the recordings it makes. A recording is the only copy of what it caught, so Drift’s cache is not an option here — it gets cleared. Changing this doesn’t move recordings you already made.</source>
+        <translation>المكان الذي يضع فيه Drift التسجيلات التي ينشئها. التسجيل هو النسخة الوحيدة مما التقطه، لذا لا تتوفر ذاكرة Drift المؤقتة هنا — لأنها تُمسح. لا يؤدي تغيير هذا إلى نقل التسجيلات التي أنشأتها بالفعل.</translation>
+    </message>
+    <message>
+        <source>Folder for recordings</source>
+        <translation>مجلد التسجيلات</translation>
+    </message>
+    <message>
+        <source>In my Movies folder</source>
+        <translation>في مجلد الأفلام الخاص بي</translation>
+    </message>
+    <message>
+        <source>Beside the project</source>
+        <translation>بجانب المشروع</translation>
+    </message>
+    <message>
+        <source>Until the project is saved, recordings go to your Movies folder.</source>
+        <translation>حتى يتم حفظ المشروع، تذهب التسجيلات إلى مجلد الأفلام الخاص بك.</translation>
+    </message>
+    <message>
+        <source>Save preview copies and reversed clips</source>
+        <translation>حفظ نسخ المعاينة والمقاطع المعكوسة</translation>
+    </message>
+    <message>
+        <source>Where Drift saves the files it makes from your media. Changing the folder doesn’t move or delete anything. Proxies in the previous folder are no longer found; choosing that folder again finds them.</source>
+        <translation>المكان الذي يحفظ فيه Drift الملفات التي ينشئها من وسائطك. تغيير المجلد لا ينقل أو يحذف أي شيء. لن يعود بالإمكان العثور على الملفات الوكيلة في المجلد السابق؛ اختيار ذلك المجلد مجددًا يعثر عليها.</translation>
+    </message>
+    <message>
+        <source>Folder for proxies</source>
+        <translation>مجلد الملفات الوكيلة</translation>
+    </message>
+    <message>
+        <source>Beside the original</source>
+        <translation>بجانب الملف الأصلي</translation>
+    </message>
+    <message>
+        <source>In Drift’s cache</source>
+        <translation>في ذاكرة Drift المؤقتة</translation>
+    </message>
+    <message>
+        <source>In this folder…</source>
+        <translation>في هذا المجلد…</translation>
+    </message>
+    <message>
+        <source>No folder chosen</source>
+        <translation>لم يتم اختيار مجلد</translation>
+    </message>
+    <message>
+        <source>Choose…</source>
+        <translation>اختيار…</translation>
+    </message>
+    <message>
+        <source>Drift’s files in this folder: %1</source>
+        <translation>ملفات Drift في هذا المجلد: %1</translation>
+    </message>
+    <message>
+        <source>0 B</source>
+        <translation>0 ب</translation>
+    </message>
+    <message>
+        <source>Drift’s cache is pruned when it passes its size limit.</source>
+        <translation>تُقلّص ذاكرة Drift المؤقتة عندما تتجاوز حد حجمها.</translation>
+    </message>
+    <message>
+        <source>Preview copy name patterns</source>
+        <translation>أنماط أسماء نسخ المعاينة</translation>
     </message>
     <message>
         <source>Linking a proxy teaches Drift its name pattern. Proxies next to your media that match a pattern below link automatically.</source>
@@ -22018,6 +26214,153 @@ If playback stutters, try another.</source>
     <message>
         <source>Reset to defaults</source>
         <translation>إعادة التعيين إلى الإعدادات الافتراضية</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsSurfacesPage</name>
+    <message>
+        <source>Control surfaces</source>
+        <translation>وحدات التحكم السطحية</translation>
+    </message>
+    <message>
+        <source>Learn</source>
+        <translation>تعلّم</translation>
+    </message>
+    <message>
+        <source>Learn mode</source>
+        <translation>وضع التعلّم</translation>
+    </message>
+    <message>
+        <source>Click a parameter in the editor, such as a slider, a colour wheel or a mixer fader, then move a knob, fader or button on your device to bind it.</source>
+        <translation>انقر على معامل في المحرر، مثل شريط تمرير أو عجلة ألوان أو خافت مازج، ثم حرّك مقبضًا أو خافتًا أو زرًا على جهازك لربطه.</translation>
+    </message>
+    <message>
+        <source>Waiting for a control. Move a fader or knob, or press a button, on a connected device.</source>
+        <translation>في انتظار عنصر تحكم. حرّك خافتًا أو مقبضًا، أو اضغط على زر، في جهاز متصل.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>MIDI</source>
+        <translation>MIDI</translation>
+    </message>
+    <message>
+        <source>MIDI controllers</source>
+        <translation>وحدات تحكم MIDI</translation>
+    </message>
+    <message>
+        <source>Open every MIDI controller that is plugged in, including ones that appear later.</source>
+        <translation>افتح كل وحدة تحكم MIDI موصولة، بما في ذلك تلك التي تظهر لاحقًا.</translation>
+    </message>
+    <message>
+        <source>Protocol: Mackie Control and HUI faders and buttons drive the mixer and transport, and follow the editor.</source>
+        <translation>البروتوكول: تتحكم خافتات وأزرار Mackie Control وHUI في المازج والنقل، وتتبع المحرر.</translation>
+    </message>
+    <message>
+        <source>OSC</source>
+        <translation>OSC</translation>
+    </message>
+    <message>
+        <source>OSC control</source>
+        <translation>التحكم عبر OSC</translation>
+    </message>
+    <message>
+        <source>Listen for OSC messages over UDP, for TouchOSC, Open Stage Control and scripts. Anything else a sender transmits shows up as a control to bind.</source>
+        <translation>الاستماع لرسائل OSC عبر UDP، لـ TouchOSC وOpen Stage Control والنصوص البرمجية. أي شيء آخر يرسله المرسل يظهر كعنصر تحكم للربط.</translation>
+    </message>
+    <message>
+        <source>Listen port</source>
+        <translation>منفذ الاستماع</translation>
+    </message>
+    <message>
+        <source>The UDP port Drift receives on.</source>
+        <translation>منفذ UDP الذي يستقبل عليه Drift.</translation>
+    </message>
+    <message>
+        <source>Feedback port</source>
+        <translation>منفذ الاستجابة</translation>
+    </message>
+    <message>
+        <source>The UDP port on the sender&apos;s machine that Drift answers to.</source>
+        <translation>منفذ UDP على جهاز المرسل الذي يرد عليه Drift.</translation>
+    </message>
+    <message>
+        <source>Allowed hosts</source>
+        <translation>المضيفون المسموح بهم</translation>
+    </message>
+    <message>
+        <source>One address or range per line, such as 192.168.1.40 or 10.0.0.0/24. Empty allows the local network only.</source>
+        <translation>عنوان أو نطاق واحد في كل سطر، مثل 192.168.1.40 أو 10.0.0.0/24. تركه فارغًا يسمح بالشبكة المحلية فقط.</translation>
+    </message>
+    <message>
+        <source>OSC problem</source>
+        <translation>مشكلة OSC</translation>
+    </message>
+    <message>
+        <source>Phone remote</source>
+        <translation>التحكم عبر الهاتف</translation>
+    </message>
+    <message>
+        <source>Let a phone running Drift act as a jog wheel, fader bank and colour trackballs for this editor over your local network.</source>
+        <translation>اسمح لهاتف يشغّل Drift بالعمل كعجلة تمرير ومجموعة خافتات وكرات تتبع ألوان لهذا المحرر عبر شبكتك المحلية.</translation>
+    </message>
+    <message>
+        <source>Pair a phone</source>
+        <translation>إقران هاتف</translation>
+    </message>
+    <message>
+        <source>Scan the code from the Drift app on your phone, or type the code into its Remote page. It works for a few minutes.</source>
+        <translation>امسح الرمز من تطبيق Drift على هاتفك، أو اكتب الرمز في صفحة التحكم عن بُعد الخاصة به. يعمل لبضع دقائق.</translation>
+    </message>
+    <message>
+        <source>Stop pairing</source>
+        <translation>إيقاف الإقران</translation>
+    </message>
+    <message>
+        <source>Pair phone</source>
+        <translation>إقران الهاتف</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>متصل</translation>
+    </message>
+    <message>
+        <source>Paired, not connected</source>
+        <translation>مقترن، غير متصل</translation>
+    </message>
+    <message>
+        <source>Forget</source>
+        <translation>نسيان</translation>
+    </message>
+    <message>
+        <source>Use this phone as a remote</source>
+        <translation>استخدام هذا الهاتف كجهاز تحكم عن بُعد</translation>
+    </message>
+    <message>
+        <source>Pair with Drift on your computer to jog, fly the 3D view and set colours from here.</source>
+        <translation>أقرن مع Drift على جهاز الكمبيوتر للتمرير السريع والطيران في العرض ثلاثي الأبعاد وضبط الألوان من هنا.</translation>
+    </message>
+    <message>
+        <source>Open remote</source>
+        <translation>فتح التحكم عن بُعد</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>الأجهزة</translation>
+    </message>
+    <message>
+        <source>No control surfaces</source>
+        <translation>لا توجد وحدات تحكم سطحية</translation>
+    </message>
+    <message>
+        <source>Plug in a MIDI controller, or enable OSC or the phone remote, and it appears here.</source>
+        <translation>وصّل وحدة تحكم MIDI، أو فعّل OSC أو التحكم عبر الهاتف، وستظهر هنا.</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>غير متصل</translation>
     </message>
 </context>
 <context>
@@ -22086,7 +26429,7 @@ If playback stutters, try another.</source>
     </message>
     <message>
         <source>Tracks, or time when they fit</source>
-        <translation type="unfinished"></translation>
+        <translation>المسارات، أو الوقت عندما تتسع</translation>
     </message>
     <message>
         <source>Time (left and right)</source>
@@ -22113,6 +26456,10 @@ If playback stutters, try another.</source>
         <translation>تحديد المقطع الموجود تحت مؤشر التشغيل أثناء تحرك مؤشر التشغيل.</translation>
     </message>
     <message>
+        <source>Animation</source>
+        <translation>التحريك</translation>
+    </message>
+    <message>
         <source>Auto keyframes</source>
         <translation>إطارات مفتاحية تلقائية</translation>
     </message>
@@ -22121,12 +26468,16 @@ If playback stutters, try another.</source>
         <translation>يؤدي سحب شريط التمرير أيضًا إلى إنشاء إطارات مفتاحية.</translation>
     </message>
     <message>
-        <source>Loop work area</source>
-        <translation>تكرار منطقة العمل في حلقة</translation>
+        <source>Toolbar</source>
+        <translation>شريط الأدوات</translation>
     </message>
     <message>
-        <source>Playback repeats between the work area in and out points.</source>
-        <translation>يتكرر التشغيل بين نقطتي البداية والنهاية لمنطقة العمل.</translation>
+        <source>Toolbar layout</source>
+        <translation>تخطيط شريط الأدوات</translation>
+    </message>
+    <message>
+        <source>Choose which actions appear on the toolbar above the timeline and which go in its overflow menu.</source>
+        <translation>اختر الإجراءات التي تظهر على شريط الأدوات أعلى المخطط الزمني والتي تذهب إلى قائمة التجاوز.</translation>
     </message>
     <message>
         <source>Defaults</source>
@@ -22170,21 +26521,6 @@ If playback stutters, try another.</source>
     </message>
 </context>
 <context>
-    <name>SettingsToolbarPage</name>
-    <message>
-        <source>Timeline toolbar</source>
-        <translation>شريط أدوات المخطط الزمني</translation>
-    </message>
-    <message>
-        <source>Toolbar layout</source>
-        <translation>تخطيط شريط الأدوات</translation>
-    </message>
-    <message>
-        <source>Choose which actions appear on the toolbar above the timeline and which go in its overflow menu.</source>
-        <translation>اختر الإجراءات التي تظهر على شريط الأدوات أعلى المخطط الزمني والتي تذهب إلى قائمة التجاوز.</translation>
-    </message>
-</context>
-<context>
     <name>SettingsWorkspacesPage</name>
     <message>
         <source>Workspaces</source>
@@ -22193,6 +26529,34 @@ If playback stutters, try another.</source>
     <message>
         <source>Arrange panels into layouts, optionally across several windows. Drag a panel onto an edge of another block to split it, or onto its middle to add a tab. Nothing changes in the editor until you save.</source>
         <translation>ترتيب اللوحات في تخطيطات، اختياريًا عبر عدة نوافذ. اسحب لوحة إلى حافة كتلة أخرى لتقسيمها، أو إلى منتصفها لإضافة علامة تبويب. لا يتغير أي شيء في المحرر حتى تقوم بالحفظ.</translation>
+    </message>
+    <message>
+        <source>Orientation</source>
+        <translation>الاتجاه</translation>
+    </message>
+    <message>
+        <source>Workspace orientation</source>
+        <translation>اتجاه مساحة العمل</translation>
+    </message>
+    <message>
+        <source>Landscape or portrait workspace. Auto follows the shape of the canvas.</source>
+        <translation>مساحة عمل أفقية أو رأسية. يتبع الوضع التلقائي شكل لوحة العمل.</translation>
+    </message>
+    <message>
+        <source>Auto (follow canvas)</source>
+        <translation>تلقائي (اتّباع اللوحة)</translation>
+    </message>
+    <message>
+        <source>Landscape</source>
+        <translation>أفقي</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>عمودي</translation>
+    </message>
+    <message>
+        <source>Layouts</source>
+        <translation>التخطيطات</translation>
     </message>
     <message>
         <source>Layout designer</source>
@@ -22278,6 +26642,10 @@ If playback stutters, try another.</source>
     <message>
         <source>Show layer</source>
         <translation>إظهار الطبقة</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>المزيد</translation>
     </message>
     <message>
         <source>Duplicate layer</source>
@@ -22367,6 +26735,14 @@ If playback stutters, try another.</source>
         <translation>مشطوب</translation>
     </message>
     <message>
+        <source>Butt</source>
+        <translation>مسطح</translation>
+    </message>
+    <message>
+        <source>Square</source>
+        <translation>مربع</translation>
+    </message>
+    <message>
         <source>Opacity</source>
         <translation>العتامة</translation>
     </message>
@@ -22403,6 +26779,14 @@ If playback stutters, try another.</source>
         <translation>كيفية التفاف الخط الخارجي عند الزاوية: حاد، أو مستدير، أو مقطوع</translation>
     </message>
     <message>
+        <source>Cap</source>
+        <translation>الطرف</translation>
+    </message>
+    <message>
+        <source>How the stroke ends on open paths and dashes: flat, rounded or squared off</source>
+        <translation>كيف ينتهي الحد في المسارات المفتوحة والشرطات: مسطح، أو مستدير، أو مربع</translation>
+    </message>
+    <message>
         <source>Miter limit</source>
         <translation>حد الزاوية الحادة</translation>
     </message>
@@ -22429,6 +26813,18 @@ If playback stutters, try another.</source>
     <message>
         <source>Seed</source>
         <translation>البذرة</translation>
+    </message>
+    <message>
+        <source>Boil</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>every</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>frames</source>
+        <translation type="unfinished">إطارات</translation>
     </message>
     <message>
         <source>Colour</source>
@@ -22609,8 +27005,123 @@ If playback stutters, try another.</source>
         <translation>استبدال الشكل يحافظ على موضعه وحجمه ونمطه وتأثيراته.</translation>
     </message>
     <message>
+        <source>Sides</source>
+        <translation>الأضلاع</translation>
+    </message>
+    <message>
+        <source>Teeth</source>
+        <translation>الأسنان</translation>
+    </message>
+    <message>
+        <source>Custom path</source>
+        <translation>مسار مخصص</translation>
+    </message>
+    <message>
         <source>Shape style</source>
         <translation>نمط الشكل</translation>
+    </message>
+    <message>
+        <source>Make editable</source>
+        <translation>جعله قابلاً للتعديل</translation>
+    </message>
+    <message>
+        <source>Turn this shape into a path you can reshape point by point</source>
+        <translation>تحويل هذا الشكل إلى مسار يمكنك إعادة تشكيله نقطة بنقطة</translation>
+    </message>
+    <message>
+        <source>Make shape editable</source>
+        <translation>جعل الشكل قابلاً للتعديل</translation>
+    </message>
+    <message>
+        <source>Its size, style and effects stay; knob animation on the shape is dropped.</source>
+        <translation>يبقى حجمه ونمطه وتأثيراته؛ وتُزال حركة المقابض على الشكل.</translation>
+    </message>
+    <message>
+        <source>Edit path</source>
+        <translation>تعديل المسار</translation>
+    </message>
+    <message>
+        <source>Edit this path&apos;s points and handles in the preview</source>
+        <translation>تعديل نقاط ومقابض هذا المسار في المعاينة</translation>
+    </message>
+    <message>
+        <source>Fill rule</source>
+        <translation>قاعدة التعبئة</translation>
+    </message>
+    <message>
+        <source>Non-zero</source>
+        <translation>غير صفري</translation>
+    </message>
+    <message>
+        <source>Even-odd</source>
+        <translation>زوجي-فردي</translation>
+    </message>
+    <message>
+        <source>How overlapping or nested contours are filled</source>
+        <translation>كيفية تعبئة الخطوط المتداخلة أو المتشابكة</translation>
+    </message>
+    <message numerus="yes">
+        <source>Path animation: %n key(s)</source>
+        <translation>
+            <numerusform>تحريك المسار: %n مفتاح</numerusform>
+            <numerusform>تحريك المسار: %n مفتاح</numerusform>
+            <numerusform>تحريك المسار: %n مفتاحان</numerusform>
+            <numerusform>تحريك المسار: %n مفاتيح</numerusform>
+            <numerusform>تحريك المسار: %n مفتاحًا</numerusform>
+            <numerusform>تحريك المسار: %n مفتاح</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Path animation</source>
+        <translation>تحريك المسار</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message>
+        <source>Animate</source>
+        <translation>تحريك</translation>
+    </message>
+    <message>
+        <source>Remove all path keys and keep the current outline</source>
+        <translation>إزالة جميع مفاتيح المسار والاحتفاظ بالمخطط التفصيلي الحالي</translation>
+    </message>
+    <message>
+        <source>Key the whole outline at the playhead, then edit it at other times</source>
+        <translation>تعيين مفتاح للمخطط التفصيلي بأكمله عند مؤشر التشغيل، ثم تعديله في أوقات أخرى</translation>
+    </message>
+    <message>
+        <source>Animate path</source>
+        <translation>تحريك المسار</translation>
+    </message>
+    <message>
+        <source>Key at %1 s</source>
+        <translation>مفتاح عند %1 ث</translation>
+    </message>
+    <message>
+        <source>Move the playhead to this key</source>
+        <translation>نقل مؤشر التشغيل إلى هذا المفتاح</translation>
+    </message>
+    <message>
+        <source>Remove this key</source>
+        <translation>إزالة هذا المفتاح</translation>
+    </message>
+    <message>
+        <source>Save to My shapes</source>
+        <translation>حفظ في أشكالي</translation>
+    </message>
+    <message>
+        <source>Keep this shape&apos;s outline in the Shapes tab to reuse it</source>
+        <translation>الاحتفاظ بالمخطط التفصيلي لهذا الشكل في تبويب الأشكال لإعادة استخدامه</translation>
+    </message>
+    <message>
+        <source>My shape</source>
+        <translation>شكلي</translation>
+    </message>
+    <message>
+        <source>Save shape to My shapes</source>
+        <translation>حفظ الشكل في أشكالي</translation>
     </message>
     <message>
         <source>Layers</source>
@@ -22657,6 +27168,10 @@ If playback stutters, try another.</source>
         <translation>نصف القطر الداخلي</translation>
     </message>
     <message>
+        <source>Sweep</source>
+        <translation>مسحي</translation>
+    </message>
+    <message>
         <source>Head size</source>
         <translation>حجم الرأس</translation>
     </message>
@@ -22690,6 +27205,26 @@ If playback stutters, try another.</source>
     <message>
         <source>Add to favorites</source>
         <translation>إضافة إلى المفضلة</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>إعادة التسمية</translation>
+    </message>
+    <message>
+        <source>Rename shape</source>
+        <translation>إعادة تسمية الشكل</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Delete shape</source>
+        <translation>حذف الشكل</translation>
+    </message>
+    <message>
+        <source>Remove “%1” from My shapes? Clips already using it keep their outline.</source>
+        <translation>إزالة “%1” من أشكالي؟ ستحتفظ المقاطع التي تستخدمه بالفعل بمخططها التفصيلي.</translation>
     </message>
 </context>
 <context>
@@ -22745,6 +27280,50 @@ If playback stutters, try another.</source>
     <message>
         <source>Trapezoid</source>
         <translation>شبه منحرف</translation>
+    </message>
+    <message>
+        <source>Pill</source>
+        <translation>كبسولة</translation>
+    </message>
+    <message>
+        <source>Polygon</source>
+        <translation>مضلع</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <translation>حلقة</translation>
+    </message>
+    <message>
+        <source>Frame</source>
+        <translation>إطار</translation>
+    </message>
+    <message>
+        <source>Pie</source>
+        <translation>قطاع دائري</translation>
+    </message>
+    <message>
+        <source>Arc</source>
+        <translation>قوس</translation>
+    </message>
+    <message>
+        <source>Crescent</source>
+        <translation>هلال</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>سطر</translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation>منحنى</translation>
+    </message>
+    <message>
+        <source>Wave</source>
+        <translation>الموجة</translation>
+    </message>
+    <message>
+        <source>Zigzag</source>
+        <translation>متعرج</translation>
     </message>
     <message>
         <source>Arrow</source>
@@ -22811,8 +27390,48 @@ If playback stutters, try another.</source>
         <translation>لافتة</translation>
     </message>
     <message>
+        <source>Gear</source>
+        <translation>ترس</translation>
+    </message>
+    <message>
+        <source>Badge</source>
+        <translation>شارة</translation>
+    </message>
+    <message>
+        <source>Shield</source>
+        <translation>درع</translation>
+    </message>
+    <message>
+        <source>Teardrop</source>
+        <translation>قطرة</translation>
+    </message>
+    <message>
+        <source>Location pin</source>
+        <translation>دبوس الموقع</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>وسم</translation>
+    </message>
+    <message>
+        <source>Bookmark</source>
+        <translation>إشارة مرجعية</translation>
+    </message>
+    <message>
+        <source>Checkmark</source>
+        <translation>علامة صح</translation>
+    </message>
+    <message>
+        <source>X mark</source>
+        <translation>علامة X</translation>
+    </message>
+    <message>
         <source>Basic</source>
         <translation>أساسية</translation>
+    </message>
+    <message>
+        <source>Lines</source>
+        <translation>خطوط</translation>
     </message>
     <message>
         <source>Arrows</source>
@@ -22851,6 +27470,10 @@ If playback stutters, try another.</source>
         <translation>حجم الذيل</translation>
     </message>
     <message>
+        <source>Sweep</source>
+        <translation>مسحي</translation>
+    </message>
+    <message>
         <source>Points</source>
         <translation>النقاط</translation>
     </message>
@@ -22858,12 +27481,40 @@ If playback stutters, try another.</source>
 <context>
     <name>ShapesTab</name>
     <message>
+        <source>Import SVG</source>
+        <translation>استيراد SVG</translation>
+    </message>
+    <message>
+        <source>SVG images (*.svg)</source>
+        <translation>صور SVG (*.svg)</translation>
+    </message>
+    <message>
         <source>Search shapes</source>
         <translation>البحث في الأشكال</translation>
     </message>
     <message>
+        <source>Draw</source>
+        <translation>رسم</translation>
+    </message>
+    <message>
+        <source>Draw a line or custom shape</source>
+        <translation>رسم خط أو شكل مخصص</translation>
+    </message>
+    <message>
+        <source>Add an SVG file to My shapes</source>
+        <translation>إضافة ملف SVG إلى أشكالي</translation>
+    </message>
+    <message>
+        <source>My shapes: draw or import a shape, then Save to My shapes.</source>
+        <translation>أشكالي: ارسم شكلاً أو استورده، ثم احفظه في أشكالي.</translation>
+    </message>
+    <message>
         <source>No shapes match “%1”.</source>
         <translation>لا توجد أشكال تطابق “%1”.</translation>
+    </message>
+    <message>
+        <source>My shapes</source>
+        <translation>أشكالي</translation>
     </message>
 </context>
 <context>
@@ -22871,6 +27522,14 @@ If playback stutters, try another.</source>
     <message>
         <source>Adjustment layer</source>
         <translation>طبقة ضبط</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>تراجع</translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation>تشغيل</translation>
     </message>
 </context>
 <context>
@@ -22919,20 +27578,16 @@ If playback stutters, try another.</source>
 <context>
     <name>ShortcutCaptureField</name>
     <message>
-        <source>Shortcut for %1</source>
-        <translation>اختصار %1</translation>
-    </message>
-    <message>
-        <source>Not set</source>
-        <translation>غير محدد</translation>
+        <source>Add shortcut for %1</source>
+        <translation>إضافة اختصار لـ %1</translation>
     </message>
     <message>
         <source>Press keys…</source>
         <translation>اضغط على المفاتيح…</translation>
     </message>
     <message>
-        <source>Click to set</source>
-        <translation>انقر للتعيين</translation>
+        <source>Press keys or a button…</source>
+        <translation>اضغط على مفاتيح أو زر…</translation>
     </message>
     <message>
         <source>“%1” is already used by %2.</source>
@@ -22940,66 +27595,77 @@ If playback stutters, try another.</source>
     </message>
 </context>
 <context>
+    <name>ShortcutChip</name>
+    <message>
+        <source>Remove this shortcut</source>
+        <translation>إزالة هذا الاختصار</translation>
+    </message>
+    <message>
+        <source>Remove shortcut %1 from %2</source>
+        <translation>إزالة الاختصار %1 من %2</translation>
+    </message>
+</context>
+<context>
     <name>SoundEffectDialog</name>
     <message>
         <source>Sound effect</source>
-        <translation type="unfinished"></translation>
+        <translation>مؤثر صوتي</translation>
     </message>
     <message>
         <source>Sound effects come from ElevenLabs. Add your API key in Settings to use them.</source>
-        <translation type="unfinished"></translation>
+        <translation>تأتي المؤثرات الصوتية من ElevenLabs. أضف مفتاح API الخاص بك في الإعدادات لاستخدامها.</translation>
     </message>
     <message>
         <source>Allow sending prompts to ElevenLabs in Settings to use sound effects.</source>
-        <translation type="unfinished"></translation>
+        <translation>اسمح بإرسال المطالبات إلى ElevenLabs في الإعدادات لاستخدام المؤثرات الصوتية.</translation>
     </message>
     <message>
         <source>Open settings</source>
-        <translation type="unfinished"></translation>
+        <translation>فتح الإعدادات</translation>
     </message>
     <message>
         <source>Describe the sound</source>
-        <translation type="unfinished"></translation>
+        <translation>صِف الصوت</translation>
     </message>
     <message>
         <source>Heavy wooden door creaking open</source>
-        <translation type="unfinished"></translation>
+        <translation>باب خشبي ثقيل يُفتح بصرير</translation>
     </message>
     <message>
         <source>Let the model pick the length</source>
-        <translation type="unfinished"></translation>
+        <translation>دع النموذج يختار المدة</translation>
     </message>
     <message>
         <source>Prompt influence</source>
-        <translation type="unfinished"></translation>
+        <translation>تأثير المطالبة</translation>
     </message>
     <message>
         <source>Higher values follow the prompt more literally and vary less</source>
-        <translation type="unfinished"></translation>
+        <translation>القيم الأعلى تتبع المطالبة بدقة أكبر وتتنوع بشكل أقل</translation>
     </message>
     <message>
         <source>Make it loop seamlessly</source>
-        <translation type="unfinished"></translation>
+        <translation>اجعله يتكرر بسلاسة</translation>
     </message>
     <message>
         <source>Place at the playhead</source>
-        <translation type="unfinished"></translation>
+        <translation>وضع عند مؤشر التشغيل</translation>
     </message>
     <message>
         <source>Generate</source>
-        <translation type="unfinished">توليد</translation>
+        <translation>توليد</translation>
     </message>
     <message>
         <source>Billed by ElevenLabs to your account</source>
-        <translation type="unfinished"></translation>
+        <translation>تُحتسب الفاتورة بواسطة ElevenLabs على حسابك</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">إلغاء</translation>
+        <translation>إلغاء</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished">إغلاق</translation>
+        <translation>إغلاق</translation>
     </message>
 </context>
 <context>
@@ -23386,6 +28052,13 @@ If playback stutters, try another.</source>
     <message>
         <source>Shot %1</source>
         <translation>لقطة %1</translation>
+    </message>
+</context>
+<context>
+    <name>SourceLabCropOverlay</name>
+    <message>
+        <source>Crop</source>
+        <translation>اقتصاص</translation>
     </message>
 </context>
 <context>
@@ -24178,11 +28851,11 @@ If playback stutters, try another.</source>
     </message>
     <message>
         <source>Sound effect…</source>
-        <translation type="unfinished"></translation>
+        <translation>مؤثر صوتي…</translation>
     </message>
     <message>
         <source>Generate a sound effect from a text prompt (ElevenLabs)</source>
-        <translation type="unfinished"></translation>
+        <translation>توليد مؤثر صوتي من مطالبة نصية (ElevenLabs)</translation>
     </message>
     <message>
         <source>Record a voice</source>
@@ -24260,20 +28933,20 @@ If playback stutters, try another.</source>
 <context>
     <name>SpeedCurveController</name>
     <message>
-        <source>Custom speed works on video and audio clips</source>
-        <translation>تعمل السرعة المخصصة على مقاطع الفيديو والصوت</translation>
+        <source>Speed ramp works on video and audio clips</source>
+        <translation>يعمل تدرج السرعة على مقاطع الفيديو والصوت</translation>
     </message>
     <message>
         <source>This clip has no media to speed up or slow down</source>
         <translation>لا يحتوي هذا المقطع على وسائط لتسريعها أو إبطائها</translation>
     </message>
     <message>
-        <source>That clip moved — open Custom speed again</source>
-        <translation>تم نقل ذلك المقطع — افتح السرعة المخصصة مجددًا</translation>
+        <source>That clip moved — open Speed ramp again</source>
+        <translation>انتقل هذا المقطع — افتح تدرج السرعة مجددًا</translation>
     </message>
     <message>
-        <source>Custom speed applied</source>
-        <translation>تم تطبيق السرعة المخصصة</translation>
+        <source>Speed ramp applied</source>
+        <translation>تم تطبيق تدرج السرعة</translation>
     </message>
 </context>
 <context>
@@ -24286,8 +28959,8 @@ If playback stutters, try another.</source>
 <context>
     <name>SpeedCurveWindow</name>
     <message>
-        <source>Custom speed</source>
-        <translation>سرعة مخصصة</translation>
+        <source>Speed ramp</source>
+        <translation>تدرج السرعة</translation>
     </message>
     <message>
         <source>Pause</source>
@@ -24330,6 +29003,10 @@ If playback stutters, try another.</source>
         <translation>إعادة تعيين</translation>
     </message>
     <message>
+        <source>Edit speed curve</source>
+        <translation>تعديل منحنى السرعة</translation>
+    </message>
+    <message>
         <source>Applied as a copy on a new track — the original clip is left alone.</source>
         <translation>يُطبَّق كنسخة على مسار جديد — يُترك المقطع الأصلي كما هو.</translation>
     </message>
@@ -24349,14 +29026,6 @@ If playback stutters, try another.</source>
         <translation>سرعة التشغيل</translation>
     </message>
     <message>
-        <source>Custom speed…</source>
-        <translation>سرعة مخصصة…</translation>
-    </message>
-    <message>
-        <source>Custom speed active — remove</source>
-        <translation>السرعة المخصصة مفعلة — إزالة</translation>
-    </message>
-    <message>
         <source>Speed</source>
         <translation>السرعة</translation>
     </message>
@@ -24365,8 +29034,28 @@ If playback stutters, try another.</source>
         <translation>تم تغيير السرعة</translation>
     </message>
     <message>
-        <source>Custom speed</source>
-        <translation>سرعة مخصصة</translation>
+        <source>Speed ramp…</source>
+        <translation>تدرج السرعة…</translation>
+    </message>
+    <message>
+        <source>Speed ramp active — remove</source>
+        <translation>تدرج السرعة نشط — إزالة</translation>
+    </message>
+    <message>
+        <source>Split (%1) to speed up only part of a clip</source>
+        <translation>قسّم (%1) لتسريع جزء فقط من المقطع</translation>
+    </message>
+    <message>
+        <source>Split the clip to speed up only part of it</source>
+        <translation>قسّم المقطع لتسريع جزء منه فقط</translation>
+    </message>
+    <message>
+        <source>Ramp</source>
+        <translation>تدرج</translation>
+    </message>
+    <message>
+        <source>Speed ramp</source>
+        <translation>تدرج السرعة</translation>
     </message>
     <message>
         <source> (reversed)</source>
@@ -24574,12 +29263,32 @@ If playback stutters, try another.</source>
         <translation>ينعم اهتزاز الكاميرا. يفحص Drift المقطع مرة واحدة، ثم يعرض نسخة مثبتة في حاوية الوسائط ويبدل المقطع إليها. تغيير النعومة أو وضع الحامل الثلاثي لا يحدّث المعاينة حتى تقوم بالتطبيق.</translation>
     </message>
     <message>
+        <source>Smooths camera shake with position keyframes. Apply to update the preview.</source>
+        <translation>ينعّم اهتزاز الكاميرا باستخدام إطارات الموضع المفتاحية. طبّق لتحديث المعاينة.</translation>
+    </message>
+    <message>
+        <source>Smooths camera shake by rendering a stabilized copy of the clip. Apply to update the preview.</source>
+        <translation>ينعّم اهتزاز الكاميرا عبر تصيير نسخة مثبتة من المقطع. طبّق لتحديث المعاينة.</translation>
+    </message>
+    <message>
         <source>Stabilize</source>
         <translation>تثبيت الاهتزاز</translation>
     </message>
     <message>
+        <source>Stabilization isn&apos;t available in this build of Drift (its FFmpeg has no vid.stab).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Render a stabilized copy, or animate the clip with sparse transform keys</source>
         <translation>عرض نسخة مثبتة، أو تحريك المقطع باستخدام مفاتيح تحويل متباعدة</translation>
+    </message>
+    <message>
+        <source>Smoothing is how many frames the smoother looks ahead and behind; higher values hide more shake but crop more.</source>
+        <translation>التنعيم هو عدد الإطارات التي ينظر إليها المنعّم للأمام والخلف؛ القيم الأعلى تخفي اهتزازًا أكثر لكنها تقص مساحة أكبر.</translation>
+    </message>
+    <message>
+        <source>Tripod mode locks the framing and crops more aggressively.</source>
+        <translation>يقفل وضع الحامل الثلاثي التأطير ويقص بشكل أكبر.</translation>
     </message>
     <message>
         <source>Smoothing</source>
@@ -24625,6 +29334,14 @@ If playback stutters, try another.</source>
         <translation>الإعدادات</translation>
     </message>
     <message>
+        <source>Help</source>
+        <translation>تعليمات</translation>
+    </message>
+    <message>
+        <source>Help and support</source>
+        <translation>المساعدة والدعم</translation>
+    </message>
+    <message>
         <source>Debug info</source>
         <translation>معلومات تصحيح الأخطاء</translation>
     </message>
@@ -24654,6 +29371,10 @@ If playback stutters, try another.</source>
     <message>
         <source>Open Project…</source>
         <translation>فتح مشروع…</translation>
+    </message>
+    <message>
+        <source>Import/Export…</source>
+        <translation>استيراد/تصدير…</translation>
     </message>
 </context>
 <context>
@@ -24734,51 +29455,51 @@ If playback stutters, try another.</source>
     <name>StickerPackImport</name>
     <message>
         <source>The pack has too many images</source>
-        <translation type="unfinished"></translation>
+        <translation>تحتوي الحزمة على صور كثيرة جدًا</translation>
     </message>
     <message>
         <source>No .png or .webp images found</source>
-        <translation type="unfinished"></translation>
+        <translation>لم يُعثر على صور .png أو .webp</translation>
     </message>
     <message>
         <source>Could not create the sticker folder</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذر إنشاء مجلد الملصقات</translation>
     </message>
     <message>
         <source>The pack is too large</source>
-        <translation type="unfinished"></translation>
+        <translation>الحزمة كبيرة جدًا</translation>
     </message>
     <message>
         <source>Could not write the sticker files</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذرت كتابة ملفات الملصقات</translation>
     </message>
     <message>
         <source>Could not install the sticker pack</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذر تثبيت حزمة الملصقات</translation>
     </message>
     <message>
         <source>Custom stickers</source>
-        <translation type="unfinished"></translation>
+        <translation>ملصقات مخصصة</translation>
     </message>
     <message>
         <source>Could not open %1</source>
-        <translation type="unfinished">تعذر فتح %1</translation>
+        <translation>تعذر فتح %1</translation>
     </message>
     <message>
         <source>%1 is not a .zip archive</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ليس أرشيف .zip</translation>
     </message>
     <message>
         <source>%1 has too many files</source>
-        <translation type="unfinished">يحتوي %1 على عدد كبير جدًا من الملفات</translation>
+        <translation>يحتوي %1 على عدد كبير جدًا من الملفات</translation>
     </message>
     <message>
         <source>“%1” is not an imported sticker pack</source>
-        <translation type="unfinished"></translation>
+        <translation>“%1” ليست حزمة ملصقات مستوردة</translation>
     </message>
     <message>
         <source>Could not delete “%1”</source>
-        <translation type="unfinished">تعذر حذف “%1”</translation>
+        <translation>تعذر حذف “%1”</translation>
     </message>
 </context>
 <context>
@@ -24804,11 +29525,11 @@ If playback stutters, try another.</source>
     <name>StickersTab</name>
     <message>
         <source>Import sticker pack</source>
-        <translation type="unfinished"></translation>
+        <translation>استيراد حزمة ملصقات</translation>
     </message>
     <message>
         <source>Zip archives (*.zip)</source>
-        <translation type="unfinished">أرشيفات Zip (*.zip)</translation>
+        <translation>أرشيفات Zip (*.zip)</translation>
     </message>
     <message>
         <source>Search stickers</source>
@@ -24820,23 +29541,27 @@ If playback stutters, try another.</source>
     </message>
     <message>
         <source>Import or manage sticker packs</source>
-        <translation type="unfinished"></translation>
+        <translation>استيراد أو إدارة حزم الملصقات</translation>
     </message>
     <message>
         <source>Import sticker pack (.zip)…</source>
-        <translation type="unfinished"></translation>
+        <translation>استيراد حزمة ملصقات (.zip)…</translation>
     </message>
     <message>
         <source>Import sticker folder…</source>
-        <translation type="unfinished"></translation>
+        <translation>استيراد مجلد ملصقات…</translation>
     </message>
     <message>
         <source>Remove “%1”</source>
-        <translation type="unfinished"></translation>
+        <translation>إزالة “%1”</translation>
     </message>
     <message>
         <source>No sticker packs installed</source>
         <translation>لم يتم تثبيت أي حزم ملصقات</translation>
+    </message>
+    <message>
+        <source>Install the emoji pack, or import your own images with the upload button.</source>
+        <translation>ثبّت حزمة الرموز التعبيرية، أو استورد صورك الخاصة عبر زر الرفع.</translation>
     </message>
     <message>
         <source>Install the emoji pack to add stickers.</source>
@@ -24982,6 +29707,17 @@ If playback stutters, try another.</source>
     <message>
         <source>Add a subtitle after this one</source>
         <translation>إضافة ترجمة بعد هذه</translation>
+    </message>
+</context>
+<context>
+    <name>SubtitleCueEdgeGrip</name>
+    <message>
+        <source>Adjust subtitle timing</source>
+        <translation>ضبط توقيت الترجمة</translation>
+    </message>
+    <message>
+        <source>  →  </source>
+        <translation>  →  </translation>
     </message>
 </context>
 <context>
@@ -25133,6 +29869,18 @@ If playback stutters, try another.</source>
         <translation>ملفات ترجمة WebVTT (*.vtt)</translation>
     </message>
     <message>
+        <source>Import and export</source>
+        <translation>استيراد وتصدير</translation>
+    </message>
+    <message>
+        <source>Import subtitles…</source>
+        <translation>استيراد ترجمات…</translation>
+    </message>
+    <message>
+        <source>Export subtitles…</source>
+        <translation>تصدير ترجمات…</translation>
+    </message>
+    <message>
         <source>Timestamps from the start of the video</source>
         <translation>طوابع زمنية من بداية الفيديو</translation>
     </message>
@@ -25178,6 +29926,14 @@ If playback stutters, try another.</source>
     <message>
         <source>Move to a time inside this clip to add a subtitle</source>
         <translation>انتقل إلى وقت داخل هذا المقطع لإضافة ترجمة</translation>
+    </message>
+    <message>
+        <source>Add subtitle at %1</source>
+        <translation>إضافة ترجمة عند %1</translation>
+    </message>
+    <message>
+        <source>Move the playhead into this clip to add</source>
+        <translation>حرّك مؤشر التشغيل إلى داخل هذا المقطع للإضافة</translation>
     </message>
     <message>
         <source>Add subtitle at current time</source>
@@ -25680,6 +30436,10 @@ If playback stutters, try another.</source>
 <context>
     <name>SubtitlesPanel</name>
     <message>
+        <source>Captions</source>
+        <translation>الترجمات التوضيحية</translation>
+    </message>
+    <message>
         <source>No cues yet</source>
         <translation>لا توجد إشارات بعد</translation>
     </message>
@@ -25747,12 +30507,28 @@ If playback stutters, try another.</source>
         <translation>يتم توقيت التسميات التوضيحية الأقصر عن طريق تقسيم كل عبارة بالتساوي، لذا قد تبتعد قليلاً عن التزامن مع الكلام.</translation>
     </message>
     <message>
-        <source>Create captions from the selected clips&apos; speech — several clips become one caption clip</source>
-        <translation>إنشاء تسميات توضيحية من كلام المقاطع المحددة — تصبح عدة مقاطع مقطع تسميات توضيحية واحدًا</translation>
+        <source>Auto captions</source>
+        <translation>ترجمات تلقائية</translation>
     </message>
     <message>
-        <source>Select a video or audio clip first</source>
-        <translation>حدد مقطع فيديو أو صوت أولاً</translation>
+        <source>Writes captions from the selected clips&apos; speech.</source>
+        <translation>يكتب ترجمات توضيحية من الكلام في المقاطع المحددة.</translation>
+    </message>
+    <message>
+        <source>Select a video or audio clip first.</source>
+        <translation>حدد مقطع فيديو أو صوت أولاً.</translation>
+    </message>
+    <message>
+        <source>Writes captions from the speech in your clips, on your computer.</source>
+        <translation>يكتب ترجمات توضيحية من الكلام في مقاطعك، على جهاز الكمبيوتر الخاص بك.</translation>
+    </message>
+    <message>
+        <source>Needs speech model</source>
+        <translation>يتطلب نموذج الكلام</translation>
+    </message>
+    <message>
+        <source>Needs AI Engine</source>
+        <translation>يتطلب محرك الذكاء الاصطناعي</translation>
     </message>
     <message>
         <source>Creating captions… %1%</source>
@@ -25775,10 +30551,6 @@ If playback stutters, try another.</source>
         <translation>تثبيت محرك الذكاء الاصطناعي أولاً</translation>
     </message>
     <message>
-        <source>Needed for auto captions from speech</source>
-        <translation>مطلوب للتسميات التوضيحية التلقائية من الكلام</translation>
-    </message>
-    <message>
         <source>Recommended caption length</source>
         <translation>طول التسمية التوضيحية الموصى به</translation>
     </message>
@@ -25789,6 +30561,81 @@ If playback stutters, try another.</source>
     <message>
         <source>%1 words per caption</source>
         <translation>%1 كلمة لكل تسمية توضيحية</translation>
+    </message>
+</context>
+<context>
+    <name>SurfaceDeviceBindings</name>
+    <message>
+        <source>Nothing is bound yet. Turn on learn mode, click a parameter in the editor, then move a control.</source>
+        <translation>لم يُربط شيء بعد. فعّل وضع التعلّم، وانقر على معامل في المحرر، ثم حرّك عنصر تحكم.</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>الموضع</translation>
+    </message>
+    <message>
+        <source>Counter, 2&apos;s complement</source>
+        <translation>عدّاد، متمم ثنائي</translation>
+    </message>
+    <message>
+        <source>Counter, sign and size</source>
+        <translation>عدّاد، الإشارة والحجم</translation>
+    </message>
+    <message>
+        <source>Counter around 64</source>
+        <translation>عدّاد حول 64</translation>
+    </message>
+    <message>
+        <source>Invert</source>
+        <translation>عكس</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>السرعة</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>إزالة</translation>
+    </message>
+    <message>
+        <source>Bind</source>
+        <translation>ربط</translation>
+    </message>
+    <message>
+        <source>Learn</source>
+        <translation>تعلّم</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>تصدير…</translation>
+    </message>
+    <message>
+        <source>Export bindings</source>
+        <translation>تصدير الارتباطات</translation>
+    </message>
+    <message>
+        <source>Bindings (*.json)</source>
+        <translation>الارتباطات (*.json)</translation>
+    </message>
+    <message>
+        <source>Import…</source>
+        <translation>استيراد…</translation>
+    </message>
+    <message>
+        <source>Import bindings</source>
+        <translation>استيراد الارتباطات</translation>
+    </message>
+    <message>
+        <source>That file is not a bindings file.</source>
+        <translation>هذا الملف ليس ملف ارتباطات.</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>مسح</translation>
+    </message>
+    <message>
+        <source>Forget device</source>
+        <translation>نسيان الجهاز</translation>
     </message>
 </context>
 <context>
@@ -25847,6 +30694,103 @@ If playback stutters, try another.</source>
     </message>
 </context>
 <context>
+    <name>TemplateRenderDialog</name>
+    <message>
+        <source>Render now</source>
+        <translation>تصيير الآن</translation>
+    </message>
+    <message>
+        <source>Add to render queue</source>
+        <translation>إضافة إلى قائمة انتظار التصيير</translation>
+    </message>
+    <message>
+        <source>Send to render farm</source>
+        <translation>إرسال إلى مزرعة التصيير</translation>
+    </message>
+    <message>
+        <source>Render with data</source>
+        <translation>تصيير مع البيانات</translation>
+    </message>
+    <message>
+        <source>Rendering…</source>
+        <translation>جارٍ العرض…</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>عرض</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>إضافة</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n row(s) could not be queued: %1</source>
+        <translation>
+            <numerusform>تعذرت إضافة %n صف إلى قائمة الانتظار: %1</numerusform>
+            <numerusform>تعذرت إضافة %n صف إلى قائمة الانتظار: %1</numerusform>
+            <numerusform>تعذرت إضافة %n صفين إلى قائمة الانتظار: %1</numerusform>
+            <numerusform>تعذرت إضافة %n صفوف إلى قائمة الانتظار: %1</numerusform>
+            <numerusform>تعذرت إضافة %n صفًا إلى قائمة الانتظار: %1</numerusform>
+            <numerusform>تعذرت إضافة %n صف إلى قائمة الانتظار: %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Sent to the render farm</source>
+        <translation>تم الإرسال إلى مزرعة التصيير</translation>
+    </message>
+    <message>
+        <source>Added to the render queue</source>
+        <translation>تمت الإضافة إلى قائمة انتظار التصيير</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n row(s) of data: one video per row.</source>
+        <translation>
+            <numerusform>%n صف من البيانات: فيديو واحد لكل صف.</numerusform>
+            <numerusform>%n صف من البيانات: فيديو واحد لكل صف.</numerusform>
+            <numerusform>%n صفان من البيانات: فيديو واحد لكل صف.</numerusform>
+            <numerusform>%n صفوف من البيانات: فيديو واحد لكل صف.</numerusform>
+            <numerusform>%n صفًا من البيانات: فيديو واحد لكل صف.</numerusform>
+            <numerusform>%n صف من البيانات: فيديو واحد لكل صف.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No data file: the template renders once with its default parameters.</source>
+        <translation>لا يوجد ملف بيانات: يُصيَّر القالب مرة واحدة بمعاملاته الافتراضية.</translation>
+    </message>
+    <message>
+        <source>Choose data file…</source>
+        <translation>اختيار ملف بيانات…</translation>
+    </message>
+    <message>
+        <source>Data file</source>
+        <translation>ملف البيانات</translation>
+    </message>
+    <message>
+        <source>CSV or JSON (*.csv *.json)</source>
+        <translation>CSV أو JSON (*.csv *.json)</translation>
+    </message>
+    <message>
+        <source>Every row</source>
+        <translation>كل صف</translation>
+    </message>
+    <message>
+        <source>Row</source>
+        <translation>صف</translation>
+    </message>
+    <message>
+        <source>Output file</source>
+        <translation>ملف المخرجات</translation>
+    </message>
+    <message>
+        <source>/path/to/renders/{row}.mp4</source>
+        <translation>/path/to/renders/{row}.mp4</translation>
+    </message>
+    <message>
+        <source>{row} is the row number; {name} is any template parameter.</source>
+        <translation>{row} هو رقم الصف؛ {name} هو أي معامل في القالب.</translation>
+    </message>
+</context>
+<context>
     <name>TextAnimPresetFrame</name>
     <message>
         <source>None</source>
@@ -25873,6 +30817,22 @@ If playback stutters, try another.</source>
     <message>
         <source>Export text style</source>
         <translation>تصدير نمط النص</translation>
+    </message>
+    <message>
+        <source>Show built-in styles</source>
+        <translation>إظهار الأنماط المدمجة</translation>
+    </message>
+    <message>
+        <source>Show title templates</source>
+        <translation>إظهار قوالب العناوين</translation>
+    </message>
+    <message>
+        <source>Show my styles</source>
+        <translation>إظهار أنماطي</translation>
+    </message>
+    <message>
+        <source>Templates</source>
+        <translation>قوالب</translation>
     </message>
     <message>
         <source>My styles</source>
@@ -26018,59 +30978,59 @@ If playback stutters, try another.</source>
     </message>
     <message>
         <source>Import animation</source>
-        <translation type="unfinished"></translation>
+        <translation>استيراد تحريك</translation>
     </message>
     <message>
         <source>Animation presets (*.json *.lottie)</source>
-        <translation type="unfinished"></translation>
+        <translation>إعدادات التحريك المسبقة (*.json *.lottie)</translation>
     </message>
     <message>
         <source>Couldn’t import that animation.</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذر استيراد هذا التحريك.</translation>
     </message>
     <message>
         <source>Imported, but some features aren’t supported: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>تم الاستيراد، لكن بعض الميزات غير مدعومة: %1</translation>
     </message>
     <message>
         <source>Animation imported.</source>
-        <translation type="unfinished"></translation>
+        <translation>تم استيراد التحريك.</translation>
     </message>
     <message>
         <source>Export animation</source>
-        <translation type="unfinished"></translation>
+        <translation>تصدير التحريك</translation>
     </message>
     <message>
         <source>Animation preset (*.json)</source>
-        <translation type="unfinished"></translation>
+        <translation>إعداد التحريك المسبق (*.json)</translation>
     </message>
     <message>
         <source>Animation exported.</source>
-        <translation type="unfinished"></translation>
+        <translation>تم تصدير التحريك.</translation>
     </message>
     <message>
         <source>Couldn’t export the animation.</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذر تصدير التحريك.</translation>
     </message>
     <message>
         <source>Rename animation</source>
-        <translation type="unfinished"></translation>
+        <translation>إعادة تسمية التحريك</translation>
     </message>
     <message>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>إعادة التسمية</translation>
     </message>
     <message>
         <source>Delete animation</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف التحريك</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">حذف</translation>
+        <translation>حذف</translation>
     </message>
     <message>
         <source>Remove “%1” from your imported animations? It is also cleared from the selected clip.</source>
-        <translation type="unfinished"></translation>
+        <translation>إزالة “%1” من تحريكاتك المستوردة؟ ستُمسح أيضًا من المقطع المحدد.</translation>
     </message>
 </context>
 <context>
@@ -26235,23 +31195,23 @@ If playback stutters, try another.</source>
     <name>TextInspectorAnimatePage</name>
     <message>
         <source>Import…</source>
-        <translation type="unfinished">استيراد…</translation>
+        <translation>استيراد…</translation>
     </message>
     <message>
         <source>Import an animation from a Lottie or exported preset file</source>
-        <translation type="unfinished"></translation>
+        <translation>استيراد تحريك من ملف Lottie أو ملف إعداد مسبق مُصدّر</translation>
     </message>
     <message>
         <source>Rename…</source>
-        <translation type="unfinished"></translation>
+        <translation>إعادة تسمية…</translation>
     </message>
     <message>
         <source>Export…</source>
-        <translation type="unfinished">تصدير…</translation>
+        <translation>تصدير…</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">حذف</translation>
+        <translation>حذف</translation>
     </message>
 </context>
 <context>
@@ -26574,6 +31534,88 @@ If playback stutters, try another.</source>
     </message>
 </context>
 <context>
+    <name>TextInspectorScriptSection</name>
+    <message>
+        <source>Script</source>
+        <translation>نص برمجي</translation>
+    </message>
+    <message>
+        <source>Make this text the result of a Lua script, evaluated for every frame.</source>
+        <translation>اجعل هذا النص ناتجًا عن نص برمجي Lua، يُقيَّم لكل إطار.</translation>
+    </message>
+    <message>
+        <source>Generate the text with a script instead of typing it</source>
+        <translation>توليد النص بنص برمجي بدلاً من كتابته</translation>
+    </message>
+    <message>
+        <source>Scripted text</source>
+        <translation>نص برمجي</translation>
+    </message>
+    <message>
+        <source>Start from a preset…</source>
+        <translation>البدء من إعداد مسبق…</translation>
+    </message>
+    <message>
+        <source>Replace the script with a ready-made one</source>
+        <translation>استبدال النص البرمجي بآخر جاهز</translation>
+    </message>
+    <message>
+        <source>Now: %1</source>
+        <translation>الآن: %1</translation>
+    </message>
+    <message>
+        <source>Return a string. Read ctx.time, ctx.timeline, ctx.progress, ctx.frame, ctx.fps, ctx.source and ctx.now; helpers: timecode, lerp, ease, pad, commas.</source>
+        <translation>أعد سلسلة نصية. اقرأ ctx.time وctx.timeline وctx.progress وctx.frame وctx.fps وctx.source وctx.now؛ والدوال المساعدة: timecode وlerp وease وpad وcommas.</translation>
+    </message>
+</context>
+<context>
+    <name>TextInspectorScrollSection</name>
+    <message>
+        <source>Scroll</source>
+        <translation>تمرير</translation>
+    </message>
+    <message>
+        <source>Roll the text up the screen like end credits, or crawl it sideways like a ticker</source>
+        <translation>لف النص لأعلى الشاشة مثل شارة النهاية، أو زحفه جانبيًا مثل شريط الأخبار</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>بلا</translation>
+    </message>
+    <message>
+        <source>Roll up</source>
+        <translation>لف لأعلى</translation>
+    </message>
+    <message>
+        <source>Crawl left</source>
+        <translation>زحف لليسار</translation>
+    </message>
+    <message>
+        <source>Crawl right</source>
+        <translation>زحف لليمين</translation>
+    </message>
+    <message>
+        <source>The text crosses the screen over the clip&apos;s length: a longer clip scrolls slower.</source>
+        <translation>يعبر النص الشاشة على مدار طول المقطع: المقطع الأطول يمرر بشكل أبطأ.</translation>
+    </message>
+    <message>
+        <source>Enter off-screen</source>
+        <translation>الدخول من خارج الشاشة</translation>
+    </message>
+    <message>
+        <source>Start with the text fully outside the frame; off, it starts where the box lays it out</source>
+        <translation>البدء بالنص خارج الإطار بالكامل؛ عند الإيقاف، يبدأ حيث يضعه المربع</translation>
+    </message>
+    <message>
+        <source>Exit off-screen</source>
+        <translation>الخروج إلى خارج الشاشة</translation>
+    </message>
+    <message>
+        <source>End with the text fully outside the frame; off, it settles where the box lays it out</source>
+        <translation>الانتهاء بالنص خارج الإطار بالكامل؛ عند الإيقاف، يستقر حيث يضعه المربع</translation>
+    </message>
+</context>
+<context>
     <name>TextInspectorSpacingSection</name>
     <message>
         <source>Spacing</source>
@@ -26670,6 +31712,37 @@ If playback stutters, try another.</source>
     </message>
 </context>
 <context>
+    <name>TextScriptPresets</name>
+    <message>
+        <source>Timecode burn-in (timeline)</source>
+        <translation>حرق رمز الوقت (المخطط الزمني)</translation>
+    </message>
+    <message>
+        <source>Timecode burn-in (source)</source>
+        <translation>حرق رمز الوقت (المصدر)</translation>
+    </message>
+    <message>
+        <source>Frame counter</source>
+        <translation>عدّاد الإطارات</translation>
+    </message>
+    <message>
+        <source>Number ticker</source>
+        <translation>عدّاد الأرقام</translation>
+    </message>
+    <message>
+        <source>Stopwatch</source>
+        <translation>ساعة إيقاف</translation>
+    </message>
+    <message>
+        <source>Date and clock (at render)</source>
+        <translation>التاريخ والساعة (عند التصيير)</translation>
+    </message>
+    <message>
+        <source>Percentage loader</source>
+        <translation>محمّل النسبة المئوية</translation>
+    </message>
+</context>
+<context>
     <name>TextStyle</name>
     <message>
         <source>Opacity</source>
@@ -26714,6 +31787,10 @@ If playback stutters, try another.</source>
     <message>
         <source>Sketch deviation</source>
         <translation>انحراف التخطيط</translation>
+    </message>
+    <message>
+        <source>Sketch seed</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Red</source>
@@ -26944,72 +32021,72 @@ If playback stutters, try another.</source>
     <name>TimelineAutoReframeDialog</name>
     <message>
         <source>Auto reframe</source>
-        <translation type="unfinished"></translation>
+        <translation>إعادة تأطير تلقائية</translation>
     </message>
     <message>
         <source>Reframe</source>
-        <translation type="unfinished"></translation>
+        <translation>إعادة تأطير</translation>
     </message>
     <message>
         <source>Track</source>
-        <translation type="unfinished">تتبع</translation>
+        <translation>تتبع</translation>
     </message>
     <message>
         <source>Follow face</source>
-        <translation type="unfinished"></translation>
+        <translation>متابعة الوجه</translation>
     </message>
     <message>
         <source>Keep centred</source>
-        <translation type="unfinished"></translation>
+        <translation>إبقاؤه في المنتصف</translation>
     </message>
     <message>
         <source>Follows the clip&apos;s face track. Without one, the crop stays centred.</source>
-        <translation type="unfinished"></translation>
+        <translation>يتبع مسار الوجه الخاص بالمقطع. بدونه، يبقى القص في المنتصف.</translation>
     </message>
     <message>
         <source>Shape</source>
-        <translation type="unfinished"></translation>
+        <translation>الشكل</translation>
     </message>
     <message>
         <source>Vertical 9:16</source>
-        <translation type="unfinished"></translation>
+        <translation>رأسي 9:16</translation>
     </message>
     <message>
         <source>Square 1:1</source>
-        <translation type="unfinished"></translation>
+        <translation>مربع 1:1</translation>
     </message>
     <message>
         <source>Portrait 4:5</source>
-        <translation type="unfinished"></translation>
+        <translation>عمودي 4:5</translation>
     </message>
     <message>
         <source>Wide 16:9</source>
-        <translation type="unfinished"></translation>
+        <translation>عريض 16:9</translation>
     </message>
 </context>
 <context>
     <name>TimelineBakeContextMenu</name>
     <message>
-        <source>Re-bake</source>
-        <translation>إعادة المعالجة المسبقة</translation>
+        <source>Re-render</source>
+        <translation>إعادة المعالجة</translation>
     </message>
     <message>
-        <source>Set work area to bake</source>
-        <translation>تعيين نطاق العمل للمعالجة المسبقة</translation>
+        <source>Set work area to pre-render</source>
+        <translation>تعيين منطقة العمل للمعالجة المسبقة</translation>
     </message>
     <message>
-        <source>Delete bake</source>
-        <translation>حذف المعالجة المسبقة</translation>
+        <source>Delete pre-rendered section</source>
+        <translation>حذف القسم المُعالَج مسبقًا</translation>
     </message>
     <message>
-        <source>Manage bakes…</source>
-        <translation>إدارة المعالجات المسبقة…</translation>
+        <source>Manage pre-rendered sections…</source>
+        <translation>إدارة الأقسام المُعالَجة مسبقًا…</translation>
     </message>
 </context>
 <context>
     <name>TimelineBakeStrip</name>
     <message>
-        <source>Baking %1%</source>
+        <source>Pre-rendering %1%</source>
         <translation>جارٍ المعالجة المسبقة %1%</translation>
     </message>
     <message>
@@ -27041,7 +32118,7 @@ If playback stutters, try another.</source>
     </message>
     <message>
         <source>Default colour</source>
-        <translation type="unfinished"></translation>
+        <translation>اللون الافتراضي</translation>
     </message>
     <message>
         <source>Delete</source>
@@ -27055,12 +32132,92 @@ If playback stutters, try another.</source>
         <translation>نقل إلى المسار</translation>
     </message>
     <message>
+        <source>Paste at current time</source>
+        <translation>لصق عند الوقت الحالي</translation>
+    </message>
+    <message>
+        <source>Detach from %1</source>
+        <translation>فصل عن %1</translation>
+    </message>
+    <message>
         <source>Properties</source>
         <translation>الخصائص</translation>
     </message>
     <message>
         <source>Select multiple</source>
         <translation>تحديد متعدد</translation>
+    </message>
+    <message>
+        <source>Speed and reverse…</source>
+        <translation>السرعة والعكس…</translation>
+    </message>
+    <message>
+        <source>Volume…</source>
+        <translation>مستوى الصوت…</translation>
+    </message>
+    <message>
+        <source>Freeze frame</source>
+        <translation>تجميد الإطار</translation>
+    </message>
+    <message>
+        <source>Detach audio</source>
+        <translation>فصل الصوت</translation>
+    </message>
+    <message>
+        <source>Detach all audio tracks</source>
+        <translation>فصل جميع مسارات الصوت</translation>
+    </message>
+    <message>
+        <source>Unlink video and audio</source>
+        <translation>فك ربط الفيديو والصوت</translation>
+    </message>
+    <message>
+        <source>Effects</source>
+        <translation>التأثيرات</translation>
+    </message>
+    <message>
+        <source>Blur area</source>
+        <translation>تمويه المنطقة</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>الصوت</translation>
+    </message>
+    <message>
+        <source>Generate captions</source>
+        <translation>إنشاء ترجمات</translation>
+    </message>
+    <message>
+        <source>Add beat markers: every beat</source>
+        <translation>إضافة علامات الإيقاع: كل إيقاع</translation>
+    </message>
+    <message>
+        <source>Add beat markers: every 2 beats</source>
+        <translation>إضافة علامات الإيقاع: كل إيقاعين</translation>
+    </message>
+    <message>
+        <source>Add beat markers: every bar</source>
+        <translation>إضافة علامات الإيقاع: كل ميزان</translation>
+    </message>
+    <message>
+        <source>Auto-cut to beat…</source>
+        <translation>قص تلقائي على الإيقاع…</translation>
+    </message>
+    <message>
+        <source>Transform</source>
+        <translation>تحويل</translation>
+    </message>
+    <message>
+        <source>Crop on canvas</source>
+        <translation>القص على اللوحة</translation>
+    </message>
+    <message>
+        <source>Stabilize…</source>
+        <translation>تثبيت…</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>المزيد</translation>
     </message>
     <message>
         <source>Open composite</source>
@@ -27103,32 +32260,20 @@ If playback stutters, try another.</source>
         <translation>تقسيم عند الوقت الحالي</translation>
     </message>
     <message>
-        <source>Split item at current time</source>
-        <translation>تقسيم العنصر عند الوقت الحالي</translation>
-    </message>
-    <message>
         <source>Split on beats</source>
-        <translation type="unfinished"></translation>
+        <translation>تقسيم عند الإيقاعات</translation>
     </message>
     <message>
         <source>Snap clips to beats</source>
-        <translation type="unfinished"></translation>
+        <translation>محاذاة المقاطع مع الإيقاعات</translation>
     </message>
     <message>
         <source>Swap with previous clip</source>
-        <translation type="unfinished"></translation>
+        <translation>تبديل مع المقطع السابق</translation>
     </message>
     <message>
         <source>Swap with next clip</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Separate audio</source>
-        <translation>فصل الصوت</translation>
-    </message>
-    <message>
-        <source>Separate all audio tracks</source>
-        <translation>فصل كل مسارات الصوت</translation>
+        <translation>تبديل مع المقطع التالي</translation>
     </message>
     <message>
         <source>Enable clip</source>
@@ -27152,7 +32297,7 @@ If playback stutters, try another.</source>
     </message>
     <message>
         <source>Auto duck…</source>
-        <translation type="unfinished"></translation>
+        <translation>خفض الصوت التلقائي…</translation>
     </message>
     <message>
         <source>Sync by audio</source>
@@ -27175,6 +32320,10 @@ If playback stutters, try another.</source>
         <translation>فتح المخطط الزمني للقناع</translation>
     </message>
     <message>
+        <source>Convert to Apple ProRes 422…</source>
+        <translation>تحويل إلى Apple ProRes 422…</translation>
+    </message>
+    <message>
         <source>Convert to edit-friendly format</source>
         <translation>تحويل إلى تنسيق مناسب للتحرير</translation>
     </message>
@@ -27184,15 +32333,11 @@ If playback stutters, try another.</source>
     </message>
     <message>
         <source>Auto reframe…</source>
-        <translation type="unfinished"></translation>
+        <translation>إعادة تأطير تلقائية…</translation>
     </message>
     <message>
         <source>Enhance video…</source>
         <translation>تحسين الفيديو…</translation>
-    </message>
-    <message>
-        <source>Unlink</source>
-        <translation>إلغاء الربط</translation>
     </message>
     <message>
         <source>Link</source>
@@ -27248,7 +32393,7 @@ If playback stutters, try another.</source>
     </message>
     <message>
         <source>Remove all effects</source>
-        <translation type="unfinished">إزالة جميع التأثيرات</translation>
+        <translation>إزالة جميع التأثيرات</translation>
     </message>
     <message>
         <source>Save effects as preset…</source>
@@ -27257,10 +32402,6 @@ If playback stutters, try another.</source>
     <message>
         <source>Color grade…</source>
         <translation>تدرج الألوان…</translation>
-    </message>
-    <message>
-        <source>Blur area…</source>
-        <translation>تمويه المنطقة…</translation>
     </message>
     <message>
         <source>Edit keyframes…</source>
@@ -27308,8 +32449,12 @@ If playback stutters, try another.</source>
         <translation>المخطط الزمني فارغ</translation>
     </message>
     <message>
-        <source>Drag media here from the library, or add an empty track to start.</source>
-        <translation>اسحب الوسائط إلى هنا من المكتبة، أو أضف مسارًا فارغًا للبدء.</translation>
+        <source>Drag media here from the library, or import a file to start.</source>
+        <translation>اسحب الوسائط هنا من المكتبة، أو استورد ملفًا للبدء.</translation>
+    </message>
+    <message>
+        <source>Import media</source>
+        <translation>استيراد الوسائط</translation>
     </message>
     <message>
         <source>New track</source>
@@ -27327,6 +32472,10 @@ If playback stutters, try another.</source>
         <translation>ضبط التلاشي</translation>
     </message>
     <message>
+        <source>%1 s</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
         <source>Fade out %1s</source>
         <translation>اختفاء تدريجي %1s</translation>
     </message>
@@ -27339,26 +32488,26 @@ If playback stutters, try another.</source>
     <name>TimelineKeyframeMenu</name>
     <message>
         <source>Easing…</source>
-        <translation type="unfinished">التخفيف الحركي…</translation>
+        <translation>التخفيف الحركي…</translation>
     </message>
     <message numerus="yes">
         <source>Delete %n keyframe(s) here</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>حذف %n إطار مفتاحي هنا</numerusform>
+            <numerusform>حذف %n إطار مفتاحي هنا</numerusform>
+            <numerusform>حذف %n إطارين مفتاحيين هنا</numerusform>
+            <numerusform>حذف %n إطارات مفتاحية هنا</numerusform>
+            <numerusform>حذف %n إطارًا مفتاحيًا هنا</numerusform>
+            <numerusform>حذف %n إطار مفتاحي هنا</numerusform>
         </translation>
     </message>
     <message>
         <source>Set playhead here</source>
-        <translation type="unfinished">تعيين مؤشر التشغيل هنا</translation>
+        <translation>تعيين مؤشر التشغيل هنا</translation>
     </message>
     <message>
         <source>Edit keyframes…</source>
-        <translation type="unfinished">تعديل الإطارات المفتاحية…</translation>
+        <translation>تعديل الإطارات المفتاحية…</translation>
     </message>
 </context>
 <context>
@@ -27437,7 +32586,7 @@ If playback stutters, try another.</source>
     </message>
     <message>
         <source>Keyframe. Right-click for easing presets, or to open the Keyframes tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>إطار مفتاحي. انقر بزر الفأرة الأيمن لإعدادات التسهيل المسبقة، أو لفتح تبويب الإطارات المفتاحية.</translation>
     </message>
     <message>
         <source>Save effect preset</source>
@@ -27464,12 +32613,56 @@ If playback stutters, try another.</source>
         <translation>لصق هنا</translation>
     </message>
     <message>
+        <source>Close gap</source>
+        <translation>إغلاق الفراغ</translation>
+    </message>
+    <message>
+        <source>Close gap on all tracks</source>
+        <translation>إغلاق الفجوة في جميع المسارات</translation>
+    </message>
+    <message>
         <source>Close gaps in work area</source>
-        <translation type="unfinished"></translation>
+        <translation>إغلاق الفجوات في منطقة العمل</translation>
     </message>
     <message>
         <source>Close all gaps on track</source>
-        <translation type="unfinished"></translation>
+        <translation>إغلاق جميع الفجوات في المسار</translation>
+    </message>
+    <message>
+        <source>Add track</source>
+        <translation>إضافة مسار</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>فيديو</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>صوت</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>نص</translation>
+    </message>
+    <message>
+        <source>Subtitle</source>
+        <translation>ترجمة</translation>
+    </message>
+    <message>
+        <source>Graphic</source>
+        <translation>رسوميات</translation>
+    </message>
+    <message>
+        <source>Adjustment</source>
+        <translation>ضبط</translation>
+    </message>
+    <message>
+        <source>Split all tracks here</source>
+        <translation>تقسيم كل المسارات هنا</translation>
+    </message>
+    <message>
+        <source>Delete all empty tracks</source>
+        <translation>حذف جميع المسارات الفارغة</translation>
     </message>
     <message>
         <source>Add bookmark here</source>
@@ -27486,34 +32679,6 @@ If playback stutters, try another.</source>
     <message>
         <source>Select all clips</source>
         <translation>تحديد جميع المقاطع</translation>
-    </message>
-    <message>
-        <source>Unmute track</source>
-        <translation>إلغاء كتم المسار</translation>
-    </message>
-    <message>
-        <source>Mute track</source>
-        <translation>كتم المسار</translation>
-    </message>
-    <message>
-        <source>Show track</source>
-        <translation>إظهار المسار</translation>
-    </message>
-    <message>
-        <source>Hide track</source>
-        <translation>إخفاء المسار</translation>
-    </message>
-    <message>
-        <source>Unlock track</source>
-        <translation>إلغاء قفل المسار</translation>
-    </message>
-    <message>
-        <source>Lock track</source>
-        <translation>قفل المسار</translation>
-    </message>
-    <message>
-        <source>Remove empty tracks</source>
-        <translation>إزالة المسارات الفارغة</translation>
     </message>
     <message>
         <source>Rename bookmark</source>
@@ -27562,14 +32727,6 @@ If playback stutters, try another.</source>
     <message>
         <source>My look</source>
         <translation>مظهري</translation>
-    </message>
-    <message>
-        <source>Close Gap</source>
-        <translation>إغلاق الفراغ</translation>
-    </message>
-    <message>
-        <source>Close Gap on All Tracks</source>
-        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -27626,10 +32783,6 @@ If playback stutters, try another.</source>
 <context>
     <name>TimelineToolbar</name>
     <message>
-        <source>%1 (%2)</source>
-        <translation>%1 (%2)</translation>
-    </message>
-    <message>
         <source>Import media</source>
         <translation>استيراد الوسائط</translation>
     </message>
@@ -27646,16 +32799,32 @@ If playback stutters, try another.</source>
         <translation>تشغيل</translation>
     </message>
     <message>
-        <source>Auto-select: select the clip under the playhead</source>
-        <translation>تحديد تلقائي: تحديد المقطع الموجود تحت مؤشر التشغيل</translation>
+        <source>Let clips sit on top of each other on one track instead of pushing apart.</source>
+        <translation>السماح للمقاطع بالجلوس فوق بعضها في مسار واحد بدلاً من التباعد.</translation>
     </message>
     <message>
-        <source>Magnetic snapping: align video and audio edges across tracks</source>
-        <translation>محاذاة مغناطيسية: محاذاة حواف الفيديو والصوت عبر المسارات</translation>
+        <source>Auto-select</source>
+        <translation>تحديد تلقائي</translation>
     </message>
     <message>
-        <source>Ripple editing: keep following clips together when trimming</source>
-        <translation>تحرير متتالي: الحفاظ على تماسك المقاطع التالية عند التقليم</translation>
+        <source>Selects the clip under the playhead as you move it, so the inspector follows.</source>
+        <translation>يحدد المقطع الموجود تحت مؤشر التشغيل أثناء تحريكه، ليتبعه الفاحص.</translation>
+    </message>
+    <message>
+        <source>Snapping</source>
+        <translation>محاذاة تلقائية</translation>
+    </message>
+    <message>
+        <source>Clips and the playhead snap to neighbouring edges so cuts line up exactly.</source>
+        <translation>تنجذب المقاطع ومؤشر التشغيل إلى الحواف المجاورة بحيث تصطف القطوعات بدقة.</translation>
+    </message>
+    <message>
+        <source>Ripple editing</source>
+        <translation>التحرير المتتالي (سد الفراغ)</translation>
+    </message>
+    <message>
+        <source>When you trim or delete, later clips shift to close or open the gap.</source>
+        <translation>عند القص أو الحذف، تنزاح المقاطع اللاحقة لإغلاق الفجوة أو فتحها.</translation>
     </message>
     <message>
         <source>Toggle audio mixer strip</source>
@@ -27681,16 +32850,8 @@ If playback stutters, try another.</source>
         <translation>تحديد</translation>
     </message>
     <message>
-        <source>Select — normal editing</source>
-        <translation>تحديد — تحرير عادي</translation>
-    </message>
-    <message>
         <source>Cut mode</source>
         <translation>وضع القطع</translation>
-    </message>
-    <message>
-        <source>Cut mode — click a clip to split it</source>
-        <translation>وضع القطع — انقر على مقطع لتقسيمه</translation>
     </message>
     <message>
         <source>Show audio on separate track</source>
@@ -27709,24 +32870,52 @@ If playback stutters, try another.</source>
         <translation>قص البداية</translation>
     </message>
     <message>
-        <source>Trim start — click a clip to drop everything left of the cut</source>
-        <translation>قص البداية — انقر على مقطع لحذف كل شيء على يسار القطع</translation>
-    </message>
-    <message>
         <source>Trim end</source>
         <translation>قص النهاية</translation>
     </message>
     <message>
-        <source>Trim end — click a clip to drop everything right of the cut</source>
-        <translation>قص النهاية — انقر على مقطع لحذف كل شيء على يمين القطع</translation>
+        <source>Click, drag and trim clips as normal. Switch back here after using Cut.</source>
+        <translation>انقر واسحب وقص المقاطع كالمعتاد. عد إلى هنا بعد استخدام القطع.</translation>
+    </message>
+    <message>
+        <source>Click a clip to split it there. Fast for chopping out the parts you do not need.</source>
+        <translation>انقر على مقطع لتقسيمه عند ذلك الموضع. سريع لإزالة الأجزاء التي لا تحتاجها.</translation>
+    </message>
+    <message>
+        <source>Pull the sound out of a video onto its own track to edit it separately.</source>
+        <translation>اسحب الصوت من الفيديو إلى مساره الخاص لتحريره بشكل منفصل.</translation>
+    </message>
+    <message>
+        <source>Move or trim the picture and its sound separately.</source>
+        <translation>حرّك أو قص الصورة وصوتها بشكل منفصل.</translation>
+    </message>
+    <message>
+        <source>Keep the selected clips moving, trimming and deleting together.</source>
+        <translation>أبقِ المقاطع المحددة تتحرك وتُقص وتُحذف معًا.</translation>
+    </message>
+    <message>
+        <source>Click a clip to drop everything before that point.</source>
+        <translation>انقر على مقطع لحذف كل شيء قبل تلك النقطة.</translation>
+    </message>
+    <message>
+        <source>Click a clip to drop everything after that point.</source>
+        <translation>انقر على مقطع لحذف كل شيء بعد تلك النقطة.</translation>
     </message>
     <message>
         <source>Trim start to playhead</source>
         <translation>تقليم البداية إلى مؤشر التشغيل</translation>
     </message>
     <message>
+        <source>Drop everything before the playhead from the selected clip.</source>
+        <translation>حذف كل شيء قبل مؤشر التشغيل من المقطع المحدد.</translation>
+    </message>
+    <message>
         <source>Trim end to playhead</source>
         <translation>تقليم النهاية إلى مؤشر التشغيل</translation>
+    </message>
+    <message>
+        <source>Drop everything after the playhead from the selected clip.</source>
+        <translation>حذف كل شيء بعد مؤشر التشغيل من المقطع المحدد.</translation>
     </message>
     <message>
         <source>Undo</source>
@@ -27781,24 +32970,32 @@ If playback stutters, try another.</source>
         <translation>تجميد الإطار عند الوقت الحالي</translation>
     </message>
     <message>
+        <source>Hold the current frame as a still. Good for emphasis or a title card.</source>
+        <translation>تجميد الإطار الحالي كصورة ثابتة. مفيد للتأكيد أو لبطاقة عنوان.</translation>
+    </message>
+    <message>
         <source>Add adjustment layer</source>
         <translation>إضافة طبقة ضبط</translation>
+    </message>
+    <message>
+        <source>An empty layer whose effects apply to everything under it.</source>
+        <translation>طبقة فارغة تنطبق تأثيراتها على كل ما تحتها.</translation>
     </message>
     <message>
         <source>Add transform layer</source>
         <translation>إضافة طبقة تحويل</translation>
     </message>
     <message>
-        <source>Add transform layer — moves the selected clips&apos; tracks as one</source>
-        <translation>إضافة طبقة تحويل — تحرك مسارات المقاطع المحددة كوحدة واحدة</translation>
+        <source>Move, scale and rotate the selected clips together as one.</source>
+        <translation>تحريك وتغيير حجم وتدوير المقاطع المحددة معًا كوحدة واحدة.</translation>
+    </message>
+    <message>
+        <source>One viewpoint the whole timeline is seen through. Use it for pans and zooms.</source>
+        <translation>نقطة نظر واحدة يُرى من خلالها المخطط الزمني بالكامل. استخدمها للتحريك الأفقي والتكبير.</translation>
     </message>
     <message>
         <source>Add camera</source>
         <translation>إضافة كاميرا</translation>
-    </message>
-    <message>
-        <source>Add camera — one viewpoint the whole timeline is seen through. With a camera already there, adds a new camera clip (a cut to a new framing) at the playhead</source>
-        <translation>إضافة كاميرا — نقطة رؤية واحدة يُرى من خلالها كامل المخطط الزمني. إذا كانت هناك كاميرا بالفعل، فستتم إضافة مقطع كاميرا جديد (قطع إلى تأطير جديد) عند مؤشر التشغيل</translation>
     </message>
 </context>
 <context>
@@ -27937,6 +33134,17 @@ If playback stutters, try another.</source>
     </message>
 </context>
 <context>
+    <name>TimelineTransitionToffee</name>
+    <message>
+        <source>Resize transition</source>
+        <translation>تغيير حجم الانتقال</translation>
+    </message>
+    <message>
+        <source>  →  </source>
+        <translation>  →  </translation>
+    </message>
+</context>
+<context>
     <name>TimelineTrimHandle</name>
     <message>
         <source>Drag to repeat the clip</source>
@@ -27951,6 +33159,10 @@ If playback stutters, try another.</source>
         <translation>اسحب لقص النهاية</translation>
     </message>
     <message>
+        <source>  →  </source>
+        <translation>  →  </translation>
+    </message>
+    <message>
         <source>Trim clip</source>
         <translation>قص المقطع</translation>
     </message>
@@ -27958,11 +33170,11 @@ If playback stutters, try another.</source>
 <context>
     <name>TimelineWorkAreaBakeChip</name>
     <message>
-        <source>Baking %1%</source>
+        <source>Pre-rendering %1%</source>
         <translation>جارٍ المعالجة المسبقة %1%</translation>
     </message>
     <message>
-        <source>Bake</source>
+        <source>Pre-render</source>
         <translation>معالجة مسبقة</translation>
     </message>
     <message>
@@ -27970,12 +33182,19 @@ If playback stutters, try another.</source>
         <translation>إلغاء المعالجة المسبقة</translation>
     </message>
     <message>
+        <source>Pre-rendered sections are of the main timeline. Switch to it to pre-render.</source>
+        <translation>الأقسام المُعالَجة مسبقًا تخص المخطط الزمني الرئيسي. انتقل إليه للمعالجة المسبقة.</translation>
+    </message>
+    <message>
         <source>Pre-render the work area for smooth playback and export</source>
         <translation>معالجة نطاق العمل مسبقًا لتشغيل وتصدير سلسين</translation>
     </message>
+</context>
+<context>
+    <name>TitleTemplateCard</name>
     <message>
-        <source>Bakes are of the main timeline. Switch to it to bake.</source>
-        <translation type="unfinished"></translation>
+        <source>%1 — click to add at the playhead, then type over the text.</source>
+        <translation>%1 — انقر للإضافة عند مؤشر التشغيل، ثم اكتب فوق النص.</translation>
     </message>
 </context>
 <context>
@@ -28001,15 +33220,53 @@ If playback stutters, try another.</source>
     </message>
     <message>
         <source>Copied</source>
-        <translation type="unfinished">تم النسخ</translation>
+        <translation>تم النسخ</translation>
     </message>
     <message>
         <source>Copy message</source>
-        <translation type="unfinished"></translation>
+        <translation>نسخ الرسالة</translation>
     </message>
     <message>
         <source>Dismiss</source>
         <translation>تجاهل</translation>
+    </message>
+</context>
+<context>
+    <name>TouchContextBar</name>
+    <message>
+        <source>Lock ratio</source>
+        <translation>قفل النسبة</translation>
+    </message>
+    <message>
+        <source>Constrain</source>
+        <translation>تقييد</translation>
+    </message>
+    <message>
+        <source>From centre</source>
+        <translation>من المنتصف</translation>
+    </message>
+    <message>
+        <source>Snap</source>
+        <translation>محاذاة</translation>
+    </message>
+    <message>
+        <source>Break handle</source>
+        <translation>كسر المقبض</translation>
+    </message>
+    <message>
+        <source>Exclude</source>
+        <translation>استبعاد</translation>
+    </message>
+</context>
+<context>
+    <name>TrackHeaderBottomResize</name>
+    <message>
+        <source>Resize track</source>
+        <translation>تغيير حجم المسار</translation>
+    </message>
+    <message>
+        <source>%1 px</source>
+        <translation>%1 بكسل</translation>
     </message>
 </context>
 <context>
@@ -28168,6 +33425,10 @@ If playback stutters, try another.</source>
         <translation>إظهار المسار</translation>
     </message>
     <message>
+        <source>Show in clips</source>
+        <translation>إظهار في المقاطع</translation>
+    </message>
+    <message>
         <source>Hide track</source>
         <translation>إخفاء المسار</translation>
     </message>
@@ -28186,6 +33447,10 @@ If playback stutters, try another.</source>
     <message>
         <source>Exclude from export</source>
         <translation>استبعاد من التصدير</translation>
+    </message>
+    <message>
+        <source>Recording setup (teleprompter, noise)…</source>
+        <translation>إعداد التسجيل (الملقّن، الضوضاء)…</translation>
     </message>
     <message>
         <source>Add camera clip at playhead</source>
@@ -28232,12 +33497,28 @@ If playback stutters, try another.</source>
         <translation>صف أقصر</translation>
     </message>
     <message>
-        <source>Delete track</source>
-        <translation>حذف المسار</translation>
+        <source>Add track above</source>
+        <translation>إضافة مسار للأعلى</translation>
     </message>
     <message>
-        <source>Remove empty tracks</source>
-        <translation>إزالة المسارات الفارغة</translation>
+        <source>Add track below</source>
+        <translation>إضافة مسار للأسفل</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>تحريك لأعلى</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>تحريك لأسفل</translation>
+    </message>
+    <message>
+        <source>Select clips on track</source>
+        <translation>تحديد المقاطع على المسار</translation>
+    </message>
+    <message>
+        <source>Delete track</source>
+        <translation>حذف المسار</translation>
     </message>
 </context>
 <context>
@@ -28396,6 +33677,17 @@ If playback stutters, try another.</source>
     </message>
 </context>
 <context>
+    <name>TrackHeaderResizeHandle</name>
+    <message>
+        <source>Resize track labels</source>
+        <translation>تغيير حجم تسميات المسارات</translation>
+    </message>
+    <message>
+        <source>%1 px</source>
+        <translation>%1 بكسل</translation>
+    </message>
+</context>
+<context>
     <name>TrackHeaderRow</name>
     <message>
         <source>Turn transform on</source>
@@ -28440,8 +33732,52 @@ If playback stutters, try another.</source>
 <context>
     <name>TrackerOverlay</name>
     <message>
+        <source>Nudge tracker</source>
+        <translation>إزاحة المتتبع طفيفًا</translation>
+    </message>
+    <message>
         <source>Trackers need a video clip</source>
         <translation>تتطلب المتتبعات مقطع فيديو</translation>
+    </message>
+    <message>
+        <source>Move tracking outline corner</source>
+        <translation>تحريك زاوية مخطط التتبع</translation>
+    </message>
+    <message>
+        <source>Resize pattern box</source>
+        <translation>تغيير حجم مربع النمط</translation>
+    </message>
+    <message>
+        <source>Resize search box</source>
+        <translation>تغيير حجم مربع البحث</translation>
+    </message>
+    <message>
+        <source>Move tracking point</source>
+        <translation>تحريك نقطة التتبع</translation>
+    </message>
+    <message>
+        <source>Corner %1   X %2 %   Y %3 %</source>
+        <translation>الزاوية %1   X %2 %   Y %3 %</translation>
+    </message>
+    <message>
+        <source>Pattern %1 %</source>
+        <translation>النمط %1 %</translation>
+    </message>
+    <message>
+        <source>Search %1 %</source>
+        <translation>البحث %1 %</translation>
+    </message>
+    <message>
+        <source>X %1 %   Y %2 %   Box %3 %</source>
+        <translation>X %1 %   Y %2 %   المربع %3 %</translation>
+    </message>
+    <message>
+        <source>Confidence %1 %</source>
+        <translation>الثقة %1 %</translation>
+    </message>
+    <message>
+        <source>This tracker drives other clips. Remove it from the Tracking panel to choose what happens to their keys.</source>
+        <translation>يقود هذا المتتبع مقاطع أخرى. أزِله من لوحة التتبع لاختيار ما يحدث لمفاتيحها.</translation>
     </message>
     <message>
         <source>Select a clip on the timeline to track motion in it</source>
@@ -28456,12 +33792,28 @@ If playback stutters, try another.</source>
         <translation>انقر فوق السمة المراد تتبعها في المعاينة.</translation>
     </message>
     <message>
+        <source>Tap the feature to track on the preview.</source>
+        <translation>انقر على الميزة المراد تتبعها على المعاينة.</translation>
+    </message>
+    <message>
         <source>Click the feature to add to this tracker.</source>
         <translation>انقر فوق السمة لإضافتها إلى هذا المتعقب.</translation>
     </message>
     <message>
+        <source>Tap the feature to add to this tracker.</source>
+        <translation>انقر على الميزة لإضافتها إلى هذا المتتبع.</translation>
+    </message>
+    <message>
         <source>Click the object the clip should follow.</source>
         <translation>انقر على العنصر الذي يجب أن يتبعه المقطع.</translation>
+    </message>
+    <message>
+        <source>Tap the object the clip should follow.</source>
+        <translation>انقر على العنصر الذي يجب أن يتبعه المقطع.</translation>
+    </message>
+    <message>
+        <source>%1 corners · tap Done when you have four</source>
+        <translation>%1 زوايا · انقر على «تم» عندما تحصل على أربع</translation>
     </message>
     <message>
         <source>Click the corners of a flat surface, Enter to finish.</source>
@@ -28472,12 +33824,68 @@ If playback stutters, try another.</source>
         <translation>%1 أركان · اضغط Enter للإنهاء · Backspace للتراجع · Esc للإلغاء</translation>
     </message>
     <message>
+        <source>Pick Point or Planar, then tap the feature to track</source>
+        <translation>اختر «نقطة» أو «مستوٍ»، ثم انقر على الميزة لتتبعها</translation>
+    </message>
+    <message>
+        <source>Drag a marker to correct it, then track from this frame</source>
+        <translation>اسحب علامة لتصحيحها، ثم تتبع من هذا الإطار</translation>
+    </message>
+    <message>
         <source>Use Point or Planar in the Tracking panel to start a track</source>
         <translation>استخدم نقطي أو مستوٍ في لوحة التتبع لبدء مسار تتبع</translation>
     </message>
     <message>
-        <source>Drag a marker to correct it · ◀ ▶ in the Tracking panel to track</source>
-        <translation>اسحب علامة لتصحيحها · ◀ ▶ في لوحة التتبع للتتبع</translation>
+        <source>Drag a marker to correct it · Right-click to re-track from here · ◀ ▶ in the Tracking panel to track</source>
+        <translation>اسحب علامة لتصحيحها · انقر بزر الفأرة الأيمن لإعادة التتبع من هنا · ◀ ▶ في لوحة التتبع للتتبع</translation>
+    </message>
+    <message>
+        <source>Re-track forward from here</source>
+        <translation>إعادة التتبع للأمام من هنا</translation>
+    </message>
+    <message>
+        <source>Re-track backward from here</source>
+        <translation>إعادة التتبع للخلف من هنا</translation>
+    </message>
+    <message>
+        <source>Delete tracker</source>
+        <translation>حذف المتعقب</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>نقطي</translation>
+    </message>
+    <message>
+        <source>Tap the feature to follow</source>
+        <translation>انقر على الميزة المراد متابعتها</translation>
+    </message>
+    <message>
+        <source>Planar</source>
+        <translation>مستوٍ</translation>
+    </message>
+    <message>
+        <source>Tap the corners of a flat surface</source>
+        <translation>انقر على زوايا سطح مستوٍ</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>تم</translation>
+    </message>
+    <message>
+        <source>Track back to the start</source>
+        <translation>تتبع للخلف حتى البداية</translation>
+    </message>
+    <message>
+        <source>Track one frame back</source>
+        <translation>تتبع إطار واحد للخلف</translation>
+    </message>
+    <message>
+        <source>Track one frame forward</source>
+        <translation>تتبع إطار واحد للأمام</translation>
+    </message>
+    <message>
+        <source>Track to the end</source>
+        <translation>تتبع حتى النهاية</translation>
     </message>
     <message>
         <source>Tracking… %1%</source>
@@ -28698,10 +34106,6 @@ If playback stutters, try another.</source>
         <translation>المنظور</translation>
     </message>
     <message>
-        <source>%1 (%2)</source>
-        <translation>%1 (%2)</translation>
-    </message>
-    <message>
         <source>No clip selected</source>
         <translation>لم يتم تحديد أي مقطع</translation>
     </message>
@@ -28726,10 +34130,6 @@ If playback stutters, try another.</source>
         <translation>تتبع عنصر</translation>
     </message>
     <message>
-        <source>Click an object on the video; this clip will follow it through the clip</source>
-        <translation>انقر على عنصر في الفيديو؛ سيتبعه هذا المقطع عبر المقطع بالكامل</translation>
-    </message>
-    <message>
         <source>Follows %1 on %2</source>
         <translation>يتبع %1 على %2</translation>
     </message>
@@ -28750,16 +34150,8 @@ If playback stutters, try another.</source>
         <translation>نقطي</translation>
     </message>
     <message>
-        <source>Track a feature with one point</source>
-        <translation>تتبع سمة باستخدام نقطة واحدة</translation>
-    </message>
-    <message>
         <source>Planar</source>
         <translation>مستوٍ</translation>
-    </message>
-    <message>
-        <source>Track a flat surface outlined by its corners</source>
-        <translation>تتبع سطح مستوٍ محدد بأركانه</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -28792,10 +34184,6 @@ If playback stutters, try another.</source>
     <message>
         <source>Track whole clip</source>
         <translation>تتبع كامل المقطع</translation>
-    </message>
-    <message>
-        <source>Follow the feature backward and forward through the whole clip</source>
-        <translation>تتبع السمة للخلف وللأمام عبر كامل المقطع</translation>
     </message>
     <message>
         <source>Corrected at this frame. Track ▶ to continue.</source>
@@ -28890,12 +34278,40 @@ If playback stutters, try another.</source>
         <translation>إيقاف التتبع</translation>
     </message>
     <message>
+        <source>Motion tracking</source>
+        <translation>تتبع الحركة</translation>
+    </message>
+    <message>
         <source>Position + rotation</source>
         <translation>الموضع + الدوران</translation>
     </message>
     <message>
         <source>Position, rotation + size</source>
         <translation>الموضع، والدوران + الحجم</translation>
+    </message>
+    <message>
+        <source>Click something in the preview and this clip follows it, such as a label on a moving car.</source>
+        <translation>انقر على شيء في المعاينة وسيتبعه هذا المقطع، مثل ملصق على سيارة متحركة.</translation>
+    </message>
+    <message>
+        <source>Point tracker</source>
+        <translation>متتبع نقطة</translation>
+    </message>
+    <message>
+        <source>Follows one spot, such as a corner or a face, for position-only following.</source>
+        <translation>يتبع بقعة واحدة، مثل زاوية أو وجه، للمتابعة حسب الموضع فقط.</translation>
+    </message>
+    <message>
+        <source>Planar tracker</source>
+        <translation>متتبع مستوٍ</translation>
+    </message>
+    <message>
+        <source>Follows a flat surface, such as a screen or sign, including its rotation and scale.</source>
+        <translation>يتبع سطحًا مستويًا، مثل شاشة أو لافتة، بما في ذلك دورانه ومقياسه.</translation>
+    </message>
+    <message>
+        <source>Follows the feature backward and forward from here through the whole clip.</source>
+        <translation>يتبع الميزة للخلف وللأمام من هنا عبر المقطع بأكمله.</translation>
     </message>
     <message>
         <source>Track one frame forward</source>
@@ -29168,6 +34584,98 @@ If playback stutters, try another.</source>
     </message>
 </context>
 <context>
+    <name>TransformClipBox</name>
+    <message>
+        <source>Move clip</source>
+        <translation>تحريك المقطع</translation>
+    </message>
+    <message>
+        <source>X %1   Y %2</source>
+        <translation>X %1   Y %2</translation>
+    </message>
+    <message>
+        <source>Resize clip</source>
+        <translation>تغيير حجم المقطع</translation>
+    </message>
+    <message>
+        <source>Rotate clip</source>
+        <translation>تدوير المقطع</translation>
+    </message>
+    <message>
+        <source>Move anchor</source>
+        <translation>تحريك نقطة الارتكاز</translation>
+    </message>
+    <message>
+        <source>Anchor %1, %2</source>
+        <translation>نقطة الارتكاز %1، %2</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 · %n clip(s)</source>
+        <translation>
+            <numerusform>%1 · %n مقطع</numerusform>
+            <numerusform>%1 · %n مقطع</numerusform>
+            <numerusform>%1 · %n مقطعان</numerusform>
+            <numerusform>%1 · %n مقاطع</numerusform>
+            <numerusform>%1 · %n مقطعًا</numerusform>
+            <numerusform>%1 · %n مقطع</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Transform</source>
+        <translation>تحويل</translation>
+    </message>
+</context>
+<context>
+    <name>TransformGizmo</name>
+    <message>
+        <source>%1 %2 / %3</source>
+        <translation>%1 %2 / %3</translation>
+    </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>Rot %1 %2°</source>
+        <translation>دوران %1 %2°</translation>
+    </message>
+    <message>
+        <source>Scale %1 %2×</source>
+        <translation>مقياس %1 %2×</translation>
+    </message>
+    <message>
+        <source>Scale %1×</source>
+        <translation>مقياس %1×</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>محلي</translation>
+    </message>
+    <message>
+        <source>World</source>
+        <translation>العالم</translation>
+    </message>
+</context>
+<context>
+    <name>TransformGroupBox</name>
+    <message>
+        <source>Δ %1, %2</source>
+        <translation>Δ %1، %2</translation>
+    </message>
+    <message>
+        <source>Rotate clips</source>
+        <translation>تدوير المقاطع</translation>
+    </message>
+    <message>
+        <source>Move clips</source>
+        <translation>تحريك المقاطع</translation>
+    </message>
+    <message>
+        <source>Resize clips</source>
+        <translation>تغيير حجم المقاطع</translation>
+    </message>
+</context>
+<context>
     <name>TransformInspector</name>
     <message>
         <source>Opacity</source>
@@ -29188,6 +34696,10 @@ If playback stutters, try another.</source>
     <message>
         <source>Select</source>
         <translation>تحديد</translation>
+    </message>
+    <message>
+        <source>Move the playhead, set a value, then tap the diamond to keyframe it. Auto keyframes does this as you drag.</source>
+        <translation>حرّك مؤشر التشغيل، واضبط قيمة، ثم انقر على المعين لإنشاء إطار مفتاحي لها. تفعل الإطارات المفتاحية التلقائية ذلك أثناء السحب.</translation>
     </message>
     <message>
         <source>Move to a time, set a value, then click the diamond to add a keyframe. With Auto keyframes on, dragging a slider or the preview also creates them.</source>
@@ -29238,6 +34750,10 @@ If playback stutters, try another.</source>
         <translation>إعادة تعيين الموضع</translation>
     </message>
     <message>
+        <source>Follow an object…</source>
+        <translation>متابعة عنصر…</translation>
+    </message>
+    <message>
         <source>Reset size</source>
         <translation>إعادة تعيين الحجم</translation>
     </message>
@@ -29248,6 +34764,14 @@ If playback stutters, try another.</source>
     <message>
         <source>Scale width and height together</source>
         <translation>تغيير العرض والارتفاع معًا</translation>
+    </message>
+    <message>
+        <source>To animate Scale, move to a time and change it. Auto keyframes adds the keyframes for you.</source>
+        <translation>لتحريك المقياس، انتقل إلى وقت معين وغيّره. تضيف الإطارات المفتاحية التلقائية المفاتيح نيابةً عنك.</translation>
+    </message>
+    <message>
+        <source>Turn on Auto keyframes</source>
+        <translation>تفعيل الإطارات المفتاحية التلقائية</translation>
     </message>
     <message>
         <source>Previous scale keyframe</source>
@@ -29294,14 +34818,6 @@ If playback stutters, try another.</source>
         <translation>تدوير المقطع بشكل ثلاثي الأبعاد وتحريكه في العمق، مع مقابض ثلاثية الأبعاد على المعاينة. يؤدي إيقاف تشغيله إلى تسطيح المقطع مجددًا.</translation>
     </message>
     <message>
-        <source>Open 3D workspace</source>
-        <translation>فتح مساحة العمل ثلاثية الأبعاد</translation>
-    </message>
-    <message>
-        <source>Position, rotation, anchor point and depth occlusion are in the 3D workspace&apos;s 3D Transform panel</source>
-        <translation>توجد إعدادات الموضع، والدوران، ونقطة الارتكاز، وحجب العمق في لوحة التحويل ثلاثي الأبعاد في مساحة العمل ثلاثية الأبعاد</translation>
-    </message>
-    <message>
         <source>Reset all</source>
         <translation>إعادة تعيين الكل</translation>
     </message>
@@ -29312,6 +34828,10 @@ If playback stutters, try another.</source>
     <message>
         <source>Rotate 90°</source>
         <translation>تدوير 90°</translation>
+    </message>
+    <message>
+        <source>Open 3D workspace ↗</source>
+        <translation>فتح مساحة العمل ثلاثية الأبعاد ↗</translation>
     </message>
     <message>
         <source>Corrects the source&apos;s own rotation losslessly — unlike Rotation above, this changes decoding, not just the on-screen box.</source>
@@ -29421,25 +34941,62 @@ If playback stutters, try another.</source>
     </message>
 </context>
 <context>
-    <name>TransformOverlayLayerChip</name>
-    <message numerus="yes">
-        <source>%1 · %n clip(s)</source>
-        <translation>
-            <numerusform>%1 · %n مقطع</numerusform>
-            <numerusform>%1 · %n مقطع</numerusform>
-            <numerusform>%1 · %n مقطعان</numerusform>
-            <numerusform>%1 · %n مقاطع</numerusform>
-            <numerusform>%1 · %n مقطعًا</numerusform>
-            <numerusform>%1 · %n مقطع</numerusform>
-        </translation>
+    <name>TransformManip</name>
+    <message>
+        <source>Nudge clip</source>
+        <translation>إزاحة المقطع طفيفًا</translation>
     </message>
     <message>
-        <source>Transform</source>
-        <translation>تحويل</translation>
+        <source>Multi-select</source>
+        <translation>تحديد متعدد</translation>
+    </message>
+    <message>
+        <source>Move</source>
+        <translation>نقل</translation>
+    </message>
+    <message>
+        <source>Rotate</source>
+        <translation>تدوير</translation>
+    </message>
+    <message>
+        <source>Scale</source>
+        <translation>الحجم</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>محلي</translation>
+    </message>
+    <message>
+        <source>X</source>
+        <translation>X</translation>
+    </message>
+    <message>
+        <source>Y</source>
+        <translation>Y</translation>
+    </message>
+    <message>
+        <source>Z</source>
+        <translation>Z</translation>
+    </message>
+    <message>
+        <source>Free</source>
+        <translation>حر</translation>
+    </message>
+    <message>
+        <source>Move clip in 3D</source>
+        <translation>تحريك المقطع في 3D</translation>
+    </message>
+    <message>
+        <source>Rotate clip in 3D</source>
+        <translation>تدوير المقطع في 3D</translation>
+    </message>
+    <message>
+        <source>Scale clip</source>
+        <translation>تغيير حجم المقطع</translation>
     </message>
 </context>
 <context>
-    <name>TransformOverlayParentChip</name>
+    <name>TransformParentFrame</name>
     <message>
         <source>Select %1</source>
         <translation>تحديد %1</translation>
@@ -29469,6 +35026,10 @@ If playback stutters, try another.</source>
             <numerusform>يغطي %n مسارًا</numerusform>
             <numerusform>يغطي %n مسار</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Change transform span</source>
+        <translation>تغيير نطاق التحويل</translation>
     </message>
 </context>
 <context>
@@ -29501,6 +35062,10 @@ If playback stutters, try another.</source>
 <context>
     <name>TransitionInspector</name>
     <message>
+        <source>Tap the + on the cut between two clips to add a transition.</source>
+        <translation>انقر على + عند الفاصل بين مقطعين لإضافة انتقال.</translation>
+    </message>
+    <message>
         <source>Hover the cut between two clips and click + to add a transition.</source>
         <translation>مرر فوق موضع القطع بين مقطعين وانقر فوق + لإضافة انتقال.</translation>
     </message>
@@ -29517,8 +35082,16 @@ If playback stutters, try another.</source>
         <translation>إضافة انتقال…</translation>
     </message>
     <message>
+        <source>Overlap transition. Tap the type to replace it.</source>
+        <translation>انتقال متداخل. انقر على النوع لاستبداله.</translation>
+    </message>
+    <message>
         <source>Overlap transition. Drag another kind from Transitions to replace it.</source>
         <translation>انتقال تداخل. اسحب نوعًا آخر من الانتقالات لاستبداله.</translation>
+    </message>
+    <message>
+        <source>Transition to the next clip. Scrub across the cut to preview it.</source>
+        <translation>انتقال إلى المقطع التالي. مرّر عبر موضع القطع لمعاينته.</translation>
     </message>
     <message>
         <source>Transition to the next clip. Move across the cut to preview it.</source>
@@ -29531,6 +35104,10 @@ If playback stutters, try another.</source>
     <message>
         <source>Type</source>
         <translation>النوع</translation>
+    </message>
+    <message>
+        <source>A transition needs two clips next to each other on one track.</source>
+        <translation>يتطلب الانتقال مقطعين متجاورين على نفس المسار.</translation>
     </message>
     <message>
         <source>Duration</source>
@@ -29614,8 +35191,12 @@ If playback stutters, try another.</source>
 <context>
     <name>TransitionPresetCard</name>
     <message>
-        <source>%1 — drag onto where two clips meet, or on touch hold then drag</source>
-        <translation>%1 — اسحب إلى موضع التقاء مقطعين، أو عند اللمس اضغط مطولاً ثم اسحب</translation>
+        <source>Drag onto where two clips meet. On touch, hold then drag.</source>
+        <translation>اسحب إلى موضع التقاء مقطعين. على اللمس، اضغط مطولاً ثم اسحب.</translation>
+    </message>
+    <message>
+        <source>Click to use this transition</source>
+        <translation>انقر لاستخدام هذا الانتقال</translation>
     </message>
     <message>
         <source>Remove from favorites</source>
@@ -29627,7 +35208,7 @@ If playback stutters, try another.</source>
     </message>
     <message>
         <source>Edit in Forge</source>
-        <translation type="unfinished"></translation>
+        <translation>تعديل في Forge</translation>
     </message>
 </context>
 <context>
@@ -29638,7 +35219,7 @@ If playback stutters, try another.</source>
     </message>
     <message>
         <source>Create a new transition in Forge</source>
-        <translation type="unfinished"></translation>
+        <translation>إنشاء انتقال جديد في Forge</translation>
     </message>
 </context>
 <context>
@@ -29657,11 +35238,11 @@ If playback stutters, try another.</source>
     </message>
     <message>
         <source>Sound effect added to the timeline</source>
-        <translation type="unfinished"></translation>
+        <translation>تمت إضافة المؤثر الصوتي إلى المخطط الزمني</translation>
     </message>
     <message>
         <source>Sound effect added to the media bin</source>
-        <translation type="unfinished"></translation>
+        <translation>تمت إضافة المؤثر الصوتي إلى سلة الوسائط</translation>
     </message>
     <message>
         <source>Speech added to the timeline</source>
@@ -30242,20 +35823,24 @@ If playback stutters, try another.</source>
 <context>
     <name>VideoMenu</name>
     <message>
-        <source>Bakes…</source>
-        <translation>المعالجات المسبقة…</translation>
+        <source>Size, aspect &amp; frame rate…</source>
+        <translation>الحجم والنسبة ومعدل الإطارات…</translation>
     </message>
     <message>
         <source>Cancel crop</source>
         <translation>إلغاء الاقتصاص</translation>
     </message>
     <message>
-        <source>Crop video</source>
-        <translation>اقتصاص الفيديو</translation>
+        <source>Crop canvas</source>
+        <translation>اقتصاص اللوحة</translation>
     </message>
     <message>
-        <source>Adjust video layout…</source>
-        <translation>ضبط تخطيط الفيديو…</translation>
+        <source>Multicam…</source>
+        <translation>كاميرات متعددة…</translation>
+    </message>
+    <message>
+        <source>Pre-rendered sections…</source>
+        <translation>الأقسام المُعالَجة مسبقًا…</translation>
     </message>
 </context>
 <context>
@@ -30355,8 +35940,12 @@ If playback stutters, try another.</source>
         <translation>خطوة الدوران</translation>
     </message>
     <message>
-        <source>Gizmo drags move and turn in these steps; hold Ctrl for free movement. 0 turns a step off.</source>
-        <translation>يتحرك سحب أداة التحكم (Gizmo) ويدور بهذه الخطوات؛ اضغط باستمرار على Ctrl للحركة الحرة. القيمة 0 تعطل الخطوة.</translation>
+        <source>Scale step</source>
+        <translation>خطوة التحجيم</translation>
+    </message>
+    <message>
+        <source>Gizmo drags are free; hold Ctrl to move, turn and scale in these steps, and Shift for fine control. 0 turns a step off.</source>
+        <translation>عمليات سحب أداة التحكم (Gizmo) حرة؛ اضغط مطولاً على Ctrl للتحريك والتدوير وتغيير الحجم بهذه الخطوات، وShift للتحكم الدقيق. القيمة 0 توقف الخطوة.</translation>
     </message>
     <message>
         <source>Navigation</source>
@@ -30450,8 +36039,8 @@ If playback stutters, try another.</source>
         <translation>كاميرا المشهد</translation>
     </message>
     <message>
-        <source>%1 (%2)</source>
-        <translation>%1 (%2)</translation>
+        <source>3D viewport</source>
+        <translation>منظور ثلاثي الأبعاد</translation>
     </message>
     <message>
         <source>View</source>
@@ -30468,10 +36057,6 @@ If playback stutters, try another.</source>
     <message>
         <source>Orthographic projection</source>
         <translation>إسقاط متعامد</translation>
-    </message>
-    <message>
-        <source>Numpad 5</source>
-        <translation>Numpad 5</translation>
     </message>
     <message>
         <source>Move</source>
@@ -30502,16 +36087,12 @@ If playback stutters, try another.</source>
         <translation>طيران حر (WASD للتحرك، Q/E للأسفل/للأعلى، وجه باتجاه المؤشر)</translation>
     </message>
     <message>
-        <source>Shift+F</source>
-        <translation>Shift+F</translation>
+        <source>Record: the next play keys the scene camera&apos;s flight, or the selected clip&apos;s stick-driven motion, as one undo step</source>
+        <translation>تسجيل: التشغيل التالي يسجل طيران كاميرا المشهد، أو حركة المقطع الموجّهة بالعصا، كخطوة تراجع واحدة</translation>
     </message>
     <message>
         <source>Look through the scene camera</source>
         <translation>النظر عبر كاميرا المشهد</translation>
-    </message>
-    <message>
-        <source>Numpad 0</source>
-        <translation>لوحة الأرقام 0</translation>
     </message>
     <message>
         <source>Lock camera to view: navigating while looking through the camera moves the camera</source>
@@ -30526,24 +36107,12 @@ If playback stutters, try another.</source>
         <translation>تأطير التحديد</translation>
     </message>
     <message>
-        <source>F</source>
-        <translation>F</translation>
-    </message>
-    <message>
         <source>Frame everything</source>
         <translation>تأطير كل شيء</translation>
     </message>
     <message>
-        <source>Home</source>
-        <translation>Home</translation>
-    </message>
-    <message>
         <source>Reset the view</source>
         <translation>إعادة تعيين العرض</translation>
-    </message>
-    <message>
-        <source>Shift+Home</source>
-        <translation>Shift+Home</translation>
     </message>
 </context>
 <context>
@@ -30567,6 +36136,10 @@ If playback stutters, try another.</source>
     <message>
         <source>A recording is already in progress</source>
         <translation>هناك تسجيل قيد التقدم بالفعل</translation>
+    </message>
+    <message>
+        <source>Microphone access is denied. Allow it in system settings to record audio.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Failed to start audio recording</source>
@@ -30719,6 +36292,13 @@ If playback stutters, try another.</source>
     </message>
 </context>
 <context>
+    <name>WorkspaceBackPill</name>
+    <message>
+        <source>← Back to %1</source>
+        <translation>← العودة إلى %1</translation>
+    </message>
+</context>
+<context>
     <name>WorkspaceDesigner</name>
     <message>
         <source>Panels</source>
@@ -30815,6 +36395,13 @@ If playback stutters, try another.</source>
     <message>
         <source>Cancel</source>
         <translation>إلغاء</translation>
+    </message>
+</context>
+<context>
+    <name>WorkspaceLink</name>
+    <message>
+        <source>Open in %1 ↗</source>
+        <translation>فتح في %1 ↗</translation>
     </message>
 </context>
 <context>
@@ -30927,6 +36514,10 @@ If playback stutters, try another.</source>
         <translation>اللون</translation>
     </message>
     <message>
+        <source>Looks</source>
+        <translation>المظاهر</translation>
+    </message>
+    <message>
         <source>Scopes</source>
         <translation>المخططات البيانية (Scopes)</translation>
     </message>
@@ -30972,27 +36563,27 @@ If playback stutters, try another.</source>
     </message>
     <message>
         <source>Forge Graph</source>
-        <translation type="unfinished"></translation>
+        <translation>مخطط Forge</translation>
     </message>
     <message>
         <source>Forge Nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>عقد Forge</translation>
     </message>
     <message>
         <source>Forge Inspector</source>
-        <translation type="unfinished"></translation>
+        <translation>فاحص Forge</translation>
     </message>
     <message>
         <source>Audio Forge Graph</source>
-        <translation type="unfinished"></translation>
+        <translation>مخطط Audio Forge</translation>
     </message>
     <message>
         <source>Audio Forge Pedals</source>
-        <translation type="unfinished"></translation>
+        <translation>دواسات Audio Forge</translation>
     </message>
     <message>
         <source>Audio Forge Inspector</source>
-        <translation type="unfinished"></translation>
+        <translation>فاحص Audio Forge</translation>
     </message>
     <message>
         <source>Media</source>
@@ -31065,10 +36656,6 @@ If playback stutters, try another.</source>
     <message>
         <source>Camera</source>
         <translation>كاميرا</translation>
-    </message>
-    <message>
-        <source>Color Grading LUTs</source>
-        <translation>جداول LUT لتدرج الألوان</translation>
     </message>
     <message>
         <source>Stabilization</source>
@@ -31214,6 +36801,160 @@ If playback stutters, try another.</source>
     </message>
 </context>
 <context>
+    <name>drift::CameraCaptureSource</name>
+    <message>
+        <source>A camera recording is already running.</source>
+        <translation>يوجد تسجيل كاميرا قيد التشغيل بالفعل.</translation>
+    </message>
+    <message>
+        <source>No camera is connected.</source>
+        <translation>لا توجد كاميرا متصلة.</translation>
+    </message>
+    <message>
+        <source>The camera stopped working.</source>
+        <translation>توقفت الكاميرا عن العمل.</translation>
+    </message>
+</context>
+<context>
+    <name>drift::EditorSurfaceTargets</name>
+    <message>
+        <source>Playhead</source>
+        <translation>مؤشر التشغيل</translation>
+    </message>
+    <message>
+        <source>Jog (frames)</source>
+        <translation>تمرير بطيء (إطارات)</translation>
+    </message>
+    <message>
+        <source>Shuttle (spring fader)</source>
+        <translation>تنقل سريع (خافت زنبركي)</translation>
+    </message>
+    <message>
+        <source>Playhead position</source>
+        <translation>موضع مؤشر التشغيل</translation>
+    </message>
+    <message>
+        <source>Timeline zoom</source>
+        <translation>تكبير/تصغير المخطط الزمني</translation>
+    </message>
+    <message>
+        <source>3D view</source>
+        <translation>عرض ثلاثي الأبعاد</translation>
+    </message>
+    <message>
+        <source>Turn left and right</source>
+        <translation>الالتفاف يمينًا ويسارًا</translation>
+    </message>
+    <message>
+        <source>Look up and down</source>
+        <translation>النظر لأعلى ولأسفل</translation>
+    </message>
+    <message>
+        <source>Fly forward and back</source>
+        <translation>الطيران للأمام وللخلف</translation>
+    </message>
+    <message>
+        <source>Fly left and right</source>
+        <translation>الطيران لليسار ولليمين</translation>
+    </message>
+    <message>
+        <source>Mixer</source>
+        <translation>المازج</translation>
+    </message>
+    <message>
+        <source>Strip %1 volume</source>
+        <translation>مستوى صوت الشريط %1</translation>
+    </message>
+    <message>
+        <source>Strip %1 pan</source>
+        <translation>توزيع صوت الشريط %1</translation>
+    </message>
+    <message>
+        <source>Strip %1 mute</source>
+        <translation>كتم الشريط %1</translation>
+    </message>
+    <message>
+        <source>Strip %1 solo</source>
+        <translation>انفراد الشريط %1</translation>
+    </message>
+    <message>
+        <source>Previous strip bank</source>
+        <translation>مجموعة الأشرطة السابقة</translation>
+    </message>
+    <message>
+        <source>Next strip bank</source>
+        <translation>مجموعة الأشرطة التالية</translation>
+    </message>
+    <message>
+        <source>Selected clip</source>
+        <translation>المقطع المحدد</translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation>اللون</translation>
+    </message>
+    <message>
+        <source>%1 hue X</source>
+        <translation>درجة اللون X لـ %1</translation>
+    </message>
+    <message>
+        <source>%1 hue Y</source>
+        <translation>درجة اللون Y لـ %1</translation>
+    </message>
+    <message>
+        <source>%1 brightness</source>
+        <translation>سطوع %1</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>الإجراءات</translation>
+    </message>
+    <message>
+        <source>Adjust with control surface</source>
+        <translation>الضبط عبر وحدة التحكم السطحية</translation>
+    </message>
+</context>
+<context>
+    <name>drift::OscSurfaceService</name>
+    <message>
+        <source>OSC (port %1)</source>
+        <translation>OSC (المنفذ %1)</translation>
+    </message>
+</context>
+<context>
+    <name>drift::PhoneRemoteClient</name>
+    <message>
+        <source>The desktop did not accept this code. Pair again from Settings &gt; Control surfaces.</source>
+        <translation>لم يقبل جهاز الكمبيوتر المكتبي هذا الرمز. أعد الإقران من الإعدادات &gt; وحدات التحكم السطحية.</translation>
+    </message>
+</context>
+<context>
+    <name>drift::PhoneRemoteServer</name>
+    <message>
+        <source>Phone</source>
+        <translation>الهاتف</translation>
+    </message>
+    <message>
+        <source>Phone: %1</source>
+        <translation>الهاتف: %1</translation>
+    </message>
+</context>
+<context>
+    <name>drift::PortalScreenCapture</name>
+    <message>
+        <source>A screen recording is already starting.</source>
+        <translation>هناك تسجيل شاشة قيد البدء بالفعل.</translation>
+    </message>
+    <message>
+        <source>This desktop has no screen-sharing portal, so Drift cannot record the screen. Install xdg-desktop-portal and a backend for your desktop.</source>
+        <translation>لا يحتوي سطح المكتب هذا على بوابة مشاركة شاشة، لذا لا يستطيع Drift تسجيل الشاشة. ثبّت xdg-desktop-portal وواجهة خلفية لسطح مكتبك.</translation>
+    </message>
+    <message>
+        <source>The screen-sharing portal returned no session.</source>
+        <translation>لم تُرجع بوابة مشاركة الشاشة أي جلسة.</translation>
+    </message>
+</context>
+<context>
     <name>drift::crash</name>
     <message>
         <source>Drift ran out of memory. Close other programs, or work with smaller or lower-resolution media.</source>
@@ -31242,6 +36983,176 @@ If playback stutters, try another.</source>
     <message>
         <source>Drift closed unexpectedly during your last session.</source>
         <translation>أُغلق Drift بشكل غير متوقع خلال جلستك الأخيرة.</translation>
+    </message>
+</context>
+<context>
+    <name>drift::edl</name>
+    <message>
+        <source>Speed changes (M2) are not imported.</source>
+        <translation>لا تُستورد تغييرات السرعة (M2).</translation>
+    </message>
+    <message>
+        <source>Transitions (dissolves and wipes) are not imported.</source>
+        <translation>لا تُستورد الانتقالات (التلاشي والمسح).</translation>
+    </message>
+    <message>
+        <source>Retimed clips play at normal speed.</source>
+        <translation>تُشغَّل المقاطع المعاد توقيتها بالسرعة العادية.</translation>
+    </message>
+</context>
+<context>
+    <name>drift::farm::RenderQueue</name>
+    <message>
+        <source>Couldn’t copy the project into the render queue</source>
+        <translation>تعذر نسخ المشروع إلى قائمة انتظار التصيير</translation>
+    </message>
+    <message>
+        <source>There is no project to queue</source>
+        <translation>لا يوجد مشروع لإضافته إلى قائمة الانتظار</translation>
+    </message>
+    <message>
+        <source>That save location isn’t valid</source>
+        <translation>موقع الحفظ هذا غير صالح</translation>
+    </message>
+    <message>
+        <source>Couldn’t write the render queue</source>
+        <translation>تعذرت كتابة قائمة انتظار التصيير</translation>
+    </message>
+    <message>
+        <source>This computer (worker process)</source>
+        <translation>هذا الكمبيوتر (عملية العامل)</translation>
+    </message>
+    <message>
+        <source>This computer (editor)</source>
+        <translation>هذا الكمبيوتر (المحرر)</translation>
+    </message>
+</context>
+<context>
+    <name>drift::interchange</name>
+    <message>
+        <source>Motion graphics templates are not opened as projects.</source>
+        <translation>لا تُفتح قوالب Motion Graphics كمشاريع.</translation>
+    </message>
+    <message>
+        <source>Unknown import format.</source>
+        <translation>تنسيق استيراد غير معروف.</translation>
+    </message>
+</context>
+<context>
+    <name>drift::kdenlive</name>
+    <message>
+        <source>Filters are not imported.</source>
+        <translation>لا تُستورد المرشحات.</translation>
+    </message>
+    <message>
+        <source>Filter keyframes are not imported.</source>
+        <translation>لا تُستورد الإطارات المفتاحية للمرشحات.</translation>
+    </message>
+    <message>
+        <source>Transitions are not imported.</source>
+        <translation>لا تُستورد الانتقالات.</translation>
+    </message>
+    <message>
+        <source>Only the last sequence is imported; other sequences are ignored.</source>
+        <translation>يُستورد التسلسل الأخير فقط؛ وتُتجاهل التسلسلات الأخرى.</translation>
+    </message>
+    <message>
+        <source>Guides and markers are not imported.</source>
+        <translation>لا تُستورد الأدلة والعلامات.</translation>
+    </message>
+    <message>
+        <source>Generated clips (colour, noise, counters) are left as a gap.</source>
+        <translation>تُترك المقاطع المولّدة (اللون، الضوضاء، العدّادات) كفجوة.</translation>
+    </message>
+    <message>
+        <source>Clips that point at another sequence or an unknown source are left as a gap.</source>
+        <translation>تُترك المقاطع التي تشير إلى تسلسل آخر أو مصدر غير معروف كفجوة.</translation>
+    </message>
+</context>
+<context>
+    <name>drift::llm::LlamaServer</name>
+    <message>
+        <source>The llama.cpp runtime is not installed.</source>
+        <translation>وقت تشغيل llama.cpp غير مثبت.</translation>
+    </message>
+    <message>
+        <source>The command model file is missing.</source>
+        <translation>ملف نموذج الأوامر مفقود.</translation>
+    </message>
+    <message>
+        <source>Local language models are not supported on this platform.</source>
+        <translation>نماذج اللغة المحلية غير مدعومة على هذه المنصة.</translation>
+    </message>
+    <message>
+        <source>No free local port for the language model.</source>
+        <translation>لا يوجد منفذ محلي متاح لنموذج اللغة.</translation>
+    </message>
+    <message>
+        <source>Could not start llama-server: %1</source>
+        <translation>تعذر بدء llama-server: %1</translation>
+    </message>
+    <message>
+        <source>llama-server exited (code %1).</source>
+        <translation>خرج llama-server (الرمز %1).</translation>
+    </message>
+    <message>
+        <source>llama-server did not become ready within 60 seconds.</source>
+        <translation>لم يصبح llama-server جاهزًا خلال 60 ثانية.</translation>
+    </message>
+    <message>
+        <source>The language model was stopped.</source>
+        <translation>تم إيقاف نموذج اللغة.</translation>
+    </message>
+    <message>
+        <source>Unexpected reply from llama-server.</source>
+        <translation>رد غير متوقع من llama-server.</translation>
+    </message>
+</context>
+<context>
+    <name>drift::manip::CurveGraphModel</name>
+    <message>
+        <source>Release to delete</source>
+        <translation>أفلت للحذف</translation>
+    </message>
+    <message>
+        <source>Hue %1° → %2</source>
+        <translation>درجة اللون %1° ← %2</translation>
+    </message>
+    <message>
+        <source>In %1 → Out %2</source>
+        <translation>الدخل %1 ← الخرج %2</translation>
+    </message>
+    <message>
+        <source>Add point</source>
+        <translation>إضافة نقطة</translation>
+    </message>
+    <message>
+        <source>Delete point</source>
+        <translation>حذف النقطة</translation>
+    </message>
+    <message>
+        <source>Smooth point</source>
+        <translation>نقطة ناعمة</translation>
+    </message>
+    <message>
+        <source>Corner point</source>
+        <translation>نقطة زاوية</translation>
+    </message>
+    <message>
+        <source>Reset point</source>
+        <translation>إعادة ضبط النقطة</translation>
+    </message>
+    <message>
+        <source>Reset curve</source>
+        <translation>إعادة ضبط المنحنى</translation>
+    </message>
+    <message>
+        <source>Nudge points</source>
+        <translation>إزاحة النقاط طفيفًا</translation>
+    </message>
+    <message>
+        <source>Edit curve</source>
+        <translation>تعديل المنحنى</translation>
     </message>
 </context>
 <context>
@@ -31295,6 +37206,45 @@ If playback stutters, try another.</source>
     <message>
         <source>Couldn’t reach the marketplace. Check your connection and try again.</source>
         <translation>تعذر الوصول إلى المتجر. تحقق من اتصالك وحاول مرة أخرى.</translation>
+    </message>
+</context>
+<context>
+    <name>drift::otio</name>
+    <message>
+        <source>The file does not state a frame rate; 24 fps was assumed.</source>
+        <translation>لا يذكر الملف معدل إطارات؛ تم افتراض 24 إطارًا/ثانية.</translation>
+    </message>
+    <message>
+        <source>The file does not state a resolution; 1920x1080 was assumed.</source>
+        <translation>لا يذكر الملف الدقة؛ تم افتراض 1920x1080.</translation>
+    </message>
+    <message>
+        <source>Marker colours are not kept.</source>
+        <translation>لا يُحتفظ بألوان العلامات.</translation>
+    </message>
+    <message>
+        <source>Track effects are not imported.</source>
+        <translation>لا تُستورد تأثيرات المسارات.</translation>
+    </message>
+    <message>
+        <source>Transitions are not imported.</source>
+        <translation>لا تُستورد الانتقالات.</translation>
+    </message>
+    <message>
+        <source>Nested stacks and tracks are left as a gap.</source>
+        <translation>تُترك المكدسات والمسارات المتداخلة كفجوة.</translation>
+    </message>
+    <message>
+        <source>Generated media (such as solid colours) is left as a gap.</source>
+        <translation>تُترك الوسائط المولّدة (مثل الألوان الثابتة) كفجوة.</translation>
+    </message>
+    <message>
+        <source>The clip has no media file and is left as a gap.</source>
+        <translation>لا يحتوي المقطع على ملف وسائط ويُترك كفجوة.</translation>
+    </message>
+    <message>
+        <source>Effects other than a constant speed change are not imported.</source>
+        <translation>لا تُستورد التأثيرات باستثناء تغيير السرعة الثابت.</translation>
     </message>
 </context>
 <context>

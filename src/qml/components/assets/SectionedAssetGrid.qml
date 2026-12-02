@@ -46,7 +46,7 @@ Flickable {
     readonly property real cardSize: cellWidth - gap
     // Override when the card is taller than it is wide (labels under the square).
     property real cellHeight: cardSize + gap
-    readonly property real headerHeight: Theme.controlHeightSm + Theme.spacingSm
+    readonly property real headerHeight: Theme.phone ? Theme.controlHeightSm - Theme.spacingXs : Theme.controlHeightSm + Theme.spacingSm
 
     readonly property int itemCount: {
         let n = 0
@@ -177,6 +177,8 @@ Flickable {
     }
 
     function _rebuild() {
+        if (root._destroyed)
+            return
         const anchor = root._anchor
         const cols = root.columnCount
         const sections = []
@@ -218,6 +220,10 @@ Flickable {
             slotModel.append({})
     }
 
+    // Qt.callLater still runs a queued _rebuild after the grid is destroyed (a Loader swapping it
+    // out), and by then its functions are gone.
+    property bool _destroyed: false
+    Component.onDestruction: _destroyed = true
     onVisibleSectionsChanged: Qt.callLater(root._rebuild)
     onColumnCountChanged: Qt.callLater(root._rebuild)
     onHeightChanged: _growPool()
@@ -340,7 +346,7 @@ Flickable {
     // The current section's header, pinned to the top until the next one pushes it out.
     SectionHeader {
         readonly property var next: root._sections[root._currentIndex + 1]
-        visible: root._current !== null
+        visible: root._current !== null && !Theme.phone
         z: 1
         y: next ? Math.min(root.contentY, root._sectionY(next) - root.headerHeight) : root.contentY
         width: root.width

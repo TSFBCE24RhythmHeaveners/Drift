@@ -109,8 +109,51 @@ static QMap<QString, QPair<QJsonValue, bool>> trackContentById(const drift::Proj
 // The id of the first locked track whose clips or transitions differ between two project states,
 // empty when none does. pushProjectEdit refuses an edit on this basis; callers that must report the
 // refusal instead of replying ok ask the same question first.
+// Clips a project-folder script made are locked like a locked track's: any change to one, or its removal,
+// is refused. Returns the id of the track it sits on.
+static std::optional<QString> firstGeneratedClipChange(const drift::Project &before, const drift::Project &now)
+{
+    bool any = false;
+    before.forEachTrackList([&any](const QList<drift::Track> &tracks) {
+        for (const drift::Track &track : tracks) {
+            for (const drift::Clip &clip : track.clips)
+                any = any || !clip.generatedBy.isEmpty();
+        }
+    });
+    if (!any)
+        return std::nullopt;
+    const auto collect = [](const drift::Project &project) {
+        QMap<QString, QPair<QJsonValue, QString>> result;
+        const auto walk = [&result](const QJsonArray &tracks) {
+            for (const QJsonValue &t : tracks) {
+                const QJsonObject track = t.toObject();
+                for (const QJsonValue &c : track.value(QStringLiteral("clips")).toArray()) {
+                    if (!c.toObject().value(QStringLiteral("generatedBy")).toString().isEmpty())
+                        result.insert(c.toObject().value(QStringLiteral("id")).toString(),
+                                      {c, track.value(QStringLiteral("id")).toString()});
+                }
+            }
+        };
+        const QJsonObject root = project.toJson(false);
+        walk(root.value(QStringLiteral("tracks")).toArray());
+        for (const QJsonValue &sequence : root.value(QStringLiteral("sequences")).toArray())
+            walk(sequence.toObject().value(QStringLiteral("tracks")).toArray());
+        return result;
+    };
+    const auto was = collect(before);
+    const auto cur = collect(now);
+    for (auto it = was.constBegin(); it != was.constEnd(); ++it) {
+        const auto found = cur.constFind(it.key());
+        if (found == cur.constEnd() || found->first != it.value().first)
+            return it.value().second;
+    }
+    return std::nullopt;
+}
+
 static std::optional<QString> firstLockedTrackChange(const drift::Project &before, const drift::Project &now)
 {
+    if (const std::optional<QString> generated = firstGeneratedClipChange(before, now))
+        return generated;
     bool anyLocked = false;
     // Every timeline, not just the open one: trackContentById walks them all, and a bin
     // removal can delete a composite's sequence whatever is open (#83).
@@ -445,6 +488,12 @@ void AppController::startAudioRecording(int trackIndex)
         stopAudioRecording();
         return;
     }
+
+    const QString denied = tr("Microphone access is denied. Allow it in system settings to record audio.");
+    if (!drift::AudioRecorder::ensureMicrophonePermission(
+            this, [this, trackIndex] { startAudioRecording(trackIndex); },
+            [this, denied] { setLastMessage(denied, QStringLiteral("error")); }))
+        return;
 
     int targetTrack = trackIndex;
     if (targetTrack < 0 || targetTrack >= m_project.tracks().size()
@@ -2816,14 +2865,14 @@ QVariantMap AppController::trimPreviewToMap(int trackIndex, int clipIndex,
     };
 }
 
-QVariantMap AppController::previewTrimLeft(int trackIndex, int clipIndex, double newStart) const
+QVariantMap AppController::previewTrimLeft(int trackIndex, int clipIndex, double newStart, bool snap) const
 {
-    return trimPreviewToMap(trackIndex, clipIndex, computeTrimLeft(trackIndex, clipIndex, newStart));
+    return trimPreviewToMap(trackIndex, clipIndex, computeTrimLeft(trackIndex, clipIndex, newStart, snap));
 }
 
-QVariantMap AppController::previewTrimRight(int trackIndex, int clipIndex, double newEnd) const
+QVariantMap AppController::previewTrimRight(int trackIndex, int clipIndex, double newEnd, bool snap) const
 {
-    return trimPreviewToMap(trackIndex, clipIndex, computeTrimRight(trackIndex, clipIndex, newEnd));
+    return trimPreviewToMap(trackIndex, clipIndex, computeTrimRight(trackIndex, clipIndex, newEnd, snap));
 }
 
 // Writes a computed trim back to the project and brings everything that hangs off the clip with
@@ -2897,14 +2946,14 @@ int AppController::applyTrim(int trackIndex, int clipIndex, const TrimComputatio
     return m_trimGestureLastOutcome = computed.outcome;
 }
 
-void AppController::commitTrim(int trackIndex, int clipIndex, int side, double seconds)
+void AppController::commitTrim(int trackIndex, int clipIndex, int side, double seconds, bool snap)
 {
     beginTracksBatch();
     if (seconds >= 0) {
         if (side < 0)
-            trimClipLeft(trackIndex, clipIndex, seconds);
+            trimClipLeft(trackIndex, clipIndex, seconds, snap);
         else
-            trimClipRight(trackIndex, clipIndex, seconds);
+            trimClipRight(trackIndex, clipIndex, seconds, snap);
     }
     // A press and release that never moved the edge is a click, not an edit: committing it would
     // push an undo step that restores nothing and mark the project dirty for having done nothing.
@@ -2941,24 +2990,24 @@ int AppController::nudgeTrimEdge(int trackIndex, int clipIndex, int side, int fr
     return outcome;
 }
 
-int AppController::trimClipLeft(int trackIndex, int clipIndex, double newStart)
+int AppController::trimClipLeft(int trackIndex, int clipIndex, double newStart, bool snap)
 {
     const drift::TimeUs rawUs = drift::secondsToUs(newStart);
     // Same pointer position, same project state, same answer.
     if (m_trimGestureActive && rawUs == m_trimGestureLastInputUs)
         return m_trimGestureLastOutcome;
     m_trimGestureLastInputUs = rawUs;
-    return applyTrim(trackIndex, clipIndex, computeTrimLeft(trackIndex, clipIndex, newStart), -1);
+    return applyTrim(trackIndex, clipIndex, computeTrimLeft(trackIndex, clipIndex, newStart, snap), -1);
 }
 
-int AppController::trimClipRight(int trackIndex, int clipIndex, double newEnd)
+int AppController::trimClipRight(int trackIndex, int clipIndex, double newEnd, bool snap)
 {
     const drift::TimeUs rawUs = drift::secondsToUs(newEnd);
     // See the note in trimClipLeft.
     if (m_trimGestureActive && rawUs == m_trimGestureLastInputUs)
         return m_trimGestureLastOutcome;
     m_trimGestureLastInputUs = rawUs;
-    return applyTrim(trackIndex, clipIndex, computeTrimRight(trackIndex, clipIndex, newEnd), 1);
+    return applyTrim(trackIndex, clipIndex, computeTrimRight(trackIndex, clipIndex, newEnd, snap), 1);
 }
 
 void AppController::setClipTrim(int trackIndex, int clipIndex, double inPoint, double outPoint)

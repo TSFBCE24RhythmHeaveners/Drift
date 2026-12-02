@@ -278,6 +278,34 @@ void AppController::previewSetClipRotation(int trackIndex, int clipIndex, double
     emitPreviewEdit(trackIndex, clipIndex, {QStringLiteral("rotation")});
 }
 
+void AppController::previewSetClipAnchor(int trackIndex, int clipIndex, double anchorX, double anchorY,
+                                          double posX, double posY)
+{
+    if (trackIndex < 0 || trackIndex >= m_project.tracks().size())
+        return;
+
+    drift::Track &track = m_project.tracks()[trackIndex];
+    if (clipIndex < 0 || clipIndex >= track.clips.size())
+        return;
+
+    drift::Clip &clip = track.clips[clipIndex];
+    beginImplicitPreviewDrag(tr("Move anchor"));
+    const drift::TimeUs relative = qMax<drift::TimeUs>(0, m_playheadUs - clip.timelineStart);
+    bool wrote = false;
+    wrote = writeKeyframeValue(clip.anchorX, relative, anchorX, m_autoKeyEnabled, false) || wrote;
+    wrote = writeKeyframeValue(clip.anchorY, relative, anchorY, m_autoKeyEnabled, false) || wrote;
+    wrote = writeKeyframeValue(clip.positionX, relative, posX, m_autoKeyEnabled, false) || wrote;
+    wrote = writeKeyframeValue(clip.positionY, relative, posY, m_autoKeyEnabled, false) || wrote;
+    if (!wrote) {
+        emit transformBlocked(tr("Turn on Auto keyframes to change this"));
+        return;
+    }
+
+    emitPreviewEdit(trackIndex, clipIndex,
+                    {QStringLiteral("anchorX"), QStringLiteral("anchorY"), QStringLiteral("positionX"),
+                     QStringLiteral("positionY")});
+}
+
 void AppController::previewSetClipKeyframe(int trackIndex, int clipIndex, const QString &prop,
                                            double atSeconds, double value)
 {
@@ -414,7 +442,7 @@ void AppController::previewSetClipSpeed(int trackIndex, int clipIndex, double sp
         beginPreviewDrag(tr("Speed changed"));
 
     const drift::Project before = m_project;
-    clip.speed = qBound(0.25, speed, 4.0);
+    clip.speed = qBound(0.25, speed, drift::kMaxCurveSpeed);
     clip.syncSrcOutFromSpeed(sourceDurationForClip(clip));
     syncLinkedPartnersFrom(m_project, clip);
     drift::retimeLinkedSubtitles(before, m_project);
@@ -1127,6 +1155,12 @@ void AppController::applyTextStylePatch(drift::TextStyle &s, const QVariantMap &
         s.valign = drift::textVAlignFromString(m.value(QStringLiteral("valign")).toString());
     if (m.contains(QStringLiteral("wordWrap")))
         s.wordWrap = m.value(QStringLiteral("wordWrap")).toBool();
+    if (m.contains(QStringLiteral("scroll")))
+        s.scroll = drift::textScrollFromString(m.value(QStringLiteral("scroll")).toString());
+    if (m.contains(QStringLiteral("scrollEnterOffscreen")))
+        s.scrollEnterOffscreen = m.value(QStringLiteral("scrollEnterOffscreen")).toBool();
+    if (m.contains(QStringLiteral("scrollExitOffscreen")))
+        s.scrollExitOffscreen = m.value(QStringLiteral("scrollExitOffscreen")).toBool();
     if (m.contains(QStringLiteral("lineHeight")))
         s.lineHeight = qBound(0.5, m.value(QStringLiteral("lineHeight")).toDouble(), 4.0);
     if (m.contains(QStringLiteral("letterSpacing")))
@@ -1250,7 +1284,9 @@ void AppController::applyTextStylePatch(drift::TextStyle &s, const QVariantMap &
     // A hand-edited style is no longer the pack it came from, so the picker stops showing one as
     // selected. Alignment and wrapping are layout, not look, and leave the pack intact.
     static const QSet<QString> kLayoutOnlyKeys = {QStringLiteral("align"), QStringLiteral("valign"),
-                                                  QStringLiteral("wordWrap")};
+                                                  QStringLiteral("wordWrap"), QStringLiteral("scroll"),
+                                                  QStringLiteral("scrollEnterOffscreen"),
+                                                  QStringLiteral("scrollExitOffscreen")};
     for (auto it = m.constBegin(); it != m.constEnd(); ++it) {
         if (!kLayoutOnlyKeys.contains(it.key())) {
             s.packId.clear();
@@ -1277,8 +1313,13 @@ void AppController::applyTextPreset(int trackIndex, int clipIndex, const QString
         return;
 
     const drift::Project before = m_project;
+    // Scrolling is motion, not look: a credits roll keeps rolling when its font changes.
+    const drift::TextStyle old = clip.textStyle;
     clip.textStyle = *preset;
     clip.textStyle.packId = presetId;
+    clip.textStyle.scroll = old.scroll;
+    clip.textStyle.scrollEnterOffscreen = old.scrollEnterOffscreen;
+    clip.textStyle.scrollExitOffscreen = old.scrollExitOffscreen;
     pushProjectEdit(before, tr("Apply text preset"));
     finishEdit(tr("Text preset applied"));
 }
@@ -1623,7 +1664,7 @@ bool AppController::setClipSpeed(int trackIndex, int clipIndex, double speed)
         return false;
 
     const drift::Project before = m_project;
-    clip.speed = qBound(0.25, speed, 4.0);
+    clip.speed = qBound(0.25, speed, drift::kMaxCurveSpeed);
     clip.syncSrcOutFromSpeed(sourceDurationForClip(clip));
     syncLinkedPartnersFrom(m_project, clip);
     drift::retimeLinkedSubtitles(before, m_project);

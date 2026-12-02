@@ -21,6 +21,18 @@ StabilizeController::StabilizeController(AppController *app, QObject *parent)
 {
 }
 
+StabilizeController::~StabilizeController()
+{
+    for (const QSharedPointer<QAtomicInt> &cancel : std::as_const(m_jobs))
+        cancel->storeRelaxed(1);
+    m_workers.waitForDone();
+}
+
+bool StabilizeController::available()
+{
+    return drift::hasVideoFilter("vidstabdetect") && drift::hasVideoFilter("vidstabtransform");
+}
+
 namespace {
 
 // The camera original behind a clip's media, which stabilization always starts from: the clip's
@@ -80,6 +92,25 @@ QString StabilizeController::analysisPath(const QString &sourcePath, drift::Time
     return QDir(dir).filePath(
         QStringLiteral("stabilize-%1.trf")
             .arg(QString::fromLatin1(QCryptographicHash::hash(key, QCryptographicHash::Sha1).toHex())));
+}
+
+bool StabilizeController::hasAnalysis(int trackIndex, int clipIndex) const
+{
+    if (trackIndex < 0 || trackIndex >= m_app->m_project.tracks().size())
+        return false;
+    const drift::Track &track = m_app->m_project.tracks().at(trackIndex);
+    if (clipIndex < 0 || clipIndex >= track.clips.size())
+        return false;
+    const drift::Clip &clip = track.clips.at(clipIndex);
+    if (clip.type != drift::ClipType::Video || clip.path.isEmpty())
+        return false;
+    const std::optional<StabilizeOrigin> origin = stabilizeOrigin(m_app->m_project, clip);
+    if (!origin)
+        return false;
+    const drift::TimeUs rangeIn = drift::secondsToUs(drift::usToSeconds(clip.srcIn + origin->offsetUs));
+    const drift::TimeUs rangeOut = drift::secondsToUs(drift::usToSeconds(clip.srcOut + origin->offsetUs));
+    const QString path = analysisPath(origin->path, rangeIn, rangeOut);
+    return !path.isEmpty() && QFile::exists(path);
 }
 
 void StabilizeController::migrateLegacyClips()
@@ -212,7 +243,7 @@ void StabilizeController::run(int trackIndex, int clipIndex)
 
     m_app->setPlaying(false);
 
-    if (!drift::hasVideoFilter("vidstabdetect") || !drift::hasVideoFilter("vidstabtransform")) {
+    if (!available()) {
         m_app->setLastMessage(tr("This build of Drift has no video stabilization support"),
                        QStringLiteral("error"));
         return;
@@ -312,7 +343,7 @@ void StabilizeController::run(int trackIndex, int clipIndex)
         const bool tripod = clipCopy.stabilizeTripod;
 
         m_planning.insert(clipId);
-        (void)QtConcurrent::run([this, clipId, trfPath, rangeIn, clipCopy, fps, scaleX, scaleY,
+        (void)QtConcurrent::run(&m_workers, [this, clipId, trfPath, rangeIn, clipCopy, fps, scaleX, scaleY,
                                  smoothing, tripod, finishStabilizeFailure]() {
             const drift::StabilizePlan plan = drift::planStabilizeKeyframes(
                 trfPath, rangeIn, clipCopy, fps, scaleX, scaleY, smoothing, tripod);
@@ -439,7 +470,7 @@ void StabilizeController::run(int trackIndex, int clipIndex)
         const auto cancel = QSharedPointer<QAtomicInt>::create(0);
         m_jobs.insert(clipId, cancel);
         const auto onProgress = progressReporter(clipId, cancel, rangeFrom, 1.0);
-        (void)QtConcurrent::run([this, clipId, spec, generator, onProgress, finishStabilizeFailure]() {
+        (void)QtConcurrent::run(&m_workers, [this, clipId, spec, generator, onProgress, finishStabilizeFailure]() {
             QString error;
             const bool ok = drift::editMedia(spec, &error, onProgress);
             const MediaInfo info = ok ? MediaProbe::probe(spec.outputPath) : MediaInfo();
@@ -600,7 +631,7 @@ void StabilizeController::run(int trackIndex, int clipIndex)
     const auto cancel = QSharedPointer<QAtomicInt>::create(0);
     m_jobs.insert(clipId, cancel);
     const auto onProgress = progressReporter(clipId, cancel, 0.0, keyframeMode ? 0.8 : 0.5);
-    (void)QtConcurrent::run([this, clipId, inputPath = origin->path, rangeIn, rangeOut, onProgress,
+    (void)QtConcurrent::run(&m_workers, [this, clipId, inputPath = origin->path, rangeIn, rangeOut, onProgress,
                              trfPath, partPath, runPass2, finishStabilizeFailure]() {
         QString error;
         const bool ok = drift::analyzeVideo(

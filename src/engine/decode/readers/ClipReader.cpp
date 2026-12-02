@@ -460,13 +460,15 @@ void installRecordingLogCallback()
 //
 // Never released. Tearing a CUDA context down once the driver has begun its own exit teardown
 // aborts the process (see FaceLandmarker), and the OS reclaims all of them anyway. A failed
-// creation is not remembered, so the next reader tries again exactly as it did unshared.
+// creation is not remembered, so the next reader tries again exactly as it did unshared. The map
+// is never destroyed either: a static one would drop the last pointers at exit, and LeakSanitizer
+// reports the devices as leaked.
 AVBufferRef *sharedHwDevice(AVHWDeviceType type, const QByteArray &deviceString)
 {
     static QMutex mutex;
-    static QHash<QPair<int, QByteArray>, AVBufferRef *> devices;
+    static auto *devices = new QHash<QPair<int, QByteArray>, AVBufferRef *>;
     QMutexLocker lock(&mutex);
-    AVBufferRef *&device = devices[{int(type), deviceString}];
+    AVBufferRef *&device = (*devices)[{int(type), deviceString}];
     if (!device
         && av_hwdevice_ctx_create(&device, type,
                                   deviceString.isEmpty() ? nullptr : deviceString.constData(),
@@ -1163,11 +1165,9 @@ bool ClipReader::openHardwareDecoderWith(drift::hwaccel::Backend backend)
     m_videoCtx->hw_device_ctx = av_buffer_ref(m_hwDeviceCtx);
     m_hwFormatRequest = {};
     m_hwFormatRequest.pixFmt = pixFmt;
-#if defined(Q_OS_WIN)
-    // NVDEC on Windows will not create a decoder with more than 32 surfaces: cuvidCreateDecoder
-    // fails with CUDA_ERROR_INVALID_VALUE at any resolution. AV1's own pool is already 21 or so,
-    // so kHwExtraFrames on top of it failed every AV1 clip on the first packet and dropped it to
-    // libdav1d. The Linux driver has taken the uncapped pool, so it keeps it.
+#if defined(Q_OS_WIN) || defined(Q_OS_LINUX)
+    // NVDEC drivers on Windows and Linux can reject pools over 32 decode surfaces.
+    // Fit the preview cache's extra frames around the codec's base pool.
     if (backend == drift::hwaccel::Backend::Cuda)
         m_hwFormatRequest.maxSurfaces = 32;
 #endif
@@ -2107,6 +2107,8 @@ bool ClipReader::decodePreviewVideoFrameAtOnce(drift::TimeUs sourceUs, PreviewVi
         }
         return false;
     }
+    converted.ptsUs = m_coverPtsUs;
+    converted.frameDurUs = m_sourceFrameDurationUs;
     out = converted;
     storeCachedPreview(m_coverPtsUs, converted);
     return true;
@@ -2232,6 +2234,8 @@ bool ClipReader::decodePreviewVideoFrameApprox(drift::TimeUs sourceUs, PreviewVi
         }
         return false;
     }
+    converted.ptsUs = m_coverPtsUs;
+    converted.frameDurUs = m_sourceFrameDurationUs;
     out = converted;
     storeCachedPreview(m_coverPtsUs, converted);
     return true;

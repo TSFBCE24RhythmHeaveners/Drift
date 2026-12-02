@@ -40,6 +40,8 @@ Column {
     readonly property var dashLabels: [qsTr("Solid"), qsTr("Dashed"), qsTr("Dotted"), qsTr("Dash-dot")]
     readonly property var joins: ["miter", "round", "bevel"]
     readonly property var joinLabels: [qsTr("Miter"), qsTr("Round"), qsTr("Bevel")]
+    readonly property var caps: ["butt", "round", "square"]
+    readonly property var capLabels: [qsTr("Butt"), qsTr("Round"), qsTr("Square")]
     readonly property bool sketchy: Number(row.layerData.sketchLength) > 0 || Number(row.layerData.sketchDeviation) > 0
     property bool sketchExpanded: false
 
@@ -69,12 +71,13 @@ Column {
         leftPadding: Theme.spacingSm
         rightPadding: Theme.spacingSm
 
-        Row {
+        Grid {
             width: parent.width - parent.leftPadding - parent.rightPadding
+            columns: Theme.touchInput && Theme.compact ? 1 : 2
             spacing: 8
 
             PropertyKeyframeRow {
-                width: (parent.width - parent.spacing) / 2
+                width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
                 propDef: row.prop("opacity", qsTr("Opacity"), 2)
                 keyframeList: row.keyframes("opacity")
                 useSlider: true
@@ -83,12 +86,12 @@ Column {
             }
 
             Column {
-                width: (parent.width - parent.spacing) / 2
+                width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
                 spacing: 4
                 Text {
                     text: qsTr("Blend")
                     color: Theme.c.shadingLayerRow.foregroundMuted
-                    font.pixelSize: Theme.fontSizeXs
+                    font.pixelSize: Theme.touchInput && Theme.compact ? Theme.fontSizeSm : Theme.fontSizeXs
                     font.family: Theme.fontFamily
                 }
                 ThemedComboBox {
@@ -111,13 +114,14 @@ Column {
             keyPrefix: row.keyPrefix
         }
 
-        Row {
+        Grid {
             width: parent.width - parent.leftPadding - parent.rightPadding
+            columns: Theme.touchInput && Theme.compact ? 1 : 2
             spacing: 8
             visible: row.kind === "stroke"
 
             PropertyKeyframeRow {
-                width: (parent.width - parent.spacing) / 2
+                width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
                 propDef: row.prop("width", qsTr("Width"), 1)
                 keyframeList: row.keyframes("width")
                 useSlider: true
@@ -127,12 +131,12 @@ Column {
             }
 
             Column {
-                width: (parent.width - parent.spacing) / 2
+                width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
                 spacing: 4
                 Text {
                     text: qsTr("Placement")
                     color: Theme.c.shadingLayerRow.foregroundMuted
-                    font.pixelSize: Theme.fontSizeXs
+                    font.pixelSize: Theme.touchInput && Theme.compact ? Theme.fontSizeSm : Theme.fontSizeXs
                     font.family: Theme.fontFamily
                 }
                 ThemedComboBox {
@@ -145,18 +149,19 @@ Column {
             }
         }
 
-        Row {
+        Grid {
             width: parent.width - parent.leftPadding - parent.rightPadding
+            columns: Theme.touchInput && Theme.compact ? 1 : 2
             spacing: 8
             visible: row.kind === "stroke"
 
             Column {
-                width: (parent.width - parent.spacing) / 2
+                width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
                 spacing: 4
                 Text {
                     text: qsTr("Dash")
                     color: Theme.c.shadingLayerRow.foregroundMuted
-                    font.pixelSize: Theme.fontSizeXs
+                    font.pixelSize: Theme.touchInput && Theme.compact ? Theme.fontSizeSm : Theme.fontSizeXs
                     font.family: Theme.fontFamily
                 }
                 ThemedComboBox {
@@ -168,7 +173,7 @@ Column {
             }
 
             PropertyKeyframeRow {
-                width: (parent.width - parent.spacing) / 2
+                width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
                 visible: (row.layerData.dash || "solid") !== "solid"
                 propDef: row.prop("dashOffset", qsTr("Dash offset"), 2)
                 keyframeList: row.keyframes("dashOffset")
@@ -178,22 +183,46 @@ Column {
             }
         }
 
-        Column {
-            width: (parent.width - parent.leftPadding - parent.rightPadding - 8) / 2
-            spacing: 4
+        Grid {
+            width: parent.width - parent.leftPadding - parent.rightPadding
+            columns: Theme.touchInput && Theme.compact ? 1 : 2
+            spacing: 8
             visible: row.kind === "stroke"
-            Text {
-                text: qsTr("Join")
-                color: Theme.c.shadingLayerRow.foregroundMuted
-                font.pixelSize: Theme.fontSizeXs
-                font.family: Theme.fontFamily
+
+            Column {
+                width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
+                spacing: 4
+                Text {
+                    text: qsTr("Join")
+                    color: Theme.c.shadingLayerRow.foregroundMuted
+                    font.pixelSize: Theme.touchInput && Theme.compact ? Theme.fontSizeSm : Theme.fontSizeXs
+                    font.family: Theme.fontFamily
+                }
+                ThemedComboBox {
+                    width: parent.width
+                    model: row.joinLabels
+                    tooltip: qsTr("How the stroke turns a corner: sharp, rounded or cut off")
+                    currentIndex: Math.max(0, row.joins.indexOf(row.layerData.join || "round"))
+                    onActivated: row.setLayer({ "join": row.joins[currentIndex] })
+                }
             }
-            ThemedComboBox {
-                width: parent.width
-                model: row.joinLabels
-                tooltip: qsTr("How the stroke turns a corner: sharp, rounded or cut off")
-                currentIndex: Math.max(0, row.joins.indexOf(row.layerData.join || "round"))
-                onActivated: row.setLayer({ "join": row.joins[currentIndex] })
+
+            Column {
+                width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
+                spacing: 4
+                Text {
+                    text: qsTr("Cap")
+                    color: Theme.c.shadingLayerRow.foregroundMuted
+                    font.pixelSize: Theme.touchInput && Theme.compact ? Theme.fontSizeSm : Theme.fontSizeXs
+                    font.family: Theme.fontFamily
+                }
+                ThemedComboBox {
+                    width: parent.width
+                    model: row.capLabels
+                    tooltip: qsTr("How the stroke ends on open paths and dashes: flat, rounded or squared off")
+                    currentIndex: Math.max(0, row.caps.indexOf(row.layerData.cap || "round"))
+                    onActivated: row.setLayer({ "cap": row.caps[currentIndex] })
+                }
             }
         }
 
@@ -204,7 +233,7 @@ Column {
             Text {
                 text: qsTr("Miter limit")
                 color: Theme.c.shadingLayerRow.foregroundMuted
-                font.pixelSize: Theme.fontSizeXs
+                font.pixelSize: Theme.touchInput && Theme.compact ? Theme.fontSizeSm : Theme.fontSizeXs
                 font.family: Theme.fontFamily
             }
             ThemedNumberField {
@@ -222,13 +251,14 @@ Column {
             }
         }
 
-        Row {
+        Grid {
             width: parent.width - parent.leftPadding - parent.rightPadding
+            columns: Theme.touchInput && Theme.compact ? 1 : 2
             spacing: 8
             visible: row.kind === "stroke"
 
             PropertyKeyframeRow {
-                width: (parent.width - parent.spacing) / 2
+                width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
                 propDef: row.prop("trimStart", qsTr("Trim start"), 2)
                 keyframeList: row.keyframes("trimStart")
                 useSlider: true
@@ -237,7 +267,7 @@ Column {
                 percent: true
             }
             PropertyKeyframeRow {
-                width: (parent.width - parent.spacing) / 2
+                width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
                 propDef: { "key": row.keyPrefix + ".layer." + row.layerId + ".trimEnd", "label": qsTr("Trim end"),
                            "def": row.layerData.trimEnd !== undefined ? Number(row.layerData.trimEnd) : 1, "decimals": 2 }
                 keyframeList: row.keyframes("trimEnd")
@@ -268,7 +298,7 @@ Column {
                     text: qsTr("Sketchy")
                     anchors.verticalCenter: parent.verticalCenter
                     color: row.sketchy ? Theme.c.shadingLayerRow.foreground : Theme.c.shadingLayerRow.foregroundMuted
-                    font.pixelSize: Theme.fontSizeXs
+                    font.pixelSize: Theme.touchInput && Theme.compact ? Theme.fontSizeSm : Theme.fontSizeXs
                     font.family: Theme.fontFamily
                     MouseArea {
                         anchors.fill: parent
@@ -282,11 +312,12 @@ Column {
                 spacing: Theme.spacingMd
                 visible: row.sketchExpanded || row.sketchy
 
-                Row {
+                Grid {
                     width: parent.width
+                    columns: Theme.touchInput && Theme.compact ? 1 : 2
                     spacing: 8
                     PropertyKeyframeRow {
-                        width: (parent.width - parent.spacing) / 2
+                        width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
                         propDef: row.prop("sketchLength", qsTr("Segment"), 1)
                         keyframeList: row.keyframes("sketchLength")
                         useSlider: true
@@ -295,7 +326,7 @@ Column {
                         unit: "px"
                     }
                     PropertyKeyframeRow {
-                        width: (parent.width - parent.spacing) / 2
+                        width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
                         propDef: row.prop("sketchDeviation", qsTr("Wobble"), 1)
                         keyframeList: row.keyframes("sketchDeviation")
                         useSlider: true
@@ -303,29 +334,58 @@ Column {
                         sliderTo: 30
                         unit: "px"
                     }
+                    PropertyKeyframeRow {
+                        width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
+                        propDef: row.prop("sketchSeed", qsTr("Seed"), 0)
+                        keyframeList: row.keyframes("sketchSeed")
+                    }
                 }
 
-                Column {
-                    width: (parent.width - 8) / 2
-                    spacing: 4
+                Row {
+                    spacing: 8
+                    readonly property int boilFrames: Number(row.layerData.sketchBoilFrames) || 0
                     Text {
-                        text: qsTr("Seed")
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: qsTr("Boil")
                         color: Theme.c.shadingLayerRow.foregroundMuted
-                        font.pixelSize: Theme.fontSizeXs
+                        font.pixelSize: Theme.touchInput && Theme.compact ? Theme.fontSizeSm : Theme.fontSizeXs
+                        font.family: Theme.fontFamily
+                    }
+                    ThemedSwitch {
+                        anchors.verticalCenter: parent.verticalCenter
+                        checked: parent.boilFrames > 0
+                        onToggled: row.setLayer({ "sketchBoilFrames": checked ? 2 : 0 })
+                    }
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        visible: parent.boilFrames > 0
+                        text: qsTr("every")
+                        color: Theme.c.shadingLayerRow.foregroundMuted
+                        font.pixelSize: Theme.touchInput && Theme.compact ? Theme.fontSizeSm : Theme.fontSizeXs
                         font.family: Theme.fontFamily
                     }
                     ThemedNumberField {
-                        id: sketchSeedField
-                        width: parent.width
+                        id: boilFramesField
+                        anchors.verticalCenter: parent.verticalCenter
+                        visible: parent.boilFrames > 0
+                        width: 72
                         decimals: 0
                         step: 1
-                        from: 0
-                        to: 9999
+                        from: 1
+                        to: 24
                         Binding on value {
-                            when: !sketchSeedField.activeFocus
-                            value: Number(row.layerData.sketchSeed) || 0
+                            when: !boilFramesField.activeFocus
+                            value: parent.boilFrames || 2
                         }
-                        onEdited: v => row.setLayer({ "sketchSeed": Math.round(v) })
+                        onEdited: v => row.setLayer({ "sketchBoilFrames": Math.max(1, Math.min(24, Math.round(v))) })
+                    }
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        visible: parent.boilFrames > 0
+                        text: qsTr("frames")
+                        color: Theme.c.shadingLayerRow.foregroundMuted
+                        font.pixelSize: Theme.touchInput && Theme.compact ? Theme.fontSizeSm : Theme.fontSizeXs
+                        font.family: Theme.fontFamily
                     }
                 }
             }
@@ -338,7 +398,7 @@ Column {
             Text {
                 text: qsTr("Colour")
                 color: Theme.c.shadingLayerRow.foregroundMuted
-                font.pixelSize: Theme.fontSizeXs
+                font.pixelSize: Theme.touchInput && Theme.compact ? Theme.fontSizeSm : Theme.fontSizeXs
                 font.family: Theme.fontFamily
             }
             ColorSwatchField {
@@ -351,13 +411,14 @@ Column {
             }
         }
 
-        Row {
+        Grid {
             width: parent.width - parent.leftPadding - parent.rightPadding
+            columns: Theme.touchInput && Theme.compact ? 1 : 2
             spacing: 8
             visible: row.kind === "shadow"
 
             PropertyKeyframeRow {
-                width: (parent.width - parent.spacing) / 2
+                width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
                 propDef: row.prop("offsetX", qsTr("Offset X"), 1)
                 keyframeList: row.keyframes("offsetX")
                 useSlider: true
@@ -366,7 +427,7 @@ Column {
                 unit: "px"
             }
             PropertyKeyframeRow {
-                width: (parent.width - parent.spacing) / 2
+                width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
                 propDef: row.prop("offsetY", qsTr("Offset Y"), 1)
                 keyframeList: row.keyframes("offsetY")
                 useSlider: true
@@ -376,13 +437,14 @@ Column {
             }
         }
 
-        Row {
+        Grid {
             width: parent.width - parent.leftPadding - parent.rightPadding
+            columns: Theme.touchInput && Theme.compact ? 1 : 2
             spacing: 8
             visible: row.kind === "shadow" || row.kind === "glow"
 
             PropertyKeyframeRow {
-                width: (parent.width - parent.spacing) / 2
+                width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
                 propDef: row.prop("blur", row.kind === "glow" ? qsTr("Radius") : qsTr("Blur"), 1)
                 keyframeList: row.keyframes("blur")
                 useSlider: true
@@ -391,7 +453,7 @@ Column {
                 unit: "px"
             }
             PropertyKeyframeRow {
-                width: (parent.width - parent.spacing) / 2
+                width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
                 propDef: row.prop("spread", qsTr("Spread"), 1)
                 keyframeList: row.keyframes("spread")
                 useSlider: true
@@ -401,13 +463,14 @@ Column {
             }
         }
 
-        Row {
+        Grid {
             width: parent.width - parent.leftPadding - parent.rightPadding
+            columns: Theme.touchInput && Theme.compact ? 1 : 2
             spacing: 8
             visible: row.kind === "extrude"
 
             PropertyKeyframeRow {
-                width: (parent.width - parent.spacing) / 2
+                width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
                 propDef: row.prop("width", qsTr("Depth"), 1)
                 keyframeList: row.keyframes("width")
                 useSlider: true
@@ -417,12 +480,12 @@ Column {
             }
 
             Column {
-                width: (parent.width - parent.spacing) / 2
+                width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
                 spacing: 4
                 Text {
                     text: qsTr("Angle")
                     color: Theme.c.shadingLayerRow.foregroundMuted
-                    font.pixelSize: Theme.fontSizeXs
+                    font.pixelSize: Theme.touchInput && Theme.compact ? Theme.fontSizeSm : Theme.fontSizeXs
                     font.family: Theme.fontFamily
                 }
                 ThemedNumberField {
@@ -454,7 +517,7 @@ Column {
                     visible: darkenHover.hovered
                 }
                 color: Theme.c.shadingLayerRow.foregroundMuted
-                font.pixelSize: Theme.fontSizeXs
+                font.pixelSize: Theme.touchInput && Theme.compact ? Theme.fontSizeSm : Theme.fontSizeXs
                 font.family: Theme.fontFamily
             }
             ThemedSlider {

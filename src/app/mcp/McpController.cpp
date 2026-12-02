@@ -192,6 +192,28 @@ McpController::~McpController()
 #endif
 }
 
+void McpController::logLocalCall(const QString &source, const QString &tool, const QJsonObject &args, bool ok,
+                                 const QString &error, qint64 ms)
+{
+    constexpr int kMaxToolLog = 500;
+    QString summary = QStringLiteral("[%1] ").arg(source)
+                      + QString::fromUtf8(QJsonDocument(args).toJson(QJsonDocument::Compact));
+    if (summary.size() > 120)
+        summary = summary.left(119) + QChar(0x2026);
+    m_toolLog.append(QVariantMap{{QStringLiteral("id"), --m_localCallSeq},
+                                 {QStringLiteral("time"), QDateTime::currentMSecsSinceEpoch()},
+                                 {QStringLiteral("tool"), tool},
+                                 {QStringLiteral("summary"), summary},
+                                 {QStringLiteral("source"), source},
+                                 {QStringLiteral("pending"), false},
+                                 {QStringLiteral("ok"), ok},
+                                 {QStringLiteral("error"), error},
+                                 {QStringLiteral("ms"), ms}});
+    while (m_toolLog.size() > kMaxToolLog)
+        m_toolLog.removeFirst();
+    emit toolLogChanged();
+}
+
 void McpController::clearToolLog()
 {
     if (m_toolLog.isEmpty())
@@ -559,8 +581,18 @@ QJsonObject mcpDetailRow(const QVariantMap &clipMap, const QVariantMap &transfor
         style.insert(QStringLiteral("animation"), animation);
         m.insert(QStringLiteral("textStyle"), style);
     }
-    if (kind != QLatin1String("shape"))
+    if (kind != QLatin1String("shape")) {
         m.remove(QStringLiteral("shapeStyle"));
+    } else {
+        // Agents read and write the outline as `path`; the structured form is the editor's.
+        QVariantMap shape = m.value(QStringLiteral("shapeStyle")).toMap();
+        shape.remove(QStringLiteral("contours"));
+        if (!shape.value(QStringLiteral("pathAnimated")).toBool()) {
+            shape.remove(QStringLiteral("pathAnimated"));
+            shape.remove(QStringLiteral("pathKeyTimes"));
+        }
+        m.insert(QStringLiteral("shapeStyle"), shape);
+    }
     if (kind != QLatin1String("adjustment"))
         m.remove(QStringLiteral("adjustmentKind"));
 
@@ -6327,7 +6359,7 @@ QJsonObject McpController::assemble(const QJsonArray &edl, int trackIndex, bool 
         const QJsonObject range{{QStringLiteral("start"), e.value(QStringLiteral("start"))},
                                 {QStringLiteral("end"), e.value(QStringLiteral("end"))}};
         if (runs.isEmpty() || runs.last().asset != asset)
-            runs.append({asset, {}});
+            runs.append(Run{asset, {}});
         runs.last().ranges.append(range);
     }
     if (runs.isEmpty())

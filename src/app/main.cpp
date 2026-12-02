@@ -1,5 +1,6 @@
 #include "engine/encode/writers/AudioFileWriter.h"
 #include "core/base/CacheRoot.h"
+#include "app/QmlForeignTypes.h"
 #include "app/bin/MediaBinController.h"
 #include "app/editor/PreferencesController.h"
 #include "app/forge/AudioForgeController.h"
@@ -9,6 +10,9 @@
 #include "app/procedural/ProceduralEditorController.h"
 #include "app/procedural/ProceduralHighlighter.h"
 #include "app/editor/ProjectFileController.h"
+#if !defined(Q_OS_ANDROID) && !defined(Q_OS_WASM)
+#include "app/ProjectDirCli.h"
+#endif
 #include "app/mcp/McpController.h"
 #include "engine/packages/assets/EmojiCatalog.h"
 #include "engine/packages/assets/FontCatalog.h"
@@ -25,12 +29,22 @@
 #include "app/online/addons/AddonManager.h"
 #include "app/bin/AssetLibrary.h"
 #include "app/editor/EditorState.h"
+#if !defined(Q_OS_ANDROID) && !defined(Q_OS_WASM)
+#include "app/farm/FarmCoordinator.h"
+#include "app/farm/RenderQueue.h"
+#include "app/farm/TemplateBatch.h"
+#include "app/mcp/tools/McpProjectFolder.h"
+#include <QJsonArray>
+#endif
 #include "app/crash/CrashReporter.h"
 #include "app/platform/CrashHandler.h"
 #include "app/platform/FileDialogs.h"
 #include "engine/addons/AddonRegistry.h"
 #include "app/platform/Haptics.h"
 #include "app/platform/PointerDevices.h"
+#include "app/platform/Gamepad.h"
+#include "app/platform/PointerLock.h"
+#include "app/surfaces/SurfaceHub.h"
 #include "app/platform/PlatformDrag.h"
 #include "app/platform/PrimaryDisplay.h"
 #include "app/GraphicsApiChoice.h"
@@ -66,6 +80,10 @@
 #include "ui/keyframes/KeyframeLanesItem.h"
 #include "ui/preview/BrushStrokeItem.h"
 #include "ui/preview/ToolCursor.h"
+#include "ui/manip/CurveGraphModel.h"
+#include "ui/manip/DragSession.h"
+#include "ui/manip/ManipQml.h"
+#include "ui/manip/StrokeSmoother.h"
 #include "ui/preview/ConfidenceStripItem.h"
 #include "ui/preview/TrackerOverlayItem.h"
 #include "ui/preview/PreviewItem.h"
@@ -74,6 +92,7 @@
 #include "ui/timeline/TimelineTrackItem.h"
 #include "ui/timeline/TimelineViewState.h"
 #include "app/editor/sessions/KeyframeCurvesModel.h"
+#include "app/editor/sessions/KeyframeInteraction.h"
 #include "app/editor/sessions/KeyframeRowsModel.h"
 #include "app/editor/sessions/KeyframeSelection.h"
 #include "app/editor/sessions/PolylineDraft.h"
@@ -143,8 +162,6 @@
 #include <QDir>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QJniEnvironment>
-#include <QJniObject>
 #include <QStandardPaths>
 #endif
 
@@ -654,6 +671,12 @@ int main(int argc, char *argv[])
         qputenv("QT_LOGGING_RULES", "qt.scenegraph.time.renderloop.debug=true");
 
 #if !defined(Q_OS_ANDROID) && !defined(Q_OS_WASM)
+    // `drift lint <folder>` and `drift --lsp` are command-line tools: no window, no editor, nothing else started.
+    {
+        int projdirExit = 0;
+        if (drift::projdir::handleProjectDirCli(argc, argv, &projdirExit))
+            return projdirExit;
+    }
     // --headless is checked first: it also accepts --mcp-stdio, as the transport to serve
     // rather than as a request to attach to an editor running elsewhere.
     for (int i = 1; i < argc; ++i) {
@@ -740,7 +763,8 @@ int main(int argc, char *argv[])
 #ifdef DRIFT_HAS_CRASH_HANDLER
     openStartupLog();
     drift::crash::installCrashHandler(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation)
-                                      + QStringLiteral("/crashes"));
+                                      + QStringLiteral("/crashes"),
+                                      QStringLiteral(DRIFT_VERSION));
 #endif
     // Offered after an unclean exit: the default graphics API (see GraphicsApiChoice) and no
     // addons, for this run only.
@@ -925,26 +949,6 @@ int main(int argc, char *argv[])
     drift::ReverseProxyCache::instance().load();
     drift::ReverseProxyCache::instance().sweep(drift::ReverseProxyCache::kDefaultMaxBytes);
 
-    qmlRegisterType<PreviewItem>("Drift", 1, 0, "PreviewItem");
-    qmlRegisterType<TimelineViewState>("Drift", 1, 0, "TimelineViewState");
-    qmlRegisterType<TimelineTrackItem>("Drift", 1, 0, "TimelineTrackClips");
-    qmlRegisterType<KeyframeSelection>("Drift", 1, 0, "KeyframeSelection");
-    qmlRegisterType<KeyframeTimeView>("Drift", 1, 0, "KeyframeTimeView");
-    qmlRegisterType<KeyframeRowsModel>("Drift", 1, 0, "KeyframeRowsModel");
-    qmlRegisterType<KeyframeCurvesModel>("Drift", 1, 0, "KeyframeCurvesModel");
-    qmlRegisterType<BrushStrokeItem>("Drift", 1, 0, "BrushStrokeItem");
-    qmlRegisterType<ToolCursor>("Drift", 1, 0, "ToolCursor");
-    qmlRegisterType<PolylineDraft>("Drift", 1, 0, "PolylineDraft");
-    qmlRegisterType<ColorWheelPad>("Drift", 1, 0, "ColorWheelPad");
-    qmlRegisterType<ProceduralHighlighter>("Drift", 1, 0, "ProceduralHighlighter");
-    qmlRegisterType<CurvePlot>("Drift", 1, 0, "CurvePlot");
-    qmlRegisterType<KeyframeLanesItem>("Drift", 1, 0, "KeyframeLanesItem");
-    qmlRegisterType<KeyframeCurvesItem>("Drift", 1, 0, "KeyframeCurvesItem");
-    qmlRegisterType<TrackerOverlayItem>("Drift", 1, 0, "TrackerOverlayItem");
-    qmlRegisterType<ConfidenceStripItem>("Drift", 1, 0, "ConfidenceStripItem");
-    qmlRegisterType<NodeGridItem>("Drift", 1, 0, "NodeGridItem");
-    qmlRegisterUncreatableType<NodeGraphController>("Drift", 1, 0, "NodeGraphController",
-                                                     QStringLiteral("Subclassed by the graph workspaces"));
     TimelineTrackItem::installAccessibility();
 
     step(StartupSplash::tr("Starting the playback and audio engines…"), 0.12);
@@ -961,7 +965,35 @@ int main(int argc, char *argv[])
     ForgeController forge(&editorState, &workspaceStore);
     AudioForgeController audioForge(&editorState, &workspaceStore);
     drift::Haptics haptics;
+#if !defined(Q_OS_ANDROID) && !defined(Q_OS_WASM)
+    drift::farm::RenderQueue renderQueue;
+    drift::farm::FarmCoordinator renderFarm(&renderQueue);
+    drift::mcp::projectfolder::setTemplateQueueHook(
+        [&renderQueue](const QString &folder, const QString &data, const QString &output, int row, bool all,
+                       const QString &target) {
+            drift::farm::TemplateBatch batch;
+            batch.folder = folder;
+            batch.dataFile = data;
+            batch.output = output;
+            batch.row = row;
+            batch.all = all;
+            batch.target = target == QLatin1String("farm") ? drift::farm::JobTarget::Farm : drift::farm::JobTarget::Local;
+            const drift::farm::TemplateBatchResult result = drift::farm::queueTemplateBatch(renderQueue, batch);
+            QJsonArray jobs;
+            for (const drift::farm::TemplateBatchJob &job : result.jobs)
+                jobs.append(QJsonObject{{QStringLiteral("row"), job.row},
+                                        {QStringLiteral("id"), job.id},
+                                        {QStringLiteral("output"), job.output}});
+            return QJsonObject{{QStringLiteral("error"), result.error},
+                               {QStringLiteral("jobs"), jobs},
+                               {QStringLiteral("failures"), QJsonArray::fromStringList(result.failures)}};
+        });
+    renderQueue.setSnapshotProvider([&editorState] { return editorState.exportSnapshotJson(); });
+#endif
     drift::PointerDevices pointerDevices;
+    drift::PointerLock pointerLock;
+    drift::Gamepad gamepad;
+    drift::SurfaceHub surfaceHub(editorState.surfaces());
     drift::PlatformDrag platformDrag;
     CrashReporter crashReporter;
     editorState.setAddonManager(&addonManager);
@@ -969,40 +1001,39 @@ int main(int argc, char *argv[])
     editorState.setMarketplace(market.context());
     DownloadCenter *downloads = DownloadCenter::instance();
     bridgeUpdates(downloads, &updateChecker);
-    qmlRegisterSingletonInstance("Drift", 1, 0, "AssetLibrary", &assetLibrary);
-    qmlRegisterSingletonInstance("Drift", 1, 0, "BinFolderModel", editorState.bin()->folderModel());
-    qmlRegisterSingletonInstance("Drift", 1, 0, "EditorState", &editorState);
-    qmlRegisterSingletonInstance("Drift", 1, 0, "ProceduralEditor", &proceduralEditor);
-    qmlRegisterSingletonInstance("Drift", 1, 0, "Forge", &forge);
-    qmlRegisterSingletonInstance("Drift", 1, 0, "AudioForge", &audioForge);
-    qmlRegisterSingletonInstance("Drift", 1, 0, "AppController", &editorState);
-    qmlRegisterSingletonInstance("Drift", 1, 0, "FileDialogs", &fileDialogs);
-    qmlRegisterSingletonInstance("Drift", 1, 0, "Addons", &addonManager);
-    qmlRegisterSingletonInstance("Drift", 1, 0, "StockInstaller", &market.stock);
-    qmlRegisterSingletonInstance("Drift", 1, 0, "CommunityInstaller", &market.community);
-    qmlRegisterSingletonInstance("Drift", 1, 0, "MarketInstall", &market.router);
-    qmlRegisterSingletonInstance("Drift", 1, 0, "DriftAssets", &market.driftAssets);
-    qmlRegisterSingletonInstance("Drift", 1, 0, "Sfx", &market.sfx);
-    qmlRegisterSingletonInstance("Drift", 1, 0, "Marketplace", &market.manifest);
-    qmlRegisterType<MarketSourceBrowser>("Drift", 1, 0, "MarketSourceBrowser");
-    qmlRegisterType<MarketItemLoader>("Drift", 1, 0, "MarketItemLoader");
-    qmlRegisterSingletonInstance("Drift", 1, 0, "Downloads", downloads);
-    qmlRegisterSingletonInstance("Drift", 1, 0, "Updates", &updateChecker);
-    qmlRegisterSingletonInstance("Drift", 1, 0, "LayoutMemory", &layoutStore);
-    qmlRegisterSingletonInstance("Drift", 1, 0, "Workspaces", &workspaceStore);
+    qmlforeign::AssetLibraryQml::instance = &assetLibrary;
+    qmlforeign::BinFolderModelQml::instance = editorState.bin()->folderModel();
+    qmlforeign::EditorStateQml::instance = &editorState;
+    qmlforeign::ProceduralEditorQml::instance = &proceduralEditor;
+    qmlforeign::ForgeQml::instance = &forge;
+    qmlforeign::AudioForgeQml::instance = &audioForge;
+    qmlforeign::AppControllerQml::instance = &editorState;
+    qmlforeign::FileDialogsQml::instance = &fileDialogs;
+    qmlforeign::AddonsQml::instance = &addonManager;
+    qmlforeign::StockInstallerQml::instance = &market.stock;
+    qmlforeign::CommunityInstallerQml::instance = &market.community;
+    qmlforeign::MarketInstallQml::instance = &market.router;
+    qmlforeign::DriftAssetsQml::instance = &market.driftAssets;
+    qmlforeign::SfxQml::instance = &market.sfx;
+    qmlforeign::MarketplaceQml::instance = &market.manifest;
+    qmlforeign::DownloadsQml::instance = downloads;
+    qmlforeign::UpdatesQml::instance = &updateChecker;
+    qmlforeign::LayoutMemoryQml::instance = &layoutStore;
+    qmlforeign::WorkspacesQml::instance = &workspaceStore;
     searchIndex.setSources(&editorState, &workspaceStore, &addonManager, ThemeManager::shared());
-    qmlRegisterSingletonInstance("Drift", 1, 0, "SearchIndex", &searchIndex);
-    qmlRegisterSingletonInstance("Drift", 1, 0, "Haptics", &haptics);
-    qmlRegisterSingletonInstance("Drift", 1, 0, "PointerDevices", &pointerDevices);
-    qmlRegisterSingletonInstance("Drift", 1, 0, "PlatformDrag", &platformDrag);
-    qmlRegisterSingletonInstance("Drift", 1, 0, "CrashReports", &crashReporter);
-    // QML_ELEMENT on ThemeManager is recorded in qml_register_types_Drift(), and
-    // that callback runs only when an import is the first thing to touch the
-    // Drift URI. The registrations above create the module first, so the
-    // callback never runs and QML reports ThemeManager as undefined. Publish
-    // it here, the same way as the other singletons.
-    ThemeManager::registerSingleton();
-    WindowBackdrop::registerSingleton();
+    qmlforeign::SearchIndexQml::instance = &searchIndex;
+    qmlforeign::HapticsQml::instance = &haptics;
+#if !defined(Q_OS_ANDROID) && !defined(Q_OS_WASM)
+    qmlforeign::RenderQueueQml::instance = &renderQueue;
+    qmlforeign::RenderFarmQml::instance = &renderFarm;
+    renderFarm.restore();
+#endif
+    qmlforeign::PointerDevicesQml::instance = &pointerDevices;
+    qmlforeign::PointerLockQml::instance = &pointerLock;
+    qmlforeign::GamepadQml::instance = &gamepad;
+    qmlforeign::SurfaceHubQml::instance = &surfaceHub;
+    qmlforeign::PlatformDragQml::instance = &platformDrag;
+    qmlforeign::CrashReportsQml::instance = &crashReporter;
     // DRIFT_THEME is a session-only override. ThemeManager applies it after the
     // persisted selection and does not write Theme/selection. setVariant, which
     // Theme.qml calls at startup and when the light/dark toggle changes, leaves
@@ -1068,14 +1099,6 @@ int main(int argc, char *argv[])
     // Resolved, not the raw preference: "auto" has to mean the same thing here as in Settings,
     // which counts tablets and DeX as desktop.
     const QString resolvedShell = PreferencesController::resolveInterfaceShell(shellPreference);
-#ifdef Q_OS_ANDROID
-    if (resolvedShell == QLatin1String("desktop")) {
-        QJniObject::callStaticMethod<void>("org/cutwire/drift/DesktopMode", "lockLandscape",
-                                           "(Landroid/content/Context;)V",
-                                           QNativeInterface::QAndroidApplication::context().object());
-        QJniEnvironment().checkAndClearExceptions();
-    }
-#endif
 #ifdef DRIFT_QML_PREVIEWS
     if (!previewNames.isEmpty()) {
         // No start screen to hand the queued startup project to, so load it directly.

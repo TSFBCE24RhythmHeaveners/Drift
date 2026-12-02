@@ -52,6 +52,45 @@
     </message>
 </context>
 <context>
+    <name>AccentSwatches</name>
+    <message>
+        <source>Amber</source>
+        <translation>Amber</translation>
+    </message>
+    <message>
+        <source>Orange</source>
+        <translation>Kahel</translation>
+    </message>
+    <message>
+        <source>Red</source>
+        <translation>Pula</translation>
+    </message>
+    <message>
+        <source>Pink</source>
+        <translation>Rosas</translation>
+    </message>
+    <message>
+        <source>Purple</source>
+        <translation>Lila</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Asul</translation>
+    </message>
+    <message>
+        <source>Teal</source>
+        <translation>Teal</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Berde</translation>
+    </message>
+    <message>
+        <source>Theme default</source>
+        <translation>Default ng tema</translation>
+    </message>
+</context>
+<context>
     <name>AddonManager</name>
     <message>
         <source>Automatic (recommended)</source>
@@ -431,10 +470,6 @@
         <translation>I-adjust ang %1</translation>
     </message>
     <message>
-        <source>Reset</source>
-        <translation>I-reset</translation>
-    </message>
-    <message>
         <source>Reset %1</source>
         <translation>I-reset ang %1</translation>
     </message>
@@ -476,6 +511,10 @@
     <message>
         <source>Fade curve</source>
         <translation>Curve ng fade</translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation>Kurba</translation>
     </message>
     <message>
         <source>Animation</source>
@@ -588,14 +627,6 @@
         <translation>Estilo ng teksto</translation>
     </message>
     <message>
-        <source>Text settings</source>
-        <translation>Mga setting ng text</translation>
-    </message>
-    <message>
-        <source>Text animation</source>
-        <translation>Animation ng text</translation>
-    </message>
-    <message>
         <source>Subtitles</source>
         <translation>Mga Subtitle</translation>
     </message>
@@ -653,14 +684,6 @@
 </context>
 <context>
     <name>AndroidClipRangeBar</name>
-    <message>
-        <source>Pause</source>
-        <translation>I-pause</translation>
-    </message>
-    <message>
-        <source>Play</source>
-        <translation>I-play</translation>
-    </message>
     <message>
         <source>Seek</source>
         <translation>Mag-seek</translation>
@@ -770,6 +793,10 @@
 <context>
     <name>AndroidCropOverlay</name>
     <message>
+        <source>Crop canvas</source>
+        <translation>I-crop ang canvas</translation>
+    </message>
+    <message>
         <source>Reset</source>
         <translation>I-reset</translation>
     </message>
@@ -785,20 +812,16 @@
 <context>
     <name>AndroidCropPage</name>
     <message>
-        <source>Free</source>
-        <translation>Libre</translation>
-    </message>
-    <message>
-        <source>Original</source>
-        <translation>Orihinal</translation>
-    </message>
-    <message>
         <source>Clip</source>
         <translation>Clip</translation>
     </message>
     <message>
         <source>Video</source>
         <translation>Video</translation>
+    </message>
+    <message>
+        <source>Straighten</source>
+        <translation>Ituwid</translation>
     </message>
     <message>
         <source>Rotate</source>
@@ -890,18 +913,6 @@
         <translation>Magdagdag ng text</translation>
     </message>
     <message>
-        <source>Text style</source>
-        <translation>Estilo ng teksto</translation>
-    </message>
-    <message>
-        <source>Text settings</source>
-        <translation>Mga setting ng text</translation>
-    </message>
-    <message>
-        <source>Text animation</source>
-        <translation>Animation ng text</translation>
-    </message>
-    <message>
         <source>Animation</source>
         <translation>Animasyon</translation>
     </message>
@@ -986,12 +997,16 @@
         <translation>Walang laman ang iyong timeline</translation>
     </message>
     <message>
-        <source>Import media or open the Media library to start editing.</source>
-        <translation>Mag-angkat ng media o buksan ang library ng Media para simulan ang pagbabago.</translation>
+        <source>Clips you add appear here as layers.</source>
+        <translation>Ang mga clip na idadagdag mo ay lilitaw dito bilang mga layer.</translation>
     </message>
     <message>
-        <source>Open Media</source>
-        <translation>Buksan ang Media</translation>
+        <source>Create a new folder here</source>
+        <translation>Lumikha ng bagong folder dito</translation>
+    </message>
+    <message>
+        <source>Create an empty timeline and open it</source>
+        <translation>Gumawa ng walang lamang timeline at buksan ito</translation>
     </message>
 </context>
 <context>
@@ -1115,6 +1130,13 @@
     <message>
         <source>Nothing here yet — projects you save will show up in this list.</source>
         <translation>Wala pa rito — lalabas sa listahang ito ang mga proyektong ise-save mo.</translation>
+    </message>
+</context>
+<context>
+    <name>AndroidInfoButton</name>
+    <message>
+        <source>Information</source>
+        <translation>Impormasyon</translation>
     </message>
 </context>
 <context>
@@ -1319,6 +1341,41 @@
     <message>
         <source>Marketplace</source>
         <translation>Marketplace</translation>
+    </message>
+</context>
+<context>
+    <name>AndroidMaskPage</name>
+    <message>
+        <source>Rectangle</source>
+        <translation>Parihaba</translation>
+    </message>
+    <message>
+        <source>Ellipse</source>
+        <translation>Elipse</translation>
+    </message>
+    <message>
+        <source>Polygon</source>
+        <translation>Polygon</translation>
+    </message>
+    <message>
+        <source>Brush</source>
+        <translation>Brush</translation>
+    </message>
+    <message>
+        <source>AI select</source>
+        <translation>Pagpili gamit ang AI</translation>
+    </message>
+    <message>
+        <source>Track</source>
+        <translation>Subaybayan</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Pag-edit</translation>
+    </message>
+    <message>
+        <source>Needs AI Engine</source>
+        <translation>Kailangan ng AI Engine</translation>
     </message>
 </context>
 <context>
@@ -1790,11 +1847,22 @@
     </message>
     <message>
         <source>Close gap on all tracks</source>
-        <translation type="unfinished"></translation>
+        <translation>Isara ang puwang sa lahat ng track</translation>
     </message>
     <message>
         <source>Close the gap after the clip on every free track</source>
-        <translation type="unfinished"></translation>
+        <translation>Isara ang puwang pagkatapos ng clip sa bawat libreng track</translation>
+    </message>
+</context>
+<context>
+    <name>AndroidMotionPage</name>
+    <message>
+        <source>Not an animation</source>
+        <translation>Hindi isang animasyon</translation>
+    </message>
+    <message>
+        <source>Motion settings apply to Lottie and SVG clips.</source>
+        <translation>Nalalapat ang mga setting ng motion sa mga Lottie at SVG clip.</translation>
     </message>
 </context>
 <context>
@@ -1830,6 +1898,18 @@
 <context>
     <name>AndroidPreview</name>
     <message>
+        <source>No media yet</source>
+        <translation>Wala pang media</translation>
+    </message>
+    <message>
+        <source>Add a video, photo or audio file to start.</source>
+        <translation>Magdagdag ng video, larawan o audio file upang magsimula.</translation>
+    </message>
+    <message>
+        <source>Add media</source>
+        <translation>Magdagdag ng media</translation>
+    </message>
+    <message>
         <source>Seek</source>
         <translation>Mag-seek</translation>
     </message>
@@ -1859,6 +1939,14 @@
     <message>
         <source>Quality: %1</source>
         <translation>Kalidad: %1</translation>
+    </message>
+    <message>
+        <source>Hardware</source>
+        <translation>Hardware</translation>
+    </message>
+    <message>
+        <source>3D view</source>
+        <translation>3D view</translation>
     </message>
     <message>
         <source>Guides</source>
@@ -1963,8 +2051,8 @@
         <translation>I-crop ang laki ng video</translation>
     </message>
     <message>
-        <source>Drag the preview edges to change what’s included</source>
-        <translation>I-drag ang mga gilid ng preview upang baguhin ang kasama</translation>
+        <source>Trim the frame to a smaller area</source>
+        <translation>I-trim ang frame sa mas maliit na bahagi</translation>
     </message>
     <message>
         <source>Project properties</source>
@@ -1981,6 +2069,14 @@
     <message>
         <source>Sync and switch between angles</source>
         <translation>I-sync at lumipat sa pagitan ng mga anggulo</translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation>Mga Abiso</translation>
+    </message>
+    <message>
+        <source>Recent messages and finished jobs</source>
+        <translation>Mga kamakailang mensahe at natapos na gawain</translation>
     </message>
     <message>
         <source>Extras</source>
@@ -2086,6 +2182,93 @@
     </message>
 </context>
 <context>
+    <name>AndroidRemotePage</name>
+    <message>
+        <source>Remote</source>
+        <translation>Remote</translation>
+    </message>
+    <message>
+        <source>Reconnect to your desktop, or pair again with a new code.</source>
+        <translation>Kumonekta muli sa iyong desktop, o mag-pair muli gamit ang bagong code.</translation>
+    </message>
+    <message>
+        <source>On your desktop open Settings, Control surfaces, then Pair phone. Type the code shown there, in the form 192.168.1.20:47890/ABCD2345.</source>
+        <translation>Sa iyong desktop, buksan ang Mga Setting, Control surfaces, pagkatapos ay I-pair ang telepono. I-type ang code na ipinapakita roon, sa anyong 192.168.1.20:47890/ABCD2345.</translation>
+    </message>
+    <message>
+        <source>Pairing code</source>
+        <translation>Code ng pag-pair</translation>
+    </message>
+    <message>
+        <source>Connecting…</source>
+        <translation>Kumokonekta…</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Kumonekta</translation>
+    </message>
+    <message>
+        <source>That is not a pairing code.</source>
+        <translation>Hindi iyon isang code ng pag-pair.</translation>
+    </message>
+    <message>
+        <source>Reconnect</source>
+        <translation>Kumonekta muli</translation>
+    </message>
+    <message>
+        <source>Forget desktop</source>
+        <translation>Kalimutan ang desktop</translation>
+    </message>
+    <message>
+        <source>Connected to %1</source>
+        <translation>Nakakonekta sa %1</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>Idiskonekta</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Bumalik</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>I-pause</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>I-play</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Ihinto</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Susunod</translation>
+    </message>
+    <message>
+        <source>Shadows</source>
+        <translation>Mga Anino</translation>
+    </message>
+    <message>
+        <source>Midtones</source>
+        <translation>Mga Midtone</translation>
+    </message>
+    <message>
+        <source>Highlights</source>
+        <translation>Mga Highlight</translation>
+    </message>
+    <message>
+        <source>Look pad: drag to turn the 3D view</source>
+        <translation>Look pad: i-drag upang ibaling ang 3D view</translation>
+    </message>
+    <message>
+        <source>Steer with the gyroscope</source>
+        <translation>Igalaw gamit ang gyroscope</translation>
+    </message>
+</context>
+<context>
     <name>AndroidShareTargetSheet</name>
     <message>
         <source>Add shared media</source>
@@ -2120,10 +2303,10 @@
     </message>
 </context>
 <context>
-    <name>AndroidSpeedPage</name>
+    <name>AndroidSliderRow</name>
     <message>
-        <source>Speed curve</source>
-        <translation>Curve ng bilis</translation>
+        <source>Reset</source>
+        <translation>I-reset</translation>
     </message>
 </context>
 <context>
@@ -2188,10 +2371,30 @@
     </message>
 </context>
 <context>
-    <name>AndroidTextPage</name>
+    <name>AndroidTextTabs</name>
     <message>
-        <source>Edit text</source>
-        <translation>I-edit ang teksto</translation>
+        <source>Font</source>
+        <translation>Font</translation>
+    </message>
+    <message>
+        <source>Style</source>
+        <translation>Estilo</translation>
+    </message>
+    <message>
+        <source>Effects</source>
+        <translation>Epekto</translation>
+    </message>
+    <message>
+        <source>Animation</source>
+        <translation>Animasyon</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Layout</translation>
+    </message>
+    <message>
+        <source>Tap to type text</source>
+        <translation>I-tap upang mag-type ng teksto</translation>
     </message>
 </context>
 <context>
@@ -2270,7 +2473,7 @@
     </message>
     <message>
         <source>Media file not found. Use Replace media… on this item to point it at the file again.</source>
-        <translation type="unfinished">Hindi nahanap ang media file. Gamitin ang Palitan ang media… sa item na ito upang ituro itong muli sa file.</translation>
+        <translation>Hindi nahanap ang media file. Gamitin ang Palitan ang media… sa item na ito upang ituro itong muli sa file.</translation>
     </message>
     <message>
         <source>Transform layer: moves, scales and turns every track its bracket covers</source>
@@ -2302,7 +2505,7 @@
     </message>
     <message>
         <source>Close gap on all tracks</source>
-        <translation type="unfinished"></translation>
+        <translation>Isara ang puwang sa lahat ng track</translation>
     </message>
 </context>
 <context>
@@ -2356,8 +2559,24 @@
         <translation>In</translation>
     </message>
     <message>
+        <source>Trim start</source>
+        <translation>I-trim ang simula</translation>
+    </message>
+    <message>
         <source>Out</source>
         <translation>Out</translation>
+    </message>
+    <message>
+        <source>Trim end</source>
+        <translation>I-trim ang dulo</translation>
+    </message>
+    <message>
+        <source>%1 one frame earlier</source>
+        <translation>%1 nang isang frame na mas maaga</translation>
+    </message>
+    <message>
+        <source>%1 one frame later</source>
+        <translation>%1 nang isang frame na mas huli</translation>
     </message>
 </context>
 <context>
@@ -2421,31 +2640,6 @@
     </message>
 </context>
 <context>
-    <name>AndroidTransformLayerChip</name>
-    <message numerus="yes">
-        <source>%1 · %n clip(s)</source>
-        <translation>
-            <numerusform>%1 · %n clip</numerusform>
-            <numerusform>%1 · %n mga clip</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Transform</source>
-        <translation>Pagbabagong-anyo</translation>
-    </message>
-</context>
-<context>
-    <name>AndroidTransformParentFrame</name>
-    <message>
-        <source>Select %1</source>
-        <translation>Piliin ang %1</translation>
-    </message>
-    <message>
-        <source>Transform</source>
-        <translation>Pagbabagong-anyo</translation>
-    </message>
-</context>
-<context>
     <name>AndroidTransitionPickerSheet</name>
     <message>
         <source>Transitions</source>
@@ -2476,11 +2670,11 @@
     </message>
     <message>
         <source>Edit this animation in Forge</source>
-        <translation type="unfinished"></translation>
+        <translation>I-edit ang animasyong ito sa Forge</translation>
     </message>
     <message>
         <source>Create a new animation in Forge</source>
-        <translation type="unfinished"></translation>
+        <translation>Gumawa ng bagong animasyon sa Forge</translation>
     </message>
     <message>
         <source>Fade and motion combine — fade also ramps the volume.</source>
@@ -2670,6 +2864,10 @@
         <translation>Markahan ang work area in</translation>
     </message>
     <message>
+        <source>Render queue…</source>
+        <translation>Render queue…</translation>
+    </message>
+    <message>
         <source>Mark work area out</source>
         <translation>Markahan ang work area out</translation>
     </message>
@@ -2690,12 +2888,244 @@
         <translation>I-loop ang playback ng work area</translation>
     </message>
     <message>
+        <source>Rename bookmark at playhead</source>
+        <translation>Palitan ang pangalan ng bookmark sa playhead</translation>
+    </message>
+    <message>
+        <source>Delete bookmark at playhead</source>
+        <translation>Burahin ang bookmark sa playhead</translation>
+    </message>
+    <message>
+        <source>Delete all bookmarks</source>
+        <translation>Burahin ang lahat ng bookmark</translation>
+    </message>
+    <message>
+        <source>Move selection left one second</source>
+        <translation>Ilipat ang napili pakaliwa nang isang segundo</translation>
+    </message>
+    <message>
+        <source>Move selection right one second</source>
+        <translation>Ilipat ang napili pakanan nang isang segundo</translation>
+    </message>
+    <message>
+        <source>Trim start tool</source>
+        <translation>Tool sa pag-trim ng simula</translation>
+    </message>
+    <message>
+        <source>Trim end tool</source>
+        <translation>Tool sa pag-trim ng dulo</translation>
+    </message>
+    <message>
+        <source>Freeze frame at playhead</source>
+        <translation>I-freeze ang frame sa playhead</translation>
+    </message>
+    <message>
+        <source>Split selected clip on beats</source>
+        <translation>Hatiin ang napiling clip sa mga beat</translation>
+    </message>
+    <message>
+        <source>Swap with previous clip</source>
+        <translation>Ipagpalit sa nakaraang clip</translation>
+    </message>
+    <message>
+        <source>Swap with next clip</source>
+        <translation>Ipagpalit sa susunod na clip</translation>
+    </message>
+    <message>
+        <source>Add text at playhead</source>
+        <translation>Magdagdag ng teksto sa playhead</translation>
+    </message>
+    <message>
+        <source>Replace clip with…</source>
+        <translation>Palitan ang clip ng…</translation>
+    </message>
+    <message>
+        <source>Move adjustment to its own track</source>
+        <translation>Ilipat ang adjustment sa sarili nitong track</translation>
+    </message>
+    <message>
+        <source>Make composite from selection</source>
+        <translation>Gumawa ng composite mula sa napili</translation>
+    </message>
+    <message>
+        <source>Open composite</source>
+        <translation>Buksan ang composite</translation>
+    </message>
+    <message>
+        <source>Flatten composite</source>
+        <translation>I-flatten ang composite</translation>
+    </message>
+    <message>
+        <source>Clip speed</source>
+        <translation>Bilis ng clip</translation>
+    </message>
+    <message>
+        <source>Reverse clip</source>
+        <translation>I-reverse ang clip</translation>
+    </message>
+    <message>
+        <source>Crop…</source>
+        <translation>I-crop…</translation>
+    </message>
+    <message>
+        <source>Color grade</source>
+        <translation>Color grade</translation>
+    </message>
+    <message>
+        <source>Edit keyframes</source>
+        <translation>I-edit ang mga keyframe</translation>
+    </message>
+    <message>
+        <source>Mask &amp; track</source>
+        <translation>I-mask at i-track</translation>
+    </message>
+    <message>
+        <source>Clip properties</source>
+        <translation>Mga katangian ng clip</translation>
+    </message>
+    <message>
+        <source>Auto duck</source>
+        <translation>Auto duck</translation>
+    </message>
+    <message>
+        <source>Sync by audio</source>
+        <translation>I-sync ayon sa audio</translation>
+    </message>
+    <message>
+        <source>Mute/unmute selected clip&apos;s track</source>
+        <translation>I-mute/i-unmute ang track ng napiling clip</translation>
+    </message>
+    <message>
+        <source>Solo/unsolo selected clip&apos;s track</source>
+        <translation>I-solo/i-unsolo ang track ng napiling clip</translation>
+    </message>
+    <message>
+        <source>Add video track</source>
+        <translation>Magdagdag ng video track</translation>
+    </message>
+    <message>
+        <source>Add audio track</source>
+        <translation>Magdagdag ng audio track</translation>
+    </message>
+    <message>
+        <source>Make selected track taller</source>
+        <translation>Gawing mas mataas ang napiling track</translation>
+    </message>
+    <message>
+        <source>Make selected track shorter</source>
+        <translation>Gawing mas mababa ang napiling track</translation>
+    </message>
+    <message>
+        <source>Start/stop voiceover recording</source>
+        <translation>Simulan/ihinto ang pag-record ng voiceover</translation>
+    </message>
+    <message>
         <source>Select tool</source>
         <translation>Tool sa pagpili</translation>
     </message>
     <message>
+        <source>Zoom timeline to fit project</source>
+        <translation>I-zoom ang timeline upang magkasya ang proyekto</translation>
+    </message>
+    <message>
+        <source>Toggle snapping</source>
+        <translation>I-toggle ang pag-snap</translation>
+    </message>
+    <message>
+        <source>Toggle ripple editing</source>
+        <translation>I-toggle ang ripple editing</translation>
+    </message>
+    <message>
+        <source>Toggle clip overlap</source>
+        <translation>I-toggle ang pagsasanib ng clip</translation>
+    </message>
+    <message>
+        <source>Toggle auto-select under playhead</source>
+        <translation>I-toggle ang awtomatikong pagpili sa ilalim ng playhead</translation>
+    </message>
+    <message>
+        <source>Toggle audio mixer strip</source>
+        <translation>I-toggle ang strip ng audio mixer</translation>
+    </message>
+    <message>
+        <source>Toggle keyframe strip</source>
+        <translation>I-toggle ang keyframe strip</translation>
+    </message>
+    <message>
+        <source>Toggle timeline overview</source>
+        <translation>I-toggle ang pangkalahatang-ideya ng timeline</translation>
+    </message>
+    <message>
+        <source>Toggle preview fullscreen</source>
+        <translation>I-toggle ang fullscreen ng preview</translation>
+    </message>
+    <message>
+        <source>Add or remove keyframe at playhead</source>
+        <translation>Magdagdag o mag-alis ng keyframe sa playhead</translation>
+    </message>
+    <message>
+        <source>Fit view to the selected keys, or all</source>
+        <translation>Iangkop ang view sa mga napiling key, o sa lahat</translation>
+    </message>
+    <message>
+        <source>Fit view to the whole clip</source>
+        <translation>Iangkop ang view sa buong clip</translation>
+    </message>
+    <message>
+        <source>Go to previous keyframe</source>
+        <translation>Pumunta sa nakaraang keyframe</translation>
+    </message>
+    <message>
+        <source>Go to next keyframe</source>
+        <translation>Pumunta sa susunod na keyframe</translation>
+    </message>
+    <message>
+        <source>Nudge selected keys one frame earlier</source>
+        <translation>I-nudge ang mga napiling key nang isang frame na mas maaga</translation>
+    </message>
+    <message>
+        <source>Nudge selected keys one frame later</source>
+        <translation>I-nudge ang mga napiling key nang isang frame na mas huli</translation>
+    </message>
+    <message>
+        <source>Nudge selected keys ten frames earlier</source>
+        <translation>I-nudge ang mga napiling key nang sampung frame na mas maaga</translation>
+    </message>
+    <message>
+        <source>Nudge selected keys ten frames later</source>
+        <translation>I-nudge ang mga napiling key nang sampung frame na mas huli</translation>
+    </message>
+    <message>
+        <source>Nudge selected keys up in the curves</source>
+        <translation>I-nudge pataas ang mga napiling key sa mga kurba</translation>
+    </message>
+    <message>
+        <source>Nudge selected keys down in the curves</source>
+        <translation>I-nudge pababa ang mga napiling key sa mga kurba</translation>
+    </message>
+    <message>
+        <source>Nudge selected keys ten steps up in the curves</source>
+        <translation>I-nudge pataas nang sampung hakbang ang mga napiling key sa mga kurba</translation>
+    </message>
+    <message>
+        <source>Nudge selected keys ten steps down in the curves</source>
+        <translation>I-nudge pababa nang sampung hakbang ang mga napiling key sa mga kurba</translation>
+    </message>
+    <message>
+        <source>Rectangle mask tool</source>
+        <translation>Tool sa parihabang mask</translation>
+    </message>
+    <message>
+        <source>Ellipse mask tool</source>
+        <translation>Tool sa biluhabang mask</translation>
+    </message>
+    <message>
         <source>Polygon mask tool</source>
         <translation>Tool ng polygon mask</translation>
+    </message>
+    <message>
+        <source>Brush mask tool</source>
+        <translation>Tool sa brush mask</translation>
     </message>
     <message>
         <source>AI object mask tool</source>
@@ -2710,6 +3140,258 @@
         <translation>Palakihin ang laki ng brush</translation>
     </message>
     <message>
+        <source>Decrease brush hardness</source>
+        <translation>Bawasan ang tigas ng brush</translation>
+    </message>
+    <message>
+        <source>Increase brush hardness</source>
+        <translation>Dagdagan ang tigas ng brush</translation>
+    </message>
+    <message>
+        <source>Brush: switch between paint and erase</source>
+        <translation>Brush: lumipat sa pagitan ng pagpinta at pagbura</translation>
+    </message>
+    <message>
+        <source>Pen tool: add points to a path</source>
+        <translation>Pen tool: magdagdag ng mga punto sa isang path</translation>
+    </message>
+    <message>
+        <source>Convert point between corner and smooth</source>
+        <translation>I-convert ang punto sa pagitan ng sulok at makinis</translation>
+    </message>
+    <message>
+        <source>Delete point without keeping the curve</source>
+        <translation>Burahin ang punto nang hindi pinapanatili ang kurba</translation>
+    </message>
+    <message>
+        <source>Nudge selected cues earlier</source>
+        <translation>I-nudge ang mga napiling cue nang mas maaga</translation>
+    </message>
+    <message>
+        <source>Nudge selected cues later</source>
+        <translation>I-nudge ang mga napiling cue nang mas huli</translation>
+    </message>
+    <message>
+        <source>Nudge selected cues 0.1 s earlier</source>
+        <translation>I-nudge ang mga napiling cue nang 0.1 s na mas maaga</translation>
+    </message>
+    <message>
+        <source>Nudge selected cues 0.1 s later</source>
+        <translation>I-nudge ang mga napiling cue nang 0.1 s na mas huli</translation>
+    </message>
+    <message>
+        <source>Find in cues</source>
+        <translation>Hanapin sa mga cue</translation>
+    </message>
+    <message>
+        <source>Stop shuttle</source>
+        <translation>Ihinto ang shuttle</translation>
+    </message>
+    <message>
+        <source>Toggle before/after compare</source>
+        <translation>I-toggle ang paghahambing ng bago/pagkatapos</translation>
+    </message>
+    <message>
+        <source>Favorite the selected ranges</source>
+        <translation>Gawing paborito ang mga napiling saklaw</translation>
+    </message>
+    <message>
+        <source>Reject the selected ranges</source>
+        <translation>Tanggihan ang mga napiling saklaw</translation>
+    </message>
+    <message>
+        <source>Remove the selected ranges</source>
+        <translation>Alisin ang mga napiling saklaw</translation>
+    </message>
+    <message>
+        <source>Bypass color grade</source>
+        <translation>Laktawan ang color grade</translation>
+    </message>
+    <message>
+        <source>Gizmo: move</source>
+        <translation>Gizmo: ilipat</translation>
+    </message>
+    <message>
+        <source>Gizmo: rotate</source>
+        <translation>Gizmo: iikot</translation>
+    </message>
+    <message>
+        <source>Gizmo: scale</source>
+        <translation>Gizmo: i-scale</translation>
+    </message>
+    <message>
+        <source>Gizmo: cycle world/local/view axes</source>
+        <translation>Gizmo: pagpalit-palitin ang mga world/local/view axis</translation>
+    </message>
+    <message>
+        <source>Frame the selection</source>
+        <translation>I-frame ang napili</translation>
+    </message>
+    <message>
+        <source>Frame everything</source>
+        <translation>I-frame ang lahat</translation>
+    </message>
+    <message>
+        <source>Reset the view</source>
+        <translation>I-reset ang view</translation>
+    </message>
+    <message>
+        <source>Fly mode</source>
+        <translation>Fly mode</translation>
+    </message>
+    <message>
+        <source>Toggle orthographic projection</source>
+        <translation>I-toggle ang orthographic projection</translation>
+    </message>
+    <message>
+        <source>Record camera or motion on play</source>
+        <translation>I-record ang camera o motion habang nagpe-play</translation>
+    </message>
+    <message>
+        <source>Look through the scene camera</source>
+        <translation>Tumingin sa pamamagitan ng camera ng eksena</translation>
+    </message>
+    <message>
+        <source>Front view</source>
+        <translation>View mula sa harap</translation>
+    </message>
+    <message>
+        <source>Back view</source>
+        <translation>View mula sa likod</translation>
+    </message>
+    <message>
+        <source>Right view</source>
+        <translation>View mula sa kanan</translation>
+    </message>
+    <message>
+        <source>Left view</source>
+        <translation>View mula sa kaliwa</translation>
+    </message>
+    <message>
+        <source>Top view</source>
+        <translation>View mula sa itaas</translation>
+    </message>
+    <message>
+        <source>Bottom view</source>
+        <translation>View mula sa ibaba</translation>
+    </message>
+    <message>
+        <source>Orbit up</source>
+        <translation>Mag-orbit pataas</translation>
+    </message>
+    <message>
+        <source>Orbit down</source>
+        <translation>Mag-orbit pababa</translation>
+    </message>
+    <message>
+        <source>Fly forward</source>
+        <translation>Lumipad pasulong</translation>
+    </message>
+    <message>
+        <source>Fly backward</source>
+        <translation>Lumipad paatras</translation>
+    </message>
+    <message>
+        <source>Fly left</source>
+        <translation>Lumipad pakaliwa</translation>
+    </message>
+    <message>
+        <source>Fly right</source>
+        <translation>Lumipad pakanan</translation>
+    </message>
+    <message>
+        <source>Fly down</source>
+        <translation>Lumipad pababa</translation>
+    </message>
+    <message>
+        <source>Fly up</source>
+        <translation>Lumipad pataas</translation>
+    </message>
+    <message>
+        <source>Land (finish flying)</source>
+        <translation>Lumapag (tapusin ang paglipad)</translation>
+    </message>
+    <message>
+        <source>Redo (alternate)</source>
+        <translation>Gawing muli (alternatibo)</translation>
+    </message>
+    <message>
+        <source>Select all nodes</source>
+        <translation>Piliin ang lahat ng node</translation>
+    </message>
+    <message>
+        <source>Copy nodes</source>
+        <translation>Kopyahin ang mga node</translation>
+    </message>
+    <message>
+        <source>Paste nodes</source>
+        <translation>I-paste ang mga node</translation>
+    </message>
+    <message>
+        <source>Duplicate nodes</source>
+        <translation>I-duplicate ang mga node</translation>
+    </message>
+    <message>
+        <source>Cancel the pending connection</source>
+        <translation>Kanselahin ang nakabinbing koneksyon</translation>
+    </message>
+    <message>
+        <source>Fit all nodes</source>
+        <translation>Iangkop ang lahat ng node</translation>
+    </message>
+    <message>
+        <source>Zoom in (alternate)</source>
+        <translation>Mag-zoom in (alternatibo)</translation>
+    </message>
+    <message>
+        <source>Hold to pan, tap for quick add</source>
+        <translation>Pindutin nang matagal para mag-pan, i-tap para sa mabilisang pagdagdag</translation>
+    </message>
+    <message>
+        <source>Switch to angle 1</source>
+        <translation>Lumipat sa anggulo 1</translation>
+    </message>
+    <message>
+        <source>Switch to angle 2</source>
+        <translation>Lumipat sa anggulo 2</translation>
+    </message>
+    <message>
+        <source>Switch to angle 3</source>
+        <translation>Lumipat sa anggulo 3</translation>
+    </message>
+    <message>
+        <source>Switch to angle 4</source>
+        <translation>Lumipat sa anggulo 4</translation>
+    </message>
+    <message>
+        <source>Switch to angle 5</source>
+        <translation>Lumipat sa anggulo 5</translation>
+    </message>
+    <message>
+        <source>Switch to angle 6</source>
+        <translation>Lumipat sa anggulo 6</translation>
+    </message>
+    <message>
+        <source>Switch to angle 7</source>
+        <translation>Lumipat sa anggulo 7</translation>
+    </message>
+    <message>
+        <source>Switch to angle 8</source>
+        <translation>Lumipat sa anggulo 8</translation>
+    </message>
+    <message>
+        <source>Switch to angle 9</source>
+        <translation>Lumipat sa anggulo 9</translation>
+    </message>
+    <message>
+        <source>Set in point</source>
+        <translation>Itakda ang simula</translation>
+    </message>
+    <message>
+        <source>Set out point</source>
+        <translation>Itakda ang dulo</translation>
+    </message>
+    <message>
         <source>System default</source>
         <translation>Default ng sistema</translation>
     </message>
@@ -2720,6 +3402,10 @@
     <message>
         <source>The clip is no longer in the timeline</source>
         <translation>Wala na ang clip sa timeline</translation>
+    </message>
+    <message>
+        <source>Microphone access is denied. Allow it in system settings to record audio.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Clip added</source>
@@ -2779,66 +3465,66 @@
     </message>
     <message>
         <source>Detect beats first</source>
-        <translation type="unfinished"></translation>
+        <translation>Tuklasin muna ang mga beat</translation>
     </message>
     <message>
         <source>Split on beats</source>
-        <translation type="unfinished"></translation>
+        <translation>Hatiin sa mga beat</translation>
     </message>
     <message>
         <source>No beats fall inside the clip</source>
-        <translation type="unfinished"></translation>
+        <translation>Walang beat na pumapasok sa loob ng clip</translation>
     </message>
     <message numerus="yes">
         <source>Split on %n beat(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Hinati sa %n beat</numerusform>
+            <numerusform>Hinati sa %n mga beat</numerusform>
         </translation>
     </message>
     <message>
         <source>No cuts were made</source>
-        <translation type="unfinished"></translation>
+        <translation>Walang ginawang pagputol</translation>
     </message>
     <message numerus="yes">
         <source>Snapped %n clip(s) to the beat</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Nai-snap ang %n clip sa beat</numerusform>
+            <numerusform>Nai-snap ang %n mga clip sa beat</numerusform>
         </translation>
     </message>
     <message>
         <source>No clips were close enough to a beat</source>
-        <translation type="unfinished"></translation>
+        <translation>Walang clip na sapat na malapit sa isang beat</translation>
     </message>
     <message>
         <source>Beat</source>
-        <translation type="unfinished"></translation>
+        <translation>Beat</translation>
     </message>
     <message numerus="yes">
         <source>Added %n marker(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Nagdagdag ng %n marker</numerusform>
+            <numerusform>Nagdagdag ng %n mga marker</numerusform>
         </translation>
     </message>
     <message>
         <source>No new markers to add</source>
-        <translation type="unfinished"></translation>
+        <translation>Walang bagong marker na idaragdag</translation>
     </message>
     <message>
         <source>No gaps to close</source>
-        <translation type="unfinished"></translation>
+        <translation>Walang puwang na isasara</translation>
     </message>
     <message>
         <source>Gaps are blocked by linked clips</source>
-        <translation type="unfinished"></translation>
+        <translation>Naharang ang mga puwang ng mga naka-link na clip</translation>
     </message>
     <message numerus="yes">
         <source>Closed %n gap(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Isinara ang %n puwang</numerusform>
+            <numerusform>Isinara ang %n mga puwang</numerusform>
         </translation>
     </message>
     <message>
@@ -2848,6 +3534,14 @@
     <message>
         <source>Text clip added</source>
         <translation>Naidagdag ang text clip</translation>
+    </message>
+    <message>
+        <source>Edit text script</source>
+        <translation>I-edit ang iskrip ng teksto</translation>
+    </message>
+    <message>
+        <source>Text script updated</source>
+        <translation>Na-update ang iskrip ng teksto</translation>
     </message>
     <message>
         <source>Subtitle clip added</source>
@@ -3101,7 +3795,7 @@
     </message>
     <message>
         <source>A locked track would be changed or deleted. Unlock it first</source>
-        <translation type="unfinished"></translation>
+        <translation>Mababago o mabubura ang isang naka-lock na track. I-unlock muna ito</translation>
     </message>
     <message>
         <source>Media and referenced clips removed</source>
@@ -3132,7 +3826,7 @@
     </message>
     <message>
         <source>Split selection, or every track, at current time</source>
-        <translation type="unfinished"></translation>
+        <translation>Hatiin ang napili, o ang bawat track, sa kasalukuyang oras</translation>
     </message>
     <message>
         <source>Split selected clip at current time</source>
@@ -3140,7 +3834,7 @@
     </message>
     <message>
         <source>Split every track at current time</source>
-        <translation type="unfinished"></translation>
+        <translation>Hatiin ang bawat track sa kasalukuyang oras</translation>
     </message>
     <message>
         <source>Add transition at playhead</source>
@@ -3211,40 +3905,24 @@
         <translation>Itago/ipakita ang track ng napiling clip</translation>
     </message>
     <message>
-        <source>3D gizmo: move / Tracker tool</source>
-        <translation>3D gizmo: ilipat / Tracker tool</translation>
-    </message>
-    <message>
-        <source>3D gizmo: rotate / Rectangle mask</source>
-        <translation>3D gizmo: paikutin / Rectangle mask</translation>
-    </message>
-    <message>
-        <source>3D gizmo: scale / Ellipse mask</source>
-        <translation>3D gizmo: i-scale / Ellipse mask</translation>
-    </message>
-    <message>
-        <source>3D gizmo: cycle world/local/view axes</source>
-        <translation>3D gizmo: magpalit-palit ng mga axis sa world/local/view</translation>
-    </message>
-    <message>
-        <source>Cut tool / Brush mask</source>
-        <translation>Cut tool / Brush mask</translation>
+        <source>Add speed point at playhead</source>
+        <translation>Magdagdag ng punto ng bilis sa playhead</translation>
     </message>
     <message>
         <source>Lasso mask tool</source>
-        <translation type="unfinished"></translation>
+        <translation>Tool sa lasso mask</translation>
     </message>
     <message>
         <source>Intelligent scissors mask tool</source>
-        <translation type="unfinished"></translation>
+        <translation>Tool sa intelligent scissors mask</translation>
     </message>
     <message>
         <source>Magic wand mask tool</source>
-        <translation type="unfinished"></translation>
+        <translation>Tool sa magic wand mask</translation>
     </message>
     <message>
-        <source>Brush: switch paint / erase</source>
-        <translation>Brush: lumipat sa paint / erase</translation>
+        <source>Tracker tool</source>
+        <translation>Tool sa tracker</translation>
     </message>
     <message>
         <source>Track forward</source>
@@ -3277,6 +3955,78 @@
     <message>
         <source>Search…</source>
         <translation>Maghanap…</translation>
+    </message>
+    <message>
+        <source>Import media to timeline…</source>
+        <translation>Mag-import ng media sa timeline…</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>I-export…</translation>
+    </message>
+    <message>
+        <source>Open settings</source>
+        <translation>Buksan ang mga setting</translation>
+    </message>
+    <message>
+        <source>Open keyboard shortcuts</source>
+        <translation>Buksan ang mga keyboard shortcut</translation>
+    </message>
+    <message>
+        <source>Ask (editing command)…</source>
+        <translation>Magtanong (utos sa pag-edit)…</translation>
+    </message>
+    <message>
+        <source>Deselect all</source>
+        <translation>Alisin sa pagkapili ang lahat</translation>
+    </message>
+    <message>
+        <source>Select clip at playhead</source>
+        <translation>Piliin ang clip sa playhead</translation>
+    </message>
+    <message>
+        <source>Select next clip</source>
+        <translation>Piliin ang susunod na clip</translation>
+    </message>
+    <message>
+        <source>Select previous clip</source>
+        <translation>Piliin ang nakaraang clip</translation>
+    </message>
+    <message>
+        <source>Ripple delete selection</source>
+        <translation>Ripple delete ang napili</translation>
+    </message>
+    <message>
+        <source>Remove all effects from clip</source>
+        <translation>Alisin ang lahat ng epekto sa clip</translation>
+    </message>
+    <message>
+        <source>Rename clip…</source>
+        <translation>Palitan ang pangalan ng clip…</translation>
+    </message>
+    <message>
+        <source>Stop and reset speed</source>
+        <translation>Ihinto at i-reset ang bilis</translation>
+    </message>
+    <message>
+        <source>Step back five frames</source>
+        <translation>Umatras nang limang frame</translation>
+    </message>
+    <message>
+        <source>Step forward five frames</source>
+        <translation>Sumulong nang limang frame</translation>
+    </message>
+    <message>
+        <source>Mark work area to selected clip</source>
+        <translation>Markahan ang work area sa napiling clip</translation>
+    </message>
+    <message>
+        <source>Lock selected clip&apos;s track</source>
+        <translation>I-lock ang track ng napiling clip</translation>
+    </message>
+    <message>
+        <source>Cut tool</source>
+        <translation>Tool sa pagputol</translation>
     </message>
     <message>
         <source>Restore Workspace Windows</source>
@@ -3408,7 +4158,7 @@
     </message>
     <message>
         <source>Slip clip</source>
-        <translation type="unfinished"></translation>
+        <translation>I-slip ang clip</translation>
     </message>
     <message>
         <source>Clips swapped</source>
@@ -3447,6 +4197,10 @@
         <translation>Nagsasapawan sa oras ang mga clip na ito — lagyan ng caption ang mga ito nang magkahiwalay</translation>
     </message>
     <message>
+        <source>Speed point added</source>
+        <translation>Naidagdag ang punto ng bilis</translation>
+    </message>
+    <message>
         <source>Transition curve</source>
         <translation>Curve ng transisyon</translation>
     </message>
@@ -3456,14 +4210,18 @@
     </message>
     <message numerus="yes">
         <source>Imported “%1” (%n sticker(s))</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Na-import ang “%1” (%n sticker)</numerusform>
+            <numerusform>Na-import ang “%1” (%n mga sticker)</numerusform>
         </translation>
     </message>
     <message>
         <source>Sticker pack removed</source>
-        <translation type="unfinished"></translation>
+        <translation>Naalis ang sticker pack</translation>
+    </message>
+    <message>
+        <source>My shapes</source>
+        <translation>Mga hugis ko</translation>
     </message>
     <message>
         <source>Shape added</source>
@@ -3547,75 +4305,75 @@
     </message>
     <message>
         <source>Dolly in</source>
-        <translation type="unfinished"></translation>
+        <translation>Dolly papasok</translation>
     </message>
     <message>
         <source>Dolly out</source>
-        <translation type="unfinished"></translation>
+        <translation>Dolly palabas</translation>
     </message>
     <message>
         <source>Push in (zoom)</source>
-        <translation type="unfinished"></translation>
+        <translation>Itulak papasok (zoom)</translation>
     </message>
     <message>
         <source>Pull out (zoom)</source>
-        <translation type="unfinished"></translation>
+        <translation>Hilahin palabas (zoom)</translation>
     </message>
     <message>
         <source>Pan left</source>
-        <translation type="unfinished"></translation>
+        <translation>I-pan pakaliwa</translation>
     </message>
     <message>
         <source>Pan right</source>
-        <translation type="unfinished"></translation>
+        <translation>I-pan pakanan</translation>
     </message>
     <message>
         <source>Tilt up</source>
-        <translation type="unfinished"></translation>
+        <translation>Ikiling pataas</translation>
     </message>
     <message>
         <source>Tilt down</source>
-        <translation type="unfinished"></translation>
+        <translation>Ikiling pababa</translation>
     </message>
     <message>
         <source>Truck left</source>
-        <translation type="unfinished"></translation>
+        <translation>I-truck pakaliwa</translation>
     </message>
     <message>
         <source>Truck right</source>
-        <translation type="unfinished"></translation>
+        <translation>I-truck pakanan</translation>
     </message>
     <message>
         <source>Crane up</source>
-        <translation type="unfinished"></translation>
+        <translation>I-crane pataas</translation>
     </message>
     <message>
         <source>Crane down</source>
-        <translation type="unfinished"></translation>
+        <translation>I-crane pababa</translation>
     </message>
     <message>
         <source>Orbit left</source>
-        <translation type="unfinished"></translation>
+        <translation>Mag-orbit pakaliwa</translation>
     </message>
     <message>
         <source>Orbit right</source>
-        <translation type="unfinished"></translation>
+        <translation>Mag-orbit pakanan</translation>
     </message>
     <message>
         <source>Camera move</source>
-        <translation type="unfinished"></translation>
+        <translation>Galaw ng camera</translation>
     </message>
     <message>
         <source>That move changes nothing</source>
-        <translation type="unfinished"></translation>
+        <translation>Walang binabago ang galaw na iyon</translation>
     </message>
     <message>
         <source>Select a camera clip first</source>
-        <translation type="unfinished"></translation>
+        <translation>Pumili muna ng camera clip</translation>
     </message>
     <message>
         <source>The camera clip does not cover that span</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi saklaw ng camera clip ang span na iyon</translation>
     </message>
     <message>
         <source>Edit clip</source>
@@ -3652,6 +4410,10 @@
     <message>
         <source>Rotate clip</source>
         <translation>Paikutin ang clip</translation>
+    </message>
+    <message>
+        <source>Move anchor</source>
+        <translation>Ilipat ang anchor</translation>
     </message>
     <message>
         <source>Turn on Auto keyframes to edit this</source>
@@ -4194,6 +4956,38 @@
         <translation>Walang cut sa pagitan ng dalawang clip para pagdagdagan ng transisyon</translation>
     </message>
     <message>
+        <source>unknown generator &quot;%1&quot;</source>
+        <translation>hindi kilalang generator &quot;%1&quot;</translation>
+    </message>
+    <message>
+        <source>Generator added</source>
+        <translation>Naidagdag ang generator</translation>
+    </message>
+    <message>
+        <source>Backgrounds</source>
+        <translation>Mga Background</translation>
+    </message>
+    <message>
+        <source>Test patterns</source>
+        <translation>Mga pattern ng pagsubok</translation>
+    </message>
+    <message>
+        <source>Leaders</source>
+        <translation>Mga Leader</translation>
+    </message>
+    <message>
+        <source>Particles</source>
+        <translation>Mga Particle</translation>
+    </message>
+    <message>
+        <source>Edit generator</source>
+        <translation>I-edit ang generator</translation>
+    </message>
+    <message>
+        <source>Generator updated</source>
+        <translation>Na-update ang generator</translation>
+    </message>
+    <message>
         <source>Edit curve</source>
         <translation>I-edit ang curve</translation>
     </message>
@@ -4316,6 +5110,14 @@
     <message>
         <source>Align camera to view</source>
         <translation>Ihanay ang camera sa view</translation>
+    </message>
+    <message>
+        <source>Record camera</source>
+        <translation>I-record ang camera</translation>
+    </message>
+    <message>
+        <source>Record motion</source>
+        <translation>I-record ang motion</translation>
     </message>
     <message>
         <source>Audio effects go on the timeline.</source>
@@ -4561,11 +5363,11 @@
     </message>
     <message>
         <source>Reframed, but the crop enlarges the source %1x</source>
-        <translation type="unfinished"></translation>
+        <translation>Na-reframe, ngunit pinalalaki ng crop ang pinagmulan nang %1x</translation>
     </message>
     <message>
         <source>Reframed the clip</source>
-        <translation type="unfinished"></translation>
+        <translation>Na-reframe ang clip</translation>
     </message>
     <message>
         <source>Reset camera</source>
@@ -4994,11 +5796,11 @@
     </message>
     <message>
         <source>Colour bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>Bookmark ng kulay</translation>
     </message>
     <message>
         <source>Bookmark colour changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Nabago ang kulay ng bookmark</translation>
     </message>
     <message>
         <source>No video at the current time</source>
@@ -5025,6 +5827,103 @@
         <translation>
             <numerusform>Na-paste ang %n clip</numerusform>
             <numerusform>Na-paste ang %n mga clip</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Not a valid key combination</source>
+        <translation>Hindi wastong kumbinasyon ng key</translation>
+    </message>
+    <message>
+        <source>Mark work area to clip</source>
+        <translation>Markahan ang work area sa clip</translation>
+    </message>
+    <message>
+        <source>Work area set to clip</source>
+        <translation>Naitakda ang work area sa clip</translation>
+    </message>
+    <message>
+        <source>Clear work area in</source>
+        <translation>I-clear ang simula ng work area</translation>
+    </message>
+    <message>
+        <source>Work area in cleared</source>
+        <translation>Na-clear ang simula ng work area</translation>
+    </message>
+    <message>
+        <source>Clear work area out</source>
+        <translation>I-clear ang dulo ng work area</translation>
+    </message>
+    <message>
+        <source>Work area out cleared</source>
+        <translation>Na-clear ang dulo ng work area</translation>
+    </message>
+    <message>
+        <source>Remove all bookmarks</source>
+        <translation>Alisin ang lahat ng bookmark</translation>
+    </message>
+    <message>
+        <source>Bookmarks removed</source>
+        <translation>Naalis ang mga bookmark</translation>
+    </message>
+    <message>
+        <source>Unknown clip</source>
+        <translation>Hindi kilalang clip</translation>
+    </message>
+    <message>
+        <source>Beats come from an audio or video clip</source>
+        <translation>Nagmumula ang mga beat sa isang audio o video clip</translation>
+    </message>
+    <message>
+        <source>The clip is too short to find a tempo</source>
+        <translation>Masyadong maikli ang clip upang makahanap ng tempo</translation>
+    </message>
+    <message>
+        <source>No steady beat found in that clip</source>
+        <translation>Walang natagpuang matatag na beat sa clip na iyon</translation>
+    </message>
+    <message>
+        <source>Add beat markers</source>
+        <translation>Magdagdag ng mga marker ng beat</translation>
+    </message>
+    <message>
+        <source>Select the video or image clips to cut together</source>
+        <translation>Piliin ang mga video o image clip na puputulin nang magkasama</translation>
+    </message>
+    <message>
+        <source>The music clip is gone</source>
+        <translation>Nawala ang clip ng musika</translation>
+    </message>
+    <message>
+        <source>No beat to cut on between the start point and the end of the music</source>
+        <translation>Walang beat na mapuputulan sa pagitan ng panimulang punto at dulo ng musika</translation>
+    </message>
+    <message>
+        <source>Auto-cut to beat</source>
+        <translation>Auto-cut sa beat</translation>
+    </message>
+    <message>
+        <source>Could not add a track</source>
+        <translation>Hindi makapagdagdag ng track</translation>
+    </message>
+    <message numerus="yes">
+        <source>Added %n beat marker(s)</source>
+        <translation>
+            <numerusform>Nagdagdag ng %n marker ng beat</numerusform>
+            <numerusform>Nagdagdag ng %n mga marker ng beat</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Cut %n clip(s) to the beat; %1 did not fit the music</source>
+        <translation>
+            <numerusform>Pinutol ang %n clip sa beat; %1 ang hindi nagkasya sa musika</numerusform>
+            <numerusform>Pinutol ang %n mga clip sa beat; %1 ang hindi nagkasya sa musika</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Cut %n clip(s) to the beat</source>
+        <translation>
+            <numerusform>Pinutol ang %n clip sa beat</numerusform>
+            <numerusform>Pinutol ang %n mga clip sa beat</numerusform>
         </translation>
     </message>
     <message>
@@ -5259,120 +6158,204 @@
     </message>
     <message>
         <source>%1 is an adjustment track; its clips follow the clips they apply to</source>
-        <translation type="unfinished"></translation>
+        <translation>Ang %1 ay isang adjustment track; sinusundan ng mga clip nito ang mga clip na nilalapatan nila</translation>
     </message>
     <message>
         <source>No gap at %1 s</source>
-        <translation type="unfinished"></translation>
+        <translation>Walang puwang sa %1 s</translation>
     </message>
     <message>
         <source>a clip</source>
-        <translation type="unfinished"></translation>
+        <translation>isang clip</translation>
     </message>
     <message>
         <source>Track %1 is locked</source>
-        <translation type="unfinished"></translation>
+        <translation>Naka-lock ang track %1</translation>
     </message>
     <message>
         <source>%1 is locked</source>
-        <translation type="unfinished"></translation>
+        <translation>Naka-lock ang %1</translation>
     </message>
     <message>
         <source>Clip %1 sits in the gap on track %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Nasa puwang sa track %2 ang clip %1</translation>
     </message>
     <message>
         <source>%1 sits in the gap on %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Nasa puwang sa %2 ang %1</translation>
     </message>
     <message>
         <source>Closing would push clip %1 onto another</source>
-        <translation type="unfinished"></translation>
+        <translation>Ang pagsasara ay magtutulak sa clip %1 sa isa pa</translation>
     </message>
     <message>
         <source>Closing would push %1 onto another clip</source>
-        <translation type="unfinished"></translation>
+        <translation>Ang pagsasara ay magtutulak sa %1 sa isa pang clip</translation>
     </message>
     <message>
         <source>Close gap on all tracks</source>
-        <translation type="unfinished"></translation>
+        <translation>Isara ang puwang sa lahat ng track</translation>
     </message>
     <message>
         <source>Camera</source>
-        <translation type="unfinished">Camera</translation>
+        <translation>Camera</translation>
     </message>
     <message>
         <source>Audio FX</source>
-        <translation type="unfinished">Epektong audyo</translation>
+        <translation>Epektong audyo</translation>
     </message>
     <message>
         <source>Mask</source>
-        <translation type="unfinished">Mask</translation>
+        <translation>Mask</translation>
     </message>
     <message>
         <source>Effects</source>
-        <translation type="unfinished">Epekto</translation>
+        <translation>Epekto</translation>
     </message>
     <message>
         <source>Transform %1</source>
-        <translation type="unfinished"></translation>
+        <translation>I-transform ang %1</translation>
     </message>
     <message>
         <source>Video %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Video %1</translation>
     </message>
     <message>
         <source>Audio %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Audyo %1</translation>
     </message>
     <message>
         <source>Text %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Teksto %1</translation>
     </message>
     <message>
         <source>Subtitle %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Subtitle %1</translation>
     </message>
     <message>
         <source>Graphic %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Grapiko %1</translation>
     </message>
     <message>
         <source>Adjustment %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Adjustment %1</translation>
     </message>
     <message numerus="yes">
         <source>Gap closed on %n track(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Naisara ang puwang sa %n track</numerusform>
+            <numerusform>Naisara ang puwang sa %n mga track</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>Gap closed on %n track(s). Not moved: %1</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Naisara ang puwang sa %n track. Hindi nailipat: %1</numerusform>
+            <numerusform>Naisara ang puwang sa %n mga track. Hindi nailipat: %1</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Edit shape path</source>
+        <translation>I-edit ang path ng hugis</translation>
+    </message>
+    <message>
+        <source>Shape path changed</source>
+        <translation>Nabago ang path ng hugis</translation>
+    </message>
+    <message>
+        <source>Animate shape path</source>
+        <translation>I-animate ang path ng hugis</translation>
+    </message>
+    <message>
+        <source>Stop animating shape path</source>
+        <translation>Ihinto ang pag-animate ng path ng hugis</translation>
+    </message>
+    <message>
+        <source>Shape path animated</source>
+        <translation>Naka-animate ang path ng hugis</translation>
+    </message>
+    <message>
+        <source>Shape path static</source>
+        <translation>Nakapirmi ang path ng hugis</translation>
+    </message>
+    <message>
+        <source>Delete shape key</source>
+        <translation>Tanggalin ang shape key</translation>
+    </message>
+    <message>
+        <source>Shape path key removed</source>
+        <translation>Naalis ang key ng path ng hugis</translation>
+    </message>
+    <message>
+        <source>This shape has no outline to edit</source>
+        <translation>Walang outline ang hugis na ito na mae-edit</translation>
+    </message>
+    <message>
+        <source>Make shape editable</source>
+        <translation>Gawing nae-edit ang hugis</translation>
+    </message>
+    <message>
+        <source>Shape is now editable</source>
+        <translation>Nae-edit na ngayon ang hugis</translation>
+    </message>
+    <message>
+        <source>Path</source>
+        <translation>Path</translation>
+    </message>
+    <message>
+        <source>This shape has no outline to save</source>
+        <translation>Walang outline ang hugis na ito na mase-save</translation>
+    </message>
+    <message>
+        <source>Could not save the shape</source>
+        <translation>Hindi ma-save ang hugis</translation>
+    </message>
+    <message>
+        <source>Saved to My shapes</source>
+        <translation>Nai-save sa Mga hugis ko</translation>
+    </message>
+    <message>
+        <source>Could not import the SVG: %1</source>
+        <translation>Hindi ma-import ang SVG: %1</translation>
+    </message>
+    <message>
+        <source>Added to My shapes</source>
+        <translation>Naidagdag sa Mga hugis ko</translation>
+    </message>
+    <message>
+        <source>Unknown title template</source>
+        <translation>Hindi kilalang template ng pamagat</translation>
+    </message>
+    <message>
+        <source>Insert %1</source>
+        <translation>Isingit ang %1</translation>
     </message>
 </context>
 <context>
     <name>AppSettingsMenu</name>
     <message>
-        <source>Help…</source>
-        <translation>Tulong…</translation>
+        <source>Help</source>
+        <translation>Tulong</translation>
+    </message>
+    <message>
+        <source>Keyboard shortcuts</source>
+        <translation>Mga keyboard shortcut</translation>
+    </message>
+    <message>
+        <source>Check for updates…</source>
+        <translation>Maghanap ng mga update…</translation>
     </message>
     <message>
         <source>Save diagnostics…</source>
         <translation>I-save ang mga diagnostic…</translation>
     </message>
     <message>
-        <source>Settings…</source>
-        <translation>Mga Setting…</translation>
+        <source>Debug info…</source>
+        <translation>Impormasyon sa pag-debug…</translation>
     </message>
     <message>
-        <source>Multicam</source>
-        <translation>Multicam</translation>
+        <source>About Drift</source>
+        <translation>Tungkol sa Drift</translation>
     </message>
 </context>
 <context>
@@ -5436,6 +6419,14 @@
     <message>
         <source>Remove from history</source>
         <translation>Alisin sa kasaysayan</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Maghanap</translation>
+    </message>
+    <message>
+        <source>Close search</source>
+        <translation>Isara ang paghahanap</translation>
     </message>
 </context>
 <context>
@@ -5606,11 +6597,11 @@
     </message>
     <message>
         <source>Couldn’t save to the proxy folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi mai-save sa folder ng proxy</translation>
     </message>
     <message>
         <source>Drift can’t write to the proxy folder below. It may be unplugged or read-only. New proxies and reversed clips go to Drift’s cache until it’s back.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi makapagsulat ang Drift sa folder ng proxy sa ibaba. Maaaring naka-unplug ito o read-only. Mapupunta sa cache ng Drift ang mga bagong proxy at na-reverse na clip hanggang sa bumalik ito.</translation>
     </message>
     <message>
         <source>OK</source>
@@ -5654,6 +6645,14 @@
         <translation>Mag-import ng Folder</translation>
     </message>
     <message>
+        <source>Choose what to share in the dialog your desktop shows.</source>
+        <translation>Piliin kung ano ang ibabahagi sa dialog na ipinapakita ng iyong desktop.</translation>
+    </message>
+    <message>
+        <source>%1:%2</source>
+        <translation>%1:%2</translation>
+    </message>
+    <message>
         <source>Collect Media to Folder</source>
         <translation>Kolektahin ang Media sa Folder</translation>
     </message>
@@ -5678,6 +6677,10 @@
         <translation>Mga Hugis</translation>
     </message>
     <message>
+        <source>Generators</source>
+        <translation>Mga Generator</translation>
+    </message>
+    <message>
         <source>Scenes</source>
         <translation>Mga Eksena</translation>
     </message>
@@ -5700,6 +6703,70 @@
     <message>
         <source>Audio FX</source>
         <translation>Epektong audyo</translation>
+    </message>
+    <message>
+        <source>Your imported video, audio and images. Drag them onto the timeline.</source>
+        <translation>Ang iyong mga na-import na video, audio at larawan. I-drag ang mga ito sa timeline.</translation>
+    </message>
+    <message>
+        <source>Titles and captions with ready-made styles.</source>
+        <translation>Mga pamagat at caption na may mga handang istilo.</translation>
+    </message>
+    <message>
+        <source>Generate captions from speech, or import a subtitle file.</source>
+        <translation>Bumuo ng mga caption mula sa pananalita, o mag-import ng subtitle file.</translation>
+    </message>
+    <message>
+        <source>Turn text into a voiceover, or clone a voice.</source>
+        <translation>Gawing voiceover ang teksto, o mag-clone ng boses.</translation>
+    </message>
+    <message>
+        <source>Emoji and stickers to place over your video.</source>
+        <translation>Mga emoji at sticker na ilalagay sa ibabaw ng iyong video.</translation>
+    </message>
+    <message>
+        <source>Shapes and arrows for callouts and backgrounds.</source>
+        <translation>Mga hugis at arrow para sa mga callout at background.</translation>
+    </message>
+    <message>
+        <source>Solid colours, gradients, noise, test patterns, countdowns and particle effects.</source>
+        <translation>Mga solidong kulay, gradient, ingay, pattern ng pagsubok, countdown at mga particle effect.</translation>
+    </message>
+    <message>
+        <source>Find the cuts in a long clip so you can jump to each scene.</source>
+        <translation>Hanapin ang mga pagputol sa isang mahabang clip upang makatalon ka sa bawat eksena.</translation>
+    </message>
+    <message>
+        <source>Show only part of a clip, or cut a subject out of its background.</source>
+        <translation>Ipakita lamang ang bahagi ng isang clip, o i-cut ang paksa mula sa background nito.</translation>
+    </message>
+    <message>
+        <source>Looks, glitches, blurs and more. Click one to apply it.</source>
+        <translation>Mga hitsura, glitch, blur at iba pa. I-click ang isa upang ilapat ito.</translation>
+    </message>
+    <message>
+        <source>Ready-made effect combinations you can apply in one click.</source>
+        <translation>Mga handang kumbinasyon ng epekto na mailalapat sa isang click.</translation>
+    </message>
+    <message>
+        <source>Fades, wipes and zooms between two clips.</source>
+        <translation>Mga fade, wipe at zoom sa pagitan ng dalawang clip.</translation>
+    </message>
+    <message>
+        <source>Audio effects like echo, EQ and noise gate.</source>
+        <translation>Mga audio effect tulad ng echo, EQ at noise gate.</translation>
+    </message>
+    <message>
+        <source>%1 — %2</source>
+        <translation>%1 — %2</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Ihinto</translation>
+    </message>
+    <message>
+        <source>Discard</source>
+        <translation>Ibasura</translation>
     </message>
     <message>
         <source>New folder</source>
@@ -5781,6 +6848,18 @@
         <translation>Mag-import ng Folder…</translation>
     </message>
     <message>
+        <source>Record Screen…</source>
+        <translation>I-record ang Screen…</translation>
+    </message>
+    <message>
+        <source>Record Screen with Computer Sound…</source>
+        <translation>I-record ang Screen na may Tunog ng Computer…</translation>
+    </message>
+    <message>
+        <source>Record Camera…</source>
+        <translation>I-record ang Camera…</translation>
+    </message>
+    <message>
         <source>Browse Marketplace…</source>
         <translation>Mag-browse sa Marketplace…</translation>
     </message>
@@ -5855,42 +6934,42 @@
     </message>
     <message>
         <source>No audio on the other tracks under this clip</source>
-        <translation type="unfinished"></translation>
+        <translation>Walang audio sa ibang mga track sa ilalim ng clip na ito</translation>
     </message>
     <message>
         <source>Voice detection needs the Voice activity (silero.vad) addon. Install it from the addon store, or use level detection.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kailangan ng pagtukoy ng boses ang addon na Voice activity (silero.vad). I-install ito mula sa addon store, o gumamit ng pagtukoy ng antas.</translation>
     </message>
     <message>
         <source>Voice detection could not run: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi mapatakbo ang pagtukoy ng boses: %1</translation>
     </message>
     <message>
         <source>Finding speech…</source>
-        <translation type="unfinished"></translation>
+        <translation>Hinahanap ang pananalita…</translation>
     </message>
     <message>
         <source>Auto duck cancelled</source>
-        <translation type="unfinished"></translation>
+        <translation>Nakansela ang auto duck</translation>
     </message>
     <message>
         <source>Cancelled</source>
-        <translation type="unfinished">Kinansela</translation>
+        <translation>Kinansela</translation>
     </message>
     <message>
         <source>Auto duck</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto duck</translation>
     </message>
     <message numerus="yes">
         <source>Ducked music under %n passage(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Pinababa ang musika sa ilalim ng %n bahagi</numerusform>
+            <numerusform>Pinababa ang musika sa ilalim ng %n mga bahagi</numerusform>
         </translation>
     </message>
     <message>
         <source>No speech found</source>
-        <translation type="unfinished"></translation>
+        <translation>Walang natagpuang pananalita</translation>
     </message>
     <message>
         <source>Select exactly two clips with audio to sync</source>
@@ -5973,7 +7052,7 @@
     </message>
     <message>
         <source>Create a new audio effect in Audio Forge</source>
-        <translation type="unfinished"></translation>
+        <translation>Gumawa ng bagong audio effect sa Audio Forge</translation>
     </message>
     <message>
         <source>My Audio Effects</source>
@@ -6010,6 +7089,34 @@
 <context>
     <name>AudioEffectHeader</name>
     <message>
+        <source>Disable effect</source>
+        <translation>I-disable ang epekto</translation>
+    </message>
+    <message>
+        <source>Enable effect</source>
+        <translation>I-enable ang epekto</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>Ilipat pataas</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>Ilipat pababa</translation>
+    </message>
+    <message>
+        <source>Copy effect</source>
+        <translation>Kopyahin ang epekto</translation>
+    </message>
+    <message>
+        <source>Edit in Forge</source>
+        <translation>I-edit sa Forge</translation>
+    </message>
+    <message>
+        <source>Remove effect</source>
+        <translation>Alisin ang epekto</translation>
+    </message>
+    <message>
         <source>%1 (not installed)</source>
         <translation>%1 (hindi naka-install)</translation>
     </message>
@@ -6037,6 +7144,10 @@
         <source>Remove audio effect</source>
         <translation>Alisin ang epektong audio</translation>
     </message>
+    <message>
+        <source>More</source>
+        <translation>Higit pa</translation>
+    </message>
 </context>
 <context>
     <name>AudioEffectPresetCard</name>
@@ -6062,7 +7173,7 @@
     </message>
     <message>
         <source>Edit in Forge</source>
-        <translation type="unfinished"></translation>
+        <translation>I-edit sa Forge</translation>
     </message>
 </context>
 <context>
@@ -6088,12 +7199,20 @@
         <translation>Wala pang mga epektong audio</translation>
     </message>
     <message>
+        <source>Tap Browse audio effects and pick a preset.</source>
+        <translation>I-tap ang Mag-browse ng mga audio effect at pumili ng preset.</translation>
+    </message>
+    <message>
         <source>Drag a preset from Audio FX onto this clip, or click a preset card.</source>
         <translation>Mag-drag ng preset mula sa Audio FX sa clip na ito, o i-click ang preset card.</translation>
     </message>
     <message>
         <source>Browse audio effects</source>
         <translation>Mag-browse ng mga epektong audio</translation>
+    </message>
+    <message>
+        <source>Move to a time, set a value, then tap the diamond to add a keyframe. With Auto keyframes on, dragging a slider also creates them.</source>
+        <translation>Pumunta sa isang oras, magtakda ng halaga, pagkatapos ay i-tap ang diyamante upang magdagdag ng keyframe. Kapag naka-on ang Awtomatikong keyframe, ang pag-drag ng slider ay gumagawa rin nito.</translation>
     </message>
     <message>
         <source>Move to a time, set a value, then click the diamond to add a keyframe. With Auto keyframes on, dragging a slider also creates them.</source>
@@ -6104,6 +7223,10 @@
         <translation>Awtomatikong mga keyframe</translation>
     </message>
     <message>
+        <source>Tap a diamond to keyframe a value, or let Auto add one as you drag.</source>
+        <translation>I-tap ang isang diyamante upang mag-keyframe ng halaga, o hayaang awtomatikong magdagdag ang Auto habang nagda-drag ka.</translation>
+    </message>
+    <message>
         <source>Audio effect settings</source>
         <translation>Mga setting ng epektong audio</translation>
     </message>
@@ -6112,421 +7235,421 @@
     <name>AudioForgeAuditionBar</name>
     <message>
         <source>Valid</source>
-        <translation type="unfinished"></translation>
+        <translation>Wasto</translation>
     </message>
     <message numerus="yes">
         <source>%n problem(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n problema</numerusform>
+            <numerusform>%n mga problema</numerusform>
         </translation>
     </message>
     <message>
         <source>Use selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Gamitin ang napili</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation type="unfinished">Ihinto</translation>
+        <translation>Ihinto</translation>
     </message>
     <message>
         <source>Loop play</source>
-        <translation type="unfinished"></translation>
+        <translation>Paulit-ulit na pag-play</translation>
     </message>
     <message>
         <source>Follow selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Sundan ang napili</translation>
     </message>
     <message>
         <source>Pick an audio or video clip on the timeline to hear the pedalboard on it. Loop play repeats its first four seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pumili ng audio o video clip sa timeline upang marinig ang pedalboard dito. Inuulit ng Paulit-ulit na pag-play ang unang apat na segundo nito.</translation>
     </message>
 </context>
 <context>
     <name>AudioForgeController</name>
     <message>
         <source>Move nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Ilipat ang mga node</translation>
     </message>
     <message>
         <source>Connect</source>
-        <translation type="unfinished"></translation>
+        <translation>Ikonekta</translation>
     </message>
     <message>
         <source>Audio wiring follows pedal order. Drag a pedal to a new place or delete it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sinusunod ng audio wiring ang pagkakasunod-sunod ng pedal. I-drag ang isang pedal sa bagong lugar o burahin ito.</translation>
     </message>
     <message>
         <source>Disconnect</source>
-        <translation type="unfinished"></translation>
+        <translation>Idiskonekta</translation>
     </message>
     <message>
         <source>Delete nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Burahin ang mga node</translation>
     </message>
     <message>
         <source>Duplicate nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>I-duplicate ang mga node</translation>
     </message>
     <message>
         <source>Paste nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>I-paste ang mga node</translation>
     </message>
     <message>
         <source>Add node</source>
-        <translation type="unfinished"></translation>
+        <translation>Magdagdag ng node</translation>
     </message>
     <message>
         <source>Edit value</source>
-        <translation type="unfinished">I-edit ang halaga</translation>
+        <translation>I-edit ang halaga</translation>
     </message>
     <message>
         <source>Switch on</source>
-        <translation type="unfinished"></translation>
+        <translation>I-on</translation>
     </message>
     <message>
         <source>Bypass</source>
-        <translation type="unfinished"></translation>
+        <translation>Laktawan</translation>
     </message>
     <message>
         <source>Unexpose %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Huwag ilantad ang %1</translation>
     </message>
     <message>
         <source>Expose %1 as slider</source>
-        <translation type="unfinished"></translation>
+        <translation>Ilantad ang %1 bilang slider</translation>
     </message>
     <message>
         <source>Add lane</source>
-        <translation type="unfinished"></translation>
+        <translation>Magdagdag ng lane</translation>
     </message>
     <message>
         <source>Remove last lane</source>
-        <translation type="unfinished"></translation>
+        <translation>Alisin ang huling lane</translation>
     </message>
     <message>
         <source>Remove modulation</source>
-        <translation type="unfinished"></translation>
+        <translation>Alisin ang modulation</translation>
     </message>
     <message>
         <source>Lane %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Lane %1</translation>
     </message>
     <message>
         <source>Expose as slider</source>
-        <translation type="unfinished"></translation>
+        <translation>Ilantad bilang slider</translation>
     </message>
     <message>
         <source>Unexpose slider</source>
-        <translation type="unfinished"></translation>
+        <translation>Huwag ilantad ang slider</translation>
     </message>
     <message>
         <source>Remove lane</source>
-        <translation type="unfinished"></translation>
+        <translation>Alisin ang lane</translation>
     </message>
     <message>
         <source>Edit lane</source>
-        <translation type="unfinished"></translation>
+        <translation>I-edit ang lane</translation>
     </message>
     <message>
         <source>Edit steps</source>
-        <translation type="unfinished"></translation>
+        <translation>I-edit ang mga hakbang</translation>
     </message>
     <message>
         <source>Edit depth</source>
-        <translation type="unfinished"></translation>
+        <translation>I-edit ang lalim</translation>
     </message>
     <message>
         <source>Cannot open %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi mabuksan ang %1</translation>
     </message>
     <message>
         <source>That recording is larger than 16 MB.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mas malaki sa 16 MB ang recording na iyon.</translation>
     </message>
     <message>
         <source>Impulse responses must be WAV files.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dapat na mga WAV file ang mga impulse response.</translation>
     </message>
     <message>
         <source>Select a convolution reverb first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pumili muna ng convolution reverb.</translation>
     </message>
     <message>
         <source>Import impulse response</source>
-        <translation type="unfinished"></translation>
+        <translation>Mag-import ng impulse response</translation>
     </message>
     <message>
         <source>Edit slider</source>
-        <translation type="unfinished"></translation>
+        <translation>I-edit ang slider</translation>
     </message>
     <message>
         <source>Reorder sliders</source>
-        <translation type="unfinished"></translation>
+        <translation>Muling ayusin ang mga slider</translation>
     </message>
     <message>
         <source>Remove slider</source>
-        <translation type="unfinished"></translation>
+        <translation>Alisin ang slider</translation>
     </message>
     <message>
         <source>Save preset</source>
-        <translation type="unfinished"></translation>
+        <translation>I-save ang preset</translation>
     </message>
     <message>
         <source>Delete preset</source>
-        <translation type="unfinished"></translation>
+        <translation>Burahin ang preset</translation>
     </message>
     <message>
         <source>Use lowercase letters, digits, underscores and dots, starting with a letter or digit.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gumamit ng maliliit na titik, numero, underscore at tuldok, na nagsisimula sa isang titik o numero.</translation>
     </message>
     <message>
         <source>Unknown field.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi kilalang field.</translation>
     </message>
     <message>
         <source>Edit details</source>
-        <translation type="unfinished"></translation>
+        <translation>I-edit ang mga detalye</translation>
     </message>
     <message>
         <source>This package was not made in Forge.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi ginawa sa Forge ang paketeng ito.</translation>
     </message>
     <message>
         <source>Name the package</source>
-        <translation type="unfinished"></translation>
+        <translation>Pangalanan ang pakete</translation>
     </message>
     <message>
         <source>%1 is already installed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Naka-install na ang %1.</translation>
     </message>
     <message>
         <source>%1 already exists and is not a package folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>Umiiral na ang %1 at hindi ito folder ng pakete.</translation>
     </message>
     <message>
         <source>That project is not an audio effect.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi isang audio effect ang proyektong iyon.</translation>
     </message>
     <message>
         <source>Clip: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Clip: %1</translation>
     </message>
     <message>
         <source>Select an audio clip</source>
-        <translation type="unfinished"></translation>
+        <translation>Pumili ng audio clip</translation>
     </message>
     <message>
         <source>Select an audio clip first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pumili muna ng audio clip.</translation>
     </message>
 </context>
 <context>
     <name>AudioForgeGraphPanel</name>
     <message>
         <source>Audio Forge graph</source>
-        <translation type="unfinished"></translation>
+        <translation>Graph ng Audio Forge</translation>
     </message>
     <message>
         <source>New audio effect</source>
-        <translation type="unfinished"></translation>
+        <translation>Bagong audio effect</translation>
     </message>
     <message>
         <source>Open a saved audio effect</source>
-        <translation type="unfinished"></translation>
+        <translation>Buksan ang naka-save na audio effect</translation>
     </message>
     <message>
         <source>Undo</source>
-        <translation type="unfinished">I-undo</translation>
+        <translation>I-undo</translation>
     </message>
     <message>
         <source>Redo</source>
-        <translation type="unfinished">I-redo</translation>
+        <translation>I-redo</translation>
     </message>
     <message>
         <source>Install</source>
-        <translation type="unfinished">I-install</translation>
+        <translation>I-install</translation>
     </message>
     <message>
         <source>Install it into the audio effects browser</source>
-        <translation type="unfinished"></translation>
+        <translation>I-install ito sa browser ng mga audio effect</translation>
     </message>
     <message>
         <source>Export</source>
-        <translation type="unfinished">I-export</translation>
+        <translation>I-export</translation>
     </message>
     <message>
         <source>Installed “%1”</source>
-        <translation type="unfinished">Na-install ang “%1”</translation>
+        <translation>Na-install ang “%1”</translation>
     </message>
     <message>
         <source>Replace existing?</source>
-        <translation type="unfinished"></translation>
+        <translation>Palitan ang umiiral?</translation>
     </message>
     <message>
         <source>Replace</source>
-        <translation type="unfinished">Palitan</translation>
+        <translation>Palitan</translation>
     </message>
     <message>
         <source>“%1” is already installed. Replace it with this version?</source>
-        <translation type="unfinished"></translation>
+        <translation>Naka-install na ang “%1”. Palitan ba ito ng bersyong ito?</translation>
     </message>
     <message>
         <source>Export .driftfx…</source>
-        <translation type="unfinished"></translation>
+        <translation>I-export ang .driftfx…</translation>
     </message>
     <message>
         <source>Export .driftfx</source>
-        <translation type="unfinished"></translation>
+        <translation>I-export ang .driftfx</translation>
     </message>
     <message>
         <source>Drift package (*.driftfx)</source>
-        <translation type="unfinished"></translation>
+        <translation>Pakete ng Drift (*.driftfx)</translation>
     </message>
     <message>
         <source>Exported to %1</source>
-        <translation type="unfinished">Na-export sa %1</translation>
+        <translation>Na-export sa %1</translation>
     </message>
     <message>
         <source>Export folder…</source>
-        <translation type="unfinished"></translation>
+        <translation>I-export ang folder…</translation>
     </message>
     <message>
         <source>Export folder</source>
-        <translation type="unfinished"></translation>
+        <translation>I-export ang folder</translation>
     </message>
     <message>
         <source>No saved projects yet</source>
-        <translation type="unfinished"></translation>
+        <translation>Wala pang naka-save na proyekto</translation>
     </message>
 </context>
 <context>
     <name>AudioForgeInspectorPanel</name>
     <message>
         <source>Audio Forge inspector</source>
-        <translation type="unfinished"></translation>
+        <translation>Inspector ng Audio Forge</translation>
     </message>
     <message>
         <source>Node</source>
-        <translation type="unfinished"></translation>
+        <translation>Node</translation>
     </message>
     <message>
         <source>Sliders</source>
-        <translation type="unfinished"></translation>
+        <translation>Mga Slider</translation>
     </message>
     <message>
         <source>Details</source>
-        <translation type="unfinished">Mga Detalye</translation>
+        <translation>Mga Detalye</translation>
     </message>
 </context>
 <context>
     <name>AudioForgeNodeTab</name>
     <message>
         <source>Select a single node in the graph to edit its settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pumili ng iisang node sa graph upang i-edit ang mga setting nito.</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Burahin</translation>
+        <translation>Burahin</translation>
     </message>
     <message>
         <source>The clip&apos;s sound enters the board here.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pumapasok dito sa board ang tunog ng clip.</translation>
     </message>
     <message>
         <source>Whatever reaches this node is what you hear.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kung ano ang umabot sa node na ito ang iyong maririnig.</translation>
     </message>
     <message>
         <source>Mixes the lanes of its split back into one sound. It follows the split.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hinahalo pabalik sa isang tunog ang mga lane ng split nito. Sinusundan nito ang split.</translation>
     </message>
     <message>
         <source>Bypass</source>
-        <translation type="unfinished"></translation>
+        <translation>Laktawan</translation>
     </message>
     <message>
         <source>Slider: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Slider: %1</translation>
     </message>
     <message>
         <source>Expose</source>
-        <translation type="unfinished"></translation>
+        <translation>Ilantad</translation>
     </message>
     <message>
         <source>Unexpose</source>
-        <translation type="unfinished"></translation>
+        <translation>Huwag ilantad</translation>
     </message>
     <message>
         <source>Modulated</source>
-        <translation type="unfinished"></translation>
+        <translation>Naka-modulate</translation>
     </message>
     <message>
         <source>Import recording…</source>
-        <translation type="unfinished"></translation>
+        <translation>Mag-import ng recording…</translation>
     </message>
     <message>
         <source>Import impulse response</source>
-        <translation type="unfinished"></translation>
+        <translation>Mag-import ng impulse response</translation>
     </message>
     <message>
         <source>WAV audio (*.wav)</source>
-        <translation type="unfinished"></translation>
+        <translation>WAV audio (*.wav)</translation>
     </message>
     <message>
         <source>A short WAV recording of a room, spring or plate. Its length sets the reverb tail.</source>
-        <translation type="unfinished"></translation>
+        <translation>Isang maikling WAV recording ng isang silid, spring o plate. Ang haba nito ang nagtatakda ng reverb tail.</translation>
     </message>
     <message>
         <source>Lane levels</source>
-        <translation type="unfinished"></translation>
+        <translation>Mga antas ng lane</translation>
     </message>
     <message>
         <source>Add lane</source>
-        <translation type="unfinished"></translation>
+        <translation>Magdagdag ng lane</translation>
     </message>
     <message>
         <source>Remove last lane</source>
-        <translation type="unfinished"></translation>
+        <translation>Alisin ang huling lane</translation>
     </message>
     <message>
         <source>Steps</source>
-        <translation type="unfinished"></translation>
+        <translation>Mga Hakbang</translation>
     </message>
     <message>
         <source>Fewer steps</source>
-        <translation type="unfinished"></translation>
+        <translation>Mas kaunting hakbang</translation>
     </message>
     <message>
         <source>More steps</source>
-        <translation type="unfinished"></translation>
+        <translation>Mas maraming hakbang</translation>
     </message>
     <message>
         <source>Moves</source>
-        <translation type="unfinished">Mga galaw</translation>
+        <translation>Mga galaw</translation>
     </message>
     <message>
         <source>Moved by</source>
-        <translation type="unfinished"></translation>
+        <translation>Ginalaw ng</translation>
     </message>
     <message>
         <source>Remove</source>
-        <translation type="unfinished">Tanggal</translation>
+        <translation>Tanggal</translation>
     </message>
     <message>
         <source>Depth</source>
-        <translation type="unfinished">Depth</translation>
+        <translation>Depth</translation>
     </message>
 </context>
 <context>
     <name>AudioForgePalettePanel</name>
     <message>
         <source>Audio Forge pedals</source>
-        <translation type="unfinished"></translation>
+        <translation>Mga pedal ng Audio Forge</translation>
     </message>
     <message>
         <source>Search pedals</source>
-        <translation type="unfinished"></translation>
+        <translation>Maghanap ng mga pedal</translation>
     </message>
 </context>
 <context>
@@ -6546,6 +7669,10 @@
     <message>
         <source>%1 words per caption</source>
         <translation>%1 salita bawat caption</translation>
+    </message>
+    <message>
+        <source>Mixer ↗</source>
+        <translation>Mixer ↗</translation>
     </message>
     <message>
         <source>Pan</source>
@@ -6588,12 +7715,28 @@
         <translation>Alisin ang ingay…</translation>
     </message>
     <message>
+        <source>Remove noise</source>
+        <translation>Alisin ang ingay</translation>
+    </message>
+    <message>
+        <source>Cleans hiss, hum and background noise from speech.</source>
+        <translation>Nililinis ang hiss, hum at ingay sa background mula sa pananalita.</translation>
+    </message>
+    <message>
         <source>Download noise removal (about 9 MB)</source>
         <translation>I-download ang pag-alis ng ingay (humigit-kumulang 9 MB)</translation>
     </message>
     <message>
         <source>Install AI engine first</source>
         <translation>I-install muna ang AI engine</translation>
+    </message>
+    <message>
+        <source>Needs noise model</source>
+        <translation>Kailangan ng noise model</translation>
+    </message>
+    <message>
+        <source>Needs AI Engine</source>
+        <translation>Kailangan ng AI Engine</translation>
     </message>
     <message>
         <source>Auto subtitles</source>
@@ -6644,19 +7787,19 @@
     </message>
     <message>
         <source>%1 dB</source>
-        <translation type="unfinished">%1 dB</translation>
+        <translation>%1 dB</translation>
     </message>
     <message>
         <source>%1%</source>
-        <translation type="unfinished">%1%</translation>
+        <translation>%1%</translation>
     </message>
     <message>
         <source>%1 ms</source>
-        <translation type="unfinished">%1 ms</translation>
+        <translation>%1 ms</translation>
     </message>
     <message>
         <source>Ducked</source>
-        <translation type="unfinished"></translation>
+        <translation>Na-duck</translation>
     </message>
     <message>
         <source>Audio Mixer</source>
@@ -6664,103 +7807,103 @@
     </message>
     <message>
         <source>Ducking</source>
-        <translation type="unfinished"></translation>
+        <translation>Ducking</translation>
     </message>
     <message>
         <source>Lower the selected music clip while other tracks are speaking</source>
-        <translation type="unfinished"></translation>
+        <translation>Babaan ang napiling music clip habang nagsasalita ang ibang mga track</translation>
     </message>
     <message>
         <source>Duck against</source>
-        <translation type="unfinished"></translation>
+        <translation>I-duck laban sa</translation>
     </message>
     <message>
         <source>All other tracks</source>
-        <translation type="unfinished"></translation>
+        <translation>Lahat ng ibang track</translation>
     </message>
     <message>
         <source>The tracks whose audio lowers the music</source>
-        <translation type="unfinished"></translation>
+        <translation>Ang mga track na ang audio ay nagpapababa sa musika</translation>
     </message>
     <message>
         <source>Detect</source>
-        <translation type="unfinished"></translation>
+        <translation>Tuklasin</translation>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished">Awtomatiko</translation>
+        <translation>Awtomatiko</translation>
     </message>
     <message>
         <source>Level</source>
-        <translation type="unfinished"></translation>
+        <translation>Antas</translation>
     </message>
     <message>
         <source>Voice</source>
-        <translation type="unfinished">Boses</translation>
+        <translation>Boses</translation>
     </message>
     <message>
         <source>Auto uses voice detection when installed, otherwise loudness. Voice ignores music and noise.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gumagamit ang Auto ng pagtukoy ng boses kapag naka-install, kung hindi ay lakas ng tunog. Binabalewala ng Boses ang musika at ingay.</translation>
     </message>
     <message>
         <source>Auto uses loudness only. Install the Voice activity (silero.vad) addon to enable Voice detection.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lakas ng tunog lamang ang ginagamit ng Auto. I-install ang addon na Voice activity (silero.vad) upang paganahin ang pagtukoy ng Boses.</translation>
     </message>
     <message>
         <source>Preset</source>
-        <translation type="unfinished">Preset</translation>
+        <translation>Preset</translation>
     </message>
     <message>
         <source>Gentle</source>
-        <translation type="unfinished"></translation>
+        <translation>Banayad</translation>
     </message>
     <message>
         <source>Standard</source>
-        <translation type="unfinished">Standard</translation>
+        <translation>Standard</translation>
     </message>
     <message>
         <source>Voiceover</source>
-        <translation type="unfinished">Voiceover</translation>
+        <translation>Voiceover</translation>
     </message>
     <message>
         <source>Silence</source>
-        <translation type="unfinished"></translation>
+        <translation>Katahimikan</translation>
     </message>
     <message>
         <source>Custom</source>
-        <translation type="unfinished">Pinasadya</translation>
+        <translation>Pinasadya</translation>
     </message>
     <message>
         <source>Reduce by</source>
-        <translation type="unfinished"></translation>
+        <translation>Bawasan ng</translation>
     </message>
     <message>
         <source>Sensitivity</source>
-        <translation type="unfinished">Sensitivity</translation>
+        <translation>Sensitivity</translation>
     </message>
     <message>
         <source>Fade down</source>
-        <translation type="unfinished"></translation>
+        <translation>Paghina (fade down)</translation>
     </message>
     <message>
         <source>Fade up</source>
-        <translation type="unfinished"></translation>
+        <translation>Paglakas (fade up)</translation>
     </message>
     <message>
         <source>Duck music</source>
-        <translation type="unfinished"></translation>
+        <translation>I-duck ang musika</translation>
     </message>
     <message>
         <source>Lower the selected clip under the other tracks&apos; audio</source>
-        <translation type="unfinished"></translation>
+        <translation>Babaan ang napiling clip sa ilalim ng audio ng ibang mga track</translation>
     </message>
     <message>
         <source>Select a music clip with other audio overlapping it</source>
-        <translation type="unfinished"></translation>
+        <translation>Pumili ng music clip na may ibang audio na nakapatong dito</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Kanselahin</translation>
+        <translation>Kanselahin</translation>
     </message>
     <message>
         <source>Measuring… %1%</source>
@@ -6824,6 +7967,10 @@
     <message>
         <source>Close audio mixer</source>
         <translation>Isara ang audio mixer</translation>
+    </message>
+    <message>
+        <source>Open in Audio workspace</source>
+        <translation>Buksan sa workspace ng Audyo</translation>
     </message>
     <message>
         <source>Resume recording</source>
@@ -7029,7 +8176,7 @@
     </message>
     <message>
         <source>Bands</source>
-        <translation type="unfinished"></translation>
+        <translation>Mga Band</translation>
     </message>
     <message>
         <source>Add speech &amp; music</source>
@@ -7091,47 +8238,47 @@
 <context>
     <name>BakeController</name>
     <message>
-        <source>Set a work area to bake</source>
-        <translation>Magtakda ng work area upang i-bake</translation>
+        <source>Pre-rendered sections are of the main timeline. Switch to it to pre-render.</source>
+        <translation>Ang mga pre-rendered na seksyon ay para sa pangunahing timeline. Lumipat dito upang mag-pre-render.</translation>
     </message>
     <message>
-        <source>Could not open the bake cache</source>
-        <translation>Hindi mabuksan ang cache ng bake</translation>
+        <source>Set a work area to pre-render</source>
+        <translation>Magtakda ng work area na ipi-pre-render</translation>
+    </message>
+    <message>
+        <source>Could not open the pre-render cache</source>
+        <translation>Hindi mabuksan ang pre-render cache</translation>
     </message>
     <message>
         <source>Baking…</source>
         <translation>Nagbe-bake…</translation>
     </message>
     <message>
-        <source>Bake cancelled</source>
-        <translation>Kinansela ang pag-bake</translation>
+        <source>Pre-render cancelled</source>
+        <translation>Nakansela ang pre-render</translation>
     </message>
     <message>
-        <source>Bake failed</source>
-        <translation>Nabigo ang pag-bake</translation>
+        <source>Pre-render failed</source>
+        <translation>Nabigo ang pre-render</translation>
     </message>
     <message>
-        <source>Bake complete</source>
-        <translation>Kumpleto ang pag-bake</translation>
+        <source>Pre-render complete</source>
+        <translation>Tapos na ang pre-render</translation>
     </message>
     <message>
-        <source>Set work area to bake</source>
-        <translation>Itakda ang work area upang i-bake</translation>
+        <source>Set work area to pre-render</source>
+        <translation>Itakda ang work area na ipi-pre-render</translation>
     </message>
     <message>
         <source>Work area set</source>
         <translation>Naitakda ang work area</translation>
     </message>
-    <message>
-        <source>Bakes are of the main timeline. Switch to it to bake.</source>
-        <translation type="unfinished"></translation>
-    </message>
 </context>
 <context>
     <name>BakesDialog</name>
     <message>
-        <source>Bakes</source>
-        <translation>Mga Bake</translation>
+        <source>Pre-rendered sections</source>
+        <translation>Mga pre-rendered na seksyon</translation>
     </message>
     <message>
         <source>Close</source>
@@ -7158,8 +8305,59 @@
         <translation>%1s</translation>
     </message>
     <message>
-        <source>Baking %1%</source>
-        <translation>Nagbe-bake %1%</translation>
+        <source>Pre-rendering %1%</source>
+        <translation>Nagpi-pre-render %1%</translation>
+    </message>
+    <message>
+        <source>Delete all pre-rendered sections?</source>
+        <translation>Burahin ang lahat ng pre-rendered na seksyon?</translation>
+    </message>
+    <message>
+        <source>Re-render at current quality</source>
+        <translation>I-render muli sa kasalukuyang kalidad</translation>
+    </message>
+    <message>
+        <source>Set work area to pre-render</source>
+        <translation>Itakda ang work area na ipi-pre-render</translation>
+    </message>
+    <message>
+        <source>Quality for new pre-rendered sections</source>
+        <translation>Kalidad para sa mga bagong pre-rendered na seksyon</translation>
+    </message>
+    <message>
+        <source>Pre-render work area</source>
+        <translation>I-pre-render ang work area</translation>
+    </message>
+    <message>
+        <source>Pre-rendered sections are of the main timeline. Switch to it to pre-render.</source>
+        <translation>Ang mga pre-rendered na seksyon ay para sa pangunahing timeline. Lumipat dito upang mag-pre-render.</translation>
+    </message>
+    <message>
+        <source>Pre-render a finished part of your timeline to play and export it smoothly. Set a work area with %1 and %2, then press Pre-render.</source>
+        <translation>I-pre-render ang tapos nang bahagi ng iyong timeline upang mai-play at mai-export ito nang maayos. Magtakda ng work area gamit ang %1 at %2, pagkatapos ay pindutin ang I-pre-render.</translation>
+    </message>
+    <message>
+        <source>Re-render</source>
+        <translation>I-render muli</translation>
+    </message>
+    <message>
+        <source>Delete pre-rendered section</source>
+        <translation>Burahin ang pre-rendered na seksyon</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n pre-rendered section(s) · %1</source>
+        <translation>
+            <numerusform>%n pre-rendered na seksyon · %1</numerusform>
+            <numerusform>%n mga pre-rendered na seksyon · %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Re-render all stale</source>
+        <translation>I-render muli lahat ng luma</translation>
+    </message>
+    <message>
+        <source>Delete all pre-rendered sections</source>
+        <translation>Burahin ang lahat ng pre-rendered na seksyon</translation>
     </message>
     <message>
         <source>Stale</source>
@@ -7170,10 +8368,6 @@
         <translation>Bago</translation>
     </message>
     <message>
-        <source>Delete all bakes?</source>
-        <translation>I-delete ang lahat ng bake?</translation>
-    </message>
-    <message>
         <source>Delete</source>
         <translation>Burahin</translation>
     </message>
@@ -7182,28 +8376,12 @@
         <translation>Ipe-playback at i-export ang mga saklaw na ito nang live muli sa pag-render. Hindi mababago ang iyong proyekto.</translation>
     </message>
     <message>
-        <source>Re-bake at current quality</source>
-        <translation>I-bake muli sa kasalukuyang kalidad</translation>
-    </message>
-    <message>
-        <source>Set work area to bake</source>
-        <translation>Itakda ang work area upang i-bake</translation>
-    </message>
-    <message>
-        <source>Quality for new bakes</source>
-        <translation>Kalidad para sa mga bagong bake</translation>
-    </message>
-    <message>
         <source>≈ %1 per minute</source>
         <translation>≈ %1 bawat minuto</translation>
     </message>
     <message>
         <source>Cancel</source>
         <translation>Kanselahin</translation>
-    </message>
-    <message>
-        <source>Bake work area</source>
-        <translation>I-bake ang work area</translation>
     </message>
     <message>
         <source>Set a work area on the timeline first</source>
@@ -7216,10 +8394,6 @@
     <message>
         <source>O</source>
         <translation>O</translation>
-    </message>
-    <message>
-        <source>Bake a finished part of your timeline to play and export it smoothly. Set a work area with %1 and %2, then press Bake.</source>
-        <translation>I-bake ang isang natapos na bahagi ng iyong timeline upang ma-play at ma-export ito nang maayos. Magtakda ng work area gamit ang %1 at %2, pagkatapos ay pindutin ang I-bake.</translation>
     </message>
     <message>
         <source>Range</source>
@@ -7242,39 +8416,57 @@
         <translation>Kalagayan</translation>
     </message>
     <message>
-        <source>Re-bake</source>
-        <translation>I-bake muli</translation>
-    </message>
-    <message>
         <source>More</source>
         <translation>Higit pa</translation>
-    </message>
-    <message>
-        <source>Delete bake</source>
-        <translation>I-delete ang bake</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n bake(s) · %1</source>
-        <translation>
-            <numerusform>%n bake · %1</numerusform>
-            <numerusform>%n mga bake · %1</numerusform>
-        </translation>
     </message>
     <message>
         <source>0 B</source>
         <translation>0 B</translation>
     </message>
+</context>
+<context>
+    <name>BeatCutDialog</name>
     <message>
-        <source>Re-bake all stale</source>
-        <translation>I-bake muli ang lahat ng luma</translation>
+        <source>Auto-cut to beat</source>
+        <translation>Auto-cut sa beat</translation>
     </message>
     <message>
-        <source>Delete all bakes</source>
-        <translation>I-delete ang lahat ng bake</translation>
+        <source>Cut</source>
+        <translation>I-cut</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n selected clip(s) will be placed on a new track, one per cut.</source>
+        <translation>
+            <numerusform>Ilalagay ang %n napiling clip sa isang bagong track, isa bawat cut.</numerusform>
+            <numerusform>Ilalagay ang %n mga napiling clip sa isang bagong track, isa bawat cut.</numerusform>
+        </translation>
     </message>
     <message>
-        <source>Bakes are of the main timeline. Switch to it to bake.</source>
-        <translation type="unfinished"></translation>
+        <source>Cut every</source>
+        <translation>Putulin tuwing</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n beat(s)</source>
+        <translation>
+            <numerusform>%n beat</numerusform>
+            <numerusform>%n mga beat</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Start at the playhead</source>
+        <translation>Magsimula sa playhead</translation>
+    </message>
+    <message>
+        <source>Otherwise the first clip starts where the music starts</source>
+        <translation>Kung hindi, magsisimula ang unang clip kung saan nagsisimula ang musika</translation>
+    </message>
+    <message>
+        <source>Cut on bar lines only</source>
+        <translation>Putulin sa mga bar line lamang</translation>
+    </message>
+    <message>
+        <source>Start on the first downbeat and keep every cut on the music&apos;s strong beats</source>
+        <translation>Magsimula sa unang downbeat at panatilihin ang bawat cut sa malalakas na beat ng musika</translation>
     </message>
 </context>
 <context>
@@ -7419,6 +8611,29 @@
     </message>
 </context>
 <context>
+    <name>BrushSideSliders</name>
+    <message>
+        <source>Size</source>
+        <translation>Laki</translation>
+    </message>
+    <message>
+        <source>Opacity</source>
+        <translation>Opacity</translation>
+    </message>
+    <message>
+        <source>Brush size</source>
+        <translation>Laki ng brush</translation>
+    </message>
+    <message>
+        <source>Brush opacity</source>
+        <translation>Opacity ng brush</translation>
+    </message>
+    <message>
+        <source>%1 %</source>
+        <translation>%1 %</translation>
+    </message>
+</context>
+<context>
     <name>Camera3dPanel</name>
     <message>
         <source>Camera</source>
@@ -7537,11 +8752,11 @@
     </message>
     <message>
         <source>Add camera move</source>
-        <translation type="unfinished"></translation>
+        <translation>Magdagdag ng galaw ng camera</translation>
     </message>
     <message>
         <source>Keys a named move (dolly, pan, crane, orbit…) over the work area, else this clip, from the camera&apos;s current framing.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nagki-key ng may pangalang galaw (dolly, pan, crane, orbit…) sa buong work area, o sa clip na ito, mula sa kasalukuyang framing ng camera.</translation>
     </message>
     <message>
         <source>Reset camera</source>
@@ -7554,6 +8769,111 @@
     <message>
         <source>Camera position</source>
         <translation>Posisyon ng camera</translation>
+    </message>
+</context>
+<context>
+    <name>CaptureController</name>
+    <message>
+        <source>The folder for recordings isn&apos;t available, so this one goes to your Movies folder.</source>
+        <translation>Hindi available ang folder para sa mga recording, kaya mapupunta ito sa iyong Movies folder.</translation>
+    </message>
+    <message>
+        <source>Save the project to keep recordings beside it. This one goes to your Movies folder.</source>
+        <translation>I-save ang proyekto upang mapanatili ang mga recording sa tabi nito. Mapupunta ito sa iyong Movies folder.</translation>
+    </message>
+    <message>
+        <source>The computer&apos;s sound could not be recorded, so this recording has no audio.</source>
+        <translation>Hindi ma-record ang tunog ng computer, kaya walang audio ang recording na ito.</translation>
+    </message>
+    <message>
+        <source>The recording did not produce a file.</source>
+        <translation>Walang nabuong file ang recording.</translation>
+    </message>
+    <message>
+        <source>Recording saved and added to the bin</source>
+        <translation>Nai-save ang recording at naidagdag sa bin</translation>
+    </message>
+    <message>
+        <source>A recording is already running.</source>
+        <translation>May tumatakbo nang recording.</translation>
+    </message>
+    <message>
+        <source>Drift cannot record the screen on this system. On Linux this needs xdg-desktop-portal and PipeWire.</source>
+        <translation>Hindi ma-record ng Drift ang screen sa sistemang ito. Sa Linux, kailangan nito ng xdg-desktop-portal at PipeWire.</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>Screen</translation>
+    </message>
+    <message>
+        <source>There is nowhere to save the recording.</source>
+        <translation>Walang mapag-save-an ng recording.</translation>
+    </message>
+    <message>
+        <source>This clip has no recorded mouse activity to zoom to. Only screen recordings Drift made carry it.</source>
+        <translation>Walang naka-record na galaw ng mouse ang clip na ito upang i-zoom. Tanging ang mga screen recording na ginawa ng Drift ang mayroon nito.</translation>
+    </message>
+    <message>
+        <source>This clip&apos;s recorded mouse activity is empty.</source>
+        <translation>Walang laman ang naka-record na galaw ng mouse ng clip na ito.</translation>
+    </message>
+    <message>
+        <source>Nothing to zoom to in this part of the recording.</source>
+        <translation>Walang mai-zoom sa bahaging ito ng recording.</translation>
+    </message>
+    <message>
+        <source>Zoom to clicks</source>
+        <translation>Mag-zoom sa mga click</translation>
+    </message>
+    <message numerus="yes">
+        <source>Added %n zoom keyframe(s)</source>
+        <translation>
+            <numerusform>Nagdagdag ng %n zoom keyframe</numerusform>
+            <numerusform>Nagdagdag ng %n mga zoom keyframe</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>The clip&apos;s own position and scale keyframes were replaced. Undo brings them back.</source>
+        <translation>Napalitan ang sariling mga keyframe ng posisyon at scale ng clip. Ibabalik ito ng I-undo.</translation>
+    </message>
+    <message>
+        <source>That microphone could not be opened, so this recording has no sound.</source>
+        <translation>Hindi mabuksan ang mikroponong iyon, kaya walang tunog ang recording na ito.</translation>
+    </message>
+    <message>
+        <source>Recording</source>
+        <translation>Nagre-record</translation>
+    </message>
+    <message>
+        <source>Waiting for you to choose what to share…</source>
+        <translation>Hinihintay kang pumili kung ano ang ibabahagi…</translation>
+    </message>
+    <message>
+        <source>Starting…</source>
+        <translation>Nagsisimula…</translation>
+    </message>
+    <message>
+        <source>No camera is connected.</source>
+        <translation>Walang nakakonektang camera.</translation>
+    </message>
+    <message>
+        <source>Camera</source>
+        <translation>Camera</translation>
+    </message>
+</context>
+<context>
+    <name>CaptureRequest</name>
+    <message>
+        <source>There is nowhere to save this recording.</source>
+        <translation>Walang mapag-save-an ng recording na ito.</translation>
+    </message>
+    <message>
+        <source>Pick a window to record.</source>
+        <translation>Pumili ng window na ire-record.</translation>
+    </message>
+    <message>
+        <source>Drag out the area to record first.</source>
+        <translation>I-drag muna ang lugar na ire-record.</translation>
     </message>
 </context>
 <context>
@@ -7608,6 +8928,44 @@
     <message>
         <source>Bounce</source>
         <translation>Bounce</translation>
+    </message>
+</context>
+<context>
+    <name>ClipCropOverlay</name>
+    <message>
+        <source>Crop clip</source>
+        <translation>I-crop ang clip</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>I-reset</translation>
+    </message>
+    <message>
+        <source>Show the whole source again</source>
+        <translation>Ipakita muli ang buong pinagmulan</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Tapos na</translation>
+    </message>
+    <message>
+        <source>Leave the crop tool (Enter)</source>
+        <translation>Lumabas sa crop tool (Enter)</translation>
+    </message>
+</context>
+<context>
+    <name>ClipSuggestions</name>
+    <message>
+        <source>Generate captions</source>
+        <translation>Bumuo ng mga caption</translation>
+    </message>
+    <message>
+        <source>Auto reframe…</source>
+        <translation>Auto reframe…</translation>
+    </message>
+    <message>
+        <source>Stabilize this shaky clip</source>
+        <translation>Patatagin ang nanginginig na clip na ito</translation>
     </message>
 </context>
 <context>
@@ -7858,6 +9216,50 @@
         <translation>Luminance</translation>
     </message>
     <message>
+        <source>Hue Centre</source>
+        <translation>Gitna ng Hue</translation>
+    </message>
+    <message>
+        <source>Hue Width</source>
+        <translation>Lapad ng Hue</translation>
+    </message>
+    <message>
+        <source>Hue Softness</source>
+        <translation>Lambot ng Hue</translation>
+    </message>
+    <message>
+        <source>Saturation Low</source>
+        <translation>Mababang Saturation</translation>
+    </message>
+    <message>
+        <source>Saturation High</source>
+        <translation>Mataas na Saturation</translation>
+    </message>
+    <message>
+        <source>Saturation Softness</source>
+        <translation>Lambot ng Saturation</translation>
+    </message>
+    <message>
+        <source>Luminance Low</source>
+        <translation>Mababang Luminance</translation>
+    </message>
+    <message>
+        <source>Luminance High</source>
+        <translation>Mataas na Luminance</translation>
+    </message>
+    <message>
+        <source>Luminance Softness</source>
+        <translation>Lambot ng Luminance</translation>
+    </message>
+    <message>
+        <source>Invert</source>
+        <translation>Baligtarin</translation>
+    </message>
+    <message>
+        <source>Show matte</source>
+        <translation>Ipakita ang matte</translation>
+    </message>
+    <message>
         <source>Film Grain</source>
         <translation>Film Grain</translation>
     </message>
@@ -7982,6 +9384,10 @@
         <translation>Kulay</translation>
     </message>
     <message>
+        <source>None. Choose one in the Looks panel.</source>
+        <translation>Wala. Pumili ng isa sa panel ng Mga Hitsura.</translation>
+    </message>
+    <message>
         <source>Color wheels</source>
         <translation>Mga color wheel</translation>
     </message>
@@ -8000,6 +9406,14 @@
     <message>
         <source>Adjust hue curves</source>
         <translation>I-adjust ang mga curve ng hue</translation>
+    </message>
+    <message>
+        <source>Qualifier</source>
+        <translation>Qualifier</translation>
+    </message>
+    <message>
+        <source>Limit the grade to a range of colours</source>
+        <translation>Limitahan ang grade sa isang saklaw ng mga kulay</translation>
     </message>
     <message>
         <source>Remove</source>
@@ -8024,10 +9438,6 @@
     <message>
         <source>LUT</source>
         <translation>LUT</translation>
-    </message>
-    <message>
-        <source>None. Choose one in the Color Grading LUTs panel.</source>
-        <translation>Wala. Pumili ng isa sa panel ng Mga Color Grading LUT.</translation>
     </message>
     <message>
         <source>LUT Intensity</source>
@@ -8095,6 +9505,41 @@
     </message>
 </context>
 <context>
+    <name>CommandBarController</name>
+    <message>
+        <source>The command model took too long to answer.</source>
+        <translation>Masyadong matagal sumagot ang command model.</translation>
+    </message>
+    <message>
+        <source>The Command Bar Model add-on is not installed.</source>
+        <translation>Hindi naka-install ang add-on na Command Bar Model.</translation>
+    </message>
+    <message>
+        <source>The command model failed: %1</source>
+        <translation>Nabigo ang command model: %1</translation>
+    </message>
+    <message>
+        <source>No matching command for “%1”</source>
+        <translation>Walang tugmang utos para sa “%1”</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t run “%1”: %2</source>
+        <translation>Hindi mapatakbo ang “%1”: %2</translation>
+    </message>
+    <message>
+        <source>%1 can&apos;t be undone, so it was not run.</source>
+        <translation>Hindi maaaring i-undo ang %1, kaya hindi ito pinatakbo.</translation>
+    </message>
+    <message>
+        <source>Done: %1</source>
+        <translation>Tapos na: %1</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t run: %1</source>
+        <translation>Hindi mapatakbo: %1</translation>
+    </message>
+</context>
+<context>
     <name>CommunityInstaller</name>
     <message>
         <source>Starting…</source>
@@ -8119,6 +9564,13 @@
     <message>
         <source>Cancelled</source>
         <translation>Kinansela</translation>
+    </message>
+</context>
+<context>
+    <name>ControllerTestView</name>
+    <message>
+        <source>No buttons held</source>
+        <translation>Walang pindot na nakadiin</translation>
     </message>
 </context>
 <context>
@@ -8168,7 +9620,26 @@
     </message>
 </context>
 <context>
+    <name>CropFrame</name>
+    <message>
+        <source>Crop</source>
+        <translation>I-crop</translation>
+    </message>
+    <message>
+        <source>Nudge crop</source>
+        <translation>I-nudge ang crop</translation>
+    </message>
+    <message>
+        <source>Thirds</source>
+        <translation>Ikatlong bahagi (Thirds)</translation>
+    </message>
+</context>
+<context>
     <name>CropOverlay</name>
+    <message>
+        <source>Crop canvas</source>
+        <translation>I-crop ang canvas</translation>
+    </message>
     <message>
         <source>Fit view</source>
         <translation>Ikasya ang view</translation>
@@ -8203,6 +9674,21 @@
     <message>
         <source>Middle-drag to pan</source>
         <translation>Gitnang-drag upang mag-pan</translation>
+    </message>
+</context>
+<context>
+    <name>CropPresets</name>
+    <message>
+        <source>Free</source>
+        <translation>Libre</translation>
+    </message>
+    <message>
+        <source>Original</source>
+        <translation>Orihinal</translation>
+    </message>
+    <message>
+        <source>Thirds</source>
+        <translation>Ikatlong bahagi (Thirds)</translation>
     </message>
 </context>
 <context>
@@ -8248,8 +9734,12 @@
         <translation>In %1 → Out %2</translation>
     </message>
     <message>
-        <source>Click to add a point. Drag to move it. Double-click or drag it off to remove.</source>
-        <translation>I-click upang magdagdag ng point. I-drag upang ilipat ito. Mag-double click o i-drag palabas upang alisin.</translation>
+        <source>Tap to add a point. Drag to move it. Hold a point for more, or drag it off the plot to remove.</source>
+        <translation>I-tap upang magdagdag ng punto. I-drag upang ilipat ito. Pindutin nang matagal ang isang punto para sa higit pa, o i-drag ito palabas ng plot upang alisin.</translation>
+    </message>
+    <message>
+        <source>Click to add a point. Drag to move it. Double-click, Delete or drag it off to remove. Esc cancels a drag.</source>
+        <translation>I-click upang magdagdag ng punto. I-drag upang ilipat ito. I-double-click, Delete o i-drag ito palabas upang alisin. Kinakansela ng Esc ang pag-drag.</translation>
     </message>
 </context>
 <context>
@@ -8288,6 +9778,40 @@
     <message>
         <source>Bezier</source>
         <translation>Bezier</translation>
+    </message>
+</context>
+<context>
+    <name>CurveGraphPointBar</name>
+    <message>
+        <source>Delete</source>
+        <translation>Burahin</translation>
+    </message>
+    <message>
+        <source>Smooth</source>
+        <translation>Makinis</translation>
+    </message>
+    <message>
+        <source>Corner</source>
+        <translation>Sulok</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>I-reset</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Tapos na</translation>
+    </message>
+</context>
+<context>
+    <name>CurveGraphView</name>
+    <message>
+        <source>Edit curve</source>
+        <translation>I-edit ang curve</translation>
+    </message>
+    <message>
+        <source>Reset view</source>
+        <translation>I-reset ang view</translation>
     </message>
 </context>
 <context>
@@ -8564,6 +10088,10 @@
 </context>
 <context>
     <name>DenoisePanel</name>
+    <message>
+        <source>Remove noise</source>
+        <translation>Alisin ang ingay</translation>
+    </message>
     <message>
         <source>Noise Removal</source>
         <translation>Pag-alis ng Ingay</translation>
@@ -9024,6 +10552,10 @@
         <translation>Gamitin ang easing na ito sa pagitan ng bawat keyframe ng %1</translation>
     </message>
     <message>
+        <source>Edit curve in graph ↗</source>
+        <translation>I-edit ang kurba sa graph ↗</translation>
+    </message>
+    <message>
         <source>Rename…</source>
         <translation>Palitan ang pangalan…</translation>
     </message>
@@ -9210,8 +10742,32 @@
         <translation>Kopya ng %1</translation>
     </message>
     <message>
-        <source>Save Shareable Copy</source>
-        <translation>I-save ang Maibabahaging Kopya</translation>
+        <source>Open Project Folder</source>
+        <translation>Buksan ang Folder ng Proyekto</translation>
+    </message>
+    <message>
+        <source>Choose where to create the project folder</source>
+        <translation>Piliin kung saan gagawin ang folder ng proyekto</translation>
+    </message>
+    <message>
+        <source>Export .drift Bundle</source>
+        <translation>I-export ang .drift Bundle</translation>
+    </message>
+    <message>
+        <source>Save with media</source>
+        <translation>I-save kasama ng media</translation>
+    </message>
+    <message>
+        <source>Project not saved</source>
+        <translation>Hindi na-save ang proyekto</translation>
+    </message>
+    <message>
+        <source>The project couldn&apos;t be saved, and your changes are not on disk yet: %1</source>
+        <translation>Hindi ma-save ang proyekto, at wala pa sa disk ang iyong mga pagbabago: %1</translation>
+    </message>
+    <message>
+        <source>The project couldn&apos;t be saved, and your changes are not on disk yet.</source>
+        <translation>Hindi ma-save ang proyekto, at wala pa sa disk ang iyong mga pagbabago.</translation>
     </message>
     <message>
         <source>Untitled Project</source>
@@ -9252,6 +10808,10 @@
         </translation>
     </message>
     <message>
+        <source>Effects, transitions, sound effects and stock media to add to projects</source>
+        <translation>Mga epekto, transisyon, sound effect at stock media na idaragdag sa mga proyekto</translation>
+    </message>
+    <message>
         <source>Marketplace</source>
         <translation>Marketplace</translation>
     </message>
@@ -9287,6 +10847,25 @@
     <message>
         <source>Recommended packs and updates</source>
         <translation>Mga inirerekomendang pack at update</translation>
+    </message>
+    <message>
+        <source>Optional AI engines, models and add-ons that unlock more features</source>
+        <translation>Mga opsyonal na AI engine, modelo at add-on na nagbubukas ng higit pang feature</translation>
+    </message>
+</context>
+<context>
+    <name>EditorHeaderHelpButton</name>
+    <message>
+        <source>Help</source>
+        <translation>Tulong</translation>
+    </message>
+    <message>
+        <source>Help and support</source>
+        <translation>Tulong at suporta</translation>
+    </message>
+    <message>
+        <source>Guides, keyboard shortcuts, updates and diagnostics</source>
+        <translation>Mga gabay, keyboard shortcut, update at diagnostics</translation>
     </message>
 </context>
 <context>
@@ -9326,20 +10905,8 @@
 <context>
     <name>EditorHeaderSearchField</name>
     <message>
-        <source>Workspace: %1</source>
-        <translation>Workspace: %1</translation>
-    </message>
-    <message>
-        <source>Workspace:</source>
-        <translation>Workspace:</translation>
-    </message>
-    <message>
-        <source>Switch workspace</source>
-        <translation>Lumipat ng workspace</translation>
-    </message>
-    <message>
-        <source>Customize layouts in Settings…</source>
-        <translation>I-customize ang mga layout sa Mga Setting…</translation>
+        <source>Describe an edit, e.g. “fade in over half a second”</source>
+        <translation>Ilarawan ang isang pag-edit, hal. “fade in sa loob ng kalahating segundo”</translation>
     </message>
     <message>
         <source>Search  %1</source>
@@ -9349,12 +10916,28 @@
         <source>Search</source>
         <translation>Maghanap</translation>
     </message>
+    <message>
+        <source>Ask</source>
+        <translation>Magtanong</translation>
+    </message>
+    <message>
+        <source>Describe an edit in plain words and Drift does it, e.g. “fade in over half a second”.</source>
+        <translation>Ilarawan ang isang pag-edit sa simpleng salita at gagawin ito ng Drift, hal. “fade in sa loob ng kalahating segundo”.</translation>
+    </message>
+    <message>
+        <source>Thinking…</source>
+        <translation>Nag-iisip…</translation>
+    </message>
 </context>
 <context>
     <name>EditorHeaderSettingsButton</name>
     <message>
         <source>Settings</source>
         <translation>Mga Setting</translation>
+    </message>
+    <message>
+        <source>Preferences, appearance, shortcuts and workspaces</source>
+        <translation>Mga kagustuhan, hitsura, shortcut at workspace</translation>
     </message>
 </context>
 <context>
@@ -9364,8 +10947,106 @@
         <translation>Video</translation>
     </message>
     <message>
-        <source>Bakes, crop and video layout</source>
-        <translation>Mga bake, crop at layout ng video</translation>
+        <source>Video size, crop, multicam and pre-rendered sections</source>
+        <translation>Laki ng video, crop, multicam at mga pre-rendered na seksyon</translation>
+    </message>
+</context>
+<context>
+    <name>EditorHeaderWorkspaceButton</name>
+    <message>
+        <source>Workspace: %1</source>
+        <translation>Workspace: %1</translation>
+    </message>
+    <message>
+        <source>Switch workspace</source>
+        <translation>Lumipat ng workspace</translation>
+    </message>
+    <message>
+        <source>Each workspace arranges the panels for one kind of task</source>
+        <translation>Inaayos ng bawat workspace ang mga panel para sa isang uri ng gawain</translation>
+    </message>
+    <message>
+        <source>Everyday</source>
+        <translation>Pang-araw-araw</translation>
+    </message>
+    <message>
+        <source>Studio</source>
+        <translation>Studio</translation>
+    </message>
+    <message>
+        <source>Customize layouts in Settings…</source>
+        <translation>I-customize ang mga layout sa Mga Setting…</translation>
+    </message>
+</context>
+<context>
+    <name>EditorSurfaceTargets</name>
+    <message>
+        <source>Exposure</source>
+        <translation>Exposure</translation>
+    </message>
+    <message>
+        <source>Contrast</source>
+        <translation>Contrast</translation>
+    </message>
+    <message>
+        <source>Highlights</source>
+        <translation>Mga Highlight</translation>
+    </message>
+    <message>
+        <source>Shadows</source>
+        <translation>Mga Anino</translation>
+    </message>
+    <message>
+        <source>Whites</source>
+        <translation>Mga Puti</translation>
+    </message>
+    <message>
+        <source>Blacks</source>
+        <translation>Mga Itim</translation>
+    </message>
+    <message>
+        <source>Temperature</source>
+        <translation>Temperatura</translation>
+    </message>
+    <message>
+        <source>Tint</source>
+        <translation>Tint</translation>
+    </message>
+    <message>
+        <source>Saturation</source>
+        <translation>Saturation</translation>
+    </message>
+    <message>
+        <source>Vibrance</source>
+        <translation>Vibrance</translation>
+    </message>
+    <message>
+        <source>Shadows wheel</source>
+        <translation>Wheel ng mga Anino</translation>
+    </message>
+    <message>
+        <source>Midtones wheel</source>
+        <translation>Wheel ng mga Midtone</translation>
+    </message>
+    <message>
+        <source>Highlights wheel</source>
+        <translation>Wheel ng mga Highlight</translation>
+    </message>
+    <message>
+        <source>Clip volume</source>
+        <translation>Volume ng clip</translation>
+    </message>
+    <message>
+        <source>Clip opacity</source>
+        <translation>Opacity ng clip</translation>
+    </message>
+    <message>
+        <source>Clip scale</source>
+        <translation>Scale ng clip</translation>
+    </message>
+    <message>
+        <source>Clip rotation</source>
+        <translation>Pag-ikot ng clip</translation>
     </message>
 </context>
 <context>
@@ -9385,6 +11066,18 @@
     <message>
         <source>Search effects</source>
         <translation>Maghanap ng mga epekto</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>Higit pa</translation>
+    </message>
+    <message>
+        <source>Add adjustment layer</source>
+        <translation>Magdagdag ng adjustment layer</translation>
+    </message>
+    <message>
+        <source>Import effect…</source>
+        <translation>Mag-import ng epekto…</translation>
     </message>
     <message>
         <source>Adjustment layer</source>
@@ -9408,7 +11101,7 @@
     </message>
     <message>
         <source>Create a new effect in Forge</source>
-        <translation type="unfinished"></translation>
+        <translation>Gumawa ng bagong epekto sa Forge</translation>
     </message>
     <message>
         <source>Delete effect</source>
@@ -9477,6 +11170,18 @@
         <translation>Depth at Pag-iilaw</translation>
     </message>
     <message>
+        <source>Fix</source>
+        <translation>Ayusin</translation>
+    </message>
+    <message>
+        <source>Privacy</source>
+        <translation>Privacy</translation>
+    </message>
+    <message>
+        <source>Background</source>
+        <translation>Background</translation>
+    </message>
+    <message>
         <source>Other</source>
         <translation>Iba pa</translation>
     </message>
@@ -9484,12 +11189,12 @@
 <context>
     <name>EffectPresetCard</name>
     <message>
-        <source>%1 — click to apply to the selection, or drag onto a clip</source>
-        <translation>%1 — i-click upang ilapat sa napili, o i-drag sa isang clip</translation>
+        <source>Click to apply to the selection, or drag onto a clip</source>
+        <translation>I-click upang ilapat sa napili, o i-drag sa isang clip</translation>
     </message>
     <message>
-        <source>%1 — click to add as an adjustment layer, or drag onto a clip</source>
-        <translation>%1 — i-click upang idagdag bilang adjustment layer, o i-drag sa isang clip</translation>
+        <source>Click to add as an adjustment layer, or drag onto a clip</source>
+        <translation>I-click upang idagdag bilang adjustment layer, o i-drag sa isang clip</translation>
     </message>
     <message>
         <source>Apply to selected clip</source>
@@ -9505,7 +11210,7 @@
     </message>
     <message>
         <source>Edit in Forge</source>
-        <translation type="unfinished"></translation>
+        <translation>I-edit sa Forge</translation>
     </message>
     <message>
         <source>Delete from My Effects</source>
@@ -9694,12 +11399,20 @@
 <context>
     <name>EffectsAutoKeyHint</name>
     <message>
+        <source>Move to a time, set a value, then tap the diamond to add a keyframe. With Auto keyframes on, dragging a slider also creates them.</source>
+        <translation>Pumunta sa isang oras, magtakda ng halaga, pagkatapos ay i-tap ang diyamante upang magdagdag ng keyframe. Kapag naka-on ang Awtomatikong keyframe, ang pag-drag ng slider ay gumagawa rin nito.</translation>
+    </message>
+    <message>
         <source>Move to a time, set a value, then click the diamond to add a keyframe. With Auto keyframes on, dragging a slider also creates them.</source>
         <translation>Pumunta sa isang oras, magtakda ng halaga, pagkatapos ay i-click ang diamond upang magdagdag ng keyframe. Kapag naka-on ang Awtomatikong keyframe, lumilikha rin ang pag-drag ng slider ng mga ito.</translation>
     </message>
     <message>
         <source>Auto keyframes</source>
         <translation>Awtomatikong mga keyframe</translation>
+    </message>
+    <message>
+        <source>Tap a diamond to keyframe a value, or let Auto add one as you drag.</source>
+        <translation>I-tap ang isang diyamante upang mag-keyframe ng halaga, o hayaang awtomatikong magdagdag ang Auto habang nagda-drag ka.</translation>
     </message>
 </context>
 <context>
@@ -9807,6 +11520,26 @@
         <translation>I-save bilang preset…</translation>
     </message>
     <message>
+        <source>Move up</source>
+        <translation>Ilipat pataas</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>Ilipat pababa</translation>
+    </message>
+    <message>
+        <source>Copy effect</source>
+        <translation>Kopyahin ang epekto</translation>
+    </message>
+    <message>
+        <source>Open in Color</source>
+        <translation>Buksan sa Kulay</translation>
+    </message>
+    <message>
+        <source>Edit in Forge</source>
+        <translation>I-edit sa Forge</translation>
+    </message>
+    <message>
         <source>%1 (not installed)</source>
         <translation>%1 (hindi naka-install)</translation>
     </message>
@@ -9817,6 +11550,10 @@
     <message>
         <source>Move effect down</source>
         <translation>Ilipat pababa ang epekto</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>Higit pa</translation>
     </message>
     <message>
         <source>Disable effect</source>
@@ -9926,6 +11663,10 @@
         <translation>Wala pang mga epekto</translation>
     </message>
     <message>
+        <source>Tap Browse effects and pick a preset.</source>
+        <translation>I-tap ang Mag-browse ng mga epekto at pumili ng preset.</translation>
+    </message>
+    <message>
         <source>Drag a preset from the Effects library onto this clip, or click a preset card.</source>
         <translation>Mag-drag ng preset mula sa library ng Effects sa clip na ito, o i-click ang preset card.</translation>
     </message>
@@ -9936,6 +11677,18 @@
     <message>
         <source>Effect settings</source>
         <translation>Mga setting ng epekto</translation>
+    </message>
+    <message>
+        <source>Blurring something that moves?</source>
+        <translation>Pinalalabo ang isang bagay na gumagalaw?</translation>
+    </message>
+    <message>
+        <source>Track it in Mask &amp; track</source>
+        <translation>I-track ito sa I-mask at i-track</translation>
+    </message>
+    <message>
+        <source>This clip already has a frame for every project frame, so Motion Smoothing adds nothing here. It helps footage with a lower frame rate than the project, or slowed down.</source>
+        <translation>May frame na ang clip na ito para sa bawat frame ng proyekto, kaya walang idinaragdag dito ang Pagpapakinis ng Galaw. Nakakatulong ito sa footage na may mas mababang frame rate kaysa sa proyekto, o pinabagal.</translation>
     </message>
 </context>
 <context>
@@ -9972,8 +11725,16 @@
         <translation>Magdagdag ng bagong mask</translation>
     </message>
     <message>
-        <source>Cutout subject</source>
-        <translation>I-cutout ang paksa</translation>
+        <source>Remove background</source>
+        <translation>Alisin ang background</translation>
+    </message>
+    <message>
+        <source>Blur faces</source>
+        <translation>Palabuin ang mga mukha</translation>
+    </message>
+    <message>
+        <source>Find and blur faces</source>
+        <translation>Hanapin at palabuin ang mga mukha</translation>
     </message>
 </context>
 <context>
@@ -10007,7 +11768,7 @@
     </message>
     <message>
         <source>Remove all</source>
-        <translation type="unfinished"></translation>
+        <translation>Alisin lahat</translation>
     </message>
 </context>
 <context>
@@ -10095,19 +11856,43 @@
         <translation>Kinansela ang pagluwas.</translation>
     </message>
     <message>
-        <source>Some bakes are out of date</source>
-        <translation>Ang ilang bake ay luma na</translation>
+        <source>Sent to the render farm</source>
+        <translation>Ipinadala sa render farm</translation>
+    </message>
+    <message>
+        <source>Added to the render queue</source>
+        <translation>Idinagdag sa render queue</translation>
+    </message>
+    <message>
+        <source>Added to the render queue. Press Start there to render it.</source>
+        <translation>Idinagdag sa render queue. Pindutin ang Simulan doon upang i-render ito.</translation>
+    </message>
+    <message>
+        <source>Add to queue</source>
+        <translation>Idagdag sa queue</translation>
+    </message>
+    <message>
+        <source>Send to farm</source>
+        <translation>Ipadala sa farm</translation>
+    </message>
+    <message>
+        <source>Some pre-rendered sections are out of date</source>
+        <translation>Luma na ang ilang pre-rendered na seksyon</translation>
     </message>
     <message numerus="yes">
-        <source>%n baked range(s) no longer match your edits. Exporting them as is uses the old pictures.</source>
+        <source>%n pre-rendered section(s) no longer match your edits. Exporting them as is uses the old pictures.</source>
         <translation>
-            <numerusform>Hindi na tumutugma ang %n na-bake na saklaw sa iyong mga pag-edit. Ang pag-export sa mga ito kung ano ang naroroon ay gagamit ng mga lumang larawan.</numerusform>
-            <numerusform>Hindi na tumutugma ang %n mga na-bake na saklaw sa iyong mga pag-edit. Ang pag-export sa mga ito kung ano ang naroroon ay gagamit ng mga lumang larawan.</numerusform>
+            <numerusform>%n pre-rendered na seksyon ang hindi na tumutugma sa iyong mga pag-edit. Ang pag-export sa mga ito nang ganito ay gagamit ng mga lumang larawan.</numerusform>
+            <numerusform>%n mga pre-rendered na seksyon ang hindi na tumutugma sa iyong mga pag-edit. Ang pag-export sa mga ito nang ganito ay gagamit ng mga lumang larawan.</numerusform>
         </translation>
     </message>
     <message>
-        <source>Re-bake first</source>
-        <translation>I-bake muli muna</translation>
+        <source>Re-render first</source>
+        <translation>I-render muna muli</translation>
+    </message>
+    <message>
+        <source>Use pre-rendered sections</source>
+        <translation>Gamitin ang mga pre-rendered na seksyon</translation>
     </message>
     <message>
         <source>Re-baking. Export again when it finishes.</source>
@@ -10124,10 +11909,6 @@
     <message>
         <source>Cancel</source>
         <translation>Kanselahin</translation>
-    </message>
-    <message>
-        <source>Use baked ranges</source>
-        <translation>Gamitin ang mga na-bake na saklaw</translation>
     </message>
     <message>
         <source>Read pre-rendered ranges instead of compositing them again</source>
@@ -10224,10 +12005,69 @@
     </message>
 </context>
 <context>
+    <name>ExportDialogSizeEstimate</name>
+    <message>
+        <source>%1 KB</source>
+        <translation>%1 KB</translation>
+    </message>
+    <message>
+        <source>%1 MB</source>
+        <translation>%1 MB</translation>
+    </message>
+    <message>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
+    </message>
+    <message>
+        <source>Estimated size</source>
+        <translation>Tinatayang laki</translation>
+    </message>
+    <message>
+        <source>≈ %1</source>
+        <translation>≈ %1</translation>
+    </message>
+    <message>
+        <source>Estimate — varies with content</source>
+        <translation>Tantiya — nag-iiba ayon sa nilalaman</translation>
+    </message>
+</context>
+<context>
     <name>ExportDialogVideoSection</name>
     <message>
         <source>Saves what you see in the preview. Pick a size — the picture shape stays the same.</source>
         <translation>Inise-save ang nakikita mo sa preview. Pumili ng laki — nananatiling pareho ang hugis ng larawan.</translation>
+    </message>
+    <message>
+        <source>Format</source>
+        <translation>Format</translation>
+    </message>
+    <message>
+        <source>%1×%2. Vertical for TikTok, Reels and Shorts, wide for YouTube.</source>
+        <translation>%1×%2. Patayo para sa TikTok, Reels at Shorts, malapad para sa YouTube.</translation>
+    </message>
+    <message>
+        <source>%1×%2</source>
+        <translation>%1×%2</translation>
+    </message>
+    <message>
+        <source>Choose layout…</source>
+        <translation>Pumili ng layout…</translation>
+    </message>
+    <message>
+        <source>Pick a platform template (YouTube, Instagram, TikTok, …) and quality</source>
+        <translation>Pumili ng template ng platform (YouTube, Instagram, TikTok, …) at kalidad</translation>
+    </message>
+    <message>
+        <source>Auto reframe…</source>
+        <translation>Auto reframe…</translation>
+    </message>
+    <message>
+        <source>Crop the selected clip to follow its subject in a new shape</source>
+        <translation>I-crop ang napiling clip upang sundan ang paksa nito sa isang bagong hugis</translation>
+    </message>
+    <message>
+        <source>Select a video clip on the timeline first</source>
+        <translation>Pumili muna ng video clip sa timeline</translation>
     </message>
     <message>
         <source>Downscale</source>
@@ -10244,6 +12084,10 @@
     <message>
         <source>fps</source>
         <translation>fps</translation>
+    </message>
+    <message>
+        <source>Above the project rate, extra frames come from the source footage, which keeps slowed clips smooth.</source>
+        <translation>Sa itaas ng rate ng proyekto, ang mga dagdag na frame ay nagmumula sa source footage, na nagpapanatiling makinis sa mga pinabagal na clip.</translation>
     </message>
     <message>
         <source>Exporting above the project rate pulls extra frames from the source footage where it has them — this is what makes slowed clips look smooth. Where it doesn&apos;t, frames repeat.</source>
@@ -10268,6 +12112,10 @@
     <message>
         <source>Constant Quality</source>
         <translation>Palagiang Kalidad</translation>
+    </message>
+    <message>
+        <source>Quality</source>
+        <translation>Kalidad</translation>
     </message>
     <message>
         <source>Bitrate</source>
@@ -10619,12 +12467,35 @@
         <translation>Matatanggal ang “%1” at ang na-download nitong data. Maaari mo itong i-install muli mamaya.</translation>
     </message>
     <message>
+        <source>Download all extras?</source>
+        <translation>I-download ang lahat ng add-on?</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>I-download</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n add-on(s) will be downloaded, %1 in total. Once they are installed, everything in Drift works without an internet connection.</source>
+        <translation>
+            <numerusform>%n add-on ang ida-download, %1 lahat. Kapag na-install na, gagana ang lahat sa Drift kahit walang internet.</numerusform>
+            <numerusform>%n add-on ang ida-download, %1 lahat. Kapag na-install na, gagana ang lahat sa Drift kahit walang internet.</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Search extras</source>
         <translation>Maghanap ng mga extra</translation>
     </message>
     <message>
         <source>Clear search</source>
         <translation>I-clear ang paghahanap</translation>
+    </message>
+    <message>
+        <source>Download all…</source>
+        <translation>I-download lahat…</translation>
+    </message>
+    <message>
+        <source>Install every add-on so Drift works offline</source>
+        <translation>I-install ang lahat ng add-on para gumana ang Drift offline</translation>
     </message>
     <message>
         <source>Install from file…</source>
@@ -10927,6 +12798,33 @@
         <translation>Kumpleto ang pagtukoy ng mukha</translation>
     </message>
     <message>
+        <source>Scan this clip for faces first</source>
+        <translation>I-scan muna ang clip na ito para sa mga mukha</translation>
+    </message>
+    <message>
+        <source>This clip&apos;s face track could not be read — re-detect faces</source>
+        <translation>Hindi mabasa ang face track ng clip na ito — tukuyin muli ang mga mukha</translation>
+    </message>
+    <message>
+        <source>Face %1</source>
+        <translation>Mukha %1</translation>
+    </message>
+    <message>
+        <source>Face</source>
+        <translation>Mukha</translation>
+    </message>
+    <message>
+        <source>Mask faces</source>
+        <translation>I-mask ang mga mukha</translation>
+    </message>
+    <message numerus="yes">
+        <source>Masked %n face(s)</source>
+        <translation>
+            <numerusform>Na-mask ang %n mukha</numerusform>
+            <numerusform>Na-mask ang %n mga mukha</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Scanned clip no longer exists</source>
         <translation>Hindi na umiiral ang na-scan na clip</translation>
     </message>
@@ -11010,12 +12908,16 @@
         <translation>Ease Out</translation>
     </message>
     <message>
-        <source>Drag the two handles to shape the cubic. The ends stay pinned, and handles are held inside the box so the curve cannot fold back on itself.</source>
-        <translation>I-drag ang dalawang handle upang hubugin ang cubic. Nananatiling naka-pin ang mga dulo, at hinahawakan ang mga handle sa loob ng kahon upang hindi mabaluktot ang curve sa sarili nito.</translation>
+        <source>Drag the two handles to shape the cubic. The ends stay pinned, and handles are held inside the box so the curve cannot fold back on itself. Shift keeps a handle flat, Ctrl suspends snapping, Esc cancels a drag.</source>
+        <translation>I-drag ang dalawang handle upang hubugin ang cubic. Nananatiling nakapako ang mga dulo, at pinananatili ang mga handle sa loob ng kahon upang hindi matiklop ang kurba sa sarili nito. Pinananatiling patag ng Shift ang isang handle, sinuspinde ng Ctrl ang pag-snap, kinakansela ng Esc ang pag-drag.</translation>
     </message>
     <message>
-        <source>Drag the middle points to shape the ramp (ends stay pinned). Double-click to add a point; Delete removes the selection.</source>
-        <translation>I-drag ang mga gitnang point upang hubugin ang ramp (mananatiling naka-pin ang mga dulo). Mag-double click upang magdagdag ng point; inaalis ng Delete ang pinili.</translation>
+        <source>Click the curve to add a point and drag the points to shape the ramp (ends stay pinned). Delete or double-click removes, drag an empty spot to select several, Esc cancels a drag.</source>
+        <translation>I-click ang kurba upang magdagdag ng punto at i-drag ang mga punto upang hubugin ang ramp (nananatiling nakapako ang mga dulo). Tinatanggal ng Delete o double-click, i-drag ang bakanteng lugar upang pumili ng marami, kinakansela ng Esc ang pag-drag.</translation>
+    </message>
+    <message>
+        <source>Edit curve</source>
+        <translation>I-edit ang curve</translation>
     </message>
     <message>
         <source>Apply</source>
@@ -11124,494 +13026,494 @@
     <name>ForgeCodeTab</name>
     <message>
         <source>Copy</source>
-        <translation type="unfinished">Kopyahin</translation>
+        <translation>Kopyahin</translation>
     </message>
     <message>
         <source>Nothing compiled yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wala pang na-compile.</translation>
     </message>
 </context>
 <context>
     <name>ForgeController</name>
     <message>
         <source>Move nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Ilipat ang mga node</translation>
     </message>
     <message>
         <source>Connect</source>
-        <translation type="unfinished"></translation>
+        <translation>Ikonekta</translation>
     </message>
     <message>
         <source>Disconnect</source>
-        <translation type="unfinished"></translation>
+        <translation>Idiskonekta</translation>
     </message>
     <message>
         <source>Delete nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Burahin ang mga node</translation>
     </message>
     <message>
         <source>Duplicate nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>I-duplicate ang mga node</translation>
     </message>
     <message>
         <source>Paste nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>I-paste ang mga node</translation>
     </message>
     <message>
         <source>Add node</source>
-        <translation type="unfinished"></translation>
+        <translation>Magdagdag ng node</translation>
     </message>
     <message>
         <source>Edit value</source>
-        <translation type="unfinished">I-edit ang halaga</translation>
+        <translation>I-edit ang halaga</translation>
     </message>
     <message>
         <source>Unexpose %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Huwag ilantad ang %1</translation>
     </message>
     <message>
         <source>Expose %1 as slider</source>
-        <translation type="unfinished"></translation>
+        <translation>Ilantad ang %1 bilang slider</translation>
     </message>
     <message>
         <source>Disconnect all</source>
-        <translation type="unfinished"></translation>
+        <translation>Idiskonekta lahat</translation>
     </message>
     <message>
         <source>Preview %1</source>
-        <translation type="unfinished"></translation>
+        <translation>I-preview ang %1</translation>
     </message>
     <message>
         <source>Preview this node</source>
-        <translation type="unfinished"></translation>
+        <translation>I-preview ang node na ito</translation>
     </message>
     <message>
         <source>Preview output</source>
-        <translation type="unfinished"></translation>
+        <translation>I-preview ang output</translation>
     </message>
     <message>
         <source>Edit option</source>
-        <translation type="unfinished"></translation>
+        <translation>I-edit ang opsyon</translation>
     </message>
     <message>
         <source>Expose as slider</source>
-        <translation type="unfinished"></translation>
+        <translation>Ilantad bilang slider</translation>
     </message>
     <message>
         <source>Unexpose slider</source>
-        <translation type="unfinished"></translation>
+        <translation>Huwag ilantad ang slider</translation>
     </message>
     <message>
         <source>Edit slider</source>
-        <translation type="unfinished"></translation>
+        <translation>I-edit ang slider</translation>
     </message>
     <message>
         <source>Reorder sliders</source>
-        <translation type="unfinished"></translation>
+        <translation>Muling ayusin ang mga slider</translation>
     </message>
     <message>
         <source>Remove slider</source>
-        <translation type="unfinished"></translation>
+        <translation>Alisin ang slider</translation>
     </message>
     <message>
         <source>Save preset</source>
-        <translation type="unfinished"></translation>
+        <translation>I-save ang preset</translation>
     </message>
     <message>
         <source>Delete preset</source>
-        <translation type="unfinished"></translation>
+        <translation>Burahin ang preset</translation>
     </message>
     <message>
         <source>Use lowercase letters, digits, underscores and dots, starting with a letter or digit.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gumamit ng maliliit na titik, numero, underscore at tuldok, na nagsisimula sa isang titik o numero.</translation>
     </message>
     <message>
         <source>Unknown field.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi kilalang field.</translation>
     </message>
     <message>
         <source>Edit details</source>
-        <translation type="unfinished"></translation>
+        <translation>I-edit ang mga detalye</translation>
     </message>
     <message>
         <source>This package was not made in Forge.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi ginawa sa Forge ang paketeng ito.</translation>
     </message>
     <message>
         <source>Name the package</source>
-        <translation type="unfinished"></translation>
+        <translation>Pangalanan ang pakete</translation>
     </message>
     <message>
         <source>%1 is already installed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Naka-install na ang %1.</translation>
     </message>
     <message>
         <source>%1 already exists and is not a package folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>Umiiral na ang %1 at hindi ito folder ng pakete.</translation>
     </message>
     <message>
         <source>Cannot open %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi mabuksan ang %1</translation>
     </message>
     <message>
         <source>Audio effects are not supported yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi pa sinusuportahan ang mga audio effect.</translation>
     </message>
     <message>
         <source>Built-in sample</source>
-        <translation type="unfinished"></translation>
+        <translation>Built-in na halimbawa</translation>
     </message>
     <message>
         <source>Cut: %1 to %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Cut: %1 hanggang %2</translation>
     </message>
     <message>
         <source>Clip: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Clip: %1</translation>
     </message>
 </context>
 <context>
     <name>ForgeDetailsTab</name>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Pangalan</translation>
+        <translation>Pangalan</translation>
     </message>
     <message>
         <source>Identifier</source>
-        <translation type="unfinished"></translation>
+        <translation>Tagatukoy</translation>
     </message>
     <message>
         <source>Category</source>
-        <translation type="unfinished"></translation>
+        <translation>Kategorya</translation>
     </message>
     <message>
         <source>Description</source>
-        <translation type="unfinished">Paglalarawan</translation>
+        <translation>Paglalarawan</translation>
     </message>
     <message>
         <source>Author</source>
-        <translation type="unfinished">May-akda</translation>
+        <translation>May-akda</translation>
     </message>
     <message>
         <source>Version</source>
-        <translation type="unfinished"></translation>
+        <translation>Bersyon</translation>
     </message>
     <message>
         <source>Plays as</source>
-        <translation type="unfinished"></translation>
+        <translation>Nagpe-play bilang</translation>
     </message>
     <message>
         <source>In</source>
-        <translation type="unfinished">In</translation>
+        <translation>In</translation>
     </message>
     <message>
         <source>Out</source>
-        <translation type="unfinished">Out</translation>
+        <translation>Out</translation>
     </message>
     <message>
         <source>Default duration</source>
-        <translation type="unfinished"></translation>
+        <translation>Default na tagal</translation>
     </message>
     <message>
         <source>ms</source>
-        <translation type="unfinished">ms</translation>
+        <translation>ms</translation>
     </message>
 </context>
 <context>
     <name>ForgeGraphPanel</name>
     <message>
         <source>Forge node graph</source>
-        <translation type="unfinished"></translation>
+        <translation>Node graph ng Forge</translation>
     </message>
     <message>
         <source>Effect</source>
-        <translation type="unfinished">Epekto</translation>
+        <translation>Epekto</translation>
     </message>
     <message>
         <source>Transition</source>
-        <translation type="unfinished">Transisyon</translation>
+        <translation>Transisyon</translation>
     </message>
     <message>
         <source>Animation</source>
-        <translation type="unfinished">Animasyon</translation>
+        <translation>Animasyon</translation>
     </message>
     <message>
         <source>New %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Bagong %1</translation>
     </message>
     <message>
         <source>Open a saved Forge project</source>
-        <translation type="unfinished"></translation>
+        <translation>Buksan ang naka-save na proyekto sa Forge</translation>
     </message>
     <message>
         <source>Undo</source>
-        <translation type="unfinished">I-undo</translation>
+        <translation>I-undo</translation>
     </message>
     <message>
         <source>Redo</source>
-        <translation type="unfinished">I-redo</translation>
+        <translation>I-redo</translation>
     </message>
     <message>
         <source>Install</source>
-        <translation type="unfinished">I-install</translation>
+        <translation>I-install</translation>
     </message>
     <message>
         <source>Install it into the effect, transition or animation browsers</source>
-        <translation type="unfinished"></translation>
+        <translation>I-install ito sa mga browser ng epekto, transisyon o animasyon</translation>
     </message>
     <message>
         <source>Export</source>
-        <translation type="unfinished">I-export</translation>
+        <translation>I-export</translation>
     </message>
     <message>
         <source>Installed “%1”</source>
-        <translation type="unfinished">Na-install ang “%1”</translation>
+        <translation>Na-install ang “%1”</translation>
     </message>
     <message>
         <source>Replace existing?</source>
-        <translation type="unfinished"></translation>
+        <translation>Palitan ang umiiral?</translation>
     </message>
     <message>
         <source>Replace</source>
-        <translation type="unfinished">Palitan</translation>
+        <translation>Palitan</translation>
     </message>
     <message>
         <source>“%1” is already installed. Replace it with this version?</source>
-        <translation type="unfinished"></translation>
+        <translation>Naka-install na ang “%1”. Palitan ba ito ng bersyong ito?</translation>
     </message>
     <message>
         <source>Export .driftfx…</source>
-        <translation type="unfinished"></translation>
+        <translation>I-export ang .driftfx…</translation>
     </message>
     <message>
         <source>Export .driftfx</source>
-        <translation type="unfinished"></translation>
+        <translation>I-export ang .driftfx</translation>
     </message>
     <message>
         <source>Drift package (*.driftfx)</source>
-        <translation type="unfinished"></translation>
+        <translation>Pakete ng Drift (*.driftfx)</translation>
     </message>
     <message>
         <source>Exported to %1</source>
-        <translation type="unfinished">Na-export sa %1</translation>
+        <translation>Na-export sa %1</translation>
     </message>
     <message>
         <source>Export folder…</source>
-        <translation type="unfinished"></translation>
+        <translation>I-export ang folder…</translation>
     </message>
     <message>
         <source>Export folder</source>
-        <translation type="unfinished"></translation>
+        <translation>I-export ang folder</translation>
     </message>
     <message>
         <source>No saved projects yet</source>
-        <translation type="unfinished"></translation>
+        <translation>Wala pang naka-save na proyekto</translation>
     </message>
 </context>
 <context>
     <name>ForgeInspectorPanel</name>
     <message>
         <source>Forge inspector</source>
-        <translation type="unfinished"></translation>
+        <translation>Inspector ng Forge</translation>
     </message>
     <message>
         <source>Node</source>
-        <translation type="unfinished"></translation>
+        <translation>Node</translation>
     </message>
     <message>
         <source>Sliders</source>
-        <translation type="unfinished"></translation>
+        <translation>Mga Slider</translation>
     </message>
     <message>
         <source>Details</source>
-        <translation type="unfinished">Mga Detalye</translation>
+        <translation>Mga Detalye</translation>
     </message>
     <message>
         <source>Code</source>
-        <translation type="unfinished"></translation>
+        <translation>Code</translation>
     </message>
 </context>
 <context>
     <name>ForgeNodeTab</name>
     <message>
         <source>Slider: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Slider: %1</translation>
     </message>
     <message>
         <source>Select a single node in the graph to edit its settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pumili ng iisang node sa graph upang i-edit ang mga setting nito.</translation>
     </message>
     <message>
         <source>Connected</source>
-        <translation type="unfinished"></translation>
+        <translation>Nakakonekta</translation>
     </message>
     <message>
         <source>Expose</source>
-        <translation type="unfinished"></translation>
+        <translation>Ilantad</translation>
     </message>
     <message>
         <source>Unexpose</source>
-        <translation type="unfinished"></translation>
+        <translation>Huwag ilantad</translation>
     </message>
     <message>
         <source>Comma-separated choices</source>
-        <translation type="unfinished"></translation>
+        <translation>Mga pagpipiliang pinaghihiwalay ng kuwit</translation>
     </message>
     <message>
         <source>Not exposed</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi nakalantad</translation>
     </message>
 </context>
 <context>
     <name>ForgePalettePanel</name>
     <message>
         <source>Forge node palette</source>
-        <translation type="unfinished"></translation>
+        <translation>Palette ng node sa Forge</translation>
     </message>
     <message>
         <source>Search nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Maghanap ng mga node</translation>
     </message>
 </context>
 <context>
     <name>ForgePreviewBar</name>
     <message>
         <source>Plays across the cut; Loop repeats the transition window.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nagpe-play sa pagitan ng cut; inuulit ng Loop ang window ng transisyon.</translation>
     </message>
     <message>
         <source>Loop repeats the in or out window of the clip.</source>
-        <translation type="unfinished"></translation>
+        <translation>Inuulit ng Loop ang simula o dulo ng window ng clip.</translation>
     </message>
     <message>
         <source>Shown on the target clip with the current slider values.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ipinapakita sa target na clip gamit ang kasalukuyang mga halaga ng slider.</translation>
     </message>
     <message>
         <source>Previewing a single node</source>
-        <translation type="unfinished"></translation>
+        <translation>Nagpi-preview ng iisang node</translation>
     </message>
     <message>
         <source>Compiles</source>
-        <translation type="unfinished"></translation>
+        <translation>Nako-compile</translation>
     </message>
     <message numerus="yes">
         <source>%n error(s)</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>%n error</numerusform>
             <numerusform>%n mga error</numerusform>
         </translation>
     </message>
     <message>
         <source>Use selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Gamitin ang napili</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation type="unfinished">Ihinto</translation>
+        <translation>Ihinto</translation>
     </message>
     <message>
         <source>Loop play</source>
-        <translation type="unfinished"></translation>
+        <translation>Paulit-ulit na pag-play</translation>
     </message>
     <message>
         <source>Preview output</source>
-        <translation type="unfinished"></translation>
+        <translation>I-preview ang output</translation>
     </message>
     <message>
         <source>Follow selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Sundan ang napili</translation>
     </message>
     <message>
         <source>In</source>
-        <translation type="unfinished">In</translation>
+        <translation>In</translation>
     </message>
     <message>
         <source>Out</source>
-        <translation type="unfinished">Out</translation>
+        <translation>Out</translation>
     </message>
     <message>
         <source>ms</source>
-        <translation type="unfinished">ms</translation>
+        <translation>ms</translation>
     </message>
 </context>
 <context>
     <name>ForgeSlidersTab</name>
     <message>
         <source>Reset values</source>
-        <translation type="unfinished"></translation>
+        <translation>I-reset ang mga halaga</translation>
     </message>
     <message>
         <source>Preset name</source>
-        <translation type="unfinished"></translation>
+        <translation>Pangalan ng preset</translation>
     </message>
     <message>
         <source>Save preset</source>
-        <translation type="unfinished"></translation>
+        <translation>I-save ang preset</translation>
     </message>
     <message>
         <source>Delete preset</source>
-        <translation type="unfinished"></translation>
+        <translation>Burahin ang preset</translation>
     </message>
     <message>
         <source>No sliders yet. Right-click a node and choose Expose as slider, or use Expose in the Node tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wala pang slider. Mag-right-click sa isang node at piliin ang Ilantad bilang slider, o gamitin ang Ilantad sa tab ng Node.</translation>
     </message>
     <message>
         <source>Label</source>
-        <translation type="unfinished">Label</translation>
+        <translation>Label</translation>
     </message>
     <message>
         <source>Move up</source>
-        <translation type="unfinished">Ilipat pataas</translation>
+        <translation>Ilipat pataas</translation>
     </message>
     <message>
         <source>Move down</source>
-        <translation type="unfinished">Ilipat pababa</translation>
+        <translation>Ilipat pababa</translation>
     </message>
     <message>
         <source>Remove slider</source>
-        <translation type="unfinished"></translation>
+        <translation>Alisin ang slider</translation>
     </message>
     <message>
         <source>identifier</source>
-        <translation type="unfinished"></translation>
+        <translation>tagatukoy</translation>
     </message>
     <message>
         <source>Min</source>
-        <translation type="unfinished"></translation>
+        <translation>Pinakamababa</translation>
     </message>
     <message>
         <source>Max</source>
-        <translation type="unfinished"></translation>
+        <translation>Pinakamataas</translation>
     </message>
     <message>
         <source>Default</source>
-        <translation type="unfinished">Default</translation>
+        <translation>Default</translation>
     </message>
     <message>
         <source>On by default</source>
-        <translation type="unfinished"></translation>
+        <translation>Naka-on bilang default</translation>
     </message>
     <message>
         <source>Default color</source>
-        <translation type="unfinished"></translation>
+        <translation>Default na kulay</translation>
     </message>
     <message>
         <source>Comma-separated options</source>
-        <translation type="unfinished"></translation>
+        <translation>Mga opsyong pinaghihiwalay ng kuwit</translation>
     </message>
     <message>
         <source>Group</source>
-        <translation type="unfinished"></translation>
+        <translation>Grupo</translation>
     </message>
     <message>
         <source>Preview</source>
-        <translation type="unfinished">Preview</translation>
+        <translation>Preview</translation>
     </message>
     <message>
         <source>Nothing uses this slider.</source>
-        <translation type="unfinished"></translation>
+        <translation>Walang gumagamit sa slider na ito.</translation>
     </message>
 </context>
 <context>
@@ -11679,6 +13581,10 @@
     <message>
         <source>Height</source>
         <translation>Taas</translation>
+    </message>
+    <message>
+        <source>Crop on canvas</source>
+        <translation>I-crop sa canvas</translation>
     </message>
     <message>
         <source>Starts at</source>
@@ -11774,6 +13680,59 @@
     </message>
 </context>
 <context>
+    <name>GeneratorCard</name>
+    <message>
+        <source>Couldn’t add the generator.</source>
+        <translation>Hindi maidagdag ang generator.</translation>
+    </message>
+    <message>
+        <source>%1 — click to add at the playhead</source>
+        <translation>%1 — i-click upang idagdag sa playhead</translation>
+    </message>
+    <message>
+        <source>Add at playhead</source>
+        <translation>Idagdag sa playhead</translation>
+    </message>
+</context>
+<context>
+    <name>GeneratorInspector</name>
+    <message>
+        <source>Generator</source>
+        <translation>Generator</translation>
+    </message>
+    <message>
+        <source>Seed</source>
+        <translation>Seed</translation>
+    </message>
+    <message>
+        <source>Generator seed</source>
+        <translation>Seed ng generator</translation>
+    </message>
+    <message>
+        <source>Parameters</source>
+        <translation>Mga Parameter</translation>
+    </message>
+    <message>
+        <source>Generator parameters</source>
+        <translation>Mga parameter ng generator</translation>
+    </message>
+    <message>
+        <source>Emoji or path to an image</source>
+        <translation>Emoji o path patungo sa isang larawan</translation>
+    </message>
+</context>
+<context>
+    <name>GeneratorsTab</name>
+    <message>
+        <source>Search generators</source>
+        <translation>Maghanap ng mga generator</translation>
+    </message>
+    <message>
+        <source>No generators match “%1”.</source>
+        <translation>Walang generator na tumutugma sa “%1”.</translation>
+    </message>
+</context>
+<context>
     <name>GlobalSearchPopup</name>
     <message>
         <source>Action</source>
@@ -11832,8 +13791,48 @@
         <translation>Kontrol</translation>
     </message>
     <message>
+        <source>Ask</source>
+        <translation>Magtanong</translation>
+    </message>
+    <message>
+        <source>Suggestion</source>
+        <translation>Mungkahi</translation>
+    </message>
+    <message>
         <source>No matches</source>
         <translation>Walang mga tugma</translation>
+    </message>
+    <message>
+        <source>No matches for “%1”</source>
+        <translation>Walang tugma para sa “%1”</translation>
+    </message>
+    <message>
+        <source>Popular searches</source>
+        <translation>Mga sikat na paghahanap</translation>
+    </message>
+    <message>
+        <source>Captions</source>
+        <translation>Mga Caption</translation>
+    </message>
+    <message>
+        <source>Remove background</source>
+        <translation>Alisin ang background</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>Bilis</translation>
+    </message>
+    <message>
+        <source>Crop</source>
+        <translation>I-crop</translation>
+    </message>
+    <message>
+        <source>Stabilize</source>
+        <translation>Patatagin</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>I-export</translation>
     </message>
 </context>
 <context>
@@ -11977,6 +13976,10 @@
     <message>
         <source>Release to remove</source>
         <translation>Bitawan upang alisin</translation>
+    </message>
+    <message>
+        <source>Move guide</source>
+        <translation>Ilipat ang gabay</translation>
     </message>
 </context>
 <context>
@@ -12198,16 +14201,16 @@
     </message>
     <message numerus="yes">
         <source>%n step(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n hakbang</numerusform>
+            <numerusform>%n mga hakbang</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n state(s) in memory</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n estado sa memory</numerusform>
+            <numerusform>%n mga estado sa memory</numerusform>
         </translation>
     </message>
     <message>
@@ -12216,95 +14219,95 @@
     </message>
     <message>
         <source>Clear history…</source>
-        <translation type="unfinished"></translation>
+        <translation>I-clear ang history…</translation>
     </message>
     <message>
         <source>Clear history</source>
-        <translation type="unfinished"></translation>
+        <translation>I-clear ang history</translation>
     </message>
     <message>
         <source>Clear</source>
-        <translation type="unfinished">I-clear</translation>
+        <translation>I-clear</translation>
     </message>
     <message>
         <source>Frees undo memory. Undone steps (redo) are dropped too, and cleared steps can&apos;t be restored.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nagpapalaya ng memory sa pag-undo. Tinatanggal din ang mga na-undo na hakbang (redo), at hindi na maibabalik ang mga na-clear na hakbang.</translation>
     </message>
     <message>
         <source>Keep last steps</source>
-        <translation type="unfinished"></translation>
+        <translation>Panatilihin ang mga huling hakbang</translation>
     </message>
     <message>
         <source>Snapshots</source>
-        <translation type="unfinished"></translation>
+        <translation>Mga Snapshot</translation>
     </message>
     <message>
         <source>Named copies of the project at this step, kept outside the undo stack</source>
-        <translation type="unfinished"></translation>
+        <translation>Mga may pangalang kopya ng proyekto sa hakbang na ito, na nakatago sa labas ng undo stack</translation>
     </message>
     <message>
         <source>Save snapshot…</source>
-        <translation type="unfinished"></translation>
+        <translation>I-save ang snapshot…</translation>
     </message>
     <message>
         <source>Save snapshot</source>
-        <translation type="unfinished"></translation>
+        <translation>I-save ang snapshot</translation>
     </message>
     <message>
         <source>This project…</source>
-        <translation type="unfinished"></translation>
+        <translation>Ang proyektong ito…</translation>
     </message>
     <message>
         <source>Undo history settings for this project</source>
-        <translation type="unfinished"></translation>
+        <translation>Mga setting ng history ng pag-undo para sa proyektong ito</translation>
     </message>
     <message>
         <source>No snapshots yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wala pang mga snapshot.</translation>
     </message>
     <message>
         <source>Restore</source>
-        <translation type="unfinished">Ibalik</translation>
+        <translation>Ibalik</translation>
     </message>
     <message>
         <source>Before colour pass</source>
-        <translation type="unfinished"></translation>
+        <translation>Bago ang colour pass</translation>
     </message>
     <message>
         <source>Restore snapshot</source>
-        <translation type="unfinished"></translation>
+        <translation>Ibalik ang snapshot</translation>
     </message>
     <message>
         <source>Replaces the project with this snapshot. A snapshot that is no longer in the undo history starts a new history, so steps after it can&apos;t be restored.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pinapalitan ang proyekto ng snapshot na ito. Ang snapshot na wala na sa history ng pag-undo ay nagsisimula ng bagong history, kaya hindi na maibabalik ang mga hakbang pagkatapos nito.</translation>
     </message>
     <message>
         <source>History settings for this project</source>
-        <translation type="unfinished"></translation>
+        <translation>Mga setting ng history para sa proyektong ito</translation>
     </message>
     <message>
         <source>Apply</source>
-        <translation type="unfinished">Gamitin</translation>
+        <translation>Gamitin</translation>
     </message>
     <message>
         <source>This project overrides the app&apos;s undo history settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ino-override ng proyektong ito ang mga setting ng history ng pag-undo ng app.</translation>
     </message>
     <message>
         <source>Following the app&apos;s undo history settings (Settings, General).</source>
-        <translation type="unfinished"></translation>
+        <translation>Sinusunod ang mga setting ng history ng pag-undo ng app (Mga Setting, Pangkalahatan).</translation>
     </message>
     <message>
         <source>Undo steps kept (-1 unlimited, 0 off)</source>
-        <translation type="unfinished"></translation>
+        <translation>Mga hakbang ng pag-undo na pinananatili (-1 walang limitasyon, 0 naka-off)</translation>
     </message>
     <message>
         <source>Save history with the project</source>
-        <translation type="unfinished"></translation>
+        <translation>I-save ang history kasama ng proyekto</translation>
     </message>
     <message>
         <source>Use app settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Gamitin ang mga setting ng app</translation>
     </message>
     <message>
         <source>Nothing to undo yet. Your edits will be listed here.</source>
@@ -12419,6 +14422,459 @@
     <message>
         <source>Close</source>
         <translation>Isara</translation>
+    </message>
+</context>
+<context>
+    <name>InlineTip</name>
+    <message>
+        <source>Hide this tip</source>
+        <translation>Itago ang tip na ito</translation>
+    </message>
+</context>
+<context>
+    <name>Interchange</name>
+    <message>
+        <source>Sony/MAGIX VEGAS Pro</source>
+        <translation>Sony/MAGIX VEGAS Pro</translation>
+    </message>
+    <message>
+        <source>Effects other than Levels, Color Corrector and Sharpen are dropped.</source>
+        <translation>Ang mga epektong bukod sa Levels, Color Corrector at Sharpen ay inaalis.</translation>
+    </message>
+    <message>
+        <source>Envelopes and keyframes are not read.</source>
+        <translation>Hindi binabasa ang mga envelope at keyframe.</translation>
+    </message>
+    <message>
+        <source>Nested projects that cannot be opened are left out.</source>
+        <translation>Ang mga nested na proyekto na hindi mabuksan ay iniiwan.</translation>
+    </message>
+    <message>
+        <source>Adobe Premiere Pro</source>
+        <translation>Adobe Premiere Pro</translation>
+    </message>
+    <message>
+        <source>Transitions are dropped.</source>
+        <translation>Inaalis ang mga transisyon.</translation>
+    </message>
+    <message>
+        <source>Effects and keyframes are dropped.</source>
+        <translation>Inaalis ang mga epekto at keyframe.</translation>
+    </message>
+    <message>
+        <source>Audio levels and opacity are not read.</source>
+        <translation>Hindi binabasa ang mga antas ng audio at opacity.</translation>
+    </message>
+    <message>
+        <source>Only the first sequence is imported.</source>
+        <translation>Tanging ang unang sequence ang ini-import.</translation>
+    </message>
+    <message>
+        <source>DaVinci Resolve / FCPXML</source>
+        <translation>DaVinci Resolve / FCPXML</translation>
+    </message>
+    <message>
+        <source>The timeline is flattened to one video track and one audio track.</source>
+        <translation>Pina-flatten ang timeline sa isang video track at isang audio track.</translation>
+    </message>
+    <message>
+        <source>Effects, transitions, keyframes, retiming and audio levels are dropped.</source>
+        <translation>Inaalis ang mga epekto, transisyon, keyframe, retiming at mga antas ng audio.</translation>
+    </message>
+    <message>
+        <source>Markers and compound or multicam clips are dropped.</source>
+        <translation>Inaalis ang mga marker at mga compound o multicam clip.</translation>
+    </message>
+    <message>
+        <source>A .drp project is always opened at 1080p 24 fps.</source>
+        <translation>Palaging binubuksan ang isang .drp na proyekto sa 1080p 24 fps.</translation>
+    </message>
+    <message>
+        <source>When the chosen timeline is not found, the default timeline is used.</source>
+        <translation>Kapag hindi nahanap ang napiling timeline, ginagamit ang default na timeline.</translation>
+    </message>
+    <message>
+        <source>Kdenlive / Shotcut (MLT)</source>
+        <translation>Kdenlive / Shotcut (MLT)</translation>
+    </message>
+    <message>
+        <source>Guides and markers are not read.</source>
+        <translation>Hindi binabasa ang mga gabay at marker.</translation>
+    </message>
+    <message>
+        <source>Only the last sequence is imported; earlier ones are ignored.</source>
+        <translation>Tanging ang huling sequence ang ini-import; binabalewala ang mga nauna.</translation>
+    </message>
+    <message>
+        <source>Filters and transitions are dropped, including their keyframes.</source>
+        <translation>Inaalis ang mga filter at transisyon, kabilang ang kanilang mga keyframe.</translation>
+    </message>
+    <message>
+        <source>Colour, noise and count generators are left as gaps.</source>
+        <translation>Ang mga generator ng kulay, ingay at bilang ay iniiwang mga puwang.</translation>
+    </message>
+    <message>
+        <source>Volume and pan are not read.</source>
+        <translation>Hindi binabasa ang volume at pan.</translation>
+    </message>
+    <message>
+        <source>Motion Graphics Template</source>
+        <translation>Motion Graphics Template</translation>
+    </message>
+    <message>
+        <source>Imported as a single clip inserted into the current project.</source>
+        <translation>Ini-import bilang isang clip na isinisingit sa kasalukuyang proyekto.</translation>
+    </message>
+    <message>
+        <source>Only the properties the template exposes are carried over.</source>
+        <translation>Tanging ang mga katangiang inilantad ng template ang naililipat.</translation>
+    </message>
+    <message>
+        <source>CMX 3600 EDL</source>
+        <translation>CMX 3600 EDL</translation>
+    </message>
+    <message>
+        <source>Speed changes (M2) and retiming are dropped.</source>
+        <translation>Inaalis ang mga pagbabago sa bilis (M2) at retiming.</translation>
+    </message>
+    <message>
+        <source>Clips and tracks are not written; only markers are exported.</source>
+        <translation>Hindi isinusulat ang mga clip at track; mga marker lamang ang ine-export.</translation>
+    </message>
+    <message>
+        <source>Adjustment tracks are not written.</source>
+        <translation>Hindi isinusulat ang mga adjustment track.</translation>
+    </message>
+    <message>
+        <source>Hidden tracks are not written.</source>
+        <translation>Hindi isinusulat ang mga nakatagong track.</translation>
+    </message>
+    <message>
+        <source>Disabled clips are not written.</source>
+        <translation>Hindi isinusulat ang mga naka-disable na clip.</translation>
+    </message>
+    <message>
+        <source>Text clips are not written with their text.</source>
+        <translation>Hindi isinusulat ang mga text clip kasama ng kanilang teksto.</translation>
+    </message>
+    <message>
+        <source>Nested sequence clips are not written.</source>
+        <translation>Hindi isinusulat ang mga nested sequence clip.</translation>
+    </message>
+    <message>
+        <source>Effects are not written.</source>
+        <translation>Hindi isinusulat ang mga epekto.</translation>
+    </message>
+    <message>
+        <source>Speed changes are not written; the clip plays at normal speed.</source>
+        <translation>Hindi isinusulat ang mga pagbabago sa bilis; nagpe-play ang clip sa normal na bilis.</translation>
+    </message>
+    <message>
+        <source>Keyframes are not written.</source>
+        <translation>Hindi isinusulat ang mga keyframe.</translation>
+    </message>
+    <message>
+        <source>Transitions are not written.</source>
+        <translation>Hindi isinusulat ang mga transisyon.</translation>
+    </message>
+    <message>
+        <source>Only the open timeline is written; other sequences are left out.</source>
+        <translation>Tanging ang nakabukas na timeline ang isinusulat; iniiwan ang iba pang mga sequence.</translation>
+    </message>
+    <message>
+        <source>OpenTimelineIO</source>
+        <translation>OpenTimelineIO</translation>
+    </message>
+    <message>
+        <source>Marker colours are dropped.</source>
+        <translation>Inaalis ang mga kulay ng marker.</translation>
+    </message>
+    <message>
+        <source>Effects other than a constant speed change are dropped.</source>
+        <translation>Inaalis ang mga epektong bukod sa pare-parehong pagbabago ng bilis.</translation>
+    </message>
+    <message>
+        <source>Nested stacks and generator references are left as gaps.</source>
+        <translation>Ang mga nested stack at mga sanggunian ng generator ay iniiwang mga puwang.</translation>
+    </message>
+    <message>
+        <source>Only the first stack is read.</source>
+        <translation>Tanging ang unang stack ang binabasa.</translation>
+    </message>
+    <message>
+        <source>Resolution and frame rate are guessed when the file does not say.</source>
+        <translation>Hinuhulaan ang resolution at frame rate kapag hindi ito sinasabi ng file.</translation>
+    </message>
+    <message>
+        <source>Effects, transitions and keyframes are not written.</source>
+        <translation>Hindi isinusulat ang mga epekto, transisyon at keyframe.</translation>
+    </message>
+    <message>
+        <source>Speed changes and text clips are not written.</source>
+        <translation>Hindi isinusulat ang mga pagbabago sa bilis at mga text clip.</translation>
+    </message>
+    <message>
+        <source>Nested sequences and other sequences are not written.</source>
+        <translation>Hindi isinusulat ang mga nested sequence at iba pang sequence.</translation>
+    </message>
+    <message>
+        <source>Final Cut Pro XML</source>
+        <translation>Final Cut Pro XML</translation>
+    </message>
+    <message>
+        <source>Disabled clips are dropped.</source>
+        <translation>Inaalis ang mga naka-disable na clip.</translation>
+    </message>
+    <message>
+        <source>VEGAS markers (TSV)</source>
+        <translation>Mga marker ng VEGAS (TSV)</translation>
+    </message>
+    <message>
+        <source>Only markers and regions are written; clips are not exported.</source>
+        <translation>Mga marker at rehiyon lamang ang isinusulat; hindi ine-export ang mga clip.</translation>
+    </message>
+    <message>
+        <source>This VEGAS plugin is not supported and was dropped.</source>
+        <translation>Hindi sinusuportahan ang plugin ng VEGAS na ito at inalis.</translation>
+    </message>
+    <message>
+        <source>A nested VEGAS project could not be imported.</source>
+        <translation>Hindi ma-import ang isang nested na proyekto ng VEGAS.</translation>
+    </message>
+</context>
+<context>
+    <name>InterchangeController</name>
+    <message>
+        <source>That file location isn’t valid</source>
+        <translation>Hindi wasto ang lokasyon ng file na iyon</translation>
+    </message>
+    <message>
+        <source>Drift doesn’t recognise this file as an importable format.</source>
+        <translation>Hindi kinikilala ng Drift ang file na ito bilang isang na-i-import na format.</translation>
+    </message>
+    <message>
+        <source>Failed to read the Motion Graphics Template</source>
+        <translation>Nabigong basahin ang Motion Graphics Template</translation>
+    </message>
+    <message>
+        <source>Failed to read this file</source>
+        <translation>Nabigong basahin ang file na ito</translation>
+    </message>
+    <message>
+        <source>Failed to unpack Motion Graphics Template</source>
+        <translation>Nabigong i-unpack ang Motion Graphics Template</translation>
+    </message>
+    <message>
+        <source>Failed to apply template to project</source>
+        <translation>Nabigong ilapat ang template sa proyekto</translation>
+    </message>
+    <message>
+        <source>Import template: %1</source>
+        <translation>Mag-import ng template: %1</translation>
+    </message>
+    <message>
+        <source>Template imported: %1</source>
+        <translation>Na-import ang template: %1</translation>
+    </message>
+    <message>
+        <source>That export location isn’t valid</source>
+        <translation>Hindi wasto ang lokasyon ng pag-export na iyon</translation>
+    </message>
+    <message>
+        <source>Export failed</source>
+        <translation>Nabigo ang pag-export</translation>
+    </message>
+    <message>
+        <source>Exported %1</source>
+        <translation>Na-export ang %1</translation>
+    </message>
+</context>
+<context>
+    <name>InterchangeGapList</name>
+    <message>
+        <source>Known limitations</source>
+        <translation>Mga kilalang limitasyon</translation>
+    </message>
+</context>
+<context>
+    <name>InterchangeReportView</name>
+    <message>
+        <source>Nothing is lost.</source>
+        <translation>Walang nawala.</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Error</translation>
+    </message>
+    <message>
+        <source>Dropped</source>
+        <translation>Inalis</translation>
+    </message>
+    <message>
+        <source>Degraded</source>
+        <translation>Binabaan ang kalidad</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>Impormasyon</translation>
+    </message>
+    <message>
+        <source>Transitions</source>
+        <translation>Pagbabagong-kalagayan</translation>
+    </message>
+    <message>
+        <source>Effects</source>
+        <translation>Epekto</translation>
+    </message>
+    <message>
+        <source>Speed changes</source>
+        <translation>Mga pagbabago sa bilis</translation>
+    </message>
+    <message>
+        <source>Keyframes</source>
+        <translation>Mga Keyframe</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Teksto</translation>
+    </message>
+    <message>
+        <source>Nested sequences</source>
+        <translation>Mga nested sequence</translation>
+    </message>
+    <message>
+        <source>Sequences</source>
+        <translation>Mga Sequence</translation>
+    </message>
+    <message>
+        <source>Markers</source>
+        <translation>Mga Marker</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>Audyo</translation>
+    </message>
+    <message>
+        <source>Generators</source>
+        <translation>Mga Generator</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Media</translation>
+    </message>
+    <message>
+        <source>Format</source>
+        <translation>Format</translation>
+    </message>
+    <message>
+        <source>Tracks</source>
+        <translation>Mga Track</translation>
+    </message>
+    <message>
+        <source>Disabled clips</source>
+        <translation>Mga naka-disable na clip</translation>
+    </message>
+    <message>
+        <source>Clips</source>
+        <translation>Mga Clip</translation>
+    </message>
+    <message>
+        <source>Assets</source>
+        <translation>Mga Asset</translation>
+    </message>
+    <message>
+        <source>Missing assets</source>
+        <translation>Mga nawawalang asset</translation>
+    </message>
+</context>
+<context>
+    <name>InterchangeStabilityChip</name>
+    <message>
+        <source>Stable</source>
+        <translation>Matatag</translation>
+    </message>
+    <message>
+        <source>Beta</source>
+        <translation>Beta</translation>
+    </message>
+    <message>
+        <source>Experimental</source>
+        <translation>Eksperimental</translation>
+    </message>
+</context>
+<context>
+    <name>InterchangeWindow</name>
+    <message>
+        <source>Import / Export</source>
+        <translation>Mag-import / Mag-export</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>All supported (%1)</source>
+        <translation>Lahat ng sinusuportahan (%1)</translation>
+    </message>
+    <message>
+        <source>Choose a file to import</source>
+        <translation>Pumili ng file na i-import</translation>
+    </message>
+    <message>
+        <source>Export %1</source>
+        <translation>I-export ang %1</translation>
+    </message>
+    <message>
+        <source>Import a project from another editor</source>
+        <translation>Mag-import ng proyekto mula sa ibang editor</translation>
+    </message>
+    <message>
+        <source>Export the timeline for another editor</source>
+        <translation>I-export ang timeline para sa ibang editor</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Mag-import</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>I-export</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Pumili ng file…</translation>
+    </message>
+    <message>
+        <source>Choose another file…</source>
+        <translation>Pumili ng ibang file…</translation>
+    </message>
+    <message>
+        <source>Nothing is lost in this import.</source>
+        <translation>Walang nawala sa pag-import na ito.</translation>
+    </message>
+    <message>
+        <source>Imported. The report stays here for reference.</source>
+        <translation>Na-import. Nananatili rito ang ulat bilang sanggunian.</translation>
+    </message>
+    <message>
+        <source>Adds to the current project</source>
+        <translation>Idinaragdag sa kasalukuyang proyekto</translation>
+    </message>
+    <message>
+        <source>Opens as a new untitled project</source>
+        <translation>Binubuksan bilang bagong proyektong walang pamagat</translation>
+    </message>
+    <message>
+        <source>Insert at playhead</source>
+        <translation>Isingit sa playhead</translation>
+    </message>
+    <message>
+        <source>Nothing is lost in this export.</source>
+        <translation>Walang nawala sa pag-export na ito.</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>I-export…</translation>
     </message>
 </context>
 <context>
@@ -12599,10 +15055,6 @@
         <translation>Na-clear ang mga keyframe</translation>
     </message>
     <message>
-        <source>Nudge keyframes</source>
-        <translation>I-nudge ang mga keyframe</translation>
-    </message>
-    <message>
         <source>Move keyframes</source>
         <translation>Ilipat ang mga keyframe</translation>
     </message>
@@ -12750,11 +15202,11 @@
     </message>
     <message>
         <source>Auto-smooth keyframes</source>
-        <translation type="unfinished"></translation>
+        <translation>Awtomatikong pakinisin ang mga keyframe</translation>
     </message>
     <message>
-        <source>Edit keyframe curve</source>
-        <translation>I-edit ang curve ng keyframe</translation>
+        <source>No keyframes on this clip</source>
+        <translation>Walang mga keyframe sa clip na ito</translation>
     </message>
     <message>
         <source>%1 (keyframes off)</source>
@@ -12773,8 +15225,20 @@
         <translation>Aking easing %1</translation>
     </message>
     <message>
+        <source>Interpolation</source>
+        <translation>Interpolation</translation>
+    </message>
+    <message>
+        <source>Smooth</source>
+        <translation>Makinis</translation>
+    </message>
+    <message>
         <source>Straight</source>
         <translation>Diretso</translation>
+    </message>
+    <message>
+        <source>Hold</source>
+        <translation>Hold</translation>
     </message>
     <message>
         <source>Easing…</source>
@@ -12783,10 +15247,6 @@
     <message>
         <source>Save curve as preset…</source>
         <translation>I-save ang curve bilang preset…</translation>
-    </message>
-    <message>
-        <source>Jump</source>
-        <translation>Lundag</translation>
     </message>
 </context>
 <context>
@@ -12833,26 +15293,19 @@
     </message>
     <message>
         <source>Add timeline markers at the detected beats</source>
-        <translation type="unfinished"></translation>
+        <translation>Magdagdag ng mga marker ng timeline sa mga natukoy na beat</translation>
     </message>
     <message>
         <source>Auto-smooth the focused curve</source>
-        <translation type="unfinished"></translation>
+        <translation>Awtomatikong pakinisin ang nakatutok na kurba</translation>
     </message>
     <message>
         <source>Auto-smooth every shown curve</source>
-        <translation type="unfinished"></translation>
+        <translation>Awtomatikong pakinisin ang bawat ipinapakitang kurba</translation>
     </message>
     <message>
         <source>More keyframe tools</source>
         <translation>Higit pang mga tool sa keyframe</translation>
-    </message>
-</context>
-<context>
-    <name>KeyframeGraphKeyDot</name>
-    <message>
-        <source>Move keyframe</source>
-        <translation>Ilipat ang keyframe</translation>
     </message>
 </context>
 <context>
@@ -12882,10 +15335,29 @@
     </message>
 </context>
 <context>
-    <name>KeyframeGraphTangentHandle</name>
+    <name>KeyframeInteraction</name>
+    <message numerus="yes">
+        <source>%n key(s)</source>
+        <translation>
+            <numerusform>%n key</numerusform>
+            <numerusform>%n mga key</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move keyframes</source>
+        <translation>Ilipat ang mga keyframe</translation>
+    </message>
     <message>
         <source>Edit keyframe curve</source>
         <translation>I-edit ang curve ng keyframe</translation>
+    </message>
+    <message>
+        <source>Stretch keyframes</source>
+        <translation>I-stretch ang mga keyframe</translation>
+    </message>
+    <message>
+        <source>Nudge keyframes</source>
+        <translation>I-nudge ang mga keyframe</translation>
     </message>
 </context>
 <context>
@@ -12895,8 +15367,16 @@
         <translation>Diretso</translation>
     </message>
     <message>
-        <source>Jump</source>
-        <translation>Lundag</translation>
+        <source>Interpolation</source>
+        <translation>Interpolation</translation>
+    </message>
+    <message>
+        <source>Smooth</source>
+        <translation>Makinis</translation>
+    </message>
+    <message>
+        <source>Hold</source>
+        <translation>Hold</translation>
     </message>
     <message>
         <source>Easing…</source>
@@ -12924,31 +15404,6 @@
     </message>
 </context>
 <context>
-    <name>KeyframesCurvesInteraction</name>
-    <message>
-        <source>Move keyframes</source>
-        <translation>Ilipat ang mga keyframe</translation>
-    </message>
-    <message>
-        <source>Edit keyframe curve</source>
-        <translation>I-edit ang curve ng keyframe</translation>
-    </message>
-</context>
-<context>
-    <name>KeyframesInteractionSurface</name>
-    <message>
-        <source>Move keyframes</source>
-        <translation>Ilipat ang mga keyframe</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n key(s)</source>
-        <translation>
-            <numerusform>%n key</numerusform>
-            <numerusform>%n mga key</numerusform>
-        </translation>
-    </message>
-</context>
-<context>
     <name>KeyframesPanel</name>
     <message>
         <source>Keyframe editor</source>
@@ -12956,7 +15411,7 @@
     </message>
     <message>
         <source>Auto-smooth keyframes</source>
-        <translation type="unfinished"></translation>
+        <translation>Awtomatikong pakinisin ang mga keyframe</translation>
     </message>
     <message>
         <source>Scale</source>
@@ -12977,13 +15432,6 @@
     <message>
         <source>This clip has no animatable properties</source>
         <translation>Walang katangiang maaaring i-animate ang clip na ito</translation>
-    </message>
-</context>
-<context>
-    <name>KeyframesStretchBox</name>
-    <message>
-        <source>Stretch keyframes</source>
-        <translation>I-stretch ang mga keyframe</translation>
     </message>
 </context>
 <context>
@@ -13010,7 +15458,7 @@
     </message>
     <message>
         <source>Auto-smooth the selected keyframes, or every key of the selected properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Awtomatikong pakinisin ang mga napiling keyframe, o bawat key ng mga napiling katangian</translation>
     </message>
     <message>
         <source>Lanes</source>
@@ -13104,6 +15552,113 @@
     </message>
 </context>
 <context>
+    <name>Keymap</name>
+    <message>
+        <source>File &amp; app</source>
+        <translation>File at app</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Pag-edit</translation>
+    </message>
+    <message>
+        <source>Playback</source>
+        <translation>Playback</translation>
+    </message>
+    <message>
+        <source>Navigation</source>
+        <translation>Pag-navigate</translation>
+    </message>
+    <message>
+        <source>Marking &amp; work area</source>
+        <translation>Pagmarka at work area</translation>
+    </message>
+    <message>
+        <source>Markers</source>
+        <translation>Mga Marker</translation>
+    </message>
+    <message>
+        <source>Timeline editing</source>
+        <translation>Pag-edit ng timeline</translation>
+    </message>
+    <message>
+        <source>Clips</source>
+        <translation>Mga Clip</translation>
+    </message>
+    <message>
+        <source>Tracks &amp; audio</source>
+        <translation>Mga track at audio</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>Mga Tool</translation>
+    </message>
+    <message>
+        <source>Preview &amp; view</source>
+        <translation>Preview at view</translation>
+    </message>
+    <message>
+        <source>Workspaces</source>
+        <translation>Mga Workspace</translation>
+    </message>
+    <message>
+        <source>Keyframes panel</source>
+        <translation>Panel ng mga keyframe</translation>
+    </message>
+    <message>
+        <source>Masking</source>
+        <translation>Masking</translation>
+    </message>
+    <message>
+        <source>Path editing</source>
+        <translation>Pag-edit ng path</translation>
+    </message>
+    <message>
+        <source>Tracking</source>
+        <translation>Pagsubaybay</translation>
+    </message>
+    <message>
+        <source>Subtitles</source>
+        <translation>Mga Subtitle</translation>
+    </message>
+    <message>
+        <source>Source Lab viewer</source>
+        <translation>Viewer ng Source Lab</translation>
+    </message>
+    <message>
+        <source>Source Lab ranges</source>
+        <translation>Mga saklaw ng Source Lab</translation>
+    </message>
+    <message>
+        <source>Color panel</source>
+        <translation>Panel ng kulay</translation>
+    </message>
+    <message>
+        <source>3D viewport</source>
+        <translation>3D viewport</translation>
+    </message>
+    <message>
+        <source>3D fly mode</source>
+        <translation>3D fly mode</translation>
+    </message>
+    <message>
+        <source>Node editor</source>
+        <translation>Editor ng node</translation>
+    </message>
+    <message>
+        <source>Multicam window</source>
+        <translation>Window ng multicam</translation>
+    </message>
+    <message>
+        <source>Media preview</source>
+        <translation>Preview ng media</translation>
+    </message>
+    <message>
+        <source>Drift</source>
+        <translation>Drift</translation>
+    </message>
+</context>
+<context>
     <name>LanguageChooserDialog</name>
     <message>
         <source>Choose your language</source>
@@ -13153,8 +15708,8 @@
         <translation>Pumili ng template ng platform at kalidad. Ina-update nito ang laki ng video ng proyekto.</translation>
     </message>
     <message>
-        <source>Pick a category, then a template and quality. You can change this anytime in Settings → Choose layout.</source>
-        <translation>Pumili ng kategorya, pagkatapos ay template at kalidad. Maaari mo itong baguhin anumang oras sa Mga Setting → Pumili ng layout.</translation>
+        <source>Pick a category, then a template and quality. You can change this anytime from Video → Size, aspect &amp; frame rate….</source>
+        <translation>Pumili ng kategorya, pagkatapos ay template at kalidad. Maaari mo itong baguhin anumang oras mula sa Video → Laki, aspect at frame rate….</translation>
     </message>
     <message>
         <source>Favorites</source>
@@ -13307,10 +15862,6 @@
         <translation>Tanggal</translation>
     </message>
     <message>
-        <source>Color Grading LUTs</source>
-        <translation>Mga Color Grading LUT</translation>
-    </message>
-    <message>
         <source>Import LUTs</source>
         <translation>Mag-import ng mga LUT</translation>
     </message>
@@ -13329,6 +15880,10 @@
     <message>
         <source>Missing LUT</source>
         <translation>Nawawalang LUT</translation>
+    </message>
+    <message>
+        <source>Looks</source>
+        <translation>Mga Hitsura</translation>
     </message>
     <message>
         <source>LUT Intensity</source>
@@ -13409,6 +15964,10 @@
         <translation>Tapos na ang pagluwas.</translation>
     </message>
     <message>
+        <source>Review captions</source>
+        <translation>Suriin ang mga caption</translation>
+    </message>
+    <message>
         <source>Couldn&apos;t create the shareable copy: %1</source>
         <translation>Hindi malikha ang maibabahaging kopya: %1</translation>
     </message>
@@ -13472,8 +16031,8 @@
         <translation>&amp;I-export ang Video…</translation>
     </message>
     <message>
-        <source>&amp;Package Project…</source>
-        <translation>I-&amp;package ang Proyekto…</translation>
+        <source>Save with &amp;Media…</source>
+        <translation>I-save kasama ng &amp;Media…</translation>
     </message>
     <message>
         <source>&amp;Close Project</source>
@@ -13646,6 +16205,10 @@
     <message>
         <source>&amp;Help</source>
         <translation>&amp;Tulong</translation>
+    </message>
+    <message>
+        <source>Drift Help</source>
+        <translation>Tulong sa Drift</translation>
     </message>
     <message>
         <source>Keyboard Shortcuts</source>
@@ -14208,6 +16771,22 @@
 <context>
     <name>MaskAiOverlay</name>
     <message>
+        <source>Tap the object to select it. Switch to Exclude to mark what to leave out.</source>
+        <translation>I-tap ang bagay upang piliin ito. Lumipat sa Ibukod upang markahan kung ano ang iiwan.</translation>
+    </message>
+    <message>
+        <source>Click the object to select it. Right-click, Alt-click or X to exclude.</source>
+        <translation>I-click ang bagay upang piliin ito. Mag-right-click, Alt-click o X upang ibukod.</translation>
+    </message>
+    <message>
+        <source>Add points to refine, then press “Cut out through whole clip” in the Masking panel</source>
+        <translation>Magdagdag ng mga punto upang pinuhin, pagkatapos ay pindutin ang “Gupitin sa buong clip” sa panel ng Pag-mask</translation>
+    </message>
+    <message>
+        <source>People are found automatically. Press “Cut out people” in the Masking panel</source>
+        <translation>Awtomatikong nahahanap ang mga tao. Pindutin ang “Gupitin ang mga tao” sa panel ng Pag-mask</translation>
+    </message>
+    <message>
         <source>Tracking object… %1%</source>
         <translation>Sinusubaybayan ang bagay… %1%</translation>
     </message>
@@ -14224,51 +16803,59 @@
         <translation>Ilagay ang playhead sa ibabaw ng napiling clip</translation>
     </message>
     <message>
-        <source>Click the object to select it · Right-click or Ctrl-click to exclude</source>
-        <translation>I-click ang bagay upang piliin ito · I-right-click o Ctrl-click upang ibukod</translation>
-    </message>
-    <message>
-        <source>Add points to refine · then press “Cut out through whole clip” in the Masking panel</source>
-        <translation>Magdagdag ng mga punto upang linawin · pagkatapos ay pindutin ang “I-cut out sa buong clip” sa panel ng Pag-mask</translation>
-    </message>
-    <message>
         <source>Install a cutout model in the Masking panel first</source>
         <translation>Mag-install muna ng cutout model sa panel ng Pag-mask</translation>
-    </message>
-    <message>
-        <source>People are found automatically · press “Cut out people” in the Masking panel</source>
-        <translation>Awtomatikong nahahanap ang mga tao · pindutin ang “I-cut out ang mga tao” sa panel ng Pag-mask</translation>
     </message>
 </context>
 <context>
     <name>MaskBrushOverlay</name>
     <message>
-        <source>%1 %</source>
-        <translation>%1 %</translation>
-    </message>
-    <message>
-        <source>Drag to draw an outline, release to fill it · Right-drag or Alt to subtract</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Click along an edge to place points · Right-click or Alt to subtract</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>%1 points · Click the first point or Enter to close · Backspace to undo · Esc to cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Click to select a region of similar colour · Shift adds, Alt or right-click subtracts</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Paint to add · Right-drag or %1 to erase · [ ] or Shift-drag to resize · Ctrl+scroll to zoom</source>
-        <translation>Mag-paint upang magdagdag · Mag-right-drag o %1 upang burahin · [ ] o Shift-drag upang baguhin ang laki · Ctrl+scroll upang mag-zoom</translation>
-    </message>
-    <message>
         <source>Move the playhead over the selected clip</source>
         <translation>Ilagay ang playhead sa ibabaw ng napiling clip</translation>
+    </message>
+    <message>
+        <source>Drag to draw an outline, release to fill it. Right-drag or Alt to subtract.</source>
+        <translation>I-drag upang gumuhit ng outline, bitawan upang punan ito. Mag-right-drag o Alt upang magbawas.</translation>
+    </message>
+    <message>
+        <source>Click along an edge to place points. Right-click or Alt to subtract.</source>
+        <translation>I-click sa kahabaan ng gilid upang maglagay ng mga punto. Mag-right-click o Alt upang magbawas.</translation>
+    </message>
+    <message>
+        <source>%1 points. Click the first point or Enter to close, Backspace to undo, Esc to cancel.</source>
+        <translation>%1 punto. I-click ang unang punto o Enter upang isara, Backspace upang i-undo, Esc upang kanselahin.</translation>
+    </message>
+    <message>
+        <source>Click to select a region of similar colour. Shift adds, Alt or right-click subtracts.</source>
+        <translation>I-click upang pumili ng rehiyong may katulad na kulay. Nagdadagdag ang Shift, nagbabawas ang Alt o right-click.</translation>
+    </message>
+    <message>
+        <source>Paint with one finger, or switch to Navigate to pan. Two fingers always zoom and pan.</source>
+        <translation>Magpinta gamit ang isang daliri, o lumipat sa Mag-navigate upang mag-pan. Palaging nagzu-zoom at nagpa-pan ang dalawang daliri.</translation>
+    </message>
+    <message>
+        <source>Paint to add. Right-drag, Alt or %1 to subtract. [ ] sizes, Shift+[ ] sets hardness. Shift-drag or Alt+right-drag resizes.</source>
+        <translation>Magpinta upang magdagdag. Mag-right-drag, Alt o %1 upang magbawas. [ ] para sa laki, Shift+[ ] ang nagtatakda ng tigas. Binabago ng Shift-drag o Alt+right-drag ang laki.</translation>
+    </message>
+    <message>
+        <source>Size %1 %   Hardness %2 %</source>
+        <translation>Laki %1 %   Tigas %2 %</translation>
+    </message>
+    <message>
+        <source>Paint</source>
+        <translation>Magpinta</translation>
+    </message>
+    <message>
+        <source>One finger paints. Two fingers always zoom and pan</source>
+        <translation>Nagpipinta ang isang daliri. Palaging nagzu-zoom at nagpa-pan ang dalawang daliri</translation>
+    </message>
+    <message>
+        <source>Navigate</source>
+        <translation>Mag-navigate</translation>
+    </message>
+    <message>
+        <source>One finger pans the preview. A stylus still paints</source>
+        <translation>Nagpa-pan ng preview ang isang daliri. Nagpipinta pa rin ang stylus</translation>
     </message>
     <message>
         <source>Select a video or image clip to paint a mask</source>
@@ -14286,16 +16873,12 @@
         <translation>Ilagay ang playhead sa ibabaw ng napiling clip</translation>
     </message>
     <message>
-        <source>Click to place points. Click the first point or press Enter to close.</source>
-        <translation>I-click upang maglagay ng mga punto. I-click ang unang punto o pindutin ang Enter upang isara.</translation>
-    </message>
-    <message>
-        <source>%1 points · Enter to close · Backspace to undo · Esc to cancel</source>
-        <translation>%1 punto · Enter upang isara · Backspace upang i-undo · Esc upang kanselahin</translation>
-    </message>
-    <message>
         <source>Drawing replaces this layer&apos;s mask</source>
         <translation>Pinapalitan ng pagguhit ang mask ng layer na ito</translation>
+    </message>
+    <message>
+        <source>Drag on the picture to draw</source>
+        <translation>I-drag sa larawan upang gumuhit</translation>
     </message>
     <message>
         <source>Drag to draw · Shift for square/circle · Alt from centre</source>
@@ -14310,6 +16893,25 @@
     </message>
 </context>
 <context>
+    <name>MaskModeChips</name>
+    <message>
+        <source>Include</source>
+        <translation>Isama</translation>
+    </message>
+    <message>
+        <source>Add to the mask</source>
+        <translation>Idagdag sa mask</translation>
+    </message>
+    <message>
+        <source>Exclude</source>
+        <translation>Ibukod</translation>
+    </message>
+    <message>
+        <source>Take away from the mask. Alt or right-drag does this for one stroke</source>
+        <translation>Alisin mula sa mask. Ginagawa ito ng Alt o right-drag para sa isang hagod</translation>
+    </message>
+</context>
+<context>
     <name>MaskOverlay</name>
     <message>
         <source>Unlock aspect ratio</source>
@@ -14318,14 +16920,6 @@
     <message>
         <source>Lock aspect ratio</source>
         <translation>I-lock ang aspect ratio</translation>
-    </message>
-    <message>
-        <source>Drag points to reshape · Tap ○ on an edge to add a point · Hold a point to delete</source>
-        <translation>I-drag ang mga punto upang baguhin ang hugis · I-tap ang ○ sa isang gilid upang magdagdag ng punto · Pindutin nang matagal ang punto upang i-delete</translation>
-    </message>
-    <message>
-        <source>Drag points to reshape · Click ○ on an edge to add a point · Right-click a point to delete</source>
-        <translation>I-drag ang mga punto upang baguhin ang hugis · I-click ang ○ sa isang gilid upang magdagdag ng punto · Mag-right-click sa isang punto upang i-delete</translation>
     </message>
 </context>
 <context>
@@ -14352,6 +16946,28 @@
     <message>
         <source>Feather</source>
         <translation>Feather</translation>
+    </message>
+</context>
+<context>
+    <name>MaskOverlayResizeGrip</name>
+    <message>
+        <source>Edit %1</source>
+        <translation>I-edit ang %1</translation>
+    </message>
+    <message>
+        <source>Mask</source>
+        <translation>Mask</translation>
+    </message>
+</context>
+<context>
+    <name>MaskOverlayRotateHandle</name>
+    <message>
+        <source>Edit %1</source>
+        <translation>I-edit ang %1</translation>
+    </message>
+    <message>
+        <source>Mask</source>
+        <translation>Mask</translation>
     </message>
 </context>
 <context>
@@ -14386,6 +17002,18 @@
 </context>
 <context>
     <name>MaskingController</name>
+    <message>
+        <source>Hard</source>
+        <translation>Matigas</translation>
+    </message>
+    <message>
+        <source>Soft</source>
+        <translation>Malambot</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Detalye</translation>
+    </message>
     <message>
         <source>Use as mask</source>
         <translation>Gamitin bilang mask</translation>
@@ -14480,23 +17108,23 @@
     </message>
     <message>
         <source>Lasso selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Pagpili ng lasso</translation>
     </message>
     <message>
         <source>Scissors selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Pagpili ng gunting</translation>
     </message>
     <message>
         <source>This clip has no picture to follow edges on</source>
-        <translation type="unfinished"></translation>
+        <translation>Walang larawan ang clip na ito na masusundan ng mga gilid</translation>
     </message>
     <message>
         <source>This clip has no picture to select from</source>
-        <translation type="unfinished"></translation>
+        <translation>Walang larawan ang clip na ito na mapipilian</translation>
     </message>
     <message>
         <source>Magic wand</source>
-        <translation type="unfinished"></translation>
+        <translation>Magic wand</translation>
     </message>
     <message>
         <source>Could not save the brush mask. The next stroke will try again</source>
@@ -14532,11 +17160,11 @@
     </message>
     <message>
         <source>Reset mask</source>
-        <translation type="unfinished"></translation>
+        <translation>I-reset ang mask</translation>
     </message>
     <message>
         <source>Mask reset</source>
-        <translation type="unfinished"></translation>
+        <translation>Na-reset ang mask</translation>
     </message>
     <message>
         <source>Draw polygon mask</source>
@@ -14663,15 +17291,15 @@
     </message>
     <message>
         <source>Lasso</source>
-        <translation type="unfinished"></translation>
+        <translation>Lasso</translation>
     </message>
     <message>
         <source>Scissors</source>
-        <translation type="unfinished"></translation>
+        <translation>Gunting</translation>
     </message>
     <message>
         <source>Magic wand</source>
-        <translation type="unfinished"></translation>
+        <translation>Magic wand</translation>
     </message>
     <message>
         <source>AI object</source>
@@ -14682,44 +17310,44 @@
         <translation>Tracker</translation>
     </message>
     <message>
-        <source>%1 (%2)</source>
-        <translation>%1 (%2)</translation>
-    </message>
-    <message>
         <source>Off</source>
         <translation>Naka-off</translation>
     </message>
     <message>
         <source>Click to select the region of similar colour. It is added to the same still mask the Brush paints.</source>
-        <translation type="unfinished"></translation>
+        <translation>I-click upang piliin ang rehiyong may katulad na kulay. Idinaragdag ito sa parehong still mask na pinipintura ng Brush.</translation>
     </message>
     <message>
         <source>Drag around an area to fill it into the same still mask the Brush paints.</source>
-        <translation type="unfinished"></translation>
+        <translation>I-drag sa paligid ng isang lugar upang punan ito sa parehong still mask na pinipintura ng Brush.</translation>
     </message>
     <message>
         <source>Click along an object&apos;s edge; the outline snaps to it. Close the outline to fill it into the same still mask the Brush paints.</source>
-        <translation type="unfinished"></translation>
+        <translation>I-click sa kahabaan ng gilid ng bagay; dumidikit dito ang outline. Isara ang outline upang punan ito sa parehong still mask na pinipintura ng Brush.</translation>
     </message>
     <message>
         <source>Tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation>Tolerance</translation>
     </message>
     <message>
         <source>Wand tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation>Tolerance ng wand</translation>
     </message>
     <message>
         <source>Contiguous</source>
-        <translation type="unfinished"></translation>
+        <translation>Magkadikit</translation>
     </message>
     <message>
         <source>Click adds to the mask. Shift also adds</source>
-        <translation type="unfinished"></translation>
+        <translation>Nagdadagdag sa mask ang pag-click. Nagdadagdag din ang Shift</translation>
     </message>
     <message>
         <source>Click removes from the mask. Alt or right-click also subtracts</source>
-        <translation type="unfinished"></translation>
+        <translation>Nag-aalis mula sa mask ang pag-click. Nagbabawas din ang Alt o right-click</translation>
+    </message>
+    <message>
+        <source>%1 brush: %2 % size, %3 % hardness</source>
+        <translation>%1 brush: %2 % laki, %3 % tigas</translation>
     </message>
     <message>
         <source>Size</source>
@@ -14746,6 +17374,14 @@
         <translation>Opacity ng brush</translation>
     </message>
     <message>
+        <source>Smoothing</source>
+        <translation>Pagpapakinis</translation>
+    </message>
+    <message>
+        <source>Brush smoothing</source>
+        <translation>Pagpapakinis ng brush</translation>
+    </message>
+    <message>
         <source>Paint</source>
         <translation>Magpinta</translation>
     </message>
@@ -14763,7 +17399,7 @@
     </message>
     <message>
         <source>Fill closed loops</source>
-        <translation type="unfinished"></translation>
+        <translation>Punan ang mga saradong loop</translation>
     </message>
     <message>
         <source>Pressure changes size</source>
@@ -14866,6 +17502,10 @@
     <message>
         <source>Refine selected mask</source>
         <translation>Linawin ang napiling mask</translation>
+    </message>
+    <message>
+        <source>Needs AI Engine</source>
+        <translation>Kailangan ng AI Engine</translation>
     </message>
     <message>
         <source>Invert</source>
@@ -14986,6 +17626,50 @@
     <message>
         <source>Add</source>
         <translation>Magdagdag</translation>
+    </message>
+    <message>
+        <source>Remove background</source>
+        <translation>Alisin ang background</translation>
+    </message>
+    <message>
+        <source>Move and reshape masks you have already drawn.</source>
+        <translation>Ilipat at baguhin ang hugis ng mga mask na iginuhit mo na.</translation>
+    </message>
+    <message>
+        <source>Draw a rectangular mask to keep or hide a box-shaped area.</source>
+        <translation>Gumuhit ng parihabang mask upang panatilihin o itago ang hugis-kahon na lugar.</translation>
+    </message>
+    <message>
+        <source>Draw an oval mask, such as a spotlight or a vignette.</source>
+        <translation>Gumuhit ng biluhabang mask, tulad ng spotlight o vignette.</translation>
+    </message>
+    <message>
+        <source>Click out a shape point by point for precise edges.</source>
+        <translation>I-click ang isang hugis punto por punto para sa mga eksaktong gilid.</translation>
+    </message>
+    <message>
+        <source>Paint the mask by hand and fix the edges.</source>
+        <translation>Ipinta ang mask gamit ang kamay at ayusin ang mga gilid.</translation>
+    </message>
+    <message>
+        <source>Draw around an object freehand to select it.</source>
+        <translation>Gumuhit nang malaya sa paligid ng isang bagay upang piliin ito.</translation>
+    </message>
+    <message>
+        <source>Click along an edge and it snaps to the outline.</source>
+        <translation>I-click sa kahabaan ng gilid at didikit ito sa outline.</translation>
+    </message>
+    <message>
+        <source>Click a colour to select all similar pixels next to it.</source>
+        <translation>I-click ang isang kulay upang piliin ang lahat ng katulad na pixel sa tabi nito.</translation>
+    </message>
+    <message>
+        <source>Click what you want and AI finds its outline. Use it to remove a background.</source>
+        <translation>I-click ang gusto mo at hahanapin ng AI ang outline nito. Gamitin ito upang alisin ang background.</translation>
+    </message>
+    <message>
+        <source>Pin a point to something moving so a mask or object can follow it.</source>
+        <translation>Ikabit ang isang punto sa isang bagay na gumagalaw upang masundan ito ng isang mask o bagay.</translation>
     </message>
     <message>
         <source>Subtract</source>
@@ -15183,11 +17867,11 @@
     </message>
     <message>
         <source>Reset mask</source>
-        <translation type="unfinished"></translation>
+        <translation>I-reset ang mask</translation>
     </message>
     <message>
         <source>Restore the default mask settings without deleting the mask</source>
-        <translation type="unfinished"></translation>
+        <translation>Ibalik ang mga default na setting ng mask nang hindi binubura ang mask</translation>
     </message>
     <message>
         <source>Remove cutout layer</source>
@@ -15224,6 +17908,10 @@
     <message>
         <source>Feather</source>
         <translation>Feather</translation>
+    </message>
+    <message>
+        <source>Draw &amp; track ↗</source>
+        <translation>Gumuhit at mag-track ↗</translation>
     </message>
     <message>
         <source>Polygon</source>
@@ -15281,8 +17969,8 @@
         <translation>Paksa</translation>
     </message>
     <message>
-        <source>Cut out subject…</source>
-        <translation>I-cut out ang paksa…</translation>
+        <source>Remove background…</source>
+        <translation>Alisin ang background…</translation>
     </message>
     <message>
         <source>Trace the subject and pin the result as a mask layer</source>
@@ -15290,7 +17978,7 @@
     </message>
     <message>
         <source>Select a video or image clip first</source>
-        <translation type="unfinished"></translation>
+        <translation>Pumili muna ng video o image clip</translation>
     </message>
     <message>
         <source>Download people cutout (about 20 MB)</source>
@@ -15474,12 +18162,12 @@
         <translation>Idagdag sa timeline</translation>
     </message>
     <message>
-        <source>Trim, crop and upscale…</source>
-        <translation>I-trim, i-crop at i-upscale…</translation>
-    </message>
-    <message>
         <source>Preview and edit…</source>
         <translation>I-preview at i-edit…</translation>
+    </message>
+    <message>
+        <source>Preview and trim…</source>
+        <translation>I-preview at i-trim…</translation>
     </message>
     <message>
         <source>Rename…</source>
@@ -15491,11 +18179,30 @@
     </message>
     <message>
         <source>Reload from disk</source>
-        <translation type="unfinished"></translation>
+        <translation>I-reload mula sa disk</translation>
     </message>
     <message>
         <source>Couldn’t reload this media. It may not be a file on disk, or is already being read.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi ma-reload ang media na ito. Maaaring wala ito bilang file sa disk, o kasalukuyan nang binabasa.</translation>
+    </message>
+    <message>
+        <source>Prepare in Source Lab…</source>
+        <translation>Ihanda sa Source Lab…</translation>
+    </message>
+    <message>
+        <source>Save a copy…</source>
+        <translation>Mag-save ng kopya…</translation>
+    </message>
+    <message>
+        <source>Playback</source>
+        <translation>Playback</translation>
+    </message>
+    <message numerus="yes">
+        <source>Convert %n clips to Apple ProRes 422…</source>
+        <translation>
+            <numerusform>I-convert ang %n clip sa Apple ProRes 422…</numerusform>
+            <numerusform>I-convert ang %n mga clip sa Apple ProRes 422…</numerusform>
+        </translation>
     </message>
     <message>
         <source>Use as mask</source>
@@ -15551,16 +18258,16 @@
         <translation>Alisin ang proxy</translation>
     </message>
     <message>
+        <source>Convert to Apple ProRes 422…</source>
+        <translation>I-convert sa Apple ProRes 422…</translation>
+    </message>
+    <message>
         <source>Convert to edit-friendly format</source>
         <translation>I-convert sa format na madaling i-edit</translation>
     </message>
     <message>
         <source>Export image…</source>
         <translation>Mag-export ng imahe…</translation>
-    </message>
-    <message>
-        <source>Save As…</source>
-        <translation>I-save Bilang…</translation>
     </message>
     <message numerus="yes">
         <source>Remove %n items from project</source>
@@ -15643,19 +18350,19 @@
     </message>
     <message>
         <source>Search by sound, e.g. heavy rain</source>
-        <translation type="unfinished"></translation>
+        <translation>Maghanap ayon sa tunog, hal. malakas na ulan</translation>
     </message>
     <message>
         <source>Search by sound</source>
-        <translation type="unfinished"></translation>
+        <translation>Maghanap ayon sa tunog</translation>
     </message>
     <message>
         <source>Search by sound needs the audio tagging add-on. Click to get it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kailangan ng paghahanap ayon sa tunog ang add-on ng pag-tag ng audio. I-click upang kunin ito.</translation>
     </message>
     <message>
         <source>Clear search</source>
-        <translation type="unfinished">I-clear ang paghahanap</translation>
+        <translation>I-clear ang paghahanap</translation>
     </message>
     <message>
         <source>Expand all</source>
@@ -15699,19 +18406,19 @@
     </message>
     <message>
         <source>Listening to the bin…</source>
-        <translation type="unfinished"></translation>
+        <translation>Nakikinig sa bin…</translation>
     </message>
     <message>
         <source>Type a sound, like heavy rain or applause, and press Enter.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mag-type ng tunog, tulad ng malakas na ulan o palakpakan, at pindutin ang Enter.</translation>
     </message>
     <message>
         <source>Not a sound Drift knows. Closest: %1</source>
-        <translation type="unfinished">Hindi tunog na alam ng Drift. Pinakamalapit: %1</translation>
+        <translation>Hindi tunog na alam ng Drift. Pinakamalapit: %1</translation>
     </message>
     <message>
         <source>Nothing in the bin sounds like that.</source>
-        <translation type="unfinished"></translation>
+        <translation>Walang sa bin ang tumutunog nang ganyan.</translation>
     </message>
     <message>
         <source>Drag media here, or import more.</source>
@@ -15720,6 +18427,18 @@
 </context>
 <context>
     <name>MediaAssetsViewToolbar</name>
+    <message>
+        <source>Switch to list view</source>
+        <translation>Lumipat sa view ng listahan</translation>
+    </message>
+    <message>
+        <source>Switch to tree view</source>
+        <translation>Lumipat sa view ng tree</translation>
+    </message>
+    <message>
+        <source>Switch to grid view</source>
+        <translation>Lumipat sa view ng grid</translation>
+    </message>
     <message>
         <source>Grid view</source>
         <translation>Grid view</translation>
@@ -15831,6 +18550,33 @@
         <translation>%1 (%2)</translation>
     </message>
     <message>
+        <source>Another conversion or media edit is currently running</source>
+        <translation>May ibang conversion o pag-edit ng media na kasalukuyang tumatakbo</translation>
+    </message>
+    <message>
+        <source>Could not create the folder %1</source>
+        <translation>Hindi magawa ang folder na %1</translation>
+    </message>
+    <message>
+        <source>Those clips are already Apple ProRes</source>
+        <translation>Apple ProRes na ang mga clip na iyon</translation>
+    </message>
+    <message>
+        <source>No valid video files to transcode</source>
+        <translation>Walang wastong video file na ita-transcode</translation>
+    </message>
+    <message numerus="yes">
+        <source>Transcoded %n clip(s) to Apple ProRes 422 and relinked</source>
+        <translation>
+            <numerusform>Na-transcode ang %n clip sa Apple ProRes 422 at muling nai-link</numerusform>
+            <numerusform>Na-transcode ang %n mga clip sa Apple ProRes 422 at muling nai-link</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>ProRes transcoding failed</source>
+        <translation>Nabigo ang pag-transcode sa ProRes</translation>
+    </message>
+    <message>
         <source>The project was closed before the replace landed</source>
         <translation>Isinara ang proyekto bago mailapat ang pagpapalit</translation>
     </message>
@@ -15880,6 +18626,28 @@
     <message>
         <source>Couldn’t update the library</source>
         <translation>Hindi ma-update ang library</translation>
+    </message>
+    <message>
+        <source>Transcoding to Apple ProRes 422 (%1/%2)…</source>
+        <translation>Tina-transcode sa Apple ProRes 422 (%1/%2)…</translation>
+    </message>
+    <message numerus="yes">
+        <source>ProRes transcoding cancelled after %n clip(s)</source>
+        <translation>
+            <numerusform>Nakansela ang pag-transcode sa ProRes pagkatapos ng %n clip</numerusform>
+            <numerusform>Nakansela ang pag-transcode sa ProRes pagkatapos ng %n mga clip</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Transcoded %n clip(s) to Apple ProRes 422, %1 failed</source>
+        <translation>
+            <numerusform>Na-transcode ang %n clip sa Apple ProRes 422, %1 ang nabigo</numerusform>
+            <numerusform>Na-transcode ang %n mga clip sa Apple ProRes 422, %1 ang nabigo</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>ProRes transcoding failed: %1</source>
+        <translation>Nabigo ang pag-transcode sa ProRes: %1</translation>
     </message>
     <message>
         <source>Could not refresh “%1”: %2</source>
@@ -16144,11 +18912,11 @@
     </message>
     <message>
         <source>Auto-fit</source>
-        <translation type="unfinished"></translation>
+        <translation>Awtomatikong pag-angkop</translation>
     </message>
     <message>
         <source>The crop box shrinks to stay inside the straightened picture</source>
-        <translation type="unfinished"></translation>
+        <translation>Lumiliit ang crop box upang manatili sa loob ng itinuwid na larawan</translation>
     </message>
 </context>
 <context>
@@ -16168,6 +18936,93 @@
     <message>
         <source>Crop</source>
         <translation>I-crop</translation>
+    </message>
+</context>
+<context>
+    <name>MidiProtocol</name>
+    <message>
+        <source>Mackie Control</source>
+        <translation>Mackie Control</translation>
+    </message>
+    <message>
+        <source>HUI</source>
+        <translation>HUI</translation>
+    </message>
+    <message>
+        <source>Generic MIDI</source>
+        <translation>Generic MIDI</translation>
+    </message>
+    <message>
+        <source>Bank left</source>
+        <translation>Bank pakaliwa</translation>
+    </message>
+    <message>
+        <source>Bank right</source>
+        <translation>Bank pakanan</translation>
+    </message>
+    <message>
+        <source>Rewind</source>
+        <translation>I-rewind</translation>
+    </message>
+    <message>
+        <source>Fast forward</source>
+        <translation>I-fast forward</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Ihinto</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>I-play</translation>
+    </message>
+    <message>
+        <source>Record</source>
+        <translation>I-record</translation>
+    </message>
+    <message>
+        <source>Cursor up</source>
+        <translation>Cursor pataas</translation>
+    </message>
+    <message>
+        <source>Cursor down</source>
+        <translation>Cursor pababa</translation>
+    </message>
+    <message>
+        <source>Cursor left</source>
+        <translation>Cursor pakaliwa</translation>
+    </message>
+    <message>
+        <source>Cursor right</source>
+        <translation>Cursor pakanan</translation>
+    </message>
+    <message>
+        <source>Zoom</source>
+        <translation>Mag-zoom</translation>
+    </message>
+    <message>
+        <source>Scrub</source>
+        <translation>Scrub</translation>
+    </message>
+    <message>
+        <source>Rec %1</source>
+        <translation>Rec %1</translation>
+    </message>
+    <message>
+        <source>Solo %1</source>
+        <translation>Solo %1</translation>
+    </message>
+    <message>
+        <source>Mute %1</source>
+        <translation>Mute %1</translation>
+    </message>
+    <message>
+        <source>Select %1</source>
+        <translation>Piliin ang %1</translation>
+    </message>
+    <message>
+        <source>V-pot press %1</source>
+        <translation>Pagpindot ng V-pot %1</translation>
     </message>
 </context>
 <context>
@@ -16252,6 +19107,10 @@
     <message>
         <source>Record voiceover on %1</source>
         <translation>Mag-record ng voiceover sa %1</translation>
+    </message>
+    <message>
+        <source>%1 volume</source>
+        <translation>Volume ng %1</translation>
     </message>
 </context>
 <context>
@@ -16654,73 +19513,73 @@
     <name>NodeGraphEditor</name>
     <message>
         <source>Zoom out</source>
-        <translation type="unfinished">Mag-zoom out</translation>
+        <translation>Mag-zoom out</translation>
     </message>
     <message>
         <source>Zoom in</source>
-        <translation type="unfinished">Mag-zoom in</translation>
+        <translation>Mag-zoom in</translation>
     </message>
     <message>
         <source>Fit all</source>
-        <translation type="unfinished"></translation>
+        <translation>Iangkop lahat</translation>
     </message>
     <message>
         <source>Minimap</source>
-        <translation type="unfinished"></translation>
+        <translation>Minimap</translation>
     </message>
     <message>
         <source>Add node…</source>
-        <translation type="unfinished"></translation>
+        <translation>Magdagdag ng node…</translation>
     </message>
     <message>
         <source>Paste</source>
-        <translation type="unfinished">I-paste</translation>
+        <translation>I-paste</translation>
     </message>
     <message>
         <source>Disconnect</source>
-        <translation type="unfinished"></translation>
+        <translation>Idiskonekta</translation>
     </message>
     <message>
         <source>Select all</source>
-        <translation type="unfinished">Piliin lahat</translation>
+        <translation>Piliin lahat</translation>
     </message>
     <message>
         <source>Undo</source>
-        <translation type="unfinished">I-undo</translation>
+        <translation>I-undo</translation>
     </message>
     <message>
         <source>Redo</source>
-        <translation type="unfinished">I-redo</translation>
+        <translation>I-redo</translation>
     </message>
     <message>
         <source>Open inspector</source>
-        <translation type="unfinished"></translation>
+        <translation>Buksan ang inspector</translation>
     </message>
     <message>
         <source>Copy</source>
-        <translation type="unfinished">Kopyahin</translation>
+        <translation>Kopyahin</translation>
     </message>
     <message>
         <source>Duplicate</source>
-        <translation type="unfinished">Doblehin</translation>
+        <translation>Doblehin</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Burahin</translation>
+        <translation>Burahin</translation>
     </message>
 </context>
 <context>
     <name>NodeInputControl</name>
     <message>
         <source>Randomize</source>
-        <translation type="unfinished"></translation>
+        <translation>Gawing random</translation>
     </message>
 </context>
 <context>
     <name>NodeMinimap</name>
     <message>
         <source>Empty</source>
-        <translation type="unfinished"></translation>
+        <translation>Walang laman</translation>
     </message>
 </context>
 <context>
@@ -16731,11 +19590,11 @@
     </message>
     <message>
         <source>Copied</source>
-        <translation type="unfinished">Nakopya</translation>
+        <translation>Nakopya</translation>
     </message>
     <message>
         <source>Copy message</source>
-        <translation type="unfinished"></translation>
+        <translation>Kopyahin ang mensahe</translation>
     </message>
 </context>
 <context>
@@ -16751,6 +19610,14 @@
     <message>
         <source>No notifications yet.</source>
         <translation>Wala pang mga abiso.</translation>
+    </message>
+    <message>
+        <source>No notifications yet</source>
+        <translation>Wala pang mga abiso</translation>
+    </message>
+    <message>
+        <source>Messages about exports, downloads and errors show up here.</source>
+        <translation>Lilitaw dito ang mga mensahe tungkol sa mga pag-export, pag-download at mga error.</translation>
     </message>
 </context>
 <context>
@@ -17010,6 +19877,157 @@
     </message>
 </context>
 <context>
+    <name>PathActionChips</name>
+    <message>
+        <source>Pen</source>
+        <translation>Pen</translation>
+    </message>
+    <message>
+        <source>Open path</source>
+        <translation>Buksan ang path</translation>
+    </message>
+    <message>
+        <source>Close path</source>
+        <translation>Isara ang path</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Tapos na</translation>
+    </message>
+</context>
+<context>
+    <name>PathEditSession</name>
+    <message>
+        <source>Close path</source>
+        <translation>Isara ang path</translation>
+    </message>
+    <message>
+        <source>Move point</source>
+        <translation>Ilipat ang punto</translation>
+    </message>
+    <message>
+        <source>Edit handle</source>
+        <translation>I-edit ang handle</translation>
+    </message>
+    <message>
+        <source>Bend segment</source>
+        <translation>Ibaluktot ang bahagi</translation>
+    </message>
+    <message>
+        <source>Move path</source>
+        <translation>Ilipat ang path</translation>
+    </message>
+    <message>
+        <source>Add point</source>
+        <translation>Magdagdag ng punto</translation>
+    </message>
+    <message>
+        <source>Convert point</source>
+        <translation>I-convert ang punto</translation>
+    </message>
+    <message>
+        <source>Delete point</source>
+        <translation>Tanggalin ang punto</translation>
+    </message>
+    <message>
+        <source>Change point type</source>
+        <translation>Baguhin ang uri ng punto</translation>
+    </message>
+    <message>
+        <source>Change path</source>
+        <translation>Baguhin ang path</translation>
+    </message>
+    <message>
+        <source>Remove point</source>
+        <translation>Alisin ang punto</translation>
+    </message>
+</context>
+<context>
+    <name>PathEditor</name>
+    <message>
+        <source>Nudge points</source>
+        <translation>I-nudge ang mga punto</translation>
+    </message>
+    <message>
+        <source>Tap for a corner point, drag for a smooth one. Tap the first point to close.</source>
+        <translation>I-tap para sa sulok na punto, i-drag para sa makinis. I-tap ang unang punto upang isara.</translation>
+    </message>
+    <message>
+        <source>Click for a corner point, drag for a smooth one. Shift snaps to 45 degrees. Click the first point to close, Enter to finish, Esc to cancel.</source>
+        <translation>I-click para sa sulok na punto, i-drag para sa makinis. Nag-i-snap ang Shift sa 45 degrees. I-click ang unang punto upang isara, Enter upang tapusin, Esc upang kanselahin.</translation>
+    </message>
+    <message>
+        <source>Click or drag to extend the path. Enter or Esc ends it, Backspace removes the last point.</source>
+        <translation>I-click o i-drag upang pahabain ang path. Tinatapos ng Enter o Esc, inaalis ng Backspace ang huling punto.</translation>
+    </message>
+    <message>
+        <source>Drag points and handles. Tap an edge to add a point, hold a point for more.</source>
+        <translation>I-drag ang mga punto at handle. I-tap ang gilid upang magdagdag ng punto, pindutin nang matagal ang punto para sa higit pa.</translation>
+    </message>
+    <message>
+        <source>Drag points and handles. Click an edge to add a point, Alt-click a point to switch corner and smooth, Alt-drag a handle to break it, Delete heals.</source>
+        <translation>I-drag ang mga punto at handle. I-click ang gilid upang magdagdag ng punto, Alt-click ang punto upang pagpalitin ang sulok at makinis, Alt-drag ang handle upang sirain ito, pinapagaling ng Delete.</translation>
+    </message>
+    <message>
+        <source>This path is keyframed: edits are stored as a key at the playhead.</source>
+        <translation>Naka-keyframe ang path na ito: naka-store ang mga pag-edit bilang key sa playhead.</translation>
+    </message>
+    <message>
+        <source>Move the playhead over the selected clip</source>
+        <translation>Ilagay ang playhead sa ibabaw ng napiling clip</translation>
+    </message>
+</context>
+<context>
+    <name>PathPointBar</name>
+    <message>
+        <source>Delete</source>
+        <translation>Burahin</translation>
+    </message>
+    <message>
+        <source>Smooth</source>
+        <translation>Makinis</translation>
+    </message>
+    <message>
+        <source>Corner</source>
+        <translation>Sulok</translation>
+    </message>
+    <message>
+        <source>Break handles</source>
+        <translation>Sirain ang mga handle</translation>
+    </message>
+    <message>
+        <source>Heal</source>
+        <translation>Pagalingin</translation>
+    </message>
+</context>
+<context>
+    <name>PathPointModeRow</name>
+    <message>
+        <source>Point type</source>
+        <translation>Uri ng punto</translation>
+    </message>
+    <message>
+        <source>Corner</source>
+        <translation>Sulok</translation>
+    </message>
+    <message>
+        <source>Mirrored</source>
+        <translation>Nakasalamin</translation>
+    </message>
+    <message>
+        <source>Aligned</source>
+        <translation>Nakahanay</translation>
+    </message>
+    <message>
+        <source>Free</source>
+        <translation>Libre</translation>
+    </message>
+    <message>
+        <source>Smooth</source>
+        <translation>Makinis</translation>
+    </message>
+</context>
+<context>
     <name>PdfClipRenderer</name>
     <message>
         <source>Install the PDF viewer addon to show this PDF</source>
@@ -17204,26 +20222,41 @@
     </message>
 </context>
 <context>
+    <name>PortalScreenCapture</name>
+    <message>
+        <source>The desktop refused to share the screen.</source>
+        <translation>Tinanggihan ng desktop na ibahagi ang screen.</translation>
+    </message>
+    <message>
+        <source>The desktop shared nothing to record.</source>
+        <translation>Walang ibinahagi ang desktop upang i-record.</translation>
+    </message>
+    <message>
+        <source>The desktop would not open the screen-sharing stream.</source>
+        <translation>Hindi binuksan ng desktop ang stream ng pagbabahagi ng screen.</translation>
+    </message>
+</context>
+<context>
     <name>PreferencesController</name>
     <message>
         <source>Choosing a folder isn’t supported on this device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi sinusuportahan ang pagpili ng folder sa device na ito.</translation>
     </message>
     <message>
         <source>Choose a folder by its full path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pumili ng folder sa pamamagitan ng buong path nito.</translation>
     </message>
     <message>
         <source>That folder doesn’t exist.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi umiiral ang folder na iyon.</translation>
     </message>
     <message>
         <source>That is Drift’s own cache. Choose another folder, or pick “In Drift’s cache”.</source>
-        <translation type="unfinished"></translation>
+        <translation>Iyan ay sariling cache ng Drift. Pumili ng ibang folder, o piliin ang “Sa cache ng Drift”.</translation>
     </message>
     <message>
         <source>Drift can’t write to that folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi makapagsulat ang Drift sa folder na iyon.</translation>
     </message>
     <message>
         <source>Faster preview takes effect after you restart Drift.</source>
@@ -17260,6 +20293,10 @@
 </context>
 <context>
     <name>Preview3DMode</name>
+    <message>
+        <source>Mouse looks · W/A/S/D move · Q/E down/up · Shift faster · Wheel speed (%1×) · Esc or click to finish</source>
+        <translation>Tumitingin ang mouse · W/A/S/D gumalaw · Q/E pababa/pataas · Shift mas mabilis · Bilis ng wheel (%1×) · Esc o i-click upang tapusin</translation>
+    </message>
     <message>
         <source>W/A/S/D move · Q/E down/up · Shift faster · Wheel speed (%1×) · Esc or click to finish</source>
         <translation>W/A/S/D ilipat · Q/E baba/itaas · Shift mas mabilis · Bilis ng wheel (%1×) · Esc o mag-click upang tapusin</translation>
@@ -17386,8 +20423,12 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
 <context>
     <name>PreviewOsdGuidesButton</name>
     <message>
-        <source>Toggle guides</source>
-        <translation>I-toggle ang mga gabay</translation>
+        <source>Guides</source>
+        <translation>Mga Gabay</translation>
+    </message>
+    <message>
+        <source>Overlay safe areas and grids so titles and subjects stay framed.</source>
+        <translation>I-overlay ang mga safe area at grid upang manatiling naka-frame ang mga pamagat at paksa.</translation>
     </message>
 </context>
 <context>
@@ -17411,6 +20452,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <source>Zoom in</source>
         <translation>Mag-zoom in</translation>
     </message>
+    <message>
+        <source>Fit and centre</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>PreviewPanel</name>
@@ -17426,12 +20471,12 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
 <context>
     <name>PreviewStatusLayer</name>
     <message>
-        <source>Stale bake</source>
-        <translation>Hindi napapanahong bake</translation>
+        <source>Stale pre-render</source>
+        <translation>Lumang pre-render</translation>
     </message>
     <message>
-        <source>Baked</source>
-        <translation>Na-bake</translation>
+        <source>Pre-rendered</source>
+        <translation>Na-pre-render</translation>
     </message>
     <message>
         <source>Nothing to preview yet</source>
@@ -17468,10 +20513,6 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
 </context>
 <context>
     <name>PreviewTransportBar</name>
-    <message>
-        <source>%1 (%2)</source>
-        <translation>%1 (%2)</translation>
-    </message>
     <message>
         <source>Go to start</source>
         <translation>Pumunta sa simula</translation>
@@ -17794,6 +20835,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Hindi naka-install ang package na &quot;%1&quot;; walang nire-render ang clip hanggang sa bumalik ito.</translation>
     </message>
     <message>
+        <source>Edit package ↗</source>
+        <translation>I-edit ang pakete ↗</translation>
+    </message>
+    <message>
         <source>Package</source>
         <translation>Package</translation>
     </message>
@@ -18038,6 +21083,13 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Nagbubukas pa rin ng proyekto — subukan muli sa ilang sandali.</translation>
     </message>
     <message numerus="yes">
+        <source>Relinked %n clip(s) to ProRes transcodes</source>
+        <translation>
+            <numerusform>Muling nai-link ang %n clip sa mga ProRes transcode</numerusform>
+            <numerusform>Muling nai-link ang %n mga clip sa mga ProRes transcode</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Project JSON loaded, but %n media file(s) could not be found</source>
         <translation>
             <numerusform>Na-load ang Project JSON, ngunit hindi nahanap ang %n media file</numerusform>
@@ -18049,12 +21101,24 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Na-load ang Project JSON</translation>
     </message>
     <message>
-        <source>Failed to open Premiere Pro project</source>
-        <translation>Nabigong buksan ang proyekto ng Premiere Pro</translation>
+        <source>This project uses %1 effects, transitions or animations that aren’t installed (%2%3) — they won’t show. Open Extras to install them.</source>
+        <translation>Gumagamit ang proyektong ito ng %1 mga epekto, transisyon o animasyon na hindi naka-install (%2%3) — hindi lalabas ang mga ito. Buksan ang Mga Dagdag upang i-install ang mga ito.</translation>
     </message>
     <message>
-        <source>This project uses %1 effects, transitions or animations that aren’t installed (%2%3) — they won’t show. Open Extras to install them.</source>
-        <translation type="unfinished"></translation>
+        <source>Not enough memory to save the project</source>
+        <translation>Hindi sapat ang memory upang i-save ang proyekto</translation>
+    </message>
+    <message>
+        <source>Couldn’t save the project: %1</source>
+        <translation>Hindi ma-save ang proyekto: %1</translation>
+    </message>
+    <message>
+        <source>Couldn’t save the project</source>
+        <translation>Hindi ma-save ang proyekto</translation>
+    </message>
+    <message>
+        <source>Project saved without its undo history: the history was too large to save</source>
+        <translation>Nai-save ang proyekto nang wala ang history ng pag-undo nito: masyadong malaki ang history upang i-save</translation>
     </message>
     <message>
         <source>Couldn’t write %1</source>
@@ -18063,62 +21127,6 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Couldn’t read %1</source>
         <translation>Hindi mabasa ang %1</translation>
-    </message>
-    <message>
-        <source>Premiere Pro project imported: %1</source>
-        <translation>Na-import ang proyekto ng Premiere Pro: %1</translation>
-    </message>
-    <message>
-        <source>That template location isn’t valid</source>
-        <translation>Hindi wasto ang lokasyon ng template na iyon</translation>
-    </message>
-    <message>
-        <source>Failed to unpack Motion Graphics Template</source>
-        <translation>Nabigong i-unpack ang Motion Graphics Template</translation>
-    </message>
-    <message>
-        <source>Failed to apply template to project</source>
-        <translation>Nabigong ilapat ang template sa proyekto</translation>
-    </message>
-    <message>
-        <source>Import template: %1</source>
-        <translation>Mag-import ng template: %1</translation>
-    </message>
-    <message>
-        <source>Template imported: %1</source>
-        <translation>Na-import ang template: %1</translation>
-    </message>
-    <message>
-        <source>Failed to open Kdenlive / MLT project</source>
-        <translation>Nabigong buksan ang proyekto ng Kdenlive / MLT</translation>
-    </message>
-    <message>
-        <source>Kdenlive project imported: %1</source>
-        <translation>Na-import ang proyekto ng Kdenlive: %1</translation>
-    </message>
-    <message>
-        <source>Failed to open DaVinci Resolve project / timeline</source>
-        <translation>Nabigong buksan ang proyekto / timeline ng DaVinci Resolve</translation>
-    </message>
-    <message>
-        <source>DaVinci Resolve project imported: %1</source>
-        <translation>Na-import ang proyekto ng DaVinci Resolve: %1</translation>
-    </message>
-    <message>
-        <source>Failed to open Edit Decision List (.edl)</source>
-        <translation>Nabigong buksan ang Edit Decision List (.edl)</translation>
-    </message>
-    <message>
-        <source>EDL imported: %1</source>
-        <translation>Na-import ang EDL: %1</translation>
-    </message>
-    <message>
-        <source>Failed to open OpenTimelineIO (.otio) sequence</source>
-        <translation>Nabigong buksan ang OpenTimelineIO (.otio) sequence</translation>
-    </message>
-    <message>
-        <source>OpenTimelineIO imported: %1</source>
-        <translation>Na-import ang OpenTimelineIO: %1</translation>
     </message>
     <message>
         <source>That folder isn’t valid</source>
@@ -18183,6 +21191,55 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Ina-unpack ang media ng proyekto…</translation>
     </message>
     <message>
+        <source>%1 files open from File › Import/Export…</source>
+        <translation>Nagbubukas ang mga %1 file mula sa File › Mag-import/Mag-export…</translation>
+    </message>
+    <message numerus="yes">
+        <source>Imported %1 — %n item(s) left out. See Import/Export for details.</source>
+        <translation>
+            <numerusform>Na-import ang %1 — %n item ang naiwan. Tingnan ang Mag-import/Mag-export para sa mga detalye.</numerusform>
+            <numerusform>Na-import ang %1 — %n mga item ang naiwan. Tingnan ang Mag-import/Mag-export para sa mga detalye.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Imported %1</source>
+        <translation>Na-import ang %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n media file(s) could not be found.</source>
+        <translation>
+            <numerusform>Hindi nahanap ang %n media file.</numerusform>
+            <numerusform>Hindi nahanap ang %n mga media file.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 isn’t a project folder (there is no project.json in it)</source>
+        <translation>Hindi isang folder ng proyekto ang %1 (walang project.json sa loob nito)</translation>
+    </message>
+    <message numerus="yes">
+        <source>Project folder loaded, but %n media file(s) could not be found</source>
+        <translation>
+            <numerusform>Na-load ang folder ng proyekto, ngunit hindi nahanap ang %n media file</numerusform>
+            <numerusform>Na-load ang folder ng proyekto, ngunit hindi nahanap ang %n mga media file</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Project folder loaded</source>
+        <translation>Na-load ang folder ng proyekto</translation>
+    </message>
+    <message>
+        <source>Detach generated items</source>
+        <translation>Ihiwalay ang mga nabuong item</translation>
+    </message>
+    <message>
+        <source>Detach clip</source>
+        <translation>Ihiwalay ang clip</translation>
+    </message>
+    <message>
+        <source>Exported %1</source>
+        <translation>Na-export ang %1</translation>
+    </message>
+    <message>
         <source>No recovery file found</source>
         <translation>Walang natagpuang recovery file</translation>
     </message>
@@ -18196,149 +21253,206 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
 </context>
 <context>
+    <name>ProjectFolderBanner</name>
+    <message>
+        <source>Project folder — %1</source>
+        <translation>Folder ng proyekto — %1</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>I-dismiss</translation>
+    </message>
+</context>
+<context>
+    <name>ProjectFolderController</name>
+    <message>
+        <source>%1 was changed on disk while you edited it; the version on disk was kept and yours is in .drift/conflicts</source>
+        <translation>Binago sa disk ang %1 habang ine-edit mo ito; pinanatili ang bersyon sa disk at nasa .drift/conflicts ang sa iyo</translation>
+    </message>
+    <message numerus="yes">
+        <source> and %n more</source>
+        <translation>
+            <numerusform> at %n pa</numerusform>
+            <numerusform> at %n pa</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>The project folder has no project.json (moved or deleted?)</source>
+        <translation>Walang project.json ang folder ng proyekto (inilipat o binura?)</translation>
+    </message>
+    <message>
+        <source>External edit: %1</source>
+        <translation>Panlabas na pag-edit: %1</translation>
+    </message>
+    <message>
+        <source>Template render finished</source>
+        <translation>Tapos na ang pag-render ng template</translation>
+    </message>
+    <message>
+        <source>Template render failed</source>
+        <translation>Nabigo ang pag-render ng template</translation>
+    </message>
+    <message>
+        <source>Could not start the renderer</source>
+        <translation>Hindi masimulan ang renderer</translation>
+    </message>
+    <message>
+        <source>Rendering a template needs a desktop build</source>
+        <translation>Kailangan ng desktop build para mag-render ng template</translation>
+    </message>
+    <message>
+        <source>%1 already exists and isn’t empty</source>
+        <translation>Umiiral na ang %1 at hindi ito walang laman</translation>
+    </message>
+    <message>
+        <source>Saved as project folder %1</source>
+        <translation>Nai-save bilang folder ng proyekto %1</translation>
+    </message>
+</context>
+<context>
     <name>ProjectHealthDialog</name>
     <message>
         <source>Missing media</source>
-        <translation type="unfinished"></translation>
+        <translation>Nawawalang media</translation>
     </message>
     <message>
         <source>Missing asset</source>
-        <translation type="unfinished"></translation>
+        <translation>Nawawalang asset</translation>
     </message>
     <message>
         <source>Asset mismatch</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi tugmang asset</translation>
     </message>
     <message>
         <source>Past end of media</source>
-        <translation type="unfinished"></translation>
+        <translation>Lampas sa dulo ng media</translation>
     </message>
     <message>
         <source>Orphaned effect</source>
-        <translation type="unfinished"></translation>
+        <translation>Naulilang epekto</translation>
     </message>
     <message>
         <source>Broken link</source>
-        <translation type="unfinished"></translation>
+        <translation>Sirang link</translation>
     </message>
     <message>
         <source>Dangling transition</source>
-        <translation type="unfinished"></translation>
+        <translation>Nakabitin na transisyon</translation>
     </message>
     <message>
         <source>Empty lane</source>
-        <translation type="unfinished"></translation>
+        <translation>Walang lamang lane</translation>
     </message>
     <message>
         <source>Overlap</source>
-        <translation type="unfinished">Pagpapatong</translation>
+        <translation>Pagpapatong</translation>
     </message>
     <message>
         <source>Unused asset</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi nagagamit na asset</translation>
     </message>
     <message>
         <source>Project health</source>
-        <translation type="unfinished"></translation>
+        <translation>Kalusugan ng proyekto</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished">Isara</translation>
+        <translation>Isara</translation>
     </message>
     <message numerus="yes">
         <source>Relinked %n file(s), %1 still missing</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Muling nai-link ang %n file, %1 pa ang nawawala</numerusform>
+            <numerusform>Muling nai-link ang %n mga file, %1 pa ang nawawala</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>Relinked %n file(s)</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Muling nai-link ang %n file</numerusform>
             <numerusform>Muling nai-link ang %n mga file</numerusform>
         </translation>
     </message>
     <message>
         <source>Search folder for missing media</source>
-        <translation type="unfinished"></translation>
+        <translation>Maghanap sa folder para sa nawawalang media</translation>
     </message>
     <message>
         <source>Remove unused assets</source>
-        <translation type="unfinished"></translation>
+        <translation>Alisin ang mga hindi nagagamit na asset</translation>
     </message>
     <message>
         <source>Remove</source>
-        <translation type="unfinished">Tanggal</translation>
+        <translation>Tanggal</translation>
     </message>
     <message numerus="yes">
         <source>Removed %n asset(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Naalis ang %n asset</numerusform>
+            <numerusform>Naalis ang %n mga asset</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>These %n asset(s) are not used by any clip. Removing them can be undone.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Hindi ginagamit ng anumang clip ang %n asset na ito. Maaaring i-undo ang pag-alis sa kanila.</numerusform>
+            <numerusform>Hindi ginagamit ng anumang clip ang %n mga asset na ito. Maaaring i-undo ang pag-alis sa kanila.</numerusform>
         </translation>
     </message>
     <message>
         <source>Relink folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Muling i-link ang folder</translation>
     </message>
     <message>
         <source>Relink</source>
-        <translation type="unfinished">I-relink</translation>
+        <translation>I-relink</translation>
     </message>
     <message>
         <source>Missing files under the old folder are pointed at the same place under the new one.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ang mga nawawalang file sa ilalim ng lumang folder ay itinuturo sa parehong lugar sa ilalim ng bago.</translation>
     </message>
     <message>
         <source>Old folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Lumang folder</translation>
     </message>
     <message>
         <source>D:/footage</source>
-        <translation type="unfinished"></translation>
+        <translation>D:/footage</translation>
     </message>
     <message>
         <source>New folder</source>
-        <translation type="unfinished">Bagong folder</translation>
+        <translation>Bagong folder</translation>
     </message>
     <message>
         <source>Browse…</source>
-        <translation type="unfinished"></translation>
+        <translation>Mag-browse…</translation>
     </message>
     <message>
         <source>No problems found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Walang natagpuang problema.</translation>
     </message>
     <message numerus="yes">
         <source>%n finding(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n natuklasan</numerusform>
+            <numerusform>%n mga natuklasan</numerusform>
         </translation>
     </message>
     <message>
         <source>(first %1 listed)</source>
-        <translation type="unfinished"></translation>
+        <translation>(unang %1 ang nakalista)</translation>
     </message>
     <message>
         <source>Remove unused assets…</source>
-        <translation type="unfinished"></translation>
+        <translation>Alisin ang mga hindi nagagamit na asset…</translation>
     </message>
     <message>
         <source>Relink folder…</source>
-        <translation type="unfinished"></translation>
+        <translation>Muling i-link ang folder…</translation>
     </message>
     <message>
         <source>Search folder for missing media…</source>
-        <translation type="unfinished"></translation>
+        <translation>Maghanap sa folder para sa nawawalang media…</translation>
     </message>
 </context>
 <context>
@@ -18461,8 +21575,48 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>I-tap ang isang clip sa timeline upang i-edit ang mga katangian nito</translation>
     </message>
     <message>
-        <source>Click a clip on the timeline to edit its properties</source>
-        <translation>I-click ang isang clip sa timeline upang i-edit ang mga katangian nito</translation>
+        <source>Select a clip to…</source>
+        <translation>Pumili ng clip upang…</translation>
+    </message>
+    <message>
+        <source>Captions</source>
+        <translation>Mga Caption</translation>
+    </message>
+    <message>
+        <source>Open the subtitle cues to generate or edit captions</source>
+        <translation>Buksan ang mga subtitle cue upang bumuo o mag-edit ng mga caption</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>Bilis</translation>
+    </message>
+    <message>
+        <source>Select the clip at the playhead and open its Speed tab</source>
+        <translation>Piliin ang clip sa playhead at buksan ang tab ng Bilis nito</translation>
+    </message>
+    <message>
+        <source>Look</source>
+        <translation>Hitsura</translation>
+    </message>
+    <message>
+        <source>Select the clip at the playhead and open its Effects tab</source>
+        <translation>Piliin ang clip sa playhead at buksan ang tab ng Mga Epekto nito</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Teksto</translation>
+    </message>
+    <message>
+        <source>Select the clip at the playhead and open its Text tab</source>
+        <translation>Piliin ang clip sa playhead at buksan ang tab ng Teksto nito</translation>
+    </message>
+    <message>
+        <source>Background</source>
+        <translation>Background</translation>
+    </message>
+    <message>
+        <source>Open Masking to remove or replace the background</source>
+        <translation>Buksan ang Pag-mask upang alisin o palitan ang background</translation>
     </message>
 </context>
 <context>
@@ -18472,76 +21626,168 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Pangkalahatan</translation>
     </message>
     <message>
+        <source>Name, notes and basic details of the clip.</source>
+        <translation>Pangalan, mga tala at pangunahing detalye ng clip.</translation>
+    </message>
+    <message>
         <source>Text</source>
         <translation>Teksto</translation>
+    </message>
+    <message>
+        <source>Edit the words, font, colour and animation.</source>
+        <translation>I-edit ang mga salita, font, kulay at animasyon.</translation>
     </message>
     <message>
         <source>Shape</source>
         <translation>Hugis</translation>
     </message>
     <message>
+        <source>Fill, outline and corners of the shape.</source>
+        <translation>Punan, outline at mga sulok ng hugis.</translation>
+    </message>
+    <message>
         <source>Motion</source>
         <translation>Galaw</translation>
+    </message>
+    <message>
+        <source>Edit the animated vector graphic.</source>
+        <translation>I-edit ang animated vector graphic.</translation>
     </message>
     <message>
         <source>3D Model</source>
         <translation>3D Model</translation>
     </message>
     <message>
+        <source>Position and light the 3D model.</source>
+        <translation>Iposisyon at ilawan ang 3D model.</translation>
+    </message>
+    <message>
         <source>PDF</source>
         <translation>PDF</translation>
+    </message>
+    <message>
+        <source>Choose the pages to show.</source>
+        <translation>Piliin ang mga pahinang ipapakita.</translation>
     </message>
     <message>
         <source>Procedural</source>
         <translation>Procedural</translation>
     </message>
     <message>
+        <source>Adjust the generated visual.</source>
+        <translation>Ayusin ang nabuong visual.</translation>
+    </message>
+    <message>
+        <source>Generator</source>
+        <translation>Generator</translation>
+    </message>
+    <message>
+        <source>Adjust the generated picture.</source>
+        <translation>Ayusin ang nabuong larawan.</translation>
+    </message>
+    <message>
         <source>Subtitles</source>
         <translation>Mga Subtitle</translation>
+    </message>
+    <message>
+        <source>Edit caption lines and their timing.</source>
+        <translation>I-edit ang mga linya ng caption at ang kanilang timing.</translation>
     </message>
     <message>
         <source>Transform</source>
         <translation>Pagbabagong-anyo</translation>
     </message>
     <message>
+        <source>Move, scale, rotate and crop the clip on the canvas.</source>
+        <translation>Ilipat, i-scale, iikot at i-crop ang clip sa canvas.</translation>
+    </message>
+    <message>
         <source>Camera</source>
         <translation>Camera</translation>
+    </message>
+    <message>
+        <source>Pan, zoom and move the viewpoint.</source>
+        <translation>Mag-pan, mag-zoom at ilipat ang viewpoint.</translation>
     </message>
     <message>
         <source>Stabilization</source>
         <translation>Pagpapatatag</translation>
     </message>
     <message>
+        <source>Smooth out shaky handheld footage.</source>
+        <translation>Pakinisin ang nanginginig na handheld footage.</translation>
+    </message>
+    <message>
         <source>Animation</source>
         <translation>Animasyon</translation>
+    </message>
+    <message>
+        <source>Add intro, outro and looping motion.</source>
+        <translation>Magdagdag ng intro, outro at paulit-ulit na galaw.</translation>
     </message>
     <message>
         <source>Audio</source>
         <translation>Audyo</translation>
     </message>
     <message>
+        <source>Volume, fades, noise removal and ducking.</source>
+        <translation>Volume, mga fade, pag-alis ng ingay at ducking.</translation>
+    </message>
+    <message>
         <source>Speed</source>
         <translation>Bilis</translation>
+    </message>
+    <message>
+        <source>Slow down, speed up, reverse or ramp the speed.</source>
+        <translation>Pabagalin, pabilisin, i-reverse o i-ramp ang bilis.</translation>
     </message>
     <message>
         <source>Blending</source>
         <translation>Paghahalo</translation>
     </message>
     <message>
+        <source>Opacity and how the clip mixes with layers below.</source>
+        <translation>Opacity at kung paano humahalo ang clip sa mga layer sa ibaba.</translation>
+    </message>
+    <message>
         <source>Masks</source>
         <translation>Mga Maskara</translation>
+    </message>
+    <message>
+        <source>Show only part of the clip, or remove its background.</source>
+        <translation>Ipakita lamang ang bahagi ng clip, o alisin ang background nito.</translation>
     </message>
     <message>
         <source>Effects</source>
         <translation>Epekto</translation>
     </message>
     <message>
+        <source>Filters, blurs and colour looks on this clip.</source>
+        <translation>Mga filter, blur at mga color look sa clip na ito.</translation>
+    </message>
+    <message>
         <source>Audio FX</source>
         <translation>Epektong audyo</translation>
     </message>
     <message>
+        <source>Echo, EQ and other sound effects.</source>
+        <translation>Echo, EQ at iba pang mga sound effect.</translation>
+    </message>
+    <message>
         <source>Transition</source>
         <translation>Transisyon</translation>
+    </message>
+    <message>
+        <source>How this clip blends into the next one.</source>
+        <translation>Kung paano humahalo ang clip na ito sa susunod.</translation>
+    </message>
+    <message>
+        <source>Move the playhead over a clip first</source>
+        <translation>Igalaw muna ang playhead sa ibabaw ng isang clip</translation>
+    </message>
+    <message>
+        <source>The clip at the playhead has no %1 tab</source>
+        <translation>Walang tab na %1 ang clip sa playhead</translation>
     </message>
     <message>
         <source>Select a clip to edit its %1</source>
@@ -18565,6 +21811,17 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
 </context>
 <context>
+    <name>PropertiesSuggestionStrip</name>
+    <message>
+        <source>Do it</source>
+        <translation>Gawin ito</translation>
+    </message>
+    <message>
+        <source>Not now</source>
+        <translation>Huwag muna</translation>
+    </message>
+</context>
+<context>
     <name>PropertyKeyframeRow</name>
     <message>
         <source>%1 has no keyframes yet</source>
@@ -18581,6 +21838,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Custom</source>
         <translation>Pinasadya</translation>
+    </message>
+    <message>
+        <source>Reset %1</source>
+        <translation>I-reset ang %1</translation>
     </message>
     <message>
         <source>Easing: %1 — click to change</source>
@@ -18845,6 +22106,54 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Walang laman o hindi wasto ang MOGRT archive</translation>
     </message>
     <message>
+        <source>The archive has no definition.json or manifest.xml, so it is not a Premiere motion graphics template.</source>
+        <translation>Walang definition.json o manifest.xml ang archive, kaya hindi ito Premiere motion graphics template.</translation>
+    </message>
+    <message>
+        <source>The template size was not found; 1920x1080 was assumed.</source>
+        <translation>Hindi nahanap ang laki ng template; ipinagpalagay ang 1920x1080.</translation>
+    </message>
+    <message>
+        <source>The template frame rate was not found; 30 fps was assumed.</source>
+        <translation>Hindi nahanap ang frame rate ng template; ipinagpalagay ang 30 fps.</translation>
+    </message>
+    <message>
+        <source>The template duration was not found; 5 seconds was assumed.</source>
+        <translation>Hindi nahanap ang tagal ng template; ipinagpalagay ang 5 segundo.</translation>
+    </message>
+    <message>
+        <source>The bundled Premiere project is imported as tracks. Its effects, transitions and keyframes are not reproduced.</source>
+        <translation>Ini-import bilang mga track ang naka-bundle na proyekto ng Premiere. Hindi ginagaya ang mga epekto, transisyon at keyframe nito.</translation>
+    </message>
+    <message>
+        <source>Text properties are not applied when the template bundles a Premiere project.</source>
+        <translation>Hindi inilalapat ang mga katangian ng teksto kapag may naka-bundle na proyekto ng Premiere ang template.</translation>
+    </message>
+    <message>
+        <source>Media files are added to the bin only, not placed on the timeline.</source>
+        <translation>Sa bin lamang idinaragdag ang mga media file, hindi inilalagay sa timeline.</translation>
+    </message>
+    <message>
+        <source>Text is placed at a guessed position and size. The template&apos;s layout, font weight and animation are not reproduced.</source>
+        <translation>Inilalagay ang teksto sa hinulaang posisyon at laki. Hindi ginagaya ang layout, bigat ng font at animasyon ng template.</translation>
+    </message>
+    <message>
+        <source>Image controls are not applied.</source>
+        <translation>Hindi inilalapat ang mga kontrol ng larawan.</translation>
+    </message>
+    <message>
+        <source>Controls of type &quot;%1&quot; are not applied.</source>
+        <translation>Hindi inilalapat ang mga kontrol na may uring &quot;%1&quot;.</translation>
+    </message>
+    <message>
+        <source>The template size and frame rate are applied only to an empty project.</source>
+        <translation>Inilalapat lamang ang laki at frame rate ng template sa isang walang lamang proyekto.</translation>
+    </message>
+    <message>
+        <source>The template has no text or media that this import can use.</source>
+        <translation>Walang teksto o media ang template na magagamit ng pag-import na ito.</translation>
+    </message>
+    <message>
         <source>Could not open file: %1</source>
         <translation>Hindi mabuksan ang file: %1</translation>
     </message>
@@ -18867,14 +22176,6 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Root element is &lt;%1&gt;, expected &lt;fcpxml&gt;</source>
         <translation>Ang root element ay &lt;%1&gt;, inaasahan ang &lt;fcpxml&gt;</translation>
-    </message>
-    <message>
-        <source>Cannot open DaVinci Resolve project archive: %1</source>
-        <translation>Hindi mabuksan ang archive ng proyekto ng DaVinci Resolve: %1</translation>
-    </message>
-    <message>
-        <source>DaVinci Resolve project archive is empty or invalid</source>
-        <translation>Walang laman o hindi wasto ang archive ng proyekto ng DaVinci Resolve</translation>
     </message>
     <message>
         <source>No edit events found in EDL</source>
@@ -18940,20 +22241,140 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <source>Balanced</source>
         <translation>Balanse</translation>
     </message>
+    <message>
+        <source>Release to delete</source>
+        <translation>Bitawan upang burahin</translation>
+    </message>
+    <message>
+        <source>In %1 → Out %2</source>
+        <translation>In %1 → Out %2</translation>
+    </message>
+    <message>
+        <source>Note %1 (ch %2)</source>
+        <translation>Tala %1 (ch %2)</translation>
+    </message>
+    <message>
+        <source>Pitch bend (ch %1)</source>
+        <translation>Pitch bend (ch %1)</translation>
+    </message>
+    <message>
+        <source>NRPN %1 (ch %2)</source>
+        <translation>NRPN %1 (ch %2)</translation>
+    </message>
+    <message>
+        <source>CC %1 fine (ch %2)</source>
+        <translation>CC %1 pino (ch %2)</translation>
+    </message>
+    <message>
+        <source>CC %1 (ch %2)</source>
+        <translation>CC %1 (ch %2)</translation>
+    </message>
+    <message>
+        <source>Fader %1</source>
+        <translation>Fader %1</translation>
+    </message>
+    <message>
+        <source>V-pot %1</source>
+        <translation>V-pot %1</translation>
+    </message>
+    <message>
+        <source>Master fader</source>
+        <translation>Master fader</translation>
+    </message>
+    <message>
+        <source>Jog wheel</source>
+        <translation>Jog wheel</translation>
+    </message>
+    <message>
+        <source>Select %1</source>
+        <translation>Piliin ang %1</translation>
+    </message>
+    <message>
+        <source>Mute %1</source>
+        <translation>Mute %1</translation>
+    </message>
+    <message>
+        <source>Solo %1</source>
+        <translation>Solo %1</translation>
+    </message>
+    <message>
+        <source>Rec %1</source>
+        <translation>Rec %1</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>I-play</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Ihinto</translation>
+    </message>
+    <message>
+        <source>Step back</source>
+        <translation>Umatras</translation>
+    </message>
+    <message>
+        <source>Step forward</source>
+        <translation>Sumulong</translation>
+    </message>
+    <message>
+        <source>%1 trackball X</source>
+        <translation>%1 trackball X</translation>
+    </message>
+    <message>
+        <source>%1 trackball Y</source>
+        <translation>%1 trackball Y</translation>
+    </message>
+    <message>
+        <source>%1 ring</source>
+        <translation>%1 ring</translation>
+    </message>
+    <message>
+        <source>Look pad X</source>
+        <translation>Look pad X</translation>
+    </message>
+    <message>
+        <source>Look pad Y</source>
+        <translation>Look pad Y</translation>
+    </message>
+    <message>
+        <source>Gyro yaw</source>
+        <translation>Gyro yaw</translation>
+    </message>
+    <message>
+        <source>Gyro pitch</source>
+        <translation>Gyro pitch</translation>
+    </message>
+    <message>
+        <source>Not a valid VEGAS Pro project file</source>
+        <translation>Hindi wastong file ng proyekto ng VEGAS Pro</translation>
+    </message>
+    <message>
+        <source>The VEGAS Pro project header is corrupted</source>
+        <translation>Sira ang header ng proyekto ng VEGAS Pro</translation>
+    </message>
+    <message>
+        <source>No timeline tracks found in the VEGAS Pro project</source>
+        <translation>Walang natagpuang timeline track sa proyekto ng VEGAS Pro</translation>
+    </message>
+    <message>
+        <source>ZIP archive is empty</source>
+        <translation>Walang laman ang ZIP archive</translation>
+    </message>
 </context>
 <context>
     <name>QuickAddPopup</name>
     <message>
         <source>Add and connect…</source>
-        <translation type="unfinished"></translation>
+        <translation>Magdagdag at ikonekta…</translation>
     </message>
     <message>
         <source>Search nodes…</source>
-        <translation type="unfinished"></translation>
+        <translation>Maghanap ng mga node…</translation>
     </message>
     <message>
         <source>No matching nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Walang tugmang node</translation>
     </message>
 </context>
 <context>
@@ -19003,15 +22424,42 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
 </context>
 <context>
-    <name>QuickSetupAddonsPage</name>
+    <name>QuickSetupAgenticPage</name>
     <message>
-        <source>Install the essentials</source>
-        <translation>I-install ang mga pinakapangunahin</translation>
+        <source>None</source>
+        <translation>Wala</translation>
     </message>
     <message>
-        <source>Drift&apos;s basic effects, transitions, audio effects, fonts and color grading LUTs come as add-ons. Without them the editor will be missing most of what you expect, so they are installed now.</source>
-        <translation>Ang mga pangunahing epekto, transisyon, epektong audio, font, at color grading LUT ng Drift ay dumarating bilang mga add-on. Kung wala ang mga ito, mawawala sa editor ang karamihan sa inaasahan mo, kaya ini-install ang mga ito ngayon.</translation>
+        <source>Hide the AI workspaces and the Ask button</source>
+        <translation>Itago ang mga AI workspace at ang pindutang Magtanong</translation>
     </message>
+    <message>
+        <source>Some</source>
+        <translation>Kaunti</translation>
+    </message>
+    <message>
+        <source>Keep AI tools and Ask within reach</source>
+        <translation>Panatilihing abot-kamay ang mga AI tool at Magtanong</translation>
+    </message>
+    <message>
+        <source>Lots</source>
+        <translation>Marami</translation>
+    </message>
+    <message>
+        <source>AI agents are part of how I edit</source>
+        <translation>Bahagi ng paraan ko ng pag-edit ang mga AI agent</translation>
+    </message>
+    <message>
+        <source>Will you work with AI agents?</source>
+        <translation>Gagamit ka ba ng mga AI agent?</translation>
+    </message>
+    <message>
+        <source>Drift can be driven by assistants such as Claude through MCP. Choose how much of that to show.</source>
+        <translation>Maaaring patakbuhin ang Drift ng mga assistant tulad ng Claude sa pamamagitan ng MCP. Piliin kung gaano karami nito ang ipapakita.</translation>
+    </message>
+</context>
+<context>
+    <name>QuickSetupDownloads</name>
     <message>
         <source>Needs a newer version of Drift.</source>
         <translation>Kailangan ng mas bagong bersyon ng Drift.</translation>
@@ -19024,9 +22472,119 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <source>The download failed.</source>
         <translation>Nabigo ang pag-download.</translation>
     </message>
+</context>
+<context>
+    <name>QuickSetupExperiencePage</name>
     <message>
-        <source>%1 of %2 installed</source>
-        <translation>%1 sa %2 ang naka-install</translation>
+        <source>First time</source>
+        <translation>Unang pagkakataon</translation>
+    </message>
+    <message>
+        <source>Fewer workspaces, labelled tabs and hints as you go</source>
+        <translation>Mas kaunting workspace, may label na mga tab at mga pahiwatig habang nagpapatuloy ka</translation>
+    </message>
+    <message>
+        <source>Some experience</source>
+        <translation>May kaunting karanasan</translation>
+    </message>
+    <message>
+        <source>All the usual tools, labels and hints</source>
+        <translation>Lahat ng karaniwang tool, label at pahiwatig</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>Pro</translation>
+    </message>
+    <message>
+        <source>Every workspace, compact tabs and no hints</source>
+        <translation>Bawat workspace, masisikip na tab at walang pahiwatig</translation>
+    </message>
+    <message>
+        <source>How much editing have you done?</source>
+        <translation>Gaano karami na ang nagawa mong pag-edit?</translation>
+    </message>
+    <message>
+        <source>This decides how much Drift shows at first. Anything hidden stays reachable from search (Ctrl+K) and in Settings.</source>
+        <translation>Tinutukoy nito kung gaano karami ang unang ipinapakita ng Drift. Ang anumang nakatago ay maaabot pa rin mula sa paghahanap (Ctrl+K) at sa Mga Setting.</translation>
+    </message>
+</context>
+<context>
+    <name>QuickSetupFinishPage</name>
+    <message>
+        <source>YouTube</source>
+        <translation>YouTube</translation>
+    </message>
+    <message>
+        <source>Shorts</source>
+        <translation>Shorts</translation>
+    </message>
+    <message>
+        <source>Films</source>
+        <translation>Mga Pelikula</translation>
+    </message>
+    <message>
+        <source>Podcasts</source>
+        <translation>Mga Podcast</translation>
+    </message>
+    <message>
+        <source>Tutorials</source>
+        <translation>Mga Tutorial</translation>
+    </message>
+    <message>
+        <source>First time</source>
+        <translation>Unang pagkakataon</translation>
+    </message>
+    <message>
+        <source>Some experience</source>
+        <translation>May kaunting karanasan</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>Pro</translation>
+    </message>
+    <message>
+        <source>Start a YouTube project</source>
+        <translation>Magsimula ng proyekto sa YouTube</translation>
+    </message>
+    <message>
+        <source>Start a vertical project</source>
+        <translation>Magsimula ng patayong proyekto</translation>
+    </message>
+    <message>
+        <source>Start a widescreen project</source>
+        <translation>Magsimula ng malapad na proyekto</translation>
+    </message>
+    <message>
+        <source>Start a podcast project</source>
+        <translation>Magsimula ng proyekto ng podcast</translation>
+    </message>
+    <message>
+        <source>Start a tutorial project</source>
+        <translation>Magsimula ng proyekto ng tutorial</translation>
+    </message>
+    <message>
+        <source>You&apos;re all set</source>
+        <translation>Handa ka na</translation>
+    </message>
+    <message>
+        <source>Your Drift: %1</source>
+        <translation>Ang iyong Drift: %1</translation>
+    </message>
+    <message>
+        <source>Open the editor</source>
+        <translation>Buksan ang editor</translation>
+    </message>
+    <message>
+        <source>Add-ons installed</source>
+        <translation>Naka-install ang mga add-on</translation>
+    </message>
+    <message>
+        <source>Installing add-ons: %1 of %2</source>
+        <translation>Ini-install ang mga add-on: %1 sa %2</translation>
+    </message>
+    <message>
+        <source>You can continue now. Downloads carry on in the editor.</source>
+        <translation>Maaari ka nang magpatuloy. Magpapatuloy ang mga pag-download sa editor.</translation>
     </message>
     <message>
         <source>Couldn&apos;t reach the download store. Until the essentials are installed the editor will be missing basic effects, transitions and fonts. You can install them later from Extras.</source>
@@ -19037,63 +22595,99 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Hindi na-install ang ilang pack. Hangga&apos;t hindi pa, mawawala sa editor ang mga pangunahing epekto, transisyon, at font. Maaari mong i-install ang mga ito sa ibang pagkakataon mula sa Dagdag.</translation>
     </message>
     <message>
-        <source>Optional</source>
-        <translation>Opsyonal</translation>
-    </message>
-    <message>
         <source>Retry</source>
         <translation>Subukan muli</translation>
     </message>
     <message>
-        <source>Skip for now</source>
-        <translation>Laktawan muna</translation>
+        <source>Hide details</source>
+        <translation>Itago ang mga detalye</translation>
     </message>
     <message>
-        <source>Continue without the essentials?</source>
-        <translation>Magpatuloy nang wala ang mga pinakapangunahin?</translation>
+        <source>Show details</source>
+        <translation>Ipakita ang mga detalye</translation>
     </message>
     <message>
-        <source>Continue</source>
-        <translation>Magpatuloy</translation>
+        <source>Optional</source>
+        <translation>Opsyonal</translation>
     </message>
     <message>
-        <source>Cancel</source>
-        <translation>Kanselahin</translation>
+        <source>Drift will restart to apply the interface size. Downloads still running will stop and can be resumed from Extras.</source>
+        <translation>Magre-restart ang Drift upang ilapat ang laki ng interface. Hihinto ang mga pag-download na tumatakbo pa at maaaring ipagpatuloy mula sa Mga Dagdag.</translation>
     </message>
     <message>
-        <source>You can find more effects, models and stickers later in Extras.</source>
-        <translation>Makakahanap ka ng higit pang mga epekto, modelo, at sticker sa ibang pagkakataon sa Dagdag.</translation>
-    </message>
-</context>
-<context>
-    <name>QuickSetupCommunityPage</name>
-    <message>
-        <source>You&apos;re all set</source>
-        <translation>Handa ka na</translation>
+        <source>Drift will restart to apply the interface size.</source>
+        <translation>Magre-restart ang Drift upang ilapat ang laki ng interface.</translation>
     </message>
     <message>
-        <source>Need help or have an idea? We&apos;d love to hear from you.</source>
-        <translation>Kailangan ng tulong o may ideya? Nais naming marinig mula sa iyo.</translation>
+        <source>Just open the editor</source>
+        <translation>Buksan lang ang editor</translation>
     </message>
     <message>
-        <source>Finish</source>
-        <translation>Tapusin</translation>
+        <source>Questions or ideas?</source>
+        <translation>Mga tanong o ideya?</translation>
     </message>
     <message>
         <source>Join our Discord</source>
         <translation>Sumali sa aming Discord</translation>
     </message>
     <message>
-        <source>Copied</source>
-        <translation>Nakopya</translation>
-    </message>
-    <message>
-        <source>Copy email address</source>
-        <translation>Kopyahin ang email address</translation>
-    </message>
-    <message>
         <source>If Drift crashes, it sends an error report to help fix it. No project files or media are included. You can turn this off in Settings.</source>
         <translation>Kung mag-crash ang Drift, nagpapadala ito ng ulat ng error upang makatulong na ayusin ito. Walang kasamang mga file ng proyekto o media. Maaari mo itong i-off sa Mga Setting.</translation>
+    </message>
+</context>
+<context>
+    <name>QuickSetupMakePage</name>
+    <message>
+        <source>YouTube videos</source>
+        <translation>Mga video sa YouTube</translation>
+    </message>
+    <message>
+        <source>Long videos in widescreen</source>
+        <translation>Mahahabang video sa widescreen</translation>
+    </message>
+    <message>
+        <source>Shorts and Reels</source>
+        <translation>Shorts at Reels</translation>
+    </message>
+    <message>
+        <source>Vertical videos for phones</source>
+        <translation>Mga patayong video para sa telepono</translation>
+    </message>
+    <message>
+        <source>Films</source>
+        <translation>Mga Pelikula</translation>
+    </message>
+    <message>
+        <source>Cinematic edits and color grading</source>
+        <translation>Mga cinematic edit at color grading</translation>
+    </message>
+    <message>
+        <source>Podcasts</source>
+        <translation>Mga Podcast</translation>
+    </message>
+    <message>
+        <source>Talking heads, captions and clean audio</source>
+        <translation>Mga talking head, caption at malinis na audio</translation>
+    </message>
+    <message>
+        <source>Tutorials</source>
+        <translation>Mga Tutorial</translation>
+    </message>
+    <message>
+        <source>Screen recordings and walkthroughs</source>
+        <translation>Mga screen recording at walkthrough</translation>
+    </message>
+    <message>
+        <source>What do you make?</source>
+        <translation>Ano ang ginagawa mo?</translation>
+    </message>
+    <message>
+        <source>Drift sets up new projects, the workspace and suggested add-ons to match. You can skip this and change it later in Settings.</source>
+        <translation>Nagse-set up ang Drift ng mga bagong proyekto, workspace at mga iminungkahing add-on upang tumugma. Maaari mo itong laktawan at baguhin mamaya sa Mga Setting.</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <translation>Laktawan</translation>
     </message>
 </context>
 <context>
@@ -19114,8 +22708,8 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Laki ng interface</translation>
     </message>
     <message>
-        <source>Make buttons, text and icons larger or smaller.</source>
-        <translation>Gawing mas malaki o mas maliit ang mga button, teksto, at icon.</translation>
+        <source>Drift looks cramped or oversized at this screen resolution. We picked a size that fits; change it if you like.</source>
+        <translation>Mukhang masikip o masyadong malaki ang Drift sa resolution ng screen na ito. Pumili kami ng laking akma; baguhin ito kung gusto mo.</translation>
     </message>
     <message>
         <source>Windows</source>
@@ -19144,8 +22738,8 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Pumili ng hitsura</translation>
     </message>
     <message>
-        <source>Choose how Drift looks. You can change this any time in Settings.</source>
-        <translation>Piliin kung ano ang hitsura ng Drift. Maaari mo itong baguhin anumang oras sa Mga Setting.</translation>
+        <source>Choose how Drift looks, and an accent colour. You can change both any time in Settings.</source>
+        <translation>Piliin kung ano ang hitsura ng Drift, at isang kulay ng accent. Maaari mong baguhin pareho anumang oras sa Mga Setting.</translation>
     </message>
     <message>
         <source>Match system</source>
@@ -19167,179 +22761,9 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <source>Dark</source>
         <translation>Madilim</translation>
     </message>
-</context>
-<context>
-    <name>QuickSetupTipArt</name>
     <message>
-        <source>Edit</source>
-        <translation>Pag-edit</translation>
-    </message>
-    <message>
-        <source>Color</source>
-        <translation>Kulay</translation>
-    </message>
-    <message>
-        <source>Keyframes</source>
-        <translation>Mga Keyframe</translation>
-    </message>
-    <message>
-        <source>Subtitles</source>
-        <translation>Mga Subtitle</translation>
-    </message>
-    <message>
-        <source>Effects</source>
-        <translation>Epekto</translation>
-    </message>
-    <message>
-        <source>Transitions</source>
-        <translation>Pagbabagong-kalagayan</translation>
-    </message>
-    <message>
-        <source>LUTs</source>
-        <translation>Mga LUT</translation>
-    </message>
-    <message>
-        <source>Fonts</source>
-        <translation>Mga Font</translation>
-    </message>
-    <message>
-        <source>Stickers</source>
-        <translation>Mga Sticker</translation>
-    </message>
-    <message>
-        <source>AI tools</source>
-        <translation>Mga tool ng AI</translation>
-    </message>
-    <message>
-        <source>color</source>
-        <translation>kulay</translation>
-    </message>
-    <message>
-        <source>Color workspace</source>
-        <translation>Workspace ng Kulay</translation>
-    </message>
-    <message>
-        <source>Color grade effect</source>
-        <translation>Epekto ng color grade</translation>
-    </message>
-    <message>
-        <source>Appearance settings</source>
-        <translation>Mga setting ng hitsura</translation>
-    </message>
-    <message>
-        <source>Auto subtitles</source>
-        <translation>Awtomatikong mga subtitle</translation>
-    </message>
-    <message>
-        <source>People cutout</source>
-        <translation>Cutout ng mga tao</translation>
-    </message>
-    <message>
-        <source>Find scenes</source>
-        <translation>Maghanap ng mga eksena</translation>
-    </message>
-    <message>
-        <source>Hello and welcome back</source>
-        <translation>Kumusta at maligayang pagbabalik</translation>
-    </message>
-    <message>
-        <source>Select multiple</source>
-        <translation>Pumili ng marami</translation>
-    </message>
-</context>
-<context>
-    <name>QuickSetupTipsPage</name>
-    <message>
-        <source>Search anything</source>
-        <translation>Maghanap ng kahit ano</translation>
-    </message>
-    <message>
-        <source>Press %1 to search actions, workspaces, add-ons, themes and settings from anywhere, then jump straight to the result.</source>
-        <translation>Pindutin ang %1 upang maghanap ng mga aksyon, workspace, add-on, tema, at setting mula saanman, pagkatapos ay lumukso diretso sa resulta.</translation>
-    </message>
-    <message>
-        <source>Use the search field in the header to find actions, workspaces, add-ons, themes and settings, then jump straight to the result.</source>
-        <translation>Gamitin ang field ng paghahanap sa header upang maghanap ng mga aksyon, workspace, add-on, tema, at setting, pagkatapos ay lumukso diretso sa resulta.</translation>
-    </message>
-    <message>
-        <source>Switch workspaces</source>
-        <translation>Lumipat ng mga workspace</translation>
-    </message>
-    <message>
-        <source>Each workspace arranges the panels for a job, such as Edit, Color, Keyframes or Subtitles. Open the Workspace menu in the header, or press %1 to %2 to jump to one.</source>
-        <translation>Iniaayos ng bawat workspace ang mga panel para sa isang gawain, tulad ng Pag-edit, Kulay, Mga Keyframe o Mga Subtitle. Buksan ang menu ng Workspace sa header, o pindutin ang %1 hanggang %2 upang lumukso sa isa.</translation>
-    </message>
-    <message>
-        <source>Each workspace arranges the panels for a job, such as Edit, Color, Keyframes or Subtitles. Open the Workspace menu in the header to switch.</source>
-        <translation>Iniaayos ng bawat workspace ang mga panel para sa isang gawain, tulad ng Pag-edit, Kulay, Mga Keyframe o Mga Subtitle. Buksan ang menu ng Workspace sa header upang lumipat.</translation>
-    </message>
-    <message>
-        <source>Get more from Extras</source>
-        <translation>Kumuha ng higit pa mula sa Dagdag</translation>
-    </message>
-    <message>
-        <source>More effects, transitions, color grading LUTs, fonts, stickers and AI models are installed from Extras, in the top bar.</source>
-        <translation>Ang higit pang mga epekto, transisyon, color grading LUT, font, sticker, at AI model ay ini-install mula sa Dagdag, sa itaas na bar.</translation>
-    </message>
-    <message>
-        <source>More effects, transitions, color grading LUTs, fonts, stickers and AI models are installed from Extras, in the header.</source>
-        <translation>Ang higit pang mga epekto, transisyon, color grading LUT, font, sticker, at AI model ay ini-install mula sa Dagdag, sa header.</translation>
-    </message>
-    <message>
-        <source>Use your fingers</source>
-        <translation>Gamitin ang iyong mga daliri</translation>
-    </message>
-    <message>
-        <source>Pinch the timeline to zoom it, and pinch the preview to zoom and pan the picture. Long-press a clip and choose Select multiple to pick several clips at once.</source>
-        <translation>I-pinch ang timeline upang i-zoom ito, at i-pinch ang preview upang i-zoom at i-pan ang larawan. Pindutin nang matagal ang isang clip at piliin ang Pumili ng marami upang pumili ng ilang clip nang sabay-sabay.</translation>
-    </message>
-    <message>
-        <source>Play/Pause</source>
-        <translation>I-play/I-pause</translation>
-    </message>
-    <message>
-        <source>Split at current time</source>
-        <translation>Hatiin sa kasalukuyang oras</translation>
-    </message>
-    <message>
-        <source>Delete selection</source>
-        <translation>Tanggalin ang napili</translation>
-    </message>
-    <message>
-        <source>Undo</source>
-        <translation>I-undo</translation>
-    </message>
-    <message>
-        <source>Edit from the keyboard</source>
-        <translation>Mag-edit mula sa keyboard</translation>
-    </message>
-    <message>
-        <source>A few shortcuts cover most of an edit. See and change every shortcut in Settings, under Keyboard shortcuts.</source>
-        <translation>Sinasakop ng ilang shortcut ang karamihan sa pag-edit. Tingnan at baguhin ang bawat shortcut sa Mga Setting, sa ilalim ng Mga keyboard shortcut.</translation>
-    </message>
-    <message>
-        <source>AI tools on your device</source>
-        <translation>Mga AI tool sa iyong device</translation>
-    </message>
-    <message>
-        <source>Auto subtitles, people cutout and scene finding run locally. Install their add-ons from Extras, under AI tools.</source>
-        <translation>Lokal na tumatakbo ang mga auto subtitle, cutout ng mga tao, at paghahanap ng eksena. I-install ang kanilang mga add-on mula sa Dagdag, sa ilalim ng Mga AI tool.</translation>
-    </message>
-    <message>
-        <source>A few tips before you start</source>
-        <translation>Ilang tip bago ka magsimula</translation>
-    </message>
-    <message>
-        <source>Quick pointers to the parts of Drift people tend to miss.</source>
-        <translation>Mabilis na mga pahiwatig sa mga bahagi ng Drift na madalas makaligtaan ng mga tao.</translation>
-    </message>
-    <message>
-        <source>Previous tip</source>
-        <translation>Nakaraang tip</translation>
-    </message>
-    <message>
-        <source>Next tip</source>
-        <translation>Susunod na tip</translation>
+        <source>Accent colour</source>
+        <translation>Kulay ng accent</translation>
     </message>
 </context>
 <context>
@@ -19382,12 +22806,56 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
 %1</translation>
     </message>
     <message>
-        <source>Initialize new project</source>
-        <translation>Magsimula ng bagong proyekto</translation>
+        <source>New project</source>
+        <translation>Bagong proyekto</translation>
     </message>
     <message>
-        <source>Open project…</source>
-        <translation>Buksan ang proyekto…</translation>
+        <source>Open…</source>
+        <translation>Buksan…</translation>
+    </message>
+    <message>
+        <source>Export video…</source>
+        <translation>I-export ang video…</translation>
+    </message>
+    <message>
+        <source>Render queue…</source>
+        <translation>Render queue…</translation>
+    </message>
+    <message>
+        <source>Import / Export</source>
+        <translation>Mag-import / Mag-export</translation>
+    </message>
+    <message>
+        <source>Save project as JSON…</source>
+        <translation>I-save ang proyekto bilang JSON…</translation>
+    </message>
+    <message>
+        <source>Open project from JSON…</source>
+        <translation>Buksan ang proyekto mula sa JSON…</translation>
+    </message>
+    <message>
+        <source>Open project folder…</source>
+        <translation>Buksan ang folder ng proyekto…</translation>
+    </message>
+    <message>
+        <source>Save as project folder…</source>
+        <translation>I-save bilang folder ng proyekto…</translation>
+    </message>
+    <message>
+        <source>Export .drift bundle…</source>
+        <translation>I-export ang .drift bundle…</translation>
+    </message>
+    <message>
+        <source>Render with data…</source>
+        <translation>I-render gamit ang data…</translation>
+    </message>
+    <message>
+        <source>Import/Export…</source>
+        <translation>Mag-import/Mag-export…</translation>
+    </message>
+    <message>
+        <source>Check for missing media…</source>
+        <translation>Suriin kung may nawawalang media…</translation>
     </message>
     <message>
         <source>Save as…</source>
@@ -19398,20 +22866,8 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>I-save kasama ang media…</translation>
     </message>
     <message>
-        <source>Save as JSON…</source>
-        <translation>I-save bilang JSON…</translation>
-    </message>
-    <message>
-        <source>Open JSON…</source>
-        <translation>Buksan ang JSON…</translation>
-    </message>
-    <message>
         <source>Project properties…</source>
         <translation>Mga katangian ng proyekto…</translation>
-    </message>
-    <message>
-        <source>Project health…</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Close project</source>
@@ -19501,6 +22957,160 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Auto-saved: %1</source>
         <translation>Awtomatikong na-save: %1</translation>
+    </message>
+</context>
+<context>
+    <name>RenderQueueDialog</name>
+    <message>
+        <source>Render queue</source>
+        <translation>Render queue</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Isara</translation>
+    </message>
+    <message>
+        <source>Waiting</source>
+        <translation>Naghihintay</translation>
+    </message>
+    <message>
+        <source>Queued</source>
+        <translation>Nasa pila</translation>
+    </message>
+    <message>
+        <source>Rendering</source>
+        <translation>Nagre-render</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Tapos na</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>Nabigo</translation>
+    </message>
+    <message>
+        <source>Cancelled</source>
+        <translation>Kinansela</translation>
+    </message>
+    <message>
+        <source>Queue</source>
+        <translation>Queue</translation>
+    </message>
+    <message>
+        <source>Farm</source>
+        <translation>Farm</translation>
+    </message>
+    <message>
+        <source>Start all</source>
+        <translation>Simulan lahat</translation>
+    </message>
+    <message>
+        <source>Resume</source>
+        <translation>Ipagpatuloy</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>I-pause</translation>
+    </message>
+    <message>
+        <source>Finish the current render, then hold the rest</source>
+        <translation>Tapusin ang kasalukuyang pag-render, pagkatapos ay ihinto muna ang iba</translation>
+    </message>
+    <message>
+        <source>Clear finished</source>
+        <translation>Alisin ang mga natapos</translation>
+    </message>
+    <message>
+        <source>Start immediately</source>
+        <translation>Simulan kaagad</translation>
+    </message>
+    <message>
+        <source>Render in a separate process</source>
+        <translation>I-render sa hiwalay na proseso</translation>
+    </message>
+    <message>
+        <source>Nothing queued. Choose Add to queue in the Export dialog to render in the background.</source>
+        <translation>Walang naka-queue. Piliin ang Idagdag sa queue sa dialog ng Pag-export upang mag-render sa background.</translation>
+    </message>
+    <message>
+        <source>%1 %2%</source>
+        <translation>%1 %2%</translation>
+    </message>
+    <message>
+        <source>Farm %1/%2</source>
+        <translation>Farm %1/%2</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Simula</translation>
+    </message>
+    <message>
+        <source>Hold</source>
+        <translation>Hold</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Subukan muli</translation>
+    </message>
+    <message>
+        <source>Show the file</source>
+        <translation>Ipakita ang file</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Kanselahin</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>Ilipat pataas</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>Ilipat pababa</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Tanggal</translation>
+    </message>
+    <message>
+        <source>Coordinator listening on %1</source>
+        <translation>Nakikinig ang coordinator sa %1</translation>
+    </message>
+    <message>
+        <source>The render farm is off. Turn it on in Settings, Render farm.</source>
+        <translation>Naka-off ang render farm. I-on ito sa Mga Setting, Render farm.</translation>
+    </message>
+    <message>
+        <source>Token: %1</source>
+        <translation>Token: %1</translation>
+    </message>
+    <message>
+        <source>Copy token</source>
+        <translation>Kopyahin ang token</translation>
+    </message>
+    <message>
+        <source>No workers yet. On another computer run: drift --headless --farm-worker %1 --token &lt;token&gt;</source>
+        <translation>Wala pang worker. Sa ibang computer patakbuhin ang: drift --headless --farm-worker %1 --token &lt;token&gt;</translation>
+    </message>
+    <message>
+        <source>%1 · %2%</source>
+        <translation>%1 · %2%</translation>
+    </message>
+    <message>
+        <source>Idle</source>
+        <translation>Nakapahinga</translation>
+    </message>
+    <message>
+        <source>%1 fps</source>
+        <translation>%1 fps</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n done</source>
+        <translation>
+            <numerusform>%n tapos na</numerusform>
+            <numerusform>%n tapos na</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -19823,29 +23433,29 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
     <message>
         <source>No scene cuts fall inside this clip</source>
-        <translation type="unfinished"></translation>
+        <translation>Walang pagputol ng eksena sa loob ng clip na ito</translation>
     </message>
     <message numerus="yes">
         <source>Split into %n scene(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Hinati sa %n eksena</numerusform>
+            <numerusform>Hinati sa %n mga eksena</numerusform>
         </translation>
     </message>
     <message>
         <source>Scene</source>
-        <translation type="unfinished"></translation>
+        <translation>Eksena</translation>
     </message>
     <message numerus="yes">
         <source>Added %n marker(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Nagdagdag ng %n marker</numerusform>
+            <numerusform>Nagdagdag ng %n mga marker</numerusform>
         </translation>
     </message>
     <message>
         <source>No new markers to add</source>
-        <translation type="unfinished"></translation>
+        <translation>Walang bagong marker na idaragdag</translation>
     </message>
 </context>
 <context>
@@ -19883,19 +23493,19 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
     <message>
         <source>Split at scenes</source>
-        <translation type="unfinished"></translation>
+        <translation>Hatiin sa mga eksena</translation>
     </message>
     <message>
         <source>Cut the selected clip at every detected shot boundary</source>
-        <translation type="unfinished"></translation>
+        <translation>Putulin ang napiling clip sa bawat natukoy na hangganan ng shot</translation>
     </message>
     <message>
         <source>Add markers at scenes</source>
-        <translation type="unfinished"></translation>
+        <translation>Magdagdag ng mga marker sa mga eksena</translation>
     </message>
     <message>
         <source>Drop a timeline marker at every detected shot boundary</source>
-        <translation type="unfinished"></translation>
+        <translation>Maglagay ng marker ng timeline sa bawat natukoy na hangganan ng shot</translation>
     </message>
     <message>
         <source>Identify objects</source>
@@ -20004,6 +23614,66 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
 <context>
     <name>SearchIndex</name>
     <message>
+        <source>Ask: “%1”</source>
+        <translation>Magtanong: “%1”</translation>
+    </message>
+    <message>
+        <source>Run as an editing command</source>
+        <translation>Patakbuhin bilang utos sa pag-edit</translation>
+    </message>
+    <message>
+        <source>Install the Command Bar Model to run commands like this</source>
+        <translation>I-install ang Command Bar Model upang magpatakbo ng mga utos na tulad nito</translation>
+    </message>
+    <message>
+        <source>Install the Command Bar Model to run editing commands</source>
+        <translation>I-install ang Command Bar Model upang magpatakbo ng mga utos sa pag-edit</translation>
+    </message>
+    <message>
+        <source>A small local model, about 490 MB</source>
+        <translation>Isang maliit na lokal na modelo, mga 490 MB</translation>
+    </message>
+    <message>
+        <source>Split it at the playhead</source>
+        <translation>Hatiin ito sa playhead</translation>
+    </message>
+    <message>
+        <source>Fade in over half a second</source>
+        <translation>Mag-fade in sa loob ng kalahating segundo</translation>
+    </message>
+    <message>
+        <source>Fade out for 1.5 seconds</source>
+        <translation>Mag-fade out sa loob ng 1.5 segundo</translation>
+    </message>
+    <message>
+        <source>Make it black and white</source>
+        <translation>Gawing itim at puti</translation>
+    </message>
+    <message>
+        <source>Speed this up to 1.5x</source>
+        <translation>Pabilisin ito sa 1.5x</translation>
+    </message>
+    <message>
+        <source>Set the volume to 50%</source>
+        <translation>Itakda ang volume sa 50%</translation>
+    </message>
+    <message>
+        <source>Mute this clip</source>
+        <translation>I-mute ang clip na ito</translation>
+    </message>
+    <message>
+        <source>Add a title that says Hello</source>
+        <translation>Magdagdag ng pamagat na nagsasabing Kumusta</translation>
+    </message>
+    <message>
+        <source>Go to 10 seconds</source>
+        <translation>Pumunta sa 10 segundo</translation>
+    </message>
+    <message>
+        <source>Jump to the start</source>
+        <translation>Tumalon sa simula</translation>
+    </message>
+    <message>
         <source>Not available now</source>
         <translation>Hindi available ngayon</translation>
     </message>
@@ -20028,8 +23698,12 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Laki at layout ng video</translation>
     </message>
     <message>
-        <source>Bakes</source>
-        <translation>Mga Bake</translation>
+        <source>Pre-rendered sections</source>
+        <translation>Mga pre-rendered na seksyon</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>I-install</translation>
     </message>
     <message>
         <source>Crop video</source>
@@ -20182,8 +23856,8 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>I-cut out at ilapat ang epekto</translation>
     </message>
     <message>
-        <source>Cut out subject</source>
-        <translation>I-cut out ang paksa</translation>
+        <source>Remove background</source>
+        <translation>Alisin ang background</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -20233,6 +23907,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Masyadong maikli ang clip upang i-cut out</translation>
     </message>
     <message>
+        <source>Remove background</source>
+        <translation>Alisin ang background</translation>
+    </message>
+    <message>
         <source>Could not create a cutout file</source>
         <translation>Hindi malikha ang cutout file</translation>
     </message>
@@ -20262,7 +23940,7 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
     <message>
         <source>Select a video or image clip to cut out</source>
-        <translation type="unfinished"></translation>
+        <translation>Pumili ng video o image clip na gugupitin</translation>
     </message>
     <message>
         <source>That object mask changed while it was being refined</source>
@@ -20284,10 +23962,6 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <source>Cutout</source>
         <translation>Cutout</translation>
     </message>
-    <message>
-        <source>Cut out subject</source>
-        <translation>I-cut out ang paksa</translation>
-    </message>
 </context>
 <context>
     <name>SegmentationFrameColumn</name>
@@ -20307,8 +23981,8 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
 <context>
     <name>SegmentationWindow</name>
     <message>
-        <source>Cut out subject</source>
-        <translation>I-cut out ang paksa</translation>
+        <source>Remove background</source>
+        <translation>Alisin ang background</translation>
     </message>
     <message>
         <source>Anything (click to pick)</source>
@@ -20398,18 +24072,6 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Patakbuhin muli</translation>
     </message>
     <message>
-        <source>About Drift</source>
-        <translation>Tungkol sa Drift</translation>
-    </message>
-    <message>
-        <source>Open-source video editor by CutWire Studios.</source>
-        <translation>Open-source na video editor mula sa CutWire Studios.</translation>
-    </message>
-    <message>
-        <source>Show about dialog</source>
-        <translation>Ipakita ang dialog ng tungkol dito</translation>
-    </message>
-    <message>
         <source>Debug info</source>
         <translation>Impormasyon sa pag-debug</translation>
     </message>
@@ -20469,24 +24131,12 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Awtomatikong i-on ang access ng agent sa susunod na buksan mo ang Drift. Ang pag-off sa access ay nagre-reset nito.</translation>
     </message>
     <message>
-        <source>Notifications for agent actions</source>
-        <translation>Mga abiso para sa mga aksyon ng agent</translation>
+        <source>Commands in search (Ctrl+K)</source>
+        <translation>Mga utos sa paghahanap (Ctrl+K)</translation>
     </message>
     <message>
-        <source>Which pop-ups an agent&apos;s own edits show you. Errors always show.</source>
-        <translation>Aling mga pop-up ang ipinapakita sa iyo ng sariling mga pag-edit ng agent. Laging ipinapakita ang mga error.</translation>
-    </message>
-    <message>
-        <source>All</source>
-        <translation>Lahat</translation>
-    </message>
-    <message>
-        <source>Problems only</source>
-        <translation>Mga problema lamang</translation>
-    </message>
-    <message>
-        <source>None (errors still show)</source>
-        <translation>Wala (lumalabas pa rin ang mga error)</translation>
+        <source>Type a sentence such as &quot;split at 12 seconds&quot; in search and run it as an editing command. Needs the Command Bar Model and llama.cpp runtime add-ons; runs on this device.</source>
+        <translation>Mag-type ng pangungusap tulad ng &quot;split at 12 seconds&quot; sa paghahanap at patakbuhin ito bilang utos sa pag-edit. Kailangan ng mga add-on na Command Bar Model at llama.cpp runtime; tumatakbo sa device na ito.</translation>
     </message>
     <message>
         <source>Cloud</source>
@@ -20639,8 +24289,8 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>maliwanag</translation>
     </message>
     <message>
-        <source>This theme has a dark and a light variant. The header toggle switches between them.</source>
-        <translation>May madilim at maliwanag na variant ang temang ito. Lumilipat sa pagitan nila ang toggle sa header.</translation>
+        <source>This theme has a dark and a light variant, and follows your system’s light or dark setting.</source>
+        <translation>May madilim at maliwanag na baryante ang temang ito, at sumusunod sa setting ng liwanag o dilim ng iyong sistema.</translation>
     </message>
     <message>
         <source>Translucent windows</source>
@@ -20709,30 +24359,6 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Restart now</source>
         <translation>I-restart ngayon</translation>
-    </message>
-    <message>
-        <source>Workspace</source>
-        <translation>Workspace</translation>
-    </message>
-    <message>
-        <source>Workspace orientation</source>
-        <translation>Oryentasyon ng workspace</translation>
-    </message>
-    <message>
-        <source>Landscape or portrait workspace. Auto follows the shape of the canvas.</source>
-        <translation>Workspace na landscape o portrait. Awtomatikong sumusunod sa hugis ng canvas ang Auto.</translation>
-    </message>
-    <message>
-        <source>Auto (follow canvas)</source>
-        <translation>Auto (sundin ang canvas)</translation>
-    </message>
-    <message>
-        <source>Landscape</source>
-        <translation>Landscape</translation>
-    </message>
-    <message>
-        <source>Portrait</source>
-        <translation>Portrait</translation>
     </message>
 </context>
 <context>
@@ -20853,6 +24479,121 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
 </context>
 <context>
+    <name>SettingsControllersPage</name>
+    <message>
+        <source>Controllers</source>
+        <translation>Mga Controller</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>Mga Device</translation>
+    </message>
+    <message>
+        <source>Use game controllers</source>
+        <translation>Gumamit ng mga game controller</translation>
+    </message>
+    <message>
+        <source>Fly the 3D view and drive the timeline from a gamepad.</source>
+        <translation>Paliparin ang 3D view at kontrolin ang timeline mula sa isang gamepad.</translation>
+    </message>
+    <message>
+        <source>This build has no game controller support.</source>
+        <translation>Walang suporta sa game controller ang build na ito.</translation>
+    </message>
+    <message>
+        <source>Connected controllers</source>
+        <translation>Mga nakakonektang controller</translation>
+    </message>
+    <message>
+        <source>None found. Plug one in or pair it over Bluetooth.</source>
+        <translation>Walang natagpuan. Isaksak ang isa o i-pair ito sa pamamagitan ng Bluetooth.</translation>
+    </message>
+    <message>
+        <source> · gyro</source>
+        <translation> · gyro</translation>
+    </message>
+    <message>
+        <source> · rumble</source>
+        <translation> · rumble</translation>
+    </message>
+    <message>
+        <source>Test</source>
+        <translation>Subukan</translation>
+    </message>
+    <message>
+        <source>Move the sticks and press buttons to see what the editor receives.</source>
+        <translation>Igalaw ang mga stick at pindutin ang mga button upang makita kung ano ang natatanggap ng editor.</translation>
+    </message>
+    <message>
+        <source>Sticks</source>
+        <translation>Mga Stick</translation>
+    </message>
+    <message>
+        <source>Dead zone</source>
+        <translation>Dead zone</translation>
+    </message>
+    <message>
+        <source>How far a stick must move before it counts. Raise it if the view drifts on its own.</source>
+        <translation>Gaano kalayo dapat gumalaw ang stick bago ito mabilang. Taasan ito kung kusang gumagalaw ang view.</translation>
+    </message>
+    <message>
+        <source>Response curve</source>
+        <translation>Kurba ng tugon</translation>
+    </message>
+    <message>
+        <source>1 is linear. Higher values give finer control near the centre.</source>
+        <translation>Linear ang 1. Ang mas matataas na halaga ay nagbibigay ng mas pinong kontrol malapit sa gitna.</translation>
+    </message>
+    <message>
+        <source>Look speed</source>
+        <translation>Bilis ng pagtingin</translation>
+    </message>
+    <message>
+        <source>Degrees per second at full right-stick deflection in 3D fly mode.</source>
+        <translation>Mga degree bawat segundo sa buong pagkiling ng right-stick sa 3D fly mode.</translation>
+    </message>
+    <message>
+        <source>Motion and feedback</source>
+        <translation>Galaw at feedback</translation>
+    </message>
+    <message>
+        <source>Gyro aiming</source>
+        <translation>Pagpuntirya gamit ang gyro</translation>
+    </message>
+    <message>
+        <source>Tilt the controller to aim the camera in 3D fly mode.</source>
+        <translation>Ikiling ang controller upang itutok ang camera sa 3D fly mode.</translation>
+    </message>
+    <message>
+        <source>Gyro sensitivity</source>
+        <translation>Sensitibidad ng gyro</translation>
+    </message>
+    <message>
+        <source>Scales how far the view turns for a given tilt.</source>
+        <translation>Sinusukat kung gaano kalayo umiikot ang view para sa isang pagkiling.</translation>
+    </message>
+    <message>
+        <source>Rumble feedback</source>
+        <translation>Rumble feedback</translation>
+    </message>
+    <message>
+        <source>A short pulse when scrubbing crosses a cut or marker and when a gizmo snaps.</source>
+        <translation>Isang maikling pag-vibrate kapag lumalampas ang pag-scrub sa isang cut o marker at kapag nag-snap ang gizmo.</translation>
+    </message>
+    <message>
+        <source>Button bindings</source>
+        <translation>Mga binding ng button</translation>
+    </message>
+    <message>
+        <source>Gamepad buttons are bound like keys, in the Keyboard shortcuts page: add a binding and press a controller button.</source>
+        <translation>Ang mga button ng gamepad ay itinatalaga tulad ng mga key, sa pahina ng Mga keyboard shortcut: magdagdag ng binding at pindutin ang button ng controller.</translation>
+    </message>
+    <message>
+        <source>Open shortcuts</source>
+        <translation>Buksan ang mga shortcut</translation>
+    </message>
+</context>
+<context>
     <name>SettingsDialog</name>
     <message>
         <source>Settings</source>
@@ -20864,18 +24605,96 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
 </context>
 <context>
+    <name>SettingsExportPage</name>
+    <message>
+        <source>Export</source>
+        <translation>I-export</translation>
+    </message>
+    <message>
+        <source>Encoding</source>
+        <translation>Pag-encode</translation>
+    </message>
+    <message>
+        <source>Prefer hardware encoder for new exports</source>
+        <translation>Mas piliin ang hardware encoder para sa mga bagong pag-export</translation>
+    </message>
+    <message>
+        <source>Start new exports on a GPU H.264 encoder when one is available. Faster, but quality per bitrate is usually lower than the default software encoder.</source>
+        <translation>Simulan ang mga bagong pag-export sa isang GPU H.264 encoder kapag may available. Mas mabilis, ngunit ang kalidad bawat bitrate ay karaniwang mas mababa kaysa sa default na software encoder.</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsFarmPage</name>
+    <message>
+        <source>Render farm</source>
+        <translation>Render farm</translation>
+    </message>
+    <message>
+        <source>Coordinator</source>
+        <translation>Coordinator</translation>
+    </message>
+    <message>
+        <source>Let other computers render for this one</source>
+        <translation>Hayaang mag-render ang ibang computer para sa computer na ito</translation>
+    </message>
+    <message>
+        <source>Listens for render workers on your network. Jobs sent to the farm from the Export dialog are split up between them. Only turn this on in a network you trust.</source>
+        <translation>Nakikinig para sa mga render worker sa iyong network. Hinahati-hati sa kanila ang mga trabahong ipinadala sa farm mula sa dialog ng Pag-export. I-on lamang ito sa network na pinagkakatiwalaan mo.</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Port</translation>
+    </message>
+    <message>
+        <source>The TCP port workers connect to.</source>
+        <translation>Ang TCP port kung saan kumokonekta ang mga worker.</translation>
+    </message>
+    <message>
+        <source>Token</source>
+        <translation>Token</translation>
+    </message>
+    <message>
+        <source>Workers need this to join %1. Paste it on the worker with --token.</source>
+        <translation>Kailangan ito ng mga worker upang makasali sa %1. I-paste ito sa worker gamit ang --token.</translation>
+    </message>
+    <message>
+        <source>Workers need this to join. Paste it on the worker with --token.</source>
+        <translation>Kailangan ito ng mga worker upang makasali. I-paste ito sa worker gamit ang --token.</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Kopyahin</translation>
+    </message>
+    <message>
+        <source>New token</source>
+        <translation>Bagong token</translation>
+    </message>
+    <message>
+        <source>Workers using the old token are turned away the next time they connect</source>
+        <translation>Tinatanggal ang mga worker na gumagamit ng lumang token sa susunod nilang pagkonekta</translation>
+    </message>
+    <message>
+        <source>Worker</source>
+        <translation>Worker</translation>
+    </message>
+    <message>
+        <source>Media cache size</source>
+        <translation>Laki ng media cache</translation>
+    </message>
+    <message>
+        <source>How much of a coordinator&apos;s media a worker started on this computer keeps for the next job, in GB. The least recently used files go first.</source>
+        <translation>Gaano karami sa media ng coordinator ang itatago ng worker na sinimulan sa computer na ito para sa susunod na trabaho, sa GB. Unang inaalis ang mga file na pinakamatagal nang hindi nagagamit.</translation>
+    </message>
+    <message>
+        <source>GB</source>
+        <translation>GB</translation>
+    </message>
+</context>
+<context>
     <name>SettingsGeneralPage</name>
     <message>
         <source>General</source>
         <translation>Pangkalahatan</translation>
-    </message>
-    <message>
-        <source>%1 GB</source>
-        <translation>%1 GB</translation>
-    </message>
-    <message>
-        <source>%1 MB</source>
-        <translation>%1 MB</translation>
     </message>
     <message>
         <source>Language &amp; region</source>
@@ -20978,26 +24797,6 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>50 hakbang</translation>
     </message>
     <message>
-        <source>Extras</source>
-        <translation>Dagdag</translation>
-    </message>
-    <message>
-        <source>Remind about essential packs</source>
-        <translation>Ipaalala ang tungkol sa mahahalagang pack</translation>
-    </message>
-    <message>
-        <source>Pulse the Extras icon when the video, transitions, and audio packs are not installed.</source>
-        <translation>Mag-pulse ang icon ng Dagdag kapag hindi naka-install ang mga video, transition, at audio pack.</translation>
-    </message>
-    <message>
-        <source>Remind about pack updates</source>
-        <translation>Ipaalala ang tungkol sa mga update ng pack</translation>
-    </message>
-    <message>
-        <source>Pulse the Extras icon when updates are available for packs you already have installed.</source>
-        <translation>Mag-pulse ang icon ng Dagdag kapag may available na mga update para sa mga pack na naka-install na sa iyo.</translation>
-    </message>
-    <message>
         <source>Feedback</source>
         <translation>Feedback</translation>
     </message>
@@ -21020,38 +24819,6 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>After a crash, send the error details, a short scrubbed log and your system and graphics information to help fix it. No project files or media.</source>
         <translation>Pagkatapos ng pag-crash, ipadala ang mga detalye ng error, isang maikling nilinis na log, at ang impormasyon ng iyong system at graphics upang makatulong na ayusin ito. Walang mga file ng proyekto o media.</translation>
-    </message>
-    <message>
-        <source>Storage</source>
-        <translation>Imbakan</translation>
-    </message>
-    <message>
-        <source>Cache</source>
-        <translation>Cache</translation>
-    </message>
-    <message>
-        <source>%1 used</source>
-        <translation>%1 ang nagamit</translation>
-    </message>
-    <message>
-        <source>Clear cache</source>
-        <translation>I-clear ang cache</translation>
-    </message>
-    <message>
-        <source>Cache location</source>
-        <translation>Lokasyon ng cache</translation>
-    </message>
-    <message>
-        <source>%1. Takes effect after restart.</source>
-        <translation>%1. Magkakabisa pagkatapos i-restart.</translation>
-    </message>
-    <message>
-        <source>Reset</source>
-        <translation>I-reset</translation>
-    </message>
-    <message>
-        <source>Change…</source>
-        <translation>Baguhin…</translation>
     </message>
     <message>
         <source>Settings file</source>
@@ -21097,35 +24864,79 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Mga keyboard shortcut</translation>
     </message>
     <message>
-        <source>Click a shortcut, then press the keys. Esc cancels, Backspace clears.</source>
-        <translation>Mag-click ng shortcut, pagkatapos ay pindutin ang mga key. Nagkakansela ang Esc, nagki-clear ang Backspace.</translation>
+        <source>%1 — only while it is in focus</source>
+        <translation>%1 — habang nakatutok lamang dito</translation>
     </message>
     <message>
-        <source>Reset to defaults</source>
-        <translation>I-reset sa mga default</translation>
+        <source>Click + to add a shortcut, × to remove. Esc cancels.</source>
+        <translation>I-click ang + upang magdagdag ng shortcut, × upang alisin. Kinakansela ng Esc.</translation>
     </message>
     <message>
-        <source>Restores every shortcut to its original key.</source>
-        <translation>Ibinabalik ang bawat shortcut sa orihinal na key nito.</translation>
+        <source>Shortcut preset</source>
+        <translation>Preset ng shortcut</translation>
     </message>
     <message>
-        <source>Shortcuts reset to defaults.</source>
-        <translation>Na-reset ang mga shortcut sa mga default.</translation>
+        <source>The set of keys your changes are applied on top of.</source>
+        <translation>Ang hanay ng mga key kung saan inilalapat ang iyong mga pagbabago.</translation>
+    </message>
+    <message>
+        <source>Reset to preset</source>
+        <translation>I-reset sa preset</translation>
+    </message>
+    <message>
+        <source>Removes every change you made and restores the preset&apos;s keys.</source>
+        <translation>Inaalis ang bawat pagbabagong ginawa mo at ibinabalik ang mga key ng preset.</translation>
+    </message>
+    <message>
+        <source>Shortcuts reset to the preset.</source>
+        <translation>Na-reset ang mga shortcut sa preset.</translation>
+    </message>
+    <message>
+        <source>Modified</source>
+        <translation>Binago</translation>
+    </message>
+    <message>
+        <source>Reset this shortcut</source>
+        <translation>I-reset ang shortcut na ito</translation>
+    </message>
+    <message>
+        <source>Reset shortcut for %1</source>
+        <translation>I-reset ang shortcut para sa %1</translation>
+    </message>
+    <message>
+        <source>Switch preset</source>
+        <translation>Lumipat ng preset</translation>
+    </message>
+    <message>
+        <source>You have changed some shortcuts. Keep those changes on top of the new preset, or discard them?</source>
+        <translation>Binago mo ang ilang shortcut. Panatilihin ang mga pagbabagong iyon sa ibabaw ng bagong preset, o itapon ang mga ito?</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Kanselahin</translation>
+    </message>
+    <message>
+        <source>Discard my changes</source>
+        <translation>Itapon ang aking mga pagbabago</translation>
+    </message>
+    <message>
+        <source>Keep my changes</source>
+        <translation>Panatilihin ang aking mga pagbabago</translation>
     </message>
 </context>
 <context>
     <name>SettingsNetworkPage</name>
     <message>
-        <source>Network</source>
-        <translation>Network</translation>
-    </message>
-    <message>
         <source>Connection</source>
         <translation>Koneksyon</translation>
     </message>
     <message>
-        <source>Proxy</source>
-        <translation>Proxy</translation>
+        <source>Network &amp; internet</source>
+        <translation>Network at internet</translation>
+    </message>
+    <message>
+        <source>Internet proxy server</source>
+        <translation>Internet proxy server</translation>
     </message>
     <message>
         <source>How Drift reaches the internet for downloads, updates, and online services. Applies immediately.</source>
@@ -21148,8 +24959,8 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>SOCKS5 proxy</translation>
     </message>
     <message>
-        <source>Proxy server</source>
-        <translation>Proxy server</translation>
+        <source>Proxy server details</source>
+        <translation>Mga detalye ng proxy server</translation>
     </message>
     <message>
         <source>Host and port of the proxy. The username and password are optional.</source>
@@ -21173,10 +24984,65 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
 </context>
 <context>
+    <name>SettingsNotificationsPage</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Mga Abiso</translation>
+    </message>
+    <message>
+        <source>Extras</source>
+        <translation>Dagdag</translation>
+    </message>
+    <message>
+        <source>Remind about essential packs</source>
+        <translation>Ipaalala ang tungkol sa mahahalagang pack</translation>
+    </message>
+    <message>
+        <source>Pulse the Extras icon when the video, transitions, and audio packs are not installed.</source>
+        <translation>Mag-pulse ang icon ng Dagdag kapag hindi naka-install ang mga video, transition, at audio pack.</translation>
+    </message>
+    <message>
+        <source>Remind about pack updates</source>
+        <translation>Ipaalala ang tungkol sa mga update ng pack</translation>
+    </message>
+    <message>
+        <source>Pulse the Extras icon when updates are available for packs you already have installed.</source>
+        <translation>Mag-pulse ang icon ng Dagdag kapag may available na mga update para sa mga pack na naka-install na sa iyo.</translation>
+    </message>
+    <message>
+        <source>Agents</source>
+        <translation>Mga Agent</translation>
+    </message>
+    <message>
+        <source>Notifications for agent actions</source>
+        <translation>Mga abiso para sa mga aksyon ng agent</translation>
+    </message>
+    <message>
+        <source>Which pop-ups an agent&apos;s own edits show you. Errors always show.</source>
+        <translation>Aling mga pop-up ang ipinapakita sa iyo ng sariling mga pag-edit ng agent. Laging ipinapakita ang mga error.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Lahat</translation>
+    </message>
+    <message>
+        <source>Problems only</source>
+        <translation>Mga problema lamang</translation>
+    </message>
+    <message>
+        <source>None (errors still show)</source>
+        <translation>Wala (lumalabas pa rin ang mga error)</translation>
+    </message>
+</context>
+<context>
     <name>SettingsPane</name>
     <message>
         <source>General</source>
         <translation>Pangkalahatan</translation>
+    </message>
+    <message>
+        <source>Personalize</source>
+        <translation>I-personalize</translation>
     </message>
     <message>
         <source>Appearance</source>
@@ -21191,20 +25057,36 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Timeline</translation>
     </message>
     <message>
-        <source>Timeline toolbar</source>
-        <translation>Toolbar ng timeline</translation>
-    </message>
-    <message>
         <source>Keyboard shortcuts</source>
         <translation>Mga keyboard shortcut</translation>
+    </message>
+    <message>
+        <source>Control surfaces</source>
+        <translation>Mga control surface</translation>
     </message>
     <message>
         <source>Preview</source>
         <translation>Preview</translation>
     </message>
     <message>
+        <source>Controllers</source>
+        <translation>Mga Controller</translation>
+    </message>
+    <message>
         <source>Performance</source>
         <translation>Pagganap</translation>
+    </message>
+    <message>
+        <source>Storage &amp; media</source>
+        <translation>Storage at media</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>I-export</translation>
+    </message>
+    <message>
+        <source>Render farm</source>
+        <translation>Render farm</translation>
     </message>
     <message>
         <source>Audio</source>
@@ -21215,8 +25097,12 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>AI at Cloud</translation>
     </message>
     <message>
-        <source>Network</source>
-        <translation>Network</translation>
+        <source>Notifications</source>
+        <translation>Mga Abiso</translation>
+    </message>
+    <message>
+        <source>Network &amp; internet</source>
+        <translation>Network at internet</translation>
     </message>
     <message>
         <source>About</source>
@@ -21236,14 +25122,6 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Performance</source>
         <translation>Pagganap</translation>
-    </message>
-    <message>
-        <source>For advanced users</source>
-        <translation>Para sa mga advanced user</translation>
-    </message>
-    <message>
-        <source>These tune memory use and playback behaviour. The defaults suit most machines; changing them can make playback stutter or use far more memory. Most changes apply immediately.</source>
-        <translation>Tinitono ng mga ito ang paggamit ng memory at gawi ng playback. Angkop ang mga default sa karamihan ng mga makina; ang pagpapalit sa mga ito ay maaaring magdulot ng pag-stutter ng playback o gumamit ng higit na maraming memory. Karamihan sa mga pagbabago ay nalalapat agad.</translation>
     </message>
     <message>
         <source>Reset to defaults</source>
@@ -21278,20 +25156,108 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Metal (default sa macOS)</translation>
     </message>
     <message>
+        <source>Graphics</source>
+        <translation>Grapika</translation>
+    </message>
+    <message>
+        <source>Faster preview (experimental)</source>
+        <translation>Mas mabilis na preview (eksperimental)</translation>
+    </message>
+    <message>
+        <source>Can make playback smoother by keeping video on the graphics card. Turn it off if the picture looks wrong. Takes effect after restart.</source>
+        <translation>Maaaring gawing mas makinis ang playback sa pamamagitan ng pagpapanatili ng video sa graphics card. I-off ito kung mukhang mali ang larawan. Magkakabisa pagkatapos mag-restart.</translation>
+    </message>
+    <message>
+        <source>Graphics card</source>
+        <translation>Graphics card</translation>
+    </message>
+    <message>
+        <source>Which graphics card Drift runs on. High performance keeps video decoded on an NVIDIA card on that card; power saving uses less battery. Takes effect after restart.</source>
+        <translation>Kung aling graphics card tatakbo ang Drift. Ang mataas na pagganap ay nagpapanatili ng video na na-decode sa isang NVIDIA card sa card na iyon; ang pagtitipid ng kuryente ay gumagamit ng mas kaunting baterya. Magkakabisa pagkatapos mag-restart.</translation>
+    </message>
+    <message>
+        <source>Windows default</source>
+        <translation>Default ng Windows</translation>
+    </message>
+    <message>
+        <source>Power saving (integrated GPU)</source>
+        <translation>Pagtitipid ng kuryente (pinagsamang GPU)</translation>
+    </message>
+    <message>
+        <source>High performance (discrete GPU)</source>
+        <translation>Mataas na pagganap (discrete GPU)</translation>
+    </message>
+    <message>
+        <source>Choose which graphics card Drift runs on in Windows Settings, under Display &gt; Graphics. Takes effect after restart.</source>
+        <translation>Piliin kung aling graphics card tatakbo ang Drift sa Mga Setting ng Windows, sa ilalim ng Display &gt; Graphics. Magkakabisa pagkatapos mag-restart.</translation>
+    </message>
+    <message>
+        <source>Open graphics settings</source>
+        <translation>Buksan ang mga setting ng graphics</translation>
+    </message>
+    <message>
+        <source>Advanced tuning</source>
+        <translation>Mas advanced na pag-tune</translation>
+    </message>
+    <message>
+        <source>Memory use and playback behaviour. The defaults suit most machines; changing them can make playback stutter or use far more memory. Most changes apply immediately.</source>
+        <translation>Paggamit ng memory at gawi ng pag-play. Ang mga default ay akma sa karamihan ng mga makina; ang pagbabago nito ay maaaring magpa-utal sa pag-play o gumamit ng mas maraming memory. Karamihan sa mga pagbabago ay agad na nalalapat.</translation>
+    </message>
+    <message>
+        <source>Hide</source>
+        <translation>Itago</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Ipakita</translation>
+    </message>
+    <message>
         <source>Playback</source>
         <translation>Playback</translation>
     </message>
     <message>
-        <source>Drop late frames</source>
-        <translation>I-drop ang mga huling frame</translation>
+        <source>Skip frames when playback falls behind</source>
+        <translation>Laktawan ang mga frame kapag nahuhuli ang pag-play</translation>
+    </message>
+    <message>
+        <source>Skip frames that are late by more than</source>
+        <translation>Laktawan ang mga frame na nahuli nang higit sa</translation>
+    </message>
+    <message>
+        <source>Playback buffer</source>
+        <translation>Playback buffer</translation>
+    </message>
+    <message>
+        <source>Keep the playback buffer full</source>
+        <translation>Panatilihing puno ang playback buffer</translation>
+    </message>
+    <message>
+        <source>Preview memory</source>
+        <translation>Memory ng preview</translation>
+    </message>
+    <message>
+        <source>Scrubbing memory per clip</source>
+        <translation>Memory ng pag-scrub bawat clip</translation>
+    </message>
+    <message>
+        <source>Effects workspace: buffer count</source>
+        <translation>Workspace ng mga epekto: bilang ng buffer</translation>
+    </message>
+    <message>
+        <source>Effects workspace: video memory limit</source>
+        <translation>Workspace ng mga epekto: limitasyon ng video memory</translation>
+    </message>
+    <message>
+        <source>Graphics card image cache: image count</source>
+        <translation>Cache ng larawan ng graphics card: bilang ng larawan</translation>
+    </message>
+    <message>
+        <source>Graphics card image cache: video memory limit</source>
+        <translation>Cache ng larawan ng graphics card: limitasyon ng video memory</translation>
     </message>
     <message>
         <source>Skip preview frames that finish this far behind the playhead, instead of showing them late. Can reduce slow-motion at clip cuts on slow machines. Off never drops a frame for being late.</source>
         <translation>Laktawan ang mga frame ng preview na natapos nang ganito kalayo sa likod ng playhead, sa halip na ipakita ang mga ito nang huli. Maaaring bawasan ang slow-motion sa mga cut ng clip sa mababagal na makina. Ang Naka-off ay hindi kailanman nagda-drop ng frame dahil sa pagkahuli.</translation>
-    </message>
-    <message>
-        <source>Drop frames lagging behind playback by more than</source>
-        <translation>I-drop ang mga frame na nahuhuli sa playback nang higit sa</translation>
     </message>
     <message>
         <source>ms</source>
@@ -21302,16 +25268,8 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Naka-off</translation>
     </message>
     <message>
-        <source>Read-ahead</source>
-        <translation>Read-ahead</translation>
-    </message>
-    <message>
         <source>How much video each clip decodes ahead of the playhead during playback. More absorbs slow-to-decode footage but competes with the frames on screen. Default 2000 ms.</source>
         <translation>Gaano karaming video ang dine-decode ng bawat clip nang maaga sa playhead habang nagpe-playback. Ang mas marami ay sumisipsip sa mabagal i-decode na footage ngunit nakikipagkumpitensya sa mga frame sa screen. Default ay 2000 ms.</translation>
-    </message>
-    <message>
-        <source>Continuous read-ahead</source>
-        <translation>Tuloy-tuloy na read-ahead</translation>
     </message>
     <message>
         <source>Keep decoding until the whole read-ahead window is full. Off decodes one frame ahead per displayed frame, which leaves more decoder time for the clip on screen but buffers less.</source>
@@ -21320,10 +25278,6 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Memory &amp; caches</source>
         <translation>Memory at mga cache</translation>
-    </message>
-    <message>
-        <source>Decoded frame cache</source>
-        <translation>Cache ng na-decode na frame</translation>
     </message>
     <message>
         <source>Memory shared by all clips for decoded preview frames. Automatic uses an eighth of system memory (a sixteenth on Android), at least 128 MiB.</source>
@@ -21338,20 +25292,12 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Awtomatiko</translation>
     </message>
     <message>
-        <source>CPU frame history per clip</source>
-        <translation>Kasaysayan ng frame ng CPU bawat clip</translation>
-    </message>
-    <message>
         <source>Limit the decoded images each clip keeps in memory for scrubbing and effects. Unlimited keeps up to 16 frames per clip, which is large for 4K footage.</source>
         <translation>Limitahan ang mga na-decode na imahe na itinatago ng bawat clip sa memory para sa scrubbing at mga epekto. Ang Walang limitasyon ay nagtatago ng hanggang 16 na frame bawat clip, na malaki para sa 4K footage.</translation>
     </message>
     <message>
         <source>Unlimited</source>
         <translation>Walang limitasyon</translation>
-    </message>
-    <message>
-        <source>Render target pool: count</source>
-        <translation>Pool ng render target: bilang</translation>
     </message>
     <message>
         <source>Idle GPU render targets kept for reuse. Fewer saves video memory; more avoids reallocating while effects and transitions play.</source>
@@ -21362,16 +25308,8 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>mga target</translation>
     </message>
     <message>
-        <source>Render target pool: size</source>
-        <translation>Pool ng render target: laki</translation>
-    </message>
-    <message>
         <source>Cap on the video memory held by idle render targets, in addition to the count.</source>
         <translation>Limitasyon sa video memory na hawak ng mga nakatiwangwang na render target, bukod pa sa bilang.</translation>
-    </message>
-    <message>
-        <source>Image upload cache: count</source>
-        <translation>Cache ng pag-upload ng imahe: bilang</translation>
     </message>
     <message>
         <source>Stills and converted frames kept on the GPU so they are not uploaded again every frame.</source>
@@ -21382,24 +25320,151 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>mga imahe</translation>
     </message>
     <message>
-        <source>Image upload cache: size</source>
-        <translation>Cache ng pag-upload ng imahe: laki</translation>
-    </message>
-    <message>
         <source>Cap on the video memory used by the image upload cache, in addition to the count. 48 uploads of 4K frames take about 1.5 GiB.</source>
         <translation>Limitasyon sa video memory na ginagamit ng cache ng pag-upload ng imahe, bukod pa sa bilang. Ang 48 pag-upload ng 4K frame ay gumagamit ng humigit-kumulang 1.5 GiB.</translation>
     </message>
+</context>
+<context>
+    <name>SettingsPersonalizePage</name>
     <message>
-        <source>Export</source>
-        <translation>I-export</translation>
+        <source>Personalize</source>
+        <translation>I-personalize</translation>
     </message>
     <message>
-        <source>Prefer hardware encoder for new exports</source>
-        <translation>Mas piliin ang hardware encoder para sa mga bagong pag-export</translation>
+        <source>About you</source>
+        <translation>Tungkol sa iyo</translation>
     </message>
     <message>
-        <source>Start new exports on a GPU H.264 encoder when one is available. Faster, but quality per bitrate is usually lower than the default software encoder.</source>
-        <translation>Simulan ang mga bagong pag-export sa isang GPU H.264 encoder kapag may available. Mas mabilis, ngunit ang kalidad bawat bitrate ay karaniwang mas mababa kaysa sa default na software encoder.</translation>
+        <source>What you make</source>
+        <translation>Ano ang ginagawa mo</translation>
+    </message>
+    <message>
+        <source>Used to suggest sensible defaults for new projects.</source>
+        <translation>Ginagamit upang magmungkahi ng makatuwirang mga default para sa mga bagong proyekto.</translation>
+    </message>
+    <message>
+        <source>Not set</source>
+        <translation>Hindi nakatakda</translation>
+    </message>
+    <message>
+        <source>YouTube videos</source>
+        <translation>Mga video sa YouTube</translation>
+    </message>
+    <message>
+        <source>Shorts and Reels</source>
+        <translation>Shorts at Reels</translation>
+    </message>
+    <message>
+        <source>Films</source>
+        <translation>Mga Pelikula</translation>
+    </message>
+    <message>
+        <source>Podcasts</source>
+        <translation>Mga Podcast</translation>
+    </message>
+    <message>
+        <source>Tutorials</source>
+        <translation>Mga Tutorial</translation>
+    </message>
+    <message>
+        <source>Experience with video editing</source>
+        <translation>Karanasan sa pag-edit ng video</translation>
+    </message>
+    <message>
+        <source>First time hides the Studio workspaces. You can show any of them again below.</source>
+        <translation>Itinatago ng Unang pagkakataon ang mga Studio workspace. Maaari mong ipakita muli ang alinman sa mga ito sa ibaba.</translation>
+    </message>
+    <message>
+        <source>First time</source>
+        <translation>Unang pagkakataon</translation>
+    </message>
+    <message>
+        <source>Some experience</source>
+        <translation>May kaunting karanasan</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>Pro</translation>
+    </message>
+    <message>
+        <source>Working with AI agents</source>
+        <translation>Paggamit ng mga AI agent</translation>
+    </message>
+    <message>
+        <source>None hides the AI and Procedural workspaces and the Ask button in the header.</source>
+        <translation>Itinatago ng Wala ang mga AI at Procedural workspace at ang pindutang Magtanong sa header.</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Wala</translation>
+    </message>
+    <message>
+        <source>Some</source>
+        <translation>Kaunti</translation>
+    </message>
+    <message>
+        <source>Lots</source>
+        <translation>Marami</translation>
+    </message>
+    <message>
+        <source>Look</source>
+        <translation>Hitsura</translation>
+    </message>
+    <message>
+        <source>Accent colour</source>
+        <translation>Kulay ng accent</translation>
+    </message>
+    <message>
+        <source>Colours buttons, selections and highlights on top of the current theme.</source>
+        <translation>Kinukulayan ang mga button, napili at highlight sa ibabaw ng kasalukuyang tema.</translation>
+    </message>
+    <message>
+        <source>Labels under panel tabs</source>
+        <translation>Mga label sa ilalim ng mga tab ng panel</translation>
+    </message>
+    <message>
+        <source>Show a name under each icon on the side tab rails.</source>
+        <translation>Magpakita ng pangalan sa ilalim ng bawat icon sa mga side tab rail.</translation>
+    </message>
+    <message>
+        <source>Hints</source>
+        <translation>Mga Pahiwatig</translation>
+    </message>
+    <message>
+        <source>Show hints</source>
+        <translation>Magpakita ng mga pahiwatig</translation>
+    </message>
+    <message>
+        <source>Short tips and suggestions that appear as you work.</source>
+        <translation>Maiikling tip at mungkahi na lumilitaw habang nagtatrabaho ka.</translation>
+    </message>
+    <message>
+        <source>Reset dismissed tips</source>
+        <translation>I-reset ang mga isinarang tip</translation>
+    </message>
+    <message>
+        <source>Bring back every tip and suggestion you closed. They reappear the next time you open the panel they belong to.</source>
+        <translation>Ibalik ang bawat tip at mungkahi na isinara mo. Lilitaw muli ang mga ito sa susunod na buksan mo ang panel na kinabibilangan nila.</translation>
+    </message>
+    <message>
+        <source>Reset tips</source>
+        <translation>I-reset ang mga tip</translation>
+    </message>
+    <message>
+        <source>Tips will show again</source>
+        <translation>Ipapakita muli ang mga tip</translation>
+    </message>
+    <message>
+        <source>Workspaces</source>
+        <translation>Mga Workspace</translation>
+    </message>
+    <message>
+        <source>Workspaces in the switcher</source>
+        <translation>Mga workspace sa switcher</translation>
+    </message>
+    <message>
+        <source>Hidden workspaces stay reachable from search (Ctrl+K) and their Alt+number shortcuts. Edit is always shown.</source>
+        <translation>Ang mga nakatagong workspace ay maaabot pa rin mula sa paghahanap (Ctrl+K) at sa kanilang mga shortcut na Alt+numero. Palaging ipinapakita ang I-edit.</translation>
     </message>
 </context>
 <context>
@@ -21505,56 +25570,95 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Kung paano dine-decode ang video para sa preview. Mas makinis ang software para sa karamihan ng mga clip ngunit gumagamit ng mas maraming CPU. Angkop ang hardware sa mataas na kalidad na 4K.</translation>
     </message>
     <message>
-        <source>Faster preview (experimental)</source>
-        <translation>Mas mabilis na preview (eksperimental)</translation>
+        <source>3D view</source>
+        <translation>3D view</translation>
     </message>
     <message>
-        <source>Can make playback smoother by keeping video on the graphics card. Turn it off if the picture looks wrong. Takes effect after restart.</source>
-        <translation>Maaaring gawing mas makinis ang playback sa pamamagitan ng pagpapanatili ng video sa graphics card. I-off ito kung mukhang mali ang larawan. Magkakabisa pagkatapos mag-restart.</translation>
+        <source>Fly look</source>
+        <translation>Pagtingin sa paglipad</translation>
     </message>
     <message>
-        <source>Graphics card</source>
-        <translation>Graphics card</translation>
+        <source>How the mouse turns the view in fly mode. Mouse look locks the pointer; steering turns toward the pointer and suits touchpads.</source>
+        <translation>Kung paano ibinabaling ng mouse ang view sa fly mode. Inila-lock ng pagtingin ng mouse ang pointer; umiikot naman patungo sa pointer ang pagmamaneho at bagay sa mga touchpad.</translation>
     </message>
     <message>
-        <source>Which graphics card Drift runs on. High performance keeps video decoded on an NVIDIA card on that card; power saving uses less battery. Takes effect after restart.</source>
-        <translation>Kung aling graphics card tatakbo ang Drift. Ang mataas na pagganap ay nagpapanatili ng video na na-decode sa isang NVIDIA card sa card na iyon; ang pagtitipid ng kuryente ay gumagamit ng mas kaunting baterya. Magkakabisa pagkatapos mag-restart.</translation>
+        <source>Mouse look (locked pointer)</source>
+        <translation>Pagtingin ng mouse (naka-lock na pointer)</translation>
     </message>
     <message>
-        <source>Windows default</source>
-        <translation>Default ng Windows</translation>
+        <source>Steer toward pointer</source>
+        <translation>Magmaneho patungo sa pointer</translation>
     </message>
     <message>
-        <source>Power saving (integrated GPU)</source>
-        <translation>Pagtitipid ng kuryente (pinagsamang GPU)</translation>
+        <source>Recording smoothing</source>
+        <translation>Pagpapakinis ng recording</translation>
     </message>
     <message>
-        <source>High performance (discrete GPU)</source>
-        <translation>Mataas na pagganap (discrete GPU)</translation>
+        <source>How much a recorded camera flight or clip motion is thinned into keyframes. Higher gives fewer, smoother keys.</source>
+        <translation>Gaano karami ang binabawas sa isang na-record na paglipad ng camera o galaw ng clip upang maging mga keyframe. Ang mas mataas ay nagbibigay ng mas kaunti at mas makinis na mga key.</translation>
     </message>
     <message>
-        <source>Choose which graphics card Drift runs on in Windows Settings, under Display &gt; Graphics. Takes effect after restart.</source>
-        <translation>Piliin kung aling graphics card tatakbo ang Drift sa Mga Setting ng Windows, sa ilalim ng Display &gt; Graphics. Magkakabisa pagkatapos mag-restart.</translation>
+        <source>Smoothing</source>
+        <translation>Pagpapakinis</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsStoragePage</name>
+    <message>
+        <source>Storage &amp; media</source>
+        <translation>Storage at media</translation>
     </message>
     <message>
-        <source>Open graphics settings</source>
-        <translation>Buksan ang mga setting ng graphics</translation>
+        <source>%1 GB</source>
+        <translation>%1 GB</translation>
     </message>
     <message>
-        <source>Proxies</source>
-        <translation>Mga Proxy</translation>
+        <source>%1 MB</source>
+        <translation>%1 MB</translation>
     </message>
     <message>
-        <source>Use proxies for preview</source>
-        <translation>Gumamit ng mga proxy para sa preview</translation>
+        <source>Cache</source>
+        <translation>Cache</translation>
     </message>
     <message>
-        <source>Play clips from their low-resolution proxies where one exists. Export always uses the original media.</source>
-        <translation>I-play ang mga clip mula sa kanilang mga proxy na may mababang resolusyon kung saan mayroon. Palaging ginagamit ng pag-export ang orihinal na media.</translation>
+        <source>%1 used</source>
+        <translation>%1 ang nagamit</translation>
     </message>
     <message>
-        <source>Suggest proxies on import</source>
-        <translation>Magmungkahi ng mga proxy sa pag-import</translation>
+        <source>Clear cache</source>
+        <translation>I-clear ang cache</translation>
+    </message>
+    <message>
+        <source>Cache location</source>
+        <translation>Lokasyon ng cache</translation>
+    </message>
+    <message>
+        <source>%1. Takes effect after restart.</source>
+        <translation>%1. Magkakabisa pagkatapos i-restart.</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>I-reset</translation>
+    </message>
+    <message>
+        <source>Change…</source>
+        <translation>Baguhin…</translation>
+    </message>
+    <message>
+        <source>Preview copies (proxies)</source>
+        <translation>Mga kopyang preview (proxy)</translation>
+    </message>
+    <message>
+        <source>Use preview copies for playback</source>
+        <translation>Gumamit ng mga kopyang preview para sa pag-play</translation>
+    </message>
+    <message>
+        <source>Play clips from their low-resolution preview copies (proxies) where one exists. Export always uses the original media.</source>
+        <translation>I-play ang mga clip mula sa kanilang low-resolution na kopyang preview (proxy) kung mayroon. Palaging ginagamit ng pag-export ang orihinal na media.</translation>
+    </message>
+    <message>
+        <source>Suggest preview copies on import</source>
+        <translation>Magmungkahi ng mga kopyang preview sa pag-import</translation>
     </message>
     <message>
         <source>What to do when imported footage may preview slowly.</source>
@@ -21565,64 +25669,20 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Magtanong</translation>
     </message>
     <message>
-        <source>Always create proxies</source>
-        <translation>Laging lumikha ng mga proxy</translation>
+        <source>Always create preview copies</source>
+        <translation>Palaging gumawa ng mga kopyang preview</translation>
     </message>
     <message>
         <source>Never ask</source>
         <translation>Huwag kailanman magtanong</translation>
     </message>
     <message>
-        <source>Proxy resolution</source>
-        <translation>Resolusyon ng proxy</translation>
+        <source>Preview copy resolution</source>
+        <translation>Resolution ng kopyang preview</translation>
     </message>
     <message>
-        <source>Save proxies and reversed clips</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Where Drift saves the files it makes from your media. Changing the folder doesn’t move or delete anything. Proxies in the previous folder are no longer found; choosing that folder again finds them.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Folder for proxies</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Beside the original</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>In Drift’s cache</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>In this folder…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No folder chosen</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Drift’s files in this folder: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>0 B</source>
-        <translation type="unfinished">0 B</translation>
-    </message>
-    <message>
-        <source>Drift’s cache is pruned when it passes its size limit.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Size of new proxies. Proxies made at another size are not used until you create them again.</source>
-        <translation>Laki ng mga bagong proxy. Ang mga proxy na ginawa sa ibang laki ay hindi ginagamit hanggang sa likhain mo muli ang mga ito.</translation>
+        <source>Size of new preview copies. Copies made at another size are not used until you create them again.</source>
+        <translation>Laki ng mga bagong kopyang preview. Hindi ginagamit ang mga kopyang ginawa sa ibang laki hanggang sa gawin mo muli ang mga ito.</translation>
     </message>
     <message>
         <source>360p</source>
@@ -21641,8 +25701,76 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>1080p</translation>
     </message>
     <message>
-        <source>Proxy name patterns</source>
-        <translation>Mga pattern ng pangalan ng proxy</translation>
+        <source>Save screen and camera recordings</source>
+        <translation>I-save ang mga recording ng screen at camera</translation>
+    </message>
+    <message>
+        <source>Where Drift puts the recordings it makes. A recording is the only copy of what it caught, so Drift’s cache is not an option here — it gets cleared. Changing this doesn’t move recordings you already made.</source>
+        <translation>Kung saan inilalagay ng Drift ang mga ginagawa nitong recording. Ang isang recording ang tanging kopya ng nakuha nito, kaya hindi opsyon dito ang cache ng Drift — nililinis ito. Hindi inililipat ng pagbabagong ito ang mga recording na nagawa mo na.</translation>
+    </message>
+    <message>
+        <source>Folder for recordings</source>
+        <translation>Folder para sa mga recording</translation>
+    </message>
+    <message>
+        <source>In my Movies folder</source>
+        <translation>Sa aking Movies folder</translation>
+    </message>
+    <message>
+        <source>Beside the project</source>
+        <translation>Sa tabi ng proyekto</translation>
+    </message>
+    <message>
+        <source>Until the project is saved, recordings go to your Movies folder.</source>
+        <translation>Hanggang sa mai-save ang proyekto, mapupunta ang mga recording sa iyong Movies folder.</translation>
+    </message>
+    <message>
+        <source>Save preview copies and reversed clips</source>
+        <translation>I-save ang mga kopyang preview at na-reverse na clip</translation>
+    </message>
+    <message>
+        <source>Where Drift saves the files it makes from your media. Changing the folder doesn’t move or delete anything. Proxies in the previous folder are no longer found; choosing that folder again finds them.</source>
+        <translation>Kung saan ise-save ng Drift ang mga file na ginagawa nito mula sa iyong media. Hindi naglilipat o nagbubura ng anuman ang pagbabago ng folder. Hindi na mahahanap ang mga proxy sa nakaraang folder; mahahanap muli ang mga ito kung pipiliin muli ang folder na iyon.</translation>
+    </message>
+    <message>
+        <source>Folder for proxies</source>
+        <translation>Folder para sa mga proxy</translation>
+    </message>
+    <message>
+        <source>Beside the original</source>
+        <translation>Sa tabi ng orihinal</translation>
+    </message>
+    <message>
+        <source>In Drift’s cache</source>
+        <translation>Sa cache ng Drift</translation>
+    </message>
+    <message>
+        <source>In this folder…</source>
+        <translation>Sa folder na ito…</translation>
+    </message>
+    <message>
+        <source>No folder chosen</source>
+        <translation>Walang napiling folder</translation>
+    </message>
+    <message>
+        <source>Choose…</source>
+        <translation>Pumili…</translation>
+    </message>
+    <message>
+        <source>Drift’s files in this folder: %1</source>
+        <translation>Mga file ng Drift sa folder na ito: %1</translation>
+    </message>
+    <message>
+        <source>0 B</source>
+        <translation>0 B</translation>
+    </message>
+    <message>
+        <source>Drift’s cache is pruned when it passes its size limit.</source>
+        <translation>Binabawasan ang cache ng Drift kapag lumampas ito sa limitasyon ng laki nito.</translation>
+    </message>
+    <message>
+        <source>Preview copy name patterns</source>
+        <translation>Mga pattern ng pangalan ng kopyang preview</translation>
     </message>
     <message>
         <source>Linking a proxy teaches Drift its name pattern. Proxies next to your media that match a pattern below link automatically.</source>
@@ -21655,6 +25783,153 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Reset to defaults</source>
         <translation>I-reset sa mga default</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsSurfacesPage</name>
+    <message>
+        <source>Control surfaces</source>
+        <translation>Mga control surface</translation>
+    </message>
+    <message>
+        <source>Learn</source>
+        <translation>Matuto</translation>
+    </message>
+    <message>
+        <source>Learn mode</source>
+        <translation>Learn mode</translation>
+    </message>
+    <message>
+        <source>Click a parameter in the editor, such as a slider, a colour wheel or a mixer fader, then move a knob, fader or button on your device to bind it.</source>
+        <translation>I-click ang isang parameter sa editor, tulad ng slider, color wheel o fader ng mixer, pagkatapos ay igalaw ang knob, fader o button sa iyong device upang italaga ito.</translation>
+    </message>
+    <message>
+        <source>Waiting for a control. Move a fader or knob, or press a button, on a connected device.</source>
+        <translation>Naghihintay ng kontrol. Igalaw ang isang fader o knob, o pindutin ang isang button, sa nakakonektang device.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Kanselahin</translation>
+    </message>
+    <message>
+        <source>MIDI</source>
+        <translation>MIDI</translation>
+    </message>
+    <message>
+        <source>MIDI controllers</source>
+        <translation>Mga MIDI controller</translation>
+    </message>
+    <message>
+        <source>Open every MIDI controller that is plugged in, including ones that appear later.</source>
+        <translation>Buksan ang bawat MIDI controller na nakasaksak, kabilang ang mga lilitaw mamaya.</translation>
+    </message>
+    <message>
+        <source>Protocol: Mackie Control and HUI faders and buttons drive the mixer and transport, and follow the editor.</source>
+        <translation>Protokol: Kinokontrol ng mga fader at button ng Mackie Control at HUI ang mixer at transport, at sinusundan ang editor.</translation>
+    </message>
+    <message>
+        <source>OSC</source>
+        <translation>OSC</translation>
+    </message>
+    <message>
+        <source>OSC control</source>
+        <translation>Kontrol ng OSC</translation>
+    </message>
+    <message>
+        <source>Listen for OSC messages over UDP, for TouchOSC, Open Stage Control and scripts. Anything else a sender transmits shows up as a control to bind.</source>
+        <translation>Makinig para sa mga mensaheng OSC sa pamamagitan ng UDP, para sa TouchOSC, Open Stage Control at mga iskrip. Anumang iba pang ipinapadala ng sender ay lilitaw bilang kontrol na itatalaga.</translation>
+    </message>
+    <message>
+        <source>Listen port</source>
+        <translation>Listen port</translation>
+    </message>
+    <message>
+        <source>The UDP port Drift receives on.</source>
+        <translation>Ang UDP port kung saan tumatanggap ang Drift.</translation>
+    </message>
+    <message>
+        <source>Feedback port</source>
+        <translation>Feedback port</translation>
+    </message>
+    <message>
+        <source>The UDP port on the sender&apos;s machine that Drift answers to.</source>
+        <translation>Ang UDP port sa makina ng sender kung saan sumasagot ang Drift.</translation>
+    </message>
+    <message>
+        <source>Allowed hosts</source>
+        <translation>Mga pinapayagang host</translation>
+    </message>
+    <message>
+        <source>One address or range per line, such as 192.168.1.40 or 10.0.0.0/24. Empty allows the local network only.</source>
+        <translation>Isang address o saklaw bawat linya, tulad ng 192.168.1.40 o 10.0.0.0/24. Kapag walang laman, lokal na network lamang ang pinapayagan.</translation>
+    </message>
+    <message>
+        <source>OSC problem</source>
+        <translation>Problema sa OSC</translation>
+    </message>
+    <message>
+        <source>Phone remote</source>
+        <translation>Remote ng telepono</translation>
+    </message>
+    <message>
+        <source>Let a phone running Drift act as a jog wheel, fader bank and colour trackballs for this editor over your local network.</source>
+        <translation>Hayaang magsilbi ang isang teleponong may Drift bilang jog wheel, fader bank at mga color trackball para sa editor na ito sa iyong lokal na network.</translation>
+    </message>
+    <message>
+        <source>Pair a phone</source>
+        <translation>Mag-pair ng telepono</translation>
+    </message>
+    <message>
+        <source>Scan the code from the Drift app on your phone, or type the code into its Remote page. It works for a few minutes.</source>
+        <translation>I-scan ang code mula sa Drift app sa iyong telepono, o i-type ang code sa pahina ng Remote nito. Gumagana ito sa loob ng ilang minuto.</translation>
+    </message>
+    <message>
+        <source>Stop pairing</source>
+        <translation>Ihinto ang pag-pair</translation>
+    </message>
+    <message>
+        <source>Pair phone</source>
+        <translation>I-pair ang telepono</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>Nakakonekta</translation>
+    </message>
+    <message>
+        <source>Paired, not connected</source>
+        <translation>Naka-pair, hindi nakakonekta</translation>
+    </message>
+    <message>
+        <source>Forget</source>
+        <translation>Kalimutan</translation>
+    </message>
+    <message>
+        <source>Use this phone as a remote</source>
+        <translation>Gamitin ang teleponong ito bilang remote</translation>
+    </message>
+    <message>
+        <source>Pair with Drift on your computer to jog, fly the 3D view and set colours from here.</source>
+        <translation>Mag-pair sa Drift sa iyong computer upang mag-jog, paliparin ang 3D view at magtakda ng mga kulay mula rito.</translation>
+    </message>
+    <message>
+        <source>Open remote</source>
+        <translation>Buksan ang remote</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>Mga Device</translation>
+    </message>
+    <message>
+        <source>No control surfaces</source>
+        <translation>Walang control surface</translation>
+    </message>
+    <message>
+        <source>Plug in a MIDI controller, or enable OSC or the phone remote, and it appears here.</source>
+        <translation>Magsaksak ng MIDI controller, o paganahin ang OSC o ang remote ng telepono, at lilitaw ito rito.</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>Hindi nakakonekta</translation>
     </message>
 </context>
 <context>
@@ -21723,7 +25998,7 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
     <message>
         <source>Tracks, or time when they fit</source>
-        <translation type="unfinished"></translation>
+        <translation>Mga track, o oras kapag kasya ang mga ito</translation>
     </message>
     <message>
         <source>Time (left and right)</source>
@@ -21750,6 +26025,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Piliin ang clip sa ilalim ng playhead habang gumagalaw ang playhead.</translation>
     </message>
     <message>
+        <source>Animation</source>
+        <translation>Animasyon</translation>
+    </message>
+    <message>
         <source>Auto keyframes</source>
         <translation>Awtomatikong mga keyframe</translation>
     </message>
@@ -21758,12 +26037,16 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Lumilikha rin ng mga keyframe ang pag-drag ng slider.</translation>
     </message>
     <message>
-        <source>Loop work area</source>
-        <translation>I-loop ang bahagi ng gawa</translation>
+        <source>Toolbar</source>
+        <translation>Toolbar</translation>
     </message>
     <message>
-        <source>Playback repeats between the work area in and out points.</source>
-        <translation>Umuulit ang playback sa pagitan ng mga in at out point ng bahagi ng gawa.</translation>
+        <source>Toolbar layout</source>
+        <translation>Layout ng toolbar</translation>
+    </message>
+    <message>
+        <source>Choose which actions appear on the toolbar above the timeline and which go in its overflow menu.</source>
+        <translation>Piliin kung aling mga aksyon ang lilitaw sa toolbar sa ibabaw ng timeline at kung alin ang mapupunta sa overflow menu nito.</translation>
     </message>
     <message>
         <source>Defaults</source>
@@ -21807,21 +26090,6 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
 </context>
 <context>
-    <name>SettingsToolbarPage</name>
-    <message>
-        <source>Timeline toolbar</source>
-        <translation>Toolbar ng timeline</translation>
-    </message>
-    <message>
-        <source>Toolbar layout</source>
-        <translation>Layout ng toolbar</translation>
-    </message>
-    <message>
-        <source>Choose which actions appear on the toolbar above the timeline and which go in its overflow menu.</source>
-        <translation>Piliin kung aling mga aksyon ang lilitaw sa toolbar sa ibabaw ng timeline at kung alin ang mapupunta sa overflow menu nito.</translation>
-    </message>
-</context>
-<context>
     <name>SettingsWorkspacesPage</name>
     <message>
         <source>Workspaces</source>
@@ -21830,6 +26098,34 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Arrange panels into layouts, optionally across several windows. Drag a panel onto an edge of another block to split it, or onto its middle to add a tab. Nothing changes in the editor until you save.</source>
         <translation>Ayusin ang mga panel sa mga layout, opsyonal sa maraming mga window. Mag-drag ng panel sa gilid ng isa pang block upang hatiin ito, o sa gitna nito upang magdagdag ng tab. Walang magbabago sa editor hanggang sa mag-save ka.</translation>
+    </message>
+    <message>
+        <source>Orientation</source>
+        <translation>Oryentasyon</translation>
+    </message>
+    <message>
+        <source>Workspace orientation</source>
+        <translation>Oryentasyon ng workspace</translation>
+    </message>
+    <message>
+        <source>Landscape or portrait workspace. Auto follows the shape of the canvas.</source>
+        <translation>Workspace na landscape o portrait. Awtomatikong sumusunod sa hugis ng canvas ang Auto.</translation>
+    </message>
+    <message>
+        <source>Auto (follow canvas)</source>
+        <translation>Auto (sundin ang canvas)</translation>
+    </message>
+    <message>
+        <source>Landscape</source>
+        <translation>Landscape</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>Portrait</translation>
+    </message>
+    <message>
+        <source>Layouts</source>
+        <translation>Mga Layout</translation>
     </message>
     <message>
         <source>Layout designer</source>
@@ -21915,6 +26211,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Show layer</source>
         <translation>Ipakita ang layer</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>Higit pa</translation>
     </message>
     <message>
         <source>Duplicate layer</source>
@@ -22004,6 +26304,14 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Bevel</translation>
     </message>
     <message>
+        <source>Butt</source>
+        <translation>Pantay (Butt)</translation>
+    </message>
+    <message>
+        <source>Square</source>
+        <translation>Kuwadrado</translation>
+    </message>
+    <message>
         <source>Opacity</source>
         <translation>Opacity</translation>
     </message>
@@ -22040,6 +26348,14 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Kung paano lumiliko ang stroke sa sulok: matulis, pabilog, o putol</translation>
     </message>
     <message>
+        <source>Cap</source>
+        <translation>Dulo</translation>
+    </message>
+    <message>
+        <source>How the stroke ends on open paths and dashes: flat, rounded or squared off</source>
+        <translation>Kung paano nagtatapos ang stroke sa mga bukas na path at dash: pantay, bilugan o parisukat</translation>
+    </message>
+    <message>
         <source>Miter limit</source>
         <translation>Limitasyon ng miter</translation>
     </message>
@@ -22066,6 +26382,18 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Seed</source>
         <translation>Seed</translation>
+    </message>
+    <message>
+        <source>Boil</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>every</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>frames</source>
+        <translation type="unfinished">mga frame</translation>
     </message>
     <message>
         <source>Colour</source>
@@ -22246,8 +26574,119 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Pinapanatili ng pagpapalit ng hugis ang posisyon, laki, estilo at mga epekto nito.</translation>
     </message>
     <message>
+        <source>Sides</source>
+        <translation>Mga Gilid</translation>
+    </message>
+    <message>
+        <source>Teeth</source>
+        <translation>Mga Ngipin</translation>
+    </message>
+    <message>
+        <source>Custom path</source>
+        <translation>Custom na path</translation>
+    </message>
+    <message>
         <source>Shape style</source>
         <translation>Estilo ng hugis</translation>
+    </message>
+    <message>
+        <source>Make editable</source>
+        <translation>Gawing nae-edit</translation>
+    </message>
+    <message>
+        <source>Turn this shape into a path you can reshape point by point</source>
+        <translation>Gawing path ang hugis na ito na maaari mong baguhin punto por punto</translation>
+    </message>
+    <message>
+        <source>Make shape editable</source>
+        <translation>Gawing nae-edit ang hugis</translation>
+    </message>
+    <message>
+        <source>Its size, style and effects stay; knob animation on the shape is dropped.</source>
+        <translation>Mananatili ang laki, istilo at mga epekto nito; aalisin ang animasyon ng knob sa hugis.</translation>
+    </message>
+    <message>
+        <source>Edit path</source>
+        <translation>I-edit ang path</translation>
+    </message>
+    <message>
+        <source>Edit this path&apos;s points and handles in the preview</source>
+        <translation>I-edit ang mga punto at handle ng path na ito sa preview</translation>
+    </message>
+    <message>
+        <source>Fill rule</source>
+        <translation>Panuntunan sa pagpuno</translation>
+    </message>
+    <message>
+        <source>Non-zero</source>
+        <translation>Non-zero</translation>
+    </message>
+    <message>
+        <source>Even-odd</source>
+        <translation>Even-odd</translation>
+    </message>
+    <message>
+        <source>How overlapping or nested contours are filled</source>
+        <translation>Kung paano pinupuno ang mga nagsasanib o naka-nest na contour</translation>
+    </message>
+    <message numerus="yes">
+        <source>Path animation: %n key(s)</source>
+        <translation>
+            <numerusform>Animasyon ng path: %n key</numerusform>
+            <numerusform>Animasyon ng path: %n mga key</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Path animation</source>
+        <translation>Animasyon ng path</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Ihinto</translation>
+    </message>
+    <message>
+        <source>Animate</source>
+        <translation>I-animate</translation>
+    </message>
+    <message>
+        <source>Remove all path keys and keep the current outline</source>
+        <translation>Alisin ang lahat ng key ng path at panatilihin ang kasalukuyang outline</translation>
+    </message>
+    <message>
+        <source>Key the whole outline at the playhead, then edit it at other times</source>
+        <translation>I-key ang buong outline sa playhead, pagkatapos ay i-edit ito sa ibang oras</translation>
+    </message>
+    <message>
+        <source>Animate path</source>
+        <translation>I-animate ang path</translation>
+    </message>
+    <message>
+        <source>Key at %1 s</source>
+        <translation>Key sa %1 s</translation>
+    </message>
+    <message>
+        <source>Move the playhead to this key</source>
+        <translation>Ilipat ang playhead sa key na ito</translation>
+    </message>
+    <message>
+        <source>Remove this key</source>
+        <translation>Alisin ang key na ito</translation>
+    </message>
+    <message>
+        <source>Save to My shapes</source>
+        <translation>I-save sa Mga hugis ko</translation>
+    </message>
+    <message>
+        <source>Keep this shape&apos;s outline in the Shapes tab to reuse it</source>
+        <translation>Panatilihin ang outline ng hugis na ito sa tab ng Mga Hugis upang magamit itong muli</translation>
+    </message>
+    <message>
+        <source>My shape</source>
+        <translation>Hugis ko</translation>
+    </message>
+    <message>
+        <source>Save shape to My shapes</source>
+        <translation>I-save ang hugis sa Mga hugis ko</translation>
     </message>
     <message>
         <source>Layers</source>
@@ -22294,6 +26733,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Panloob na radius</translation>
     </message>
     <message>
+        <source>Sweep</source>
+        <translation>Sweep</translation>
+    </message>
+    <message>
         <source>Head size</source>
         <translation>Laki ng ulo</translation>
     </message>
@@ -22327,6 +26770,26 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Add to favorites</source>
         <translation>Idagdag sa mga paborito</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Palitan ang pangalan</translation>
+    </message>
+    <message>
+        <source>Rename shape</source>
+        <translation>Palitan ang pangalan ng hugis</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Burahin</translation>
+    </message>
+    <message>
+        <source>Delete shape</source>
+        <translation>Burahin ang hugis</translation>
+    </message>
+    <message>
+        <source>Remove “%1” from My shapes? Clips already using it keep their outline.</source>
+        <translation>Alisin ang “%1” sa Mga hugis ko? Pananatilihin ng mga clip na gumagamit na nito ang kanilang outline.</translation>
     </message>
 </context>
 <context>
@@ -22382,6 +26845,50 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Trapezoid</source>
         <translation>Trapezoid</translation>
+    </message>
+    <message>
+        <source>Pill</source>
+        <translation>Pill</translation>
+    </message>
+    <message>
+        <source>Polygon</source>
+        <translation>Polygon</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <translation>Singsing</translation>
+    </message>
+    <message>
+        <source>Frame</source>
+        <translation>Frame</translation>
+    </message>
+    <message>
+        <source>Pie</source>
+        <translation>Pie</translation>
+    </message>
+    <message>
+        <source>Arc</source>
+        <translation>Arko</translation>
+    </message>
+    <message>
+        <source>Crescent</source>
+        <translation>Kresyente</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Linya</translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation>Kurba</translation>
+    </message>
+    <message>
+        <source>Wave</source>
+        <translation>Wave</translation>
+    </message>
+    <message>
+        <source>Zigzag</source>
+        <translation>Zigzag</translation>
     </message>
     <message>
         <source>Arrow</source>
@@ -22448,8 +26955,48 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Banner</translation>
     </message>
     <message>
+        <source>Gear</source>
+        <translation>Gear</translation>
+    </message>
+    <message>
+        <source>Badge</source>
+        <translation>Badge</translation>
+    </message>
+    <message>
+        <source>Shield</source>
+        <translation>Kalasag</translation>
+    </message>
+    <message>
+        <source>Teardrop</source>
+        <translation>Patak ng luha</translation>
+    </message>
+    <message>
+        <source>Location pin</source>
+        <translation>Pin ng lokasyon</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tag</translation>
+    </message>
+    <message>
+        <source>Bookmark</source>
+        <translation>Bookmark</translation>
+    </message>
+    <message>
+        <source>Checkmark</source>
+        <translation>Tsek</translation>
+    </message>
+    <message>
+        <source>X mark</source>
+        <translation>Markang X</translation>
+    </message>
+    <message>
         <source>Basic</source>
         <translation>Basic</translation>
+    </message>
+    <message>
+        <source>Lines</source>
+        <translation>Mga Linya</translation>
     </message>
     <message>
         <source>Arrows</source>
@@ -22488,6 +27035,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Laki ng buntot</translation>
     </message>
     <message>
+        <source>Sweep</source>
+        <translation>Sweep</translation>
+    </message>
+    <message>
         <source>Points</source>
         <translation>Mga Punto</translation>
     </message>
@@ -22495,12 +27046,40 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
 <context>
     <name>ShapesTab</name>
     <message>
+        <source>Import SVG</source>
+        <translation>Mag-import ng SVG</translation>
+    </message>
+    <message>
+        <source>SVG images (*.svg)</source>
+        <translation>Mga larawang SVG (*.svg)</translation>
+    </message>
+    <message>
         <source>Search shapes</source>
         <translation>Maghanap ng mga hugis</translation>
     </message>
     <message>
+        <source>Draw</source>
+        <translation>Gumuhit</translation>
+    </message>
+    <message>
+        <source>Draw a line or custom shape</source>
+        <translation>Gumuhit ng linya o custom na hugis</translation>
+    </message>
+    <message>
+        <source>Add an SVG file to My shapes</source>
+        <translation>Magdagdag ng SVG file sa Mga hugis ko</translation>
+    </message>
+    <message>
+        <source>My shapes: draw or import a shape, then Save to My shapes.</source>
+        <translation>Mga hugis ko: gumuhit o mag-import ng hugis, pagkatapos ay I-save sa Mga hugis ko.</translation>
+    </message>
+    <message>
         <source>No shapes match “%1”.</source>
         <translation>Walang mga hugis na tumutugma sa “%1”.</translation>
+    </message>
+    <message>
+        <source>My shapes</source>
+        <translation>Mga hugis ko</translation>
     </message>
 </context>
 <context>
@@ -22508,6 +27087,14 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Adjustment layer</source>
         <translation>Adjustment layer</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>I-undo</translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation>Patakbuhin</translation>
     </message>
 </context>
 <context>
@@ -22556,20 +27143,16 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
 <context>
     <name>ShortcutCaptureField</name>
     <message>
-        <source>Shortcut for %1</source>
-        <translation>Shortcut para sa %1</translation>
-    </message>
-    <message>
-        <source>Not set</source>
-        <translation>Hindi nakatakda</translation>
+        <source>Add shortcut for %1</source>
+        <translation>Magdagdag ng shortcut para sa %1</translation>
     </message>
     <message>
         <source>Press keys…</source>
         <translation>Pindutin ang mga key…</translation>
     </message>
     <message>
-        <source>Click to set</source>
-        <translation>I-click upang itakda</translation>
+        <source>Press keys or a button…</source>
+        <translation>Pindutin ang mga key o button…</translation>
     </message>
     <message>
         <source>“%1” is already used by %2.</source>
@@ -22577,66 +27160,77 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
 </context>
 <context>
+    <name>ShortcutChip</name>
+    <message>
+        <source>Remove this shortcut</source>
+        <translation>Alisin ang shortcut na ito</translation>
+    </message>
+    <message>
+        <source>Remove shortcut %1 from %2</source>
+        <translation>Alisin ang shortcut na %1 mula sa %2</translation>
+    </message>
+</context>
+<context>
     <name>SoundEffectDialog</name>
     <message>
         <source>Sound effect</source>
-        <translation type="unfinished"></translation>
+        <translation>Sound effect</translation>
     </message>
     <message>
         <source>Sound effects come from ElevenLabs. Add your API key in Settings to use them.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nagmumula ang mga sound effect sa ElevenLabs. Idagdag ang iyong API key sa Mga Setting upang magamit ang mga ito.</translation>
     </message>
     <message>
         <source>Allow sending prompts to ElevenLabs in Settings to use sound effects.</source>
-        <translation type="unfinished"></translation>
+        <translation>Payagan ang pagpapadala ng mga prompt sa ElevenLabs sa Mga Setting upang magamit ang mga sound effect.</translation>
     </message>
     <message>
         <source>Open settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Buksan ang mga setting</translation>
     </message>
     <message>
         <source>Describe the sound</source>
-        <translation type="unfinished"></translation>
+        <translation>Ilarawan ang tunog</translation>
     </message>
     <message>
         <source>Heavy wooden door creaking open</source>
-        <translation type="unfinished"></translation>
+        <translation>Mabigat na pintuang kahoy na lumalangitngit habang bumubukas</translation>
     </message>
     <message>
         <source>Let the model pick the length</source>
-        <translation type="unfinished"></translation>
+        <translation>Hayaang pumili ng haba ang modelo</translation>
     </message>
     <message>
         <source>Prompt influence</source>
-        <translation type="unfinished"></translation>
+        <translation>Impluwensya ng prompt</translation>
     </message>
     <message>
         <source>Higher values follow the prompt more literally and vary less</source>
-        <translation type="unfinished"></translation>
+        <translation>Mas literal na sinusundan ng mas matataas na halaga ang prompt at mas kaunti ang pagkakaiba-iba</translation>
     </message>
     <message>
         <source>Make it loop seamlessly</source>
-        <translation type="unfinished"></translation>
+        <translation>Gawing tuluy-tuloy ang pag-loop</translation>
     </message>
     <message>
         <source>Place at the playhead</source>
-        <translation type="unfinished"></translation>
+        <translation>Ilagay sa playhead</translation>
     </message>
     <message>
         <source>Generate</source>
-        <translation type="unfinished">Bumuo</translation>
+        <translation>Bumuo</translation>
     </message>
     <message>
         <source>Billed by ElevenLabs to your account</source>
-        <translation type="unfinished"></translation>
+        <translation>Sisingilin ng ElevenLabs sa iyong account</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Kanselahin</translation>
+        <translation>Kanselahin</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished">Isara</translation>
+        <translation>Isara</translation>
     </message>
 </context>
 <context>
@@ -23023,6 +27617,13 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Shot %1</source>
         <translation>Shot %1</translation>
+    </message>
+</context>
+<context>
+    <name>SourceLabCropOverlay</name>
+    <message>
+        <source>Crop</source>
+        <translation>I-crop</translation>
     </message>
 </context>
 <context>
@@ -23807,11 +28408,11 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
     <message>
         <source>Sound effect…</source>
-        <translation type="unfinished"></translation>
+        <translation>Sound effect…</translation>
     </message>
     <message>
         <source>Generate a sound effect from a text prompt (ElevenLabs)</source>
-        <translation type="unfinished"></translation>
+        <translation>Bumuo ng sound effect mula sa text prompt (ElevenLabs)</translation>
     </message>
     <message>
         <source>Record a voice</source>
@@ -23889,20 +28490,20 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
 <context>
     <name>SpeedCurveController</name>
     <message>
-        <source>Custom speed works on video and audio clips</source>
-        <translation>Gumagana ang custom na bilis sa mga clip ng video at audio</translation>
+        <source>Speed ramp works on video and audio clips</source>
+        <translation>Gumagana ang speed ramp sa mga video at audio clip</translation>
     </message>
     <message>
         <source>This clip has no media to speed up or slow down</source>
         <translation>Walang media ang clip na ito upang pabilisin o pabagalin</translation>
     </message>
     <message>
-        <source>That clip moved — open Custom speed again</source>
-        <translation>Nailipat ang clip na iyon — buksan muli ang Custom na bilis</translation>
+        <source>That clip moved — open Speed ramp again</source>
+        <translation>Lumipat ang clip na iyon — buksan muli ang Speed ramp</translation>
     </message>
     <message>
-        <source>Custom speed applied</source>
-        <translation>Nailapat ang custom na bilis</translation>
+        <source>Speed ramp applied</source>
+        <translation>Nailapat ang speed ramp</translation>
     </message>
 </context>
 <context>
@@ -23915,8 +28516,8 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
 <context>
     <name>SpeedCurveWindow</name>
     <message>
-        <source>Custom speed</source>
-        <translation>Custom na bilis</translation>
+        <source>Speed ramp</source>
+        <translation>Speed ramp</translation>
     </message>
     <message>
         <source>Pause</source>
@@ -23959,6 +28560,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>I-reset</translation>
     </message>
     <message>
+        <source>Edit speed curve</source>
+        <translation>I-edit ang kurba ng bilis</translation>
+    </message>
+    <message>
         <source>Applied as a copy on a new track — the original clip is left alone.</source>
         <translation>Nailapat bilang kopya sa isang bagong track — hindi ginalaw ang orihinal na clip.</translation>
     </message>
@@ -23978,14 +28583,6 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Bilis ng playback</translation>
     </message>
     <message>
-        <source>Custom speed…</source>
-        <translation>Custom na bilis…</translation>
-    </message>
-    <message>
-        <source>Custom speed active — remove</source>
-        <translation>Aktibo ang custom na bilis — alisin</translation>
-    </message>
-    <message>
         <source>Speed</source>
         <translation>Bilis</translation>
     </message>
@@ -23994,8 +28591,28 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Nabago ang bilis</translation>
     </message>
     <message>
-        <source>Custom speed</source>
-        <translation>Custom na bilis</translation>
+        <source>Speed ramp…</source>
+        <translation>Speed ramp…</translation>
+    </message>
+    <message>
+        <source>Speed ramp active — remove</source>
+        <translation>Aktibo ang speed ramp — alisin</translation>
+    </message>
+    <message>
+        <source>Split (%1) to speed up only part of a clip</source>
+        <translation>Hatiin (%1) upang pabilisin lamang ang bahagi ng clip</translation>
+    </message>
+    <message>
+        <source>Split the clip to speed up only part of it</source>
+        <translation>Hatiin ang clip upang pabilisin lamang ang bahagi nito</translation>
+    </message>
+    <message>
+        <source>Ramp</source>
+        <translation>Ramp</translation>
+    </message>
+    <message>
+        <source>Speed ramp</source>
+        <translation>Speed ramp</translation>
     </message>
     <message>
         <source> (reversed)</source>
@@ -24203,12 +28820,32 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Pinapakinis ang pag-uga ng camera. Ini-scan ng Drift ang clip nang isang beses, pagkatapos ay nagre-render ng napatatag na kopya sa media bin at inililipat ang clip doon. Ang pagpapalit ng kinis o tripod ay hindi nag-a-update ng preview hanggang sa ilapat mo.</translation>
     </message>
     <message>
+        <source>Smooths camera shake with position keyframes. Apply to update the preview.</source>
+        <translation>Pinapakinis ang pagkalog ng camera gamit ang mga keyframe ng posisyon. Ilapat upang i-update ang preview.</translation>
+    </message>
+    <message>
+        <source>Smooths camera shake by rendering a stabilized copy of the clip. Apply to update the preview.</source>
+        <translation>Pinapakinis ang pagkalog ng camera sa pamamagitan ng pag-render ng pinatatag na kopya ng clip. Ilapat upang i-update ang preview.</translation>
+    </message>
+    <message>
         <source>Stabilize</source>
         <translation>Patatagin</translation>
     </message>
     <message>
+        <source>Stabilization isn&apos;t available in this build of Drift (its FFmpeg has no vid.stab).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Render a stabilized copy, or animate the clip with sparse transform keys</source>
         <translation>Mag-render ng napatatag na kopya, o i-animate ang clip gamit ang mga sparse transform key</translation>
+    </message>
+    <message>
+        <source>Smoothing is how many frames the smoother looks ahead and behind; higher values hide more shake but crop more.</source>
+        <translation>Ang pagpapakinis ay kung ilang frame sa unahan at likuran ang tinitingnan ng pampakinis; itinatago ng mas matataas na halaga ang mas maraming pagkalog ngunit mas marami ang kina-crop.</translation>
+    </message>
+    <message>
+        <source>Tripod mode locks the framing and crops more aggressively.</source>
+        <translation>Inila-lock ng Tripod mode ang framing at mas agresibong nagka-crop.</translation>
     </message>
     <message>
         <source>Smoothing</source>
@@ -24254,6 +28891,14 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Mga Setting</translation>
     </message>
     <message>
+        <source>Help</source>
+        <translation>Tulong</translation>
+    </message>
+    <message>
+        <source>Help and support</source>
+        <translation>Tulong at suporta</translation>
+    </message>
+    <message>
         <source>Debug info</source>
         <translation>Impormasyon sa pag-debug</translation>
     </message>
@@ -24283,6 +28928,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Open Project…</source>
         <translation>Buksan ang Proyekto…</translation>
+    </message>
+    <message>
+        <source>Import/Export…</source>
+        <translation>Mag-import/Mag-export…</translation>
     </message>
 </context>
 <context>
@@ -24363,51 +29012,51 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <name>StickerPackImport</name>
     <message>
         <source>The pack has too many images</source>
-        <translation type="unfinished"></translation>
+        <translation>Masyadong maraming larawan ang pack</translation>
     </message>
     <message>
         <source>No .png or .webp images found</source>
-        <translation type="unfinished"></translation>
+        <translation>Walang natagpuang mga larawang .png o .webp</translation>
     </message>
     <message>
         <source>Could not create the sticker folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi magawa ang folder ng sticker</translation>
     </message>
     <message>
         <source>The pack is too large</source>
-        <translation type="unfinished"></translation>
+        <translation>Masyadong malaki ang pack</translation>
     </message>
     <message>
         <source>Could not write the sticker files</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi maisulat ang mga file ng sticker</translation>
     </message>
     <message>
         <source>Could not install the sticker pack</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi ma-install ang sticker pack</translation>
     </message>
     <message>
         <source>Custom stickers</source>
-        <translation type="unfinished"></translation>
+        <translation>Mga custom na sticker</translation>
     </message>
     <message>
         <source>Could not open %1</source>
-        <translation type="unfinished">Hindi mabuksan ang %1</translation>
+        <translation>Hindi mabuksan ang %1</translation>
     </message>
     <message>
         <source>%1 is not a .zip archive</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi isang .zip archive ang %1</translation>
     </message>
     <message>
         <source>%1 has too many files</source>
-        <translation type="unfinished">Masyadong maraming file ang %1</translation>
+        <translation>Masyadong maraming file ang %1</translation>
     </message>
     <message>
         <source>“%1” is not an imported sticker pack</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi isang na-import na sticker pack ang “%1”</translation>
     </message>
     <message>
         <source>Could not delete “%1”</source>
-        <translation type="unfinished">Hindi matanggal ang “%1”</translation>
+        <translation>Hindi matanggal ang “%1”</translation>
     </message>
 </context>
 <context>
@@ -24433,11 +29082,11 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <name>StickersTab</name>
     <message>
         <source>Import sticker pack</source>
-        <translation type="unfinished"></translation>
+        <translation>Mag-import ng sticker pack</translation>
     </message>
     <message>
         <source>Zip archives (*.zip)</source>
-        <translation type="unfinished">Mga Zip archive (*.zip)</translation>
+        <translation>Mga Zip archive (*.zip)</translation>
     </message>
     <message>
         <source>Search stickers</source>
@@ -24449,23 +29098,27 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
     <message>
         <source>Import or manage sticker packs</source>
-        <translation type="unfinished"></translation>
+        <translation>Mag-import o mamahala ng mga sticker pack</translation>
     </message>
     <message>
         <source>Import sticker pack (.zip)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Mag-import ng sticker pack (.zip)…</translation>
     </message>
     <message>
         <source>Import sticker folder…</source>
-        <translation type="unfinished"></translation>
+        <translation>Mag-import ng folder ng sticker…</translation>
     </message>
     <message>
         <source>Remove “%1”</source>
-        <translation type="unfinished"></translation>
+        <translation>Alisin ang “%1”</translation>
     </message>
     <message>
         <source>No sticker packs installed</source>
         <translation>Walang naka-install na sticker pack</translation>
+    </message>
+    <message>
+        <source>Install the emoji pack, or import your own images with the upload button.</source>
+        <translation>I-install ang emoji pack, o mag-import ng sarili mong mga larawan gamit ang pindutang mag-upload.</translation>
     </message>
     <message>
         <source>Install the emoji pack to add stickers.</source>
@@ -24614,6 +29267,17 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
 </context>
 <context>
+    <name>SubtitleCueEdgeGrip</name>
+    <message>
+        <source>Adjust subtitle timing</source>
+        <translation>I-adjust ang timing ng subtitle</translation>
+    </message>
+    <message>
+        <source>  →  </source>
+        <translation>  →  </translation>
+    </message>
+</context>
+<context>
     <name>SubtitleCueEmptyState</name>
     <message>
         <source>No subtitles yet. Move to a time inside this clip and add one below.</source>
@@ -24754,6 +29418,18 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Mga WebVTT subtitle (*.vtt)</translation>
     </message>
     <message>
+        <source>Import and export</source>
+        <translation>Mag-import at mag-export</translation>
+    </message>
+    <message>
+        <source>Import subtitles…</source>
+        <translation>Mag-import ng mga subtitle…</translation>
+    </message>
+    <message>
+        <source>Export subtitles…</source>
+        <translation>I-export ang mga subtitle…</translation>
+    </message>
+    <message>
         <source>Timestamps from the start of the video</source>
         <translation>Mga timestamp mula sa simula ng video</translation>
     </message>
@@ -24799,6 +29475,14 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Move to a time inside this clip to add a subtitle</source>
         <translation>Pumunta sa isang oras sa loob ng clip na ito upang magdagdag ng subtitle</translation>
+    </message>
+    <message>
+        <source>Add subtitle at %1</source>
+        <translation>Magdagdag ng subtitle sa %1</translation>
+    </message>
+    <message>
+        <source>Move the playhead into this clip to add</source>
+        <translation>Igalaw ang playhead sa clip na ito upang magdagdag</translation>
     </message>
     <message>
         <source>Add subtitle at current time</source>
@@ -25285,6 +29969,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
 <context>
     <name>SubtitlesPanel</name>
     <message>
+        <source>Captions</source>
+        <translation>Mga Caption</translation>
+    </message>
+    <message>
         <source>No cues yet</source>
         <translation>Wala pang mga cue</translation>
     </message>
@@ -25352,12 +30040,28 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Ang mas maiikling mga caption ay tina-time sa pamamagitan ng pantay na paghahati sa bawat parirala, kaya maaari silang bahagyang mawala sa sync sa pagsasalita.</translation>
     </message>
     <message>
-        <source>Create captions from the selected clips&apos; speech — several clips become one caption clip</source>
-        <translation>Gumawa ng mga caption mula sa pagsasalita ng mga napiling clip — ang ilang mga clip ay nagiging isang caption clip</translation>
+        <source>Auto captions</source>
+        <translation>Mga awtomatikong caption</translation>
     </message>
     <message>
-        <source>Select a video or audio clip first</source>
-        <translation>Pumili muna ng video o audio clip</translation>
+        <source>Writes captions from the selected clips&apos; speech.</source>
+        <translation>Nagsusulat ng mga caption mula sa pananalita ng mga napiling clip.</translation>
+    </message>
+    <message>
+        <source>Select a video or audio clip first.</source>
+        <translation>Pumili muna ng video o audio clip.</translation>
+    </message>
+    <message>
+        <source>Writes captions from the speech in your clips, on your computer.</source>
+        <translation>Nagsusulat ng mga caption mula sa pananalita sa iyong mga clip, sa iyong computer.</translation>
+    </message>
+    <message>
+        <source>Needs speech model</source>
+        <translation>Kailangan ng speech model</translation>
+    </message>
+    <message>
+        <source>Needs AI Engine</source>
+        <translation>Kailangan ng AI Engine</translation>
     </message>
     <message>
         <source>Creating captions… %1%</source>
@@ -25380,10 +30084,6 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>I-install muna ang AI engine</translation>
     </message>
     <message>
-        <source>Needed for auto captions from speech</source>
-        <translation>Kailangan para sa mga auto caption mula sa pagsasalita</translation>
-    </message>
-    <message>
         <source>Recommended caption length</source>
         <translation>Inirerekomendang haba ng caption</translation>
     </message>
@@ -25394,6 +30094,81 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>%1 words per caption</source>
         <translation>%1 salita bawat caption</translation>
+    </message>
+</context>
+<context>
+    <name>SurfaceDeviceBindings</name>
+    <message>
+        <source>Nothing is bound yet. Turn on learn mode, click a parameter in the editor, then move a control.</source>
+        <translation>Wala pang nakatalaga. I-on ang learn mode, i-click ang isang parameter sa editor, pagkatapos ay igalaw ang isang kontrol.</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>Posisyon</translation>
+    </message>
+    <message>
+        <source>Counter, 2&apos;s complement</source>
+        <translation>Counter, 2&apos;s complement</translation>
+    </message>
+    <message>
+        <source>Counter, sign and size</source>
+        <translation>Counter, tanda at laki</translation>
+    </message>
+    <message>
+        <source>Counter around 64</source>
+        <translation>Counter sa paligid ng 64</translation>
+    </message>
+    <message>
+        <source>Invert</source>
+        <translation>Baligtarin</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>Bilis</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Tanggal</translation>
+    </message>
+    <message>
+        <source>Bind</source>
+        <translation>Italaga</translation>
+    </message>
+    <message>
+        <source>Learn</source>
+        <translation>Matuto</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>I-export…</translation>
+    </message>
+    <message>
+        <source>Export bindings</source>
+        <translation>I-export ang mga binding</translation>
+    </message>
+    <message>
+        <source>Bindings (*.json)</source>
+        <translation>Mga Binding (*.json)</translation>
+    </message>
+    <message>
+        <source>Import…</source>
+        <translation>Mag-import…</translation>
+    </message>
+    <message>
+        <source>Import bindings</source>
+        <translation>Mag-import ng mga binding</translation>
+    </message>
+    <message>
+        <source>That file is not a bindings file.</source>
+        <translation>Hindi isang file ng mga binding ang file na iyon.</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>I-clear</translation>
+    </message>
+    <message>
+        <source>Forget device</source>
+        <translation>Kalimutan ang device</translation>
     </message>
 </context>
 <context>
@@ -25452,6 +30227,95 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
 </context>
 <context>
+    <name>TemplateRenderDialog</name>
+    <message>
+        <source>Render now</source>
+        <translation>I-render ngayon</translation>
+    </message>
+    <message>
+        <source>Add to render queue</source>
+        <translation>Idagdag sa render queue</translation>
+    </message>
+    <message>
+        <source>Send to render farm</source>
+        <translation>Ipadala sa render farm</translation>
+    </message>
+    <message>
+        <source>Render with data</source>
+        <translation>I-render gamit ang data</translation>
+    </message>
+    <message>
+        <source>Rendering…</source>
+        <translation>Rine-render…</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>I-render</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Magdagdag</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n row(s) could not be queued: %1</source>
+        <translation>
+            <numerusform>%n row ang hindi nai-queue: %1</numerusform>
+            <numerusform>%n mga row ang hindi nai-queue: %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Sent to the render farm</source>
+        <translation>Ipinadala sa render farm</translation>
+    </message>
+    <message>
+        <source>Added to the render queue</source>
+        <translation>Idinagdag sa render queue</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n row(s) of data: one video per row.</source>
+        <translation>
+            <numerusform>%n row ng data: isang video bawat row.</numerusform>
+            <numerusform>%n mga row ng data: isang video bawat row.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No data file: the template renders once with its default parameters.</source>
+        <translation>Walang file ng data: nagre-render ang template nang isang beses gamit ang mga default na parameter nito.</translation>
+    </message>
+    <message>
+        <source>Choose data file…</source>
+        <translation>Pumili ng file ng data…</translation>
+    </message>
+    <message>
+        <source>Data file</source>
+        <translation>File ng data</translation>
+    </message>
+    <message>
+        <source>CSV or JSON (*.csv *.json)</source>
+        <translation>CSV o JSON (*.csv *.json)</translation>
+    </message>
+    <message>
+        <source>Every row</source>
+        <translation>Bawat row</translation>
+    </message>
+    <message>
+        <source>Row</source>
+        <translation>Hilera</translation>
+    </message>
+    <message>
+        <source>Output file</source>
+        <translation>Output na file</translation>
+    </message>
+    <message>
+        <source>/path/to/renders/{row}.mp4</source>
+        <translation>/path/to/renders/{row}.mp4</translation>
+    </message>
+    <message>
+        <source>{row} is the row number; {name} is any template parameter.</source>
+        <translation>Ang {row} ay ang numero ng row; ang {name} ay anumang parameter ng template.</translation>
+    </message>
+</context>
+<context>
     <name>TextAnimPresetFrame</name>
     <message>
         <source>None</source>
@@ -25478,6 +30342,22 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Export text style</source>
         <translation>Mag-export ng estilo ng teksto</translation>
+    </message>
+    <message>
+        <source>Show built-in styles</source>
+        <translation>Ipakita ang mga built-in na istilo</translation>
+    </message>
+    <message>
+        <source>Show title templates</source>
+        <translation>Ipakita ang mga template ng pamagat</translation>
+    </message>
+    <message>
+        <source>Show my styles</source>
+        <translation>Ipakita ang aking mga istilo</translation>
+    </message>
+    <message>
+        <source>Templates</source>
+        <translation>Mga Template</translation>
     </message>
     <message>
         <source>My styles</source>
@@ -25623,59 +30503,59 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
     <message>
         <source>Import animation</source>
-        <translation type="unfinished"></translation>
+        <translation>Mag-import ng animasyon</translation>
     </message>
     <message>
         <source>Animation presets (*.json *.lottie)</source>
-        <translation type="unfinished"></translation>
+        <translation>Mga preset ng animasyon (*.json *.lottie)</translation>
     </message>
     <message>
         <source>Couldn’t import that animation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi ma-import ang animasyong iyon.</translation>
     </message>
     <message>
         <source>Imported, but some features aren’t supported: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Na-import, ngunit hindi sinusuportahan ang ilang feature: %1</translation>
     </message>
     <message>
         <source>Animation imported.</source>
-        <translation type="unfinished"></translation>
+        <translation>Na-import ang animasyon.</translation>
     </message>
     <message>
         <source>Export animation</source>
-        <translation type="unfinished"></translation>
+        <translation>I-export ang animasyon</translation>
     </message>
     <message>
         <source>Animation preset (*.json)</source>
-        <translation type="unfinished"></translation>
+        <translation>Preset ng animasyon (*.json)</translation>
     </message>
     <message>
         <source>Animation exported.</source>
-        <translation type="unfinished"></translation>
+        <translation>Na-export ang animasyon.</translation>
     </message>
     <message>
         <source>Couldn’t export the animation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hindi ma-export ang animasyon.</translation>
     </message>
     <message>
         <source>Rename animation</source>
-        <translation type="unfinished"></translation>
+        <translation>Palitan ang pangalan ng animasyon</translation>
     </message>
     <message>
         <source>Rename</source>
-        <translation type="unfinished">Palitan ang pangalan</translation>
+        <translation>Palitan ang pangalan</translation>
     </message>
     <message>
         <source>Delete animation</source>
-        <translation type="unfinished"></translation>
+        <translation>Burahin ang animasyon</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Burahin</translation>
+        <translation>Burahin</translation>
     </message>
     <message>
         <source>Remove “%1” from your imported animations? It is also cleared from the selected clip.</source>
-        <translation type="unfinished"></translation>
+        <translation>Alisin ang “%1” sa iyong mga na-import na animasyon? Aalisin din ito sa napiling clip.</translation>
     </message>
 </context>
 <context>
@@ -25840,23 +30720,23 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <name>TextInspectorAnimatePage</name>
     <message>
         <source>Import…</source>
-        <translation type="unfinished">Mag-import…</translation>
+        <translation>Mag-import…</translation>
     </message>
     <message>
         <source>Import an animation from a Lottie or exported preset file</source>
-        <translation type="unfinished"></translation>
+        <translation>Mag-import ng animasyon mula sa Lottie o na-export na preset file</translation>
     </message>
     <message>
         <source>Rename…</source>
-        <translation type="unfinished">Palitan ang pangalan…</translation>
+        <translation>Palitan ang pangalan…</translation>
     </message>
     <message>
         <source>Export…</source>
-        <translation type="unfinished">I-export…</translation>
+        <translation>I-export…</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Burahin</translation>
+        <translation>Burahin</translation>
     </message>
 </context>
 <context>
@@ -26179,6 +31059,88 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
 </context>
 <context>
+    <name>TextInspectorScriptSection</name>
+    <message>
+        <source>Script</source>
+        <translation>Iskrip</translation>
+    </message>
+    <message>
+        <source>Make this text the result of a Lua script, evaluated for every frame.</source>
+        <translation>Gawin ang tekstong ito na resulta ng isang Lua script, na sinusuri para sa bawat frame.</translation>
+    </message>
+    <message>
+        <source>Generate the text with a script instead of typing it</source>
+        <translation>Bumuo ng teksto gamit ang iskrip sa halip na i-type ito</translation>
+    </message>
+    <message>
+        <source>Scripted text</source>
+        <translation>Naka-iskrip na teksto</translation>
+    </message>
+    <message>
+        <source>Start from a preset…</source>
+        <translation>Magsimula sa isang preset…</translation>
+    </message>
+    <message>
+        <source>Replace the script with a ready-made one</source>
+        <translation>Palitan ang iskrip ng isang handa na</translation>
+    </message>
+    <message>
+        <source>Now: %1</source>
+        <translation>Ngayon: %1</translation>
+    </message>
+    <message>
+        <source>Return a string. Read ctx.time, ctx.timeline, ctx.progress, ctx.frame, ctx.fps, ctx.source and ctx.now; helpers: timecode, lerp, ease, pad, commas.</source>
+        <translation>Magbalik ng string. Basahin ang ctx.time, ctx.timeline, ctx.progress, ctx.frame, ctx.fps, ctx.source at ctx.now; mga helper: timecode, lerp, ease, pad, commas.</translation>
+    </message>
+</context>
+<context>
+    <name>TextInspectorScrollSection</name>
+    <message>
+        <source>Scroll</source>
+        <translation>Mag-scroll</translation>
+    </message>
+    <message>
+        <source>Roll the text up the screen like end credits, or crawl it sideways like a ticker</source>
+        <translation>I-roll paakyat sa screen ang teksto tulad ng mga end credit, o i-crawl patagilid tulad ng ticker</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Wala</translation>
+    </message>
+    <message>
+        <source>Roll up</source>
+        <translation>I-roll paakyat</translation>
+    </message>
+    <message>
+        <source>Crawl left</source>
+        <translation>Mag-crawl pakaliwa</translation>
+    </message>
+    <message>
+        <source>Crawl right</source>
+        <translation>Mag-crawl pakanan</translation>
+    </message>
+    <message>
+        <source>The text crosses the screen over the clip&apos;s length: a longer clip scrolls slower.</source>
+        <translation>Tinatawid ng teksto ang screen sa haba ng clip: mas mabagal mag-scroll ang mas mahabang clip.</translation>
+    </message>
+    <message>
+        <source>Enter off-screen</source>
+        <translation>Pumasok mula sa labas ng screen</translation>
+    </message>
+    <message>
+        <source>Start with the text fully outside the frame; off, it starts where the box lays it out</source>
+        <translation>Magsimula nang ganap na nasa labas ng frame ang teksto; kapag naka-off, magsisimula ito kung saan ito inilatag ng kahon</translation>
+    </message>
+    <message>
+        <source>Exit off-screen</source>
+        <translation>Lumabas sa labas ng screen</translation>
+    </message>
+    <message>
+        <source>End with the text fully outside the frame; off, it settles where the box lays it out</source>
+        <translation>Magtapos nang ganap na nasa labas ng frame ang teksto; kapag naka-off, hihinto ito kung saan ito inilatag ng kahon</translation>
+    </message>
+</context>
+<context>
     <name>TextInspectorSpacingSection</name>
     <message>
         <source>Spacing</source>
@@ -26275,6 +31237,37 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
 </context>
 <context>
+    <name>TextScriptPresets</name>
+    <message>
+        <source>Timecode burn-in (timeline)</source>
+        <translation>Timecode burn-in (timeline)</translation>
+    </message>
+    <message>
+        <source>Timecode burn-in (source)</source>
+        <translation>Timecode burn-in (pinagmulan)</translation>
+    </message>
+    <message>
+        <source>Frame counter</source>
+        <translation>Tagabilang ng frame</translation>
+    </message>
+    <message>
+        <source>Number ticker</source>
+        <translation>Ticker ng numero</translation>
+    </message>
+    <message>
+        <source>Stopwatch</source>
+        <translation>Stopwatch</translation>
+    </message>
+    <message>
+        <source>Date and clock (at render)</source>
+        <translation>Petsa at orasan (sa pag-render)</translation>
+    </message>
+    <message>
+        <source>Percentage loader</source>
+        <translation>Tagapagpahiwatig ng porsyento</translation>
+    </message>
+</context>
+<context>
     <name>TextStyle</name>
     <message>
         <source>Opacity</source>
@@ -26319,6 +31312,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Sketch deviation</source>
         <translation>Deviation ng sketch</translation>
+    </message>
+    <message>
+        <source>Sketch seed</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Red</source>
@@ -26549,73 +31546,73 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <name>TimelineAutoReframeDialog</name>
     <message>
         <source>Auto reframe</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto reframe</translation>
     </message>
     <message>
         <source>Reframe</source>
-        <translation type="unfinished"></translation>
+        <translation>I-reframe</translation>
     </message>
     <message>
         <source>Track</source>
-        <translation type="unfinished">Subaybayan</translation>
+        <translation>Subaybayan</translation>
     </message>
     <message>
         <source>Follow face</source>
-        <translation type="unfinished"></translation>
+        <translation>Sundan ang mukha</translation>
     </message>
     <message>
         <source>Keep centred</source>
-        <translation type="unfinished"></translation>
+        <translation>Panatilihing nakagitna</translation>
     </message>
     <message>
         <source>Follows the clip&apos;s face track. Without one, the crop stays centred.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sinusundan ang face track ng clip. Kung wala nito, mananatiling nakagitna ang crop.</translation>
     </message>
     <message>
         <source>Shape</source>
-        <translation type="unfinished">Hugis</translation>
+        <translation>Hugis</translation>
     </message>
     <message>
         <source>Vertical 9:16</source>
-        <translation type="unfinished"></translation>
+        <translation>Patayo 9:16</translation>
     </message>
     <message>
         <source>Square 1:1</source>
-        <translation type="unfinished"></translation>
+        <translation>Parisukat 1:1</translation>
     </message>
     <message>
         <source>Portrait 4:5</source>
-        <translation type="unfinished"></translation>
+        <translation>Portrait 4:5</translation>
     </message>
     <message>
         <source>Wide 16:9</source>
-        <translation type="unfinished"></translation>
+        <translation>Malapad 16:9</translation>
     </message>
 </context>
 <context>
     <name>TimelineBakeContextMenu</name>
     <message>
-        <source>Re-bake</source>
-        <translation>Muling i-bake</translation>
+        <source>Re-render</source>
+        <translation>I-render muli</translation>
     </message>
     <message>
-        <source>Set work area to bake</source>
-        <translation>Itakda ang work area sa bake</translation>
+        <source>Set work area to pre-render</source>
+        <translation>Itakda ang work area na ipi-pre-render</translation>
     </message>
     <message>
-        <source>Delete bake</source>
-        <translation>Burahin ang bake</translation>
+        <source>Delete pre-rendered section</source>
+        <translation>Burahin ang pre-rendered na seksyon</translation>
     </message>
     <message>
-        <source>Manage bakes…</source>
-        <translation>Pamahalaan ang mga bake…</translation>
+        <source>Manage pre-rendered sections…</source>
+        <translation>Pamahalaan ang mga pre-rendered na seksyon…</translation>
     </message>
 </context>
 <context>
     <name>TimelineBakeStrip</name>
     <message>
-        <source>Baking %1%</source>
-        <translation>Nagbe-bake %1%</translation>
+        <source>Pre-rendering %1%</source>
+        <translation>Nagpi-pre-render %1%</translation>
     </message>
     <message>
         <source>Stale</source>
@@ -26646,7 +31643,7 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
     <message>
         <source>Default colour</source>
-        <translation type="unfinished"></translation>
+        <translation>Default na kulay</translation>
     </message>
     <message>
         <source>Delete</source>
@@ -26660,12 +31657,92 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Ilipat sa track</translation>
     </message>
     <message>
+        <source>Paste at current time</source>
+        <translation>I-paste sa kasalukuyang oras</translation>
+    </message>
+    <message>
+        <source>Detach from %1</source>
+        <translation>Ihiwalay mula sa %1</translation>
+    </message>
+    <message>
         <source>Properties</source>
         <translation>Mga Katangian</translation>
     </message>
     <message>
         <source>Select multiple</source>
         <translation>Pumili ng marami</translation>
+    </message>
+    <message>
+        <source>Speed and reverse…</source>
+        <translation>Bilis at i-reverse…</translation>
+    </message>
+    <message>
+        <source>Volume…</source>
+        <translation>Volume…</translation>
+    </message>
+    <message>
+        <source>Freeze frame</source>
+        <translation>I-freeze ang frame</translation>
+    </message>
+    <message>
+        <source>Detach audio</source>
+        <translation>Ihiwalay ang audio</translation>
+    </message>
+    <message>
+        <source>Detach all audio tracks</source>
+        <translation>Ihiwalay ang lahat ng audio track</translation>
+    </message>
+    <message>
+        <source>Unlink video and audio</source>
+        <translation>I-unlink ang video at audio</translation>
+    </message>
+    <message>
+        <source>Effects</source>
+        <translation>Epekto</translation>
+    </message>
+    <message>
+        <source>Blur area</source>
+        <translation>Lugar ng blur</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>Audyo</translation>
+    </message>
+    <message>
+        <source>Generate captions</source>
+        <translation>Bumuo ng mga caption</translation>
+    </message>
+    <message>
+        <source>Add beat markers: every beat</source>
+        <translation>Magdagdag ng mga marker ng beat: bawat beat</translation>
+    </message>
+    <message>
+        <source>Add beat markers: every 2 beats</source>
+        <translation>Magdagdag ng mga marker ng beat: bawat 2 beat</translation>
+    </message>
+    <message>
+        <source>Add beat markers: every bar</source>
+        <translation>Magdagdag ng mga marker ng beat: bawat bar</translation>
+    </message>
+    <message>
+        <source>Auto-cut to beat…</source>
+        <translation>Auto-cut sa beat…</translation>
+    </message>
+    <message>
+        <source>Transform</source>
+        <translation>Pagbabagong-anyo</translation>
+    </message>
+    <message>
+        <source>Crop on canvas</source>
+        <translation>I-crop sa canvas</translation>
+    </message>
+    <message>
+        <source>Stabilize…</source>
+        <translation>Patatagin…</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>Higit pa</translation>
     </message>
     <message>
         <source>Open composite</source>
@@ -26708,32 +31785,20 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Hatiin sa kasalukuyang oras</translation>
     </message>
     <message>
-        <source>Split item at current time</source>
-        <translation>Hatiin ang item sa kasalukuyang oras</translation>
-    </message>
-    <message>
         <source>Split on beats</source>
-        <translation type="unfinished"></translation>
+        <translation>Hatiin sa mga beat</translation>
     </message>
     <message>
         <source>Snap clips to beats</source>
-        <translation type="unfinished"></translation>
+        <translation>I-snap ang mga clip sa mga beat</translation>
     </message>
     <message>
         <source>Swap with previous clip</source>
-        <translation type="unfinished"></translation>
+        <translation>Ipagpalit sa nakaraang clip</translation>
     </message>
     <message>
         <source>Swap with next clip</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Separate audio</source>
-        <translation>Ihiwalay ang audyo</translation>
-    </message>
-    <message>
-        <source>Separate all audio tracks</source>
-        <translation>Ihiwalay ang lahat ng track ng audyo</translation>
+        <translation>Ipagpalit sa susunod na clip</translation>
     </message>
     <message>
         <source>Enable clip</source>
@@ -26757,7 +31822,7 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
     <message>
         <source>Auto duck…</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto duck…</translation>
     </message>
     <message>
         <source>Sync by audio</source>
@@ -26780,6 +31845,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Buksan ang timeline ng mask</translation>
     </message>
     <message>
+        <source>Convert to Apple ProRes 422…</source>
+        <translation>I-convert sa Apple ProRes 422…</translation>
+    </message>
+    <message>
         <source>Convert to edit-friendly format</source>
         <translation>I-convert sa format na madaling i-edit</translation>
     </message>
@@ -26789,15 +31858,11 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
     <message>
         <source>Auto reframe…</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto reframe…</translation>
     </message>
     <message>
         <source>Enhance video…</source>
         <translation>Pagandahin ang video…</translation>
-    </message>
-    <message>
-        <source>Unlink</source>
-        <translation>I-unlink</translation>
     </message>
     <message>
         <source>Link</source>
@@ -26853,7 +31918,7 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
     <message>
         <source>Remove all effects</source>
-        <translation type="unfinished">Alisin ang lahat ng epekto</translation>
+        <translation>Alisin ang lahat ng epekto</translation>
     </message>
     <message>
         <source>Save effects as preset…</source>
@@ -26862,10 +31927,6 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Color grade…</source>
         <translation>Color grade…</translation>
-    </message>
-    <message>
-        <source>Blur area…</source>
-        <translation>I-blur ang lugar…</translation>
     </message>
     <message>
         <source>Edit keyframes…</source>
@@ -26913,8 +31974,12 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Walang laman ang iyong timeline</translation>
     </message>
     <message>
-        <source>Drag media here from the library, or add an empty track to start.</source>
-        <translation>Mag-drag ng media rito mula sa library, o magdagdag ng bakanteng track upang magsimula.</translation>
+        <source>Drag media here from the library, or import a file to start.</source>
+        <translation>I-drag ang media rito mula sa library, o mag-import ng file upang magsimula.</translation>
+    </message>
+    <message>
+        <source>Import media</source>
+        <translation>Mag-import ng media</translation>
     </message>
     <message>
         <source>New track</source>
@@ -26932,6 +31997,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>I-adjust ang fade</translation>
     </message>
     <message>
+        <source>%1 s</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
         <source>Fade out %1s</source>
         <translation>Fade out %1s</translation>
     </message>
@@ -26944,22 +32013,22 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <name>TimelineKeyframeMenu</name>
     <message>
         <source>Easing…</source>
-        <translation type="unfinished">Easing…</translation>
+        <translation>Easing…</translation>
     </message>
     <message numerus="yes">
         <source>Delete %n keyframe(s) here</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Burahin ang %n keyframe dito</numerusform>
+            <numerusform>Burahin ang %n mga keyframe dito</numerusform>
         </translation>
     </message>
     <message>
         <source>Set playhead here</source>
-        <translation type="unfinished">Itakda ang playhead dito</translation>
+        <translation>Itakda ang playhead dito</translation>
     </message>
     <message>
         <source>Edit keyframes…</source>
-        <translation type="unfinished">I-edit ang mga keyframe…</translation>
+        <translation>I-edit ang mga keyframe…</translation>
     </message>
 </context>
 <context>
@@ -27038,7 +32107,7 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
     <message>
         <source>Keyframe. Right-click for easing presets, or to open the Keyframes tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>Keyframe. Mag-right-click para sa mga preset ng easing, o upang buksan ang tab ng Mga Keyframe.</translation>
     </message>
     <message>
         <source>Save effect preset</source>
@@ -27065,12 +32134,56 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>I-paste rito</translation>
     </message>
     <message>
+        <source>Close gap</source>
+        <translation>Isara ang puwang</translation>
+    </message>
+    <message>
+        <source>Close gap on all tracks</source>
+        <translation>Isara ang puwang sa lahat ng track</translation>
+    </message>
+    <message>
         <source>Close gaps in work area</source>
-        <translation type="unfinished"></translation>
+        <translation>Isara ang mga puwang sa work area</translation>
     </message>
     <message>
         <source>Close all gaps on track</source>
-        <translation type="unfinished"></translation>
+        <translation>Isara ang lahat ng puwang sa track</translation>
+    </message>
+    <message>
+        <source>Add track</source>
+        <translation>Magdagdag ng track</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>Audyo</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Teksto</translation>
+    </message>
+    <message>
+        <source>Subtitle</source>
+        <translation>Subtitle</translation>
+    </message>
+    <message>
+        <source>Graphic</source>
+        <translation>Grapiko</translation>
+    </message>
+    <message>
+        <source>Adjustment</source>
+        <translation>Adjustment</translation>
+    </message>
+    <message>
+        <source>Split all tracks here</source>
+        <translation>Hatiin ang lahat ng track dito</translation>
+    </message>
+    <message>
+        <source>Delete all empty tracks</source>
+        <translation>Burahin ang lahat ng walang lamang track</translation>
     </message>
     <message>
         <source>Add bookmark here</source>
@@ -27087,34 +32200,6 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Select all clips</source>
         <translation>Piliin ang lahat ng clip</translation>
-    </message>
-    <message>
-        <source>Unmute track</source>
-        <translation>I-unmute ang track</translation>
-    </message>
-    <message>
-        <source>Mute track</source>
-        <translation>I-mute ang track</translation>
-    </message>
-    <message>
-        <source>Show track</source>
-        <translation>Ipakita ang track</translation>
-    </message>
-    <message>
-        <source>Hide track</source>
-        <translation>Itago ang track</translation>
-    </message>
-    <message>
-        <source>Unlock track</source>
-        <translation>I-unlock ang track</translation>
-    </message>
-    <message>
-        <source>Lock track</source>
-        <translation>I-lock ang track</translation>
-    </message>
-    <message>
-        <source>Remove empty tracks</source>
-        <translation>Alisin ang mga walang lamang track</translation>
     </message>
     <message>
         <source>Rename bookmark</source>
@@ -27163,14 +32248,6 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>My look</source>
         <translation>Aking look</translation>
-    </message>
-    <message>
-        <source>Close Gap</source>
-        <translation>Isara ang Puwang</translation>
-    </message>
-    <message>
-        <source>Close Gap on All Tracks</source>
-        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -27223,10 +32300,6 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
 <context>
     <name>TimelineToolbar</name>
     <message>
-        <source>%1 (%2)</source>
-        <translation>%1 (%2)</translation>
-    </message>
-    <message>
         <source>Import media</source>
         <translation>Mag-import ng media</translation>
     </message>
@@ -27243,16 +32316,32 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>I-play</translation>
     </message>
     <message>
-        <source>Auto-select: select the clip under the playhead</source>
-        <translation>Auto-select: piliin ang clip sa ilalim ng playhead</translation>
+        <source>Let clips sit on top of each other on one track instead of pushing apart.</source>
+        <translation>Hayaang magpatong-patong ang mga clip sa isang track sa halip na magtulakan.</translation>
     </message>
     <message>
-        <source>Magnetic snapping: align video and audio edges across tracks</source>
-        <translation>Magnetic snapping: ihanay ang mga gilid ng video at audio sa mga track</translation>
+        <source>Auto-select</source>
+        <translation>Awtomatikong pagpili</translation>
     </message>
     <message>
-        <source>Ripple editing: keep following clips together when trimming</source>
-        <translation>Ripple editing: panatilihing magkasama ang mga sumusunod na clip kapag nagti-trim</translation>
+        <source>Selects the clip under the playhead as you move it, so the inspector follows.</source>
+        <translation>Pinipili ang clip sa ilalim ng playhead habang iginagalaw mo ito, kaya sumusunod ang inspector.</translation>
+    </message>
+    <message>
+        <source>Snapping</source>
+        <translation>Pag-snap</translation>
+    </message>
+    <message>
+        <source>Clips and the playhead snap to neighbouring edges so cuts line up exactly.</source>
+        <translation>Nag-i-snap ang mga clip at ang playhead sa mga kalapit na gilid upang eksaktong magpantay ang mga cut.</translation>
+    </message>
+    <message>
+        <source>Ripple editing</source>
+        <translation>Ripple editing</translation>
+    </message>
+    <message>
+        <source>When you trim or delete, later clips shift to close or open the gap.</source>
+        <translation>Kapag nag-trim o nagbura ka, uusog ang mga susunod na clip upang isara o buksan ang puwang.</translation>
     </message>
     <message>
         <source>Toggle audio mixer strip</source>
@@ -27278,16 +32367,8 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Piliin</translation>
     </message>
     <message>
-        <source>Select — normal editing</source>
-        <translation>Piliin — normal na pag-edit</translation>
-    </message>
-    <message>
         <source>Cut mode</source>
         <translation>Cut mode</translation>
-    </message>
-    <message>
-        <source>Cut mode — click a clip to split it</source>
-        <translation>Cut mode — i-click ang isang clip upang hatiin ito</translation>
     </message>
     <message>
         <source>Show audio on separate track</source>
@@ -27306,24 +32387,52 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>I-trim ang simula</translation>
     </message>
     <message>
-        <source>Trim start — click a clip to drop everything left of the cut</source>
-        <translation>I-trim ang simula — i-click ang isang clip upang alisin ang lahat sa kaliwa ng cut</translation>
-    </message>
-    <message>
         <source>Trim end</source>
         <translation>I-trim ang dulo</translation>
     </message>
     <message>
-        <source>Trim end — click a clip to drop everything right of the cut</source>
-        <translation>I-trim ang wakas — i-click ang isang clip upang alisin ang lahat sa kanan ng cut</translation>
+        <source>Click, drag and trim clips as normal. Switch back here after using Cut.</source>
+        <translation>I-click, i-drag at i-trim ang mga clip gaya ng dati. Bumalik dito pagkatapos gamitin ang Putulin.</translation>
+    </message>
+    <message>
+        <source>Click a clip to split it there. Fast for chopping out the parts you do not need.</source>
+        <translation>I-click ang isang clip upang hatiin ito roon. Mabilis para sa pagputol ng mga bahaging hindi mo kailangan.</translation>
+    </message>
+    <message>
+        <source>Pull the sound out of a video onto its own track to edit it separately.</source>
+        <translation>Ihiwalay ang tunog mula sa isang video patungo sa sarili nitong track upang i-edit ito nang hiwalay.</translation>
+    </message>
+    <message>
+        <source>Move or trim the picture and its sound separately.</source>
+        <translation>Ilipat o i-trim ang larawan at ang tunog nito nang hiwalay.</translation>
+    </message>
+    <message>
+        <source>Keep the selected clips moving, trimming and deleting together.</source>
+        <translation>Panatilihing gumagalaw, nagti-trim at nagbubura nang magkasama ang mga napiling clip.</translation>
+    </message>
+    <message>
+        <source>Click a clip to drop everything before that point.</source>
+        <translation>I-click ang isang clip upang alisin ang lahat bago ang puntong iyon.</translation>
+    </message>
+    <message>
+        <source>Click a clip to drop everything after that point.</source>
+        <translation>I-click ang isang clip upang alisin ang lahat pagkatapos ng puntong iyon.</translation>
     </message>
     <message>
         <source>Trim start to playhead</source>
         <translation>I-trim ang simula sa playhead</translation>
     </message>
     <message>
+        <source>Drop everything before the playhead from the selected clip.</source>
+        <translation>Alisin ang lahat bago ang playhead mula sa napiling clip.</translation>
+    </message>
+    <message>
         <source>Trim end to playhead</source>
         <translation>I-trim ang wakas sa playhead</translation>
+    </message>
+    <message>
+        <source>Drop everything after the playhead from the selected clip.</source>
+        <translation>Alisin ang lahat pagkatapos ng playhead mula sa napiling clip.</translation>
     </message>
     <message>
         <source>Undo</source>
@@ -27378,24 +32487,32 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>I-freeze ang frame sa kasalukuyang oras</translation>
     </message>
     <message>
+        <source>Hold the current frame as a still. Good for emphasis or a title card.</source>
+        <translation>Panatilihin ang kasalukuyang frame bilang still. Maganda para sa pagbibigay-diin o title card.</translation>
+    </message>
+    <message>
         <source>Add adjustment layer</source>
         <translation>Magdagdag ng adjustment layer</translation>
+    </message>
+    <message>
+        <source>An empty layer whose effects apply to everything under it.</source>
+        <translation>Isang walang lamang layer na ang mga epekto ay nalalapat sa lahat ng nasa ilalim nito.</translation>
     </message>
     <message>
         <source>Add transform layer</source>
         <translation>Magdagdag ng transform layer</translation>
     </message>
     <message>
-        <source>Add transform layer — moves the selected clips&apos; tracks as one</source>
-        <translation>Magdagdag ng transform layer — iginagalaw ang mga track ng mga napiling clip bilang isa</translation>
+        <source>Move, scale and rotate the selected clips together as one.</source>
+        <translation>Ilipat, i-scale at iikot ang mga napiling clip nang magkasama bilang isa.</translation>
+    </message>
+    <message>
+        <source>One viewpoint the whole timeline is seen through. Use it for pans and zooms.</source>
+        <translation>Isang viewpoint kung saan tinitingnan ang buong timeline. Gamitin ito para sa mga pan at zoom.</translation>
     </message>
     <message>
         <source>Add camera</source>
         <translation>Magdagdag ng camera</translation>
-    </message>
-    <message>
-        <source>Add camera — one viewpoint the whole timeline is seen through. With a camera already there, adds a new camera clip (a cut to a new framing) at the playhead</source>
-        <translation>Magdagdag ng camera — isang viewpoint kung saan nakikita ang buong timeline. Kung may camera na roon, nagdaragdag ng bagong camera clip (isang cut sa bagong framing) sa playhead</translation>
     </message>
 </context>
 <context>
@@ -27534,6 +32651,17 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
 </context>
 <context>
+    <name>TimelineTransitionToffee</name>
+    <message>
+        <source>Resize transition</source>
+        <translation>Baguhin ang laki ng transisyon</translation>
+    </message>
+    <message>
+        <source>  →  </source>
+        <translation>  →  </translation>
+    </message>
+</context>
+<context>
     <name>TimelineTrimHandle</name>
     <message>
         <source>Drag to repeat the clip</source>
@@ -27548,6 +32676,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>I-drag upang i-trim ang dulo</translation>
     </message>
     <message>
+        <source>  →  </source>
+        <translation>  →  </translation>
+    </message>
+    <message>
         <source>Trim clip</source>
         <translation>I-trim ang clip</translation>
     </message>
@@ -27555,24 +32687,31 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
 <context>
     <name>TimelineWorkAreaBakeChip</name>
     <message>
-        <source>Baking %1%</source>
-        <translation>Nagbe-bake %1%</translation>
+        <source>Pre-rendering %1%</source>
+        <translation>Nagpi-pre-render %1%</translation>
     </message>
     <message>
-        <source>Bake</source>
-        <translation>Bake</translation>
+        <source>Pre-render</source>
+        <translation>I-pre-render</translation>
     </message>
     <message>
         <source>Cancel baking</source>
         <translation>Kanselahin ang pag-bake</translation>
     </message>
     <message>
+        <source>Pre-rendered sections are of the main timeline. Switch to it to pre-render.</source>
+        <translation>Ang mga pre-rendered na seksyon ay para sa pangunahing timeline. Lumipat dito upang mag-pre-render.</translation>
+    </message>
+    <message>
         <source>Pre-render the work area for smooth playback and export</source>
         <translation>I-pre-render ang work area para sa maayos na playback at pag-export</translation>
     </message>
+</context>
+<context>
+    <name>TitleTemplateCard</name>
     <message>
-        <source>Bakes are of the main timeline. Switch to it to bake.</source>
-        <translation type="unfinished"></translation>
+        <source>%1 — click to add at the playhead, then type over the text.</source>
+        <translation>%1 — i-click upang idagdag sa playhead, pagkatapos ay mag-type sa ibabaw ng teksto.</translation>
     </message>
 </context>
 <context>
@@ -27594,15 +32733,53 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
     <message>
         <source>Copied</source>
-        <translation type="unfinished">Nakopya</translation>
+        <translation>Nakopya</translation>
     </message>
     <message>
         <source>Copy message</source>
-        <translation type="unfinished"></translation>
+        <translation>Kopyahin ang mensahe</translation>
     </message>
     <message>
         <source>Dismiss</source>
         <translation>I-dismiss</translation>
+    </message>
+</context>
+<context>
+    <name>TouchContextBar</name>
+    <message>
+        <source>Lock ratio</source>
+        <translation>I-lock ang ratio</translation>
+    </message>
+    <message>
+        <source>Constrain</source>
+        <translation>Limitahan</translation>
+    </message>
+    <message>
+        <source>From centre</source>
+        <translation>Mula sa gitna</translation>
+    </message>
+    <message>
+        <source>Snap</source>
+        <translation>I-snap</translation>
+    </message>
+    <message>
+        <source>Break handle</source>
+        <translation>Sirain ang handle</translation>
+    </message>
+    <message>
+        <source>Exclude</source>
+        <translation>Ibukod</translation>
+    </message>
+</context>
+<context>
+    <name>TrackHeaderBottomResize</name>
+    <message>
+        <source>Resize track</source>
+        <translation>Baguhin ang laki ng track</translation>
+    </message>
+    <message>
+        <source>%1 px</source>
+        <translation>%1 px</translation>
     </message>
 </context>
 <context>
@@ -27761,6 +32938,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Ipakita ang track</translation>
     </message>
     <message>
+        <source>Show in clips</source>
+        <translation>Ipakita sa mga clip</translation>
+    </message>
+    <message>
         <source>Hide track</source>
         <translation>Itago ang track</translation>
     </message>
@@ -27779,6 +32960,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Exclude from export</source>
         <translation>Ibukod sa pag-export</translation>
+    </message>
+    <message>
+        <source>Recording setup (teleprompter, noise)…</source>
+        <translation>Setup ng pag-record (teleprompter, ingay)…</translation>
     </message>
     <message>
         <source>Add camera clip at playhead</source>
@@ -27825,12 +33010,28 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Mas maikling hilera</translation>
     </message>
     <message>
-        <source>Delete track</source>
-        <translation>Tanggalin ang track</translation>
+        <source>Add track above</source>
+        <translation>Magdagdag ng track sa itaas</translation>
     </message>
     <message>
-        <source>Remove empty tracks</source>
-        <translation>Alisin ang mga walang lamang track</translation>
+        <source>Add track below</source>
+        <translation>Magdagdag ng track sa ibaba</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>Ilipat pataas</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>Ilipat pababa</translation>
+    </message>
+    <message>
+        <source>Select clips on track</source>
+        <translation>Piliin ang mga clip sa track</translation>
+    </message>
+    <message>
+        <source>Delete track</source>
+        <translation>Tanggalin ang track</translation>
     </message>
 </context>
 <context>
@@ -27985,6 +33186,17 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
 </context>
 <context>
+    <name>TrackHeaderResizeHandle</name>
+    <message>
+        <source>Resize track labels</source>
+        <translation>Baguhin ang laki ng mga label ng track</translation>
+    </message>
+    <message>
+        <source>%1 px</source>
+        <translation>%1 px</translation>
+    </message>
+</context>
+<context>
     <name>TrackHeaderRow</name>
     <message>
         <source>Turn transform on</source>
@@ -28029,8 +33241,52 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
 <context>
     <name>TrackerOverlay</name>
     <message>
+        <source>Nudge tracker</source>
+        <translation>I-nudge ang tracker</translation>
+    </message>
+    <message>
         <source>Trackers need a video clip</source>
         <translation>Kailangan ng mga tracker ng video clip</translation>
+    </message>
+    <message>
+        <source>Move tracking outline corner</source>
+        <translation>Ilipat ang sulok ng outline ng pag-track</translation>
+    </message>
+    <message>
+        <source>Resize pattern box</source>
+        <translation>Baguhin ang laki ng kahon ng pattern</translation>
+    </message>
+    <message>
+        <source>Resize search box</source>
+        <translation>Baguhin ang laki ng kahon ng paghahanap</translation>
+    </message>
+    <message>
+        <source>Move tracking point</source>
+        <translation>Ilipat ang punto ng pagsubaybay</translation>
+    </message>
+    <message>
+        <source>Corner %1   X %2 %   Y %3 %</source>
+        <translation>Sulok %1   X %2 %   Y %3 %</translation>
+    </message>
+    <message>
+        <source>Pattern %1 %</source>
+        <translation>Pattern %1 %</translation>
+    </message>
+    <message>
+        <source>Search %1 %</source>
+        <translation>Paghahanap %1 %</translation>
+    </message>
+    <message>
+        <source>X %1 %   Y %2 %   Box %3 %</source>
+        <translation>X %1 %   Y %2 %   Kahon %3 %</translation>
+    </message>
+    <message>
+        <source>Confidence %1 %</source>
+        <translation>Kumpiyansa %1 %</translation>
+    </message>
+    <message>
+        <source>This tracker drives other clips. Remove it from the Tracking panel to choose what happens to their keys.</source>
+        <translation>Pinatatakbo ng tracker na ito ang iba pang mga clip. Alisin ito mula sa panel ng Pag-track upang piliin kung ano ang mangyayari sa kanilang mga key.</translation>
     </message>
     <message>
         <source>Select a clip on the timeline to track motion in it</source>
@@ -28045,12 +33301,28 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>I-click ang feature na susubaybayan sa preview.</translation>
     </message>
     <message>
+        <source>Tap the feature to track on the preview.</source>
+        <translation>I-tap ang feature na ita-track sa preview.</translation>
+    </message>
+    <message>
         <source>Click the feature to add to this tracker.</source>
         <translation>I-click ang feature na idaragdag sa tracker na ito.</translation>
     </message>
     <message>
+        <source>Tap the feature to add to this tracker.</source>
+        <translation>I-tap ang feature na idaragdag sa tracker na ito.</translation>
+    </message>
+    <message>
         <source>Click the object the clip should follow.</source>
         <translation>I-click ang bagay na dapat sundan ng clip.</translation>
+    </message>
+    <message>
+        <source>Tap the object the clip should follow.</source>
+        <translation>I-tap ang bagay na dapat sundan ng clip.</translation>
+    </message>
+    <message>
+        <source>%1 corners · tap Done when you have four</source>
+        <translation>%1 sulok · i-tap ang Tapos kapag mayroon ka nang apat</translation>
     </message>
     <message>
         <source>Click the corners of a flat surface, Enter to finish.</source>
@@ -28061,12 +33333,68 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>%1 sulok · Enter upang tapusin · Backspace upang i-undo · Esc upang kanselahin</translation>
     </message>
     <message>
+        <source>Pick Point or Planar, then tap the feature to track</source>
+        <translation>Piliin ang Point o Planar, pagkatapos ay i-tap ang feature na ita-track</translation>
+    </message>
+    <message>
+        <source>Drag a marker to correct it, then track from this frame</source>
+        <translation>I-drag ang isang marker upang itama ito, pagkatapos ay mag-track mula sa frame na ito</translation>
+    </message>
+    <message>
         <source>Use Point or Planar in the Tracking panel to start a track</source>
         <translation>Gamitin ang Punto o Planar sa panel ng Pagsubaybay upang magsimula ng track</translation>
     </message>
     <message>
-        <source>Drag a marker to correct it · ◀ ▶ in the Tracking panel to track</source>
-        <translation>I-drag ang marker upang iwasto ito · ◀ ▶ sa panel ng Pagsubaybay upang sumubaybay</translation>
+        <source>Drag a marker to correct it · Right-click to re-track from here · ◀ ▶ in the Tracking panel to track</source>
+        <translation>I-drag ang isang marker upang itama ito · Mag-right-click upang mag-track muli mula rito · ◀ ▶ sa panel ng Pag-track upang mag-track</translation>
+    </message>
+    <message>
+        <source>Re-track forward from here</source>
+        <translation>Mag-track muli pasulong mula rito</translation>
+    </message>
+    <message>
+        <source>Re-track backward from here</source>
+        <translation>Mag-track muli paatras mula rito</translation>
+    </message>
+    <message>
+        <source>Delete tracker</source>
+        <translation>Tanggalin ang tracker</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punto</translation>
+    </message>
+    <message>
+        <source>Tap the feature to follow</source>
+        <translation>I-tap ang feature na susundan</translation>
+    </message>
+    <message>
+        <source>Planar</source>
+        <translation>Planar</translation>
+    </message>
+    <message>
+        <source>Tap the corners of a flat surface</source>
+        <translation>I-tap ang mga sulok ng isang patag na ibabaw</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Tapos na</translation>
+    </message>
+    <message>
+        <source>Track back to the start</source>
+        <translation>Subaybayan pabalik sa simula</translation>
+    </message>
+    <message>
+        <source>Track one frame back</source>
+        <translation>Subaybayan nang isang frame pabalik</translation>
+    </message>
+    <message>
+        <source>Track one frame forward</source>
+        <translation>Subaybayan nang isang frame pasulong</translation>
+    </message>
+    <message>
+        <source>Track to the end</source>
+        <translation>Subaybayan hanggang sa dulo</translation>
     </message>
     <message>
         <source>Tracking… %1%</source>
@@ -28287,10 +33615,6 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Perspective</translation>
     </message>
     <message>
-        <source>%1 (%2)</source>
-        <translation>%1 (%2)</translation>
-    </message>
-    <message>
         <source>No clip selected</source>
         <translation>Walang napiling clip</translation>
     </message>
@@ -28315,10 +33639,6 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Sundan ang isang bagay</translation>
     </message>
     <message>
-        <source>Click an object on the video; this clip will follow it through the clip</source>
-        <translation>Mag-click ng bagay sa video; susundan ito ng clip na ito sa kabuuan ng clip</translation>
-    </message>
-    <message>
         <source>Follows %1 on %2</source>
         <translation>Sumusunod sa %1 sa %2</translation>
     </message>
@@ -28339,16 +33659,8 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Punto</translation>
     </message>
     <message>
-        <source>Track a feature with one point</source>
-        <translation>Subaybayan ang isang feature gamit ang isang punto</translation>
-    </message>
-    <message>
         <source>Planar</source>
         <translation>Planar</translation>
-    </message>
-    <message>
-        <source>Track a flat surface outlined by its corners</source>
-        <translation>Subaybayan ang isang patag na ibabaw na may outline ng mga sulok nito</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -28381,10 +33693,6 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Track whole clip</source>
         <translation>Subaybayan ang buong clip</translation>
-    </message>
-    <message>
-        <source>Follow the feature backward and forward through the whole clip</source>
-        <translation>Sundan ang feature pabalik at pasulong sa kabuuan ng clip</translation>
     </message>
     <message>
         <source>Corrected at this frame. Track ▶ to continue.</source>
@@ -28479,12 +33787,40 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Ihinto ang pagsubaybay</translation>
     </message>
     <message>
+        <source>Motion tracking</source>
+        <translation>Pag-track ng galaw</translation>
+    </message>
+    <message>
         <source>Position + rotation</source>
         <translation>Posisyon + pag-ikot</translation>
     </message>
     <message>
         <source>Position, rotation + size</source>
         <translation>Posisyon, pag-ikot + laki</translation>
+    </message>
+    <message>
+        <source>Click something in the preview and this clip follows it, such as a label on a moving car.</source>
+        <translation>I-click ang isang bagay sa preview at susundan ito ng clip na ito, tulad ng label sa gumagalaw na kotse.</translation>
+    </message>
+    <message>
+        <source>Point tracker</source>
+        <translation>Point tracker</translation>
+    </message>
+    <message>
+        <source>Follows one spot, such as a corner or a face, for position-only following.</source>
+        <translation>Sumusubaybay sa isang tuldok, tulad ng sulok o mukha, para sa pagsunod sa posisyon lamang.</translation>
+    </message>
+    <message>
+        <source>Planar tracker</source>
+        <translation>Planar tracker</translation>
+    </message>
+    <message>
+        <source>Follows a flat surface, such as a screen or sign, including its rotation and scale.</source>
+        <translation>Sumusubaybay sa isang patag na ibabaw, tulad ng screen o karatula, kabilang ang pag-ikot at scale nito.</translation>
+    </message>
+    <message>
+        <source>Follows the feature backward and forward from here through the whole clip.</source>
+        <translation>Sinusundan ang feature paatras at pasulong mula rito sa buong clip.</translation>
     </message>
     <message>
         <source>Track one frame forward</source>
@@ -28753,6 +34089,94 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
 </context>
 <context>
+    <name>TransformClipBox</name>
+    <message>
+        <source>Move clip</source>
+        <translation>Ilipat ang clip</translation>
+    </message>
+    <message>
+        <source>X %1   Y %2</source>
+        <translation>X %1   Y %2</translation>
+    </message>
+    <message>
+        <source>Resize clip</source>
+        <translation>Baguhin ang laki ng clip</translation>
+    </message>
+    <message>
+        <source>Rotate clip</source>
+        <translation>Paikutin ang clip</translation>
+    </message>
+    <message>
+        <source>Move anchor</source>
+        <translation>Ilipat ang anchor</translation>
+    </message>
+    <message>
+        <source>Anchor %1, %2</source>
+        <translation>Anchor %1, %2</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 · %n clip(s)</source>
+        <translation>
+            <numerusform>%1 · %n clip</numerusform>
+            <numerusform>%1 · %n mga clip</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Transform</source>
+        <translation>Pagbabagong-anyo</translation>
+    </message>
+</context>
+<context>
+    <name>TransformGizmo</name>
+    <message>
+        <source>%1 %2 / %3</source>
+        <translation>%1 %2 / %3</translation>
+    </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>Rot %1 %2°</source>
+        <translation>Rot %1 %2°</translation>
+    </message>
+    <message>
+        <source>Scale %1 %2×</source>
+        <translation>Scale %1 %2×</translation>
+    </message>
+    <message>
+        <source>Scale %1×</source>
+        <translation>Scale %1×</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Lokal</translation>
+    </message>
+    <message>
+        <source>World</source>
+        <translation>World</translation>
+    </message>
+</context>
+<context>
+    <name>TransformGroupBox</name>
+    <message>
+        <source>Δ %1, %2</source>
+        <translation>Δ %1, %2</translation>
+    </message>
+    <message>
+        <source>Rotate clips</source>
+        <translation>Iikot ang mga clip</translation>
+    </message>
+    <message>
+        <source>Move clips</source>
+        <translation>Ilipat ang mga clip</translation>
+    </message>
+    <message>
+        <source>Resize clips</source>
+        <translation>Baguhin ang laki ng mga clip</translation>
+    </message>
+</context>
+<context>
     <name>TransformInspector</name>
     <message>
         <source>Opacity</source>
@@ -28773,6 +34197,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Select</source>
         <translation>Piliin</translation>
+    </message>
+    <message>
+        <source>Move the playhead, set a value, then tap the diamond to keyframe it. Auto keyframes does this as you drag.</source>
+        <translation>Igalaw ang playhead, magtakda ng halaga, pagkatapos ay i-tap ang diyamante upang i-keyframe ito. Ginagawa ito ng Awtomatikong keyframe habang nagda-drag ka.</translation>
     </message>
     <message>
         <source>Move to a time, set a value, then click the diamond to add a keyframe. With Auto keyframes on, dragging a slider or the preview also creates them.</source>
@@ -28823,6 +34251,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>I-reset ang posisyon</translation>
     </message>
     <message>
+        <source>Follow an object…</source>
+        <translation>Sundan ang isang bagay…</translation>
+    </message>
+    <message>
         <source>Reset size</source>
         <translation>I-reset ang laki</translation>
     </message>
@@ -28833,6 +34265,14 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Scale width and height together</source>
         <translation>Sama-samang i-scale ang lapad at taas</translation>
+    </message>
+    <message>
+        <source>To animate Scale, move to a time and change it. Auto keyframes adds the keyframes for you.</source>
+        <translation>Upang i-animate ang Scale, pumunta sa isang oras at baguhin ito. Idinaragdag ng Awtomatikong keyframe ang mga keyframe para sa iyo.</translation>
+    </message>
+    <message>
+        <source>Turn on Auto keyframes</source>
+        <translation>I-on ang Awtomatikong keyframe</translation>
     </message>
     <message>
         <source>Previous scale keyframe</source>
@@ -28879,14 +34319,6 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Paikutin ang clip sa 3D at igalaw ito sa lalim, na may mga 3D grip sa preview. Kapag ini-off ito, magiging patag muli ang clip.</translation>
     </message>
     <message>
-        <source>Open 3D workspace</source>
-        <translation>Buksan ang 3D workspace</translation>
-    </message>
-    <message>
-        <source>Position, rotation, anchor point and depth occlusion are in the 3D workspace&apos;s 3D Transform panel</source>
-        <translation>Nasa panel ng 3D Transform ng 3D workspace ang posisyon, pag-ikot, anchor point, at depth occlusion</translation>
-    </message>
-    <message>
         <source>Reset all</source>
         <translation>I-reset lahat</translation>
     </message>
@@ -28897,6 +34329,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Rotate 90°</source>
         <translation>Iikot nang 90°</translation>
+    </message>
+    <message>
+        <source>Open 3D workspace ↗</source>
+        <translation>Buksan ang 3D workspace ↗</translation>
     </message>
     <message>
         <source>Corrects the source&apos;s own rotation losslessly — unlike Rotation above, this changes decoding, not just the on-screen box.</source>
@@ -29002,21 +34438,62 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
 </context>
 <context>
-    <name>TransformOverlayLayerChip</name>
-    <message numerus="yes">
-        <source>%1 · %n clip(s)</source>
-        <translation>
-            <numerusform>%1 · %n clip</numerusform>
-            <numerusform>%1 · %n mga clip</numerusform>
-        </translation>
+    <name>TransformManip</name>
+    <message>
+        <source>Nudge clip</source>
+        <translation>I-nudge ang clip</translation>
     </message>
     <message>
-        <source>Transform</source>
-        <translation>Pagbabagong-anyo</translation>
+        <source>Multi-select</source>
+        <translation>Maramihang pagpili</translation>
+    </message>
+    <message>
+        <source>Move</source>
+        <translation>Ilipat</translation>
+    </message>
+    <message>
+        <source>Rotate</source>
+        <translation>Paikutin</translation>
+    </message>
+    <message>
+        <source>Scale</source>
+        <translation>Scale</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Lokal</translation>
+    </message>
+    <message>
+        <source>X</source>
+        <translation>X</translation>
+    </message>
+    <message>
+        <source>Y</source>
+        <translation>Y</translation>
+    </message>
+    <message>
+        <source>Z</source>
+        <translation>Z</translation>
+    </message>
+    <message>
+        <source>Free</source>
+        <translation>Libre</translation>
+    </message>
+    <message>
+        <source>Move clip in 3D</source>
+        <translation>Ilipat ang clip sa 3D</translation>
+    </message>
+    <message>
+        <source>Rotate clip in 3D</source>
+        <translation>Paikutin ang clip sa 3D</translation>
+    </message>
+    <message>
+        <source>Scale clip</source>
+        <translation>I-scale ang clip</translation>
     </message>
 </context>
 <context>
-    <name>TransformOverlayParentChip</name>
+    <name>TransformParentFrame</name>
     <message>
         <source>Select %1</source>
         <translation>Piliin ang %1</translation>
@@ -29042,6 +34519,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
             <numerusform>Sumasakop sa %n track</numerusform>
             <numerusform>Sumasakop sa %n mga track</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Change transform span</source>
+        <translation>Baguhin ang saklaw ng transform</translation>
     </message>
 </context>
 <context>
@@ -29074,6 +34555,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
 <context>
     <name>TransitionInspector</name>
     <message>
+        <source>Tap the + on the cut between two clips to add a transition.</source>
+        <translation>I-tap ang + sa cut sa pagitan ng dalawang clip upang magdagdag ng transisyon.</translation>
+    </message>
+    <message>
         <source>Hover the cut between two clips and click + to add a transition.</source>
         <translation>I-hover ang cut sa pagitan ng dalawang clip at i-click ang + upang magdagdag ng transisyon.</translation>
     </message>
@@ -29090,8 +34575,16 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Magdagdag ng transisyon…</translation>
     </message>
     <message>
+        <source>Overlap transition. Tap the type to replace it.</source>
+        <translation>Transisyon ng pagsasanib. I-tap ang uri upang palitan ito.</translation>
+    </message>
+    <message>
         <source>Overlap transition. Drag another kind from Transitions to replace it.</source>
         <translation>Transisyon ng sapaw. Mag-drag ng ibang uri mula sa Mga Transisyon upang palitan ito.</translation>
+    </message>
+    <message>
+        <source>Transition to the next clip. Scrub across the cut to preview it.</source>
+        <translation>Transisyon patungo sa susunod na clip. Mag-scrub sa cut upang i-preview ito.</translation>
     </message>
     <message>
         <source>Transition to the next clip. Move across the cut to preview it.</source>
@@ -29104,6 +34597,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Type</source>
         <translation>Uri</translation>
+    </message>
+    <message>
+        <source>A transition needs two clips next to each other on one track.</source>
+        <translation>Kailangan ng transisyon ang dalawang clip na magkatabi sa isang track.</translation>
     </message>
     <message>
         <source>Duration</source>
@@ -29183,8 +34680,12 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
 <context>
     <name>TransitionPresetCard</name>
     <message>
-        <source>%1 — drag onto where two clips meet, or on touch hold then drag</source>
-        <translation>%1 — i-drag sa kung saan nagtatagpo ang dalawang clip, o sa touch ay pindutin nang matagal bago i-drag</translation>
+        <source>Drag onto where two clips meet. On touch, hold then drag.</source>
+        <translation>I-drag kung saan nagtatagpo ang dalawang clip. Sa touch, pindutin nang matagal pagkatapos ay i-drag.</translation>
+    </message>
+    <message>
+        <source>Click to use this transition</source>
+        <translation>I-click upang gamitin ang transisyong ito</translation>
     </message>
     <message>
         <source>Remove from favorites</source>
@@ -29196,7 +34697,7 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
     <message>
         <source>Edit in Forge</source>
-        <translation type="unfinished"></translation>
+        <translation>I-edit sa Forge</translation>
     </message>
 </context>
 <context>
@@ -29207,7 +34708,7 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
     <message>
         <source>Create a new transition in Forge</source>
-        <translation type="unfinished"></translation>
+        <translation>Gumawa ng bagong transisyon sa Forge</translation>
     </message>
 </context>
 <context>
@@ -29226,11 +34727,11 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
     <message>
         <source>Sound effect added to the timeline</source>
-        <translation type="unfinished"></translation>
+        <translation>Naidagdag ang sound effect sa timeline</translation>
     </message>
     <message>
         <source>Sound effect added to the media bin</source>
-        <translation type="unfinished"></translation>
+        <translation>Naidagdag ang sound effect sa media bin</translation>
     </message>
     <message>
         <source>Speech added to the timeline</source>
@@ -29803,20 +35304,24 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
 <context>
     <name>VideoMenu</name>
     <message>
-        <source>Bakes…</source>
-        <translation>Mga Bake…</translation>
+        <source>Size, aspect &amp; frame rate…</source>
+        <translation>Laki, aspect at frame rate…</translation>
     </message>
     <message>
         <source>Cancel crop</source>
         <translation>Kanselahin ang crop</translation>
     </message>
     <message>
-        <source>Crop video</source>
-        <translation>I-crop ang video</translation>
+        <source>Crop canvas</source>
+        <translation>I-crop ang canvas</translation>
     </message>
     <message>
-        <source>Adjust video layout…</source>
-        <translation>I-adjust ang layout ng video…</translation>
+        <source>Multicam…</source>
+        <translation>Multicam…</translation>
+    </message>
+    <message>
+        <source>Pre-rendered sections…</source>
+        <translation>Mga pre-rendered na seksyon…</translation>
     </message>
 </context>
 <context>
@@ -29916,8 +35421,12 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Hakbang sa pag-ikot</translation>
     </message>
     <message>
-        <source>Gizmo drags move and turn in these steps; hold Ctrl for free movement. 0 turns a step off.</source>
-        <translation>Gumagalaw at umiikot ang mga paghila ng gizmo sa mga hakbang na ito; pindutin nang matagal ang Ctrl para sa malayang paggalaw. Naka-off ang isang hakbang sa 0.</translation>
+        <source>Scale step</source>
+        <translation>Hakbang ng scale</translation>
+    </message>
+    <message>
+        <source>Gizmo drags are free; hold Ctrl to move, turn and scale in these steps, and Shift for fine control. 0 turns a step off.</source>
+        <translation>Malaya ang mga pag-drag ng gizmo; pindutin nang matagal ang Ctrl upang ilipat, iikot at i-scale sa mga hakbang na ito, at Shift para sa pinong kontrol. Pinapatay ng 0 ang isang hakbang.</translation>
     </message>
     <message>
         <source>Navigation</source>
@@ -30011,8 +35520,8 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Camera ng eksena</translation>
     </message>
     <message>
-        <source>%1 (%2)</source>
-        <translation>%1 (%2)</translation>
+        <source>3D viewport</source>
+        <translation>3D viewport</translation>
     </message>
     <message>
         <source>View</source>
@@ -30029,10 +35538,6 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Orthographic projection</source>
         <translation>Orthographic projection</translation>
-    </message>
-    <message>
-        <source>Numpad 5</source>
-        <translation>Numpad 5</translation>
     </message>
     <message>
         <source>Move</source>
@@ -30063,16 +35568,12 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Lumipad (WASD upang lumipat, Q/E baba/itaas, umugit patungo sa pointer)</translation>
     </message>
     <message>
-        <source>Shift+F</source>
-        <translation>Shift+F</translation>
+        <source>Record: the next play keys the scene camera&apos;s flight, or the selected clip&apos;s stick-driven motion, as one undo step</source>
+        <translation>I-record: ang susunod na pag-play ay nagki-key ng paglipad ng camera ng eksena, o ng galaw ng napiling clip na pinapatakbo ng stick, bilang isang hakbang sa pag-undo</translation>
     </message>
     <message>
         <source>Look through the scene camera</source>
         <translation>Tumingin sa pamamagitan ng camera ng eksena</translation>
-    </message>
-    <message>
-        <source>Numpad 0</source>
-        <translation>Numpad 0</translation>
     </message>
     <message>
         <source>Lock camera to view: navigating while looking through the camera moves the camera</source>
@@ -30087,24 +35588,12 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>I-frame ang napili</translation>
     </message>
     <message>
-        <source>F</source>
-        <translation>F</translation>
-    </message>
-    <message>
         <source>Frame everything</source>
         <translation>I-frame ang lahat</translation>
     </message>
     <message>
-        <source>Home</source>
-        <translation>Home</translation>
-    </message>
-    <message>
         <source>Reset the view</source>
         <translation>I-reset ang view</translation>
-    </message>
-    <message>
-        <source>Shift+Home</source>
-        <translation>Shift+Home</translation>
     </message>
 </context>
 <context>
@@ -30128,6 +35617,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>A recording is already in progress</source>
         <translation>Kasalukuyan nang isinasagawa ang isang pag-record</translation>
+    </message>
+    <message>
+        <source>Microphone access is denied. Allow it in system settings to record audio.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Failed to start audio recording</source>
@@ -30280,6 +35773,13 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
 </context>
 <context>
+    <name>WorkspaceBackPill</name>
+    <message>
+        <source>← Back to %1</source>
+        <translation>← Bumalik sa %1</translation>
+    </message>
+</context>
+<context>
     <name>WorkspaceDesigner</name>
     <message>
         <source>Panels</source>
@@ -30376,6 +35876,13 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Cancel</source>
         <translation>Kanselahin</translation>
+    </message>
+</context>
+<context>
+    <name>WorkspaceLink</name>
+    <message>
+        <source>Open in %1 ↗</source>
+        <translation>Buksan sa %1 ↗</translation>
     </message>
 </context>
 <context>
@@ -30488,6 +35995,10 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
         <translation>Kulay</translation>
     </message>
     <message>
+        <source>Looks</source>
+        <translation>Mga Hitsura</translation>
+    </message>
+    <message>
         <source>Scopes</source>
         <translation>Mga Scope</translation>
     </message>
@@ -30533,27 +36044,27 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
     <message>
         <source>Forge Graph</source>
-        <translation type="unfinished"></translation>
+        <translation>Forge Graph</translation>
     </message>
     <message>
         <source>Forge Nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Mga Forge Node</translation>
     </message>
     <message>
         <source>Forge Inspector</source>
-        <translation type="unfinished"></translation>
+        <translation>Forge Inspector</translation>
     </message>
     <message>
         <source>Audio Forge Graph</source>
-        <translation type="unfinished"></translation>
+        <translation>Audio Forge Graph</translation>
     </message>
     <message>
         <source>Audio Forge Pedals</source>
-        <translation type="unfinished"></translation>
+        <translation>Mga Audio Forge Pedal</translation>
     </message>
     <message>
         <source>Audio Forge Inspector</source>
-        <translation type="unfinished"></translation>
+        <translation>Audio Forge Inspector</translation>
     </message>
     <message>
         <source>Media</source>
@@ -30626,10 +36137,6 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Camera</source>
         <translation>Camera</translation>
-    </message>
-    <message>
-        <source>Color Grading LUTs</source>
-        <translation>Mga Color Grading LUT</translation>
     </message>
     <message>
         <source>Stabilization</source>
@@ -30775,6 +36282,160 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     </message>
 </context>
 <context>
+    <name>drift::CameraCaptureSource</name>
+    <message>
+        <source>A camera recording is already running.</source>
+        <translation>May tumatakbo nang pag-record ng camera.</translation>
+    </message>
+    <message>
+        <source>No camera is connected.</source>
+        <translation>Walang nakakonektang camera.</translation>
+    </message>
+    <message>
+        <source>The camera stopped working.</source>
+        <translation>Huminto sa paggana ang camera.</translation>
+    </message>
+</context>
+<context>
+    <name>drift::EditorSurfaceTargets</name>
+    <message>
+        <source>Playhead</source>
+        <translation>Playhead</translation>
+    </message>
+    <message>
+        <source>Jog (frames)</source>
+        <translation>Jog (mga frame)</translation>
+    </message>
+    <message>
+        <source>Shuttle (spring fader)</source>
+        <translation>Shuttle (spring fader)</translation>
+    </message>
+    <message>
+        <source>Playhead position</source>
+        <translation>Posisyon ng playhead</translation>
+    </message>
+    <message>
+        <source>Timeline zoom</source>
+        <translation>Zoom ng timeline</translation>
+    </message>
+    <message>
+        <source>3D view</source>
+        <translation>3D view</translation>
+    </message>
+    <message>
+        <source>Turn left and right</source>
+        <translation>Lumiko pakaliwa at pakanan</translation>
+    </message>
+    <message>
+        <source>Look up and down</source>
+        <translation>Tumingin pataas at pababa</translation>
+    </message>
+    <message>
+        <source>Fly forward and back</source>
+        <translation>Lumipad pasulong at paatras</translation>
+    </message>
+    <message>
+        <source>Fly left and right</source>
+        <translation>Lumipad pakaliwa at pakanan</translation>
+    </message>
+    <message>
+        <source>Mixer</source>
+        <translation>Mixer</translation>
+    </message>
+    <message>
+        <source>Strip %1 volume</source>
+        <translation>Volume ng strip %1</translation>
+    </message>
+    <message>
+        <source>Strip %1 pan</source>
+        <translation>Pan ng strip %1</translation>
+    </message>
+    <message>
+        <source>Strip %1 mute</source>
+        <translation>Mute ng strip %1</translation>
+    </message>
+    <message>
+        <source>Strip %1 solo</source>
+        <translation>Solo ng strip %1</translation>
+    </message>
+    <message>
+        <source>Previous strip bank</source>
+        <translation>Nakaraang strip bank</translation>
+    </message>
+    <message>
+        <source>Next strip bank</source>
+        <translation>Susunod na strip bank</translation>
+    </message>
+    <message>
+        <source>Selected clip</source>
+        <translation>Napiling clip</translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation>Kulay</translation>
+    </message>
+    <message>
+        <source>%1 hue X</source>
+        <translation>Hue X ng %1</translation>
+    </message>
+    <message>
+        <source>%1 hue Y</source>
+        <translation>Hue Y ng %1</translation>
+    </message>
+    <message>
+        <source>%1 brightness</source>
+        <translation>Liwanag ng %1</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Mga Aksyon</translation>
+    </message>
+    <message>
+        <source>Adjust with control surface</source>
+        <translation>Ayusin gamit ang control surface</translation>
+    </message>
+</context>
+<context>
+    <name>drift::OscSurfaceService</name>
+    <message>
+        <source>OSC (port %1)</source>
+        <translation>OSC (port %1)</translation>
+    </message>
+</context>
+<context>
+    <name>drift::PhoneRemoteClient</name>
+    <message>
+        <source>The desktop did not accept this code. Pair again from Settings &gt; Control surfaces.</source>
+        <translation>Hindi tinanggap ng desktop ang code na ito. Mag-pair muli mula sa Mga Setting &gt; Mga control surface.</translation>
+    </message>
+</context>
+<context>
+    <name>drift::PhoneRemoteServer</name>
+    <message>
+        <source>Phone</source>
+        <translation>Telepono</translation>
+    </message>
+    <message>
+        <source>Phone: %1</source>
+        <translation>Telepono: %1</translation>
+    </message>
+</context>
+<context>
+    <name>drift::PortalScreenCapture</name>
+    <message>
+        <source>A screen recording is already starting.</source>
+        <translation>Nagsisimula na ang isang screen recording.</translation>
+    </message>
+    <message>
+        <source>This desktop has no screen-sharing portal, so Drift cannot record the screen. Install xdg-desktop-portal and a backend for your desktop.</source>
+        <translation>Walang screen-sharing portal ang desktop na ito, kaya hindi ma-record ng Drift ang screen. I-install ang xdg-desktop-portal at isang backend para sa iyong desktop.</translation>
+    </message>
+    <message>
+        <source>The screen-sharing portal returned no session.</source>
+        <translation>Walang ibinalik na sesyon ang screen-sharing portal.</translation>
+    </message>
+</context>
+<context>
     <name>drift::crash</name>
     <message>
         <source>Drift ran out of memory. Close other programs, or work with smaller or lower-resolution media.</source>
@@ -30803,6 +36464,176 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Drift closed unexpectedly during your last session.</source>
         <translation>Hindi inaasahang nagsara ang Drift noong huli mong sesyon.</translation>
+    </message>
+</context>
+<context>
+    <name>drift::edl</name>
+    <message>
+        <source>Speed changes (M2) are not imported.</source>
+        <translation>Hindi ini-import ang mga pagbabago sa bilis (M2).</translation>
+    </message>
+    <message>
+        <source>Transitions (dissolves and wipes) are not imported.</source>
+        <translation>Hindi ini-import ang mga transisyon (mga dissolve at wipe).</translation>
+    </message>
+    <message>
+        <source>Retimed clips play at normal speed.</source>
+        <translation>Nagpe-play sa normal na bilis ang mga na-retime na clip.</translation>
+    </message>
+</context>
+<context>
+    <name>drift::farm::RenderQueue</name>
+    <message>
+        <source>Couldn’t copy the project into the render queue</source>
+        <translation>Hindi makopya ang proyekto sa render queue</translation>
+    </message>
+    <message>
+        <source>There is no project to queue</source>
+        <translation>Walang proyektong ilalagay sa queue</translation>
+    </message>
+    <message>
+        <source>That save location isn’t valid</source>
+        <translation>Hindi wasto ang lokasyong iyon ng pag-save</translation>
+    </message>
+    <message>
+        <source>Couldn’t write the render queue</source>
+        <translation>Hindi maisulat ang render queue</translation>
+    </message>
+    <message>
+        <source>This computer (worker process)</source>
+        <translation>Ang computer na ito (proseso ng worker)</translation>
+    </message>
+    <message>
+        <source>This computer (editor)</source>
+        <translation>Ang computer na ito (editor)</translation>
+    </message>
+</context>
+<context>
+    <name>drift::interchange</name>
+    <message>
+        <source>Motion graphics templates are not opened as projects.</source>
+        <translation>Hindi binubuksan bilang mga proyekto ang mga motion graphics template.</translation>
+    </message>
+    <message>
+        <source>Unknown import format.</source>
+        <translation>Hindi kilalang format ng pag-import.</translation>
+    </message>
+</context>
+<context>
+    <name>drift::kdenlive</name>
+    <message>
+        <source>Filters are not imported.</source>
+        <translation>Hindi ini-import ang mga filter.</translation>
+    </message>
+    <message>
+        <source>Filter keyframes are not imported.</source>
+        <translation>Hindi ini-import ang mga filter keyframe.</translation>
+    </message>
+    <message>
+        <source>Transitions are not imported.</source>
+        <translation>Hindi ini-import ang mga transisyon.</translation>
+    </message>
+    <message>
+        <source>Only the last sequence is imported; other sequences are ignored.</source>
+        <translation>Tanging ang huling sequence ang ini-import; binabalewala ang iba pang sequence.</translation>
+    </message>
+    <message>
+        <source>Guides and markers are not imported.</source>
+        <translation>Hindi ini-import ang mga gabay at marker.</translation>
+    </message>
+    <message>
+        <source>Generated clips (colour, noise, counters) are left as a gap.</source>
+        <translation>Ang mga nabuong clip (kulay, ingay, mga counter) ay iniiwang puwang.</translation>
+    </message>
+    <message>
+        <source>Clips that point at another sequence or an unknown source are left as a gap.</source>
+        <translation>Ang mga clip na tumuturo sa ibang sequence o hindi kilalang pinagmulan ay iniiwang puwang.</translation>
+    </message>
+</context>
+<context>
+    <name>drift::llm::LlamaServer</name>
+    <message>
+        <source>The llama.cpp runtime is not installed.</source>
+        <translation>Hindi naka-install ang llama.cpp runtime.</translation>
+    </message>
+    <message>
+        <source>The command model file is missing.</source>
+        <translation>Nawawala ang file ng command model.</translation>
+    </message>
+    <message>
+        <source>Local language models are not supported on this platform.</source>
+        <translation>Hindi sinusuportahan sa platform na ito ang mga lokal na modelo ng wika.</translation>
+    </message>
+    <message>
+        <source>No free local port for the language model.</source>
+        <translation>Walang bakanteng lokal na port para sa modelo ng wika.</translation>
+    </message>
+    <message>
+        <source>Could not start llama-server: %1</source>
+        <translation>Hindi masimulan ang llama-server: %1</translation>
+    </message>
+    <message>
+        <source>llama-server exited (code %1).</source>
+        <translation>Lumabas ang llama-server (code %1).</translation>
+    </message>
+    <message>
+        <source>llama-server did not become ready within 60 seconds.</source>
+        <translation>Hindi naging handa ang llama-server sa loob ng 60 segundo.</translation>
+    </message>
+    <message>
+        <source>The language model was stopped.</source>
+        <translation>Inihinto ang modelo ng wika.</translation>
+    </message>
+    <message>
+        <source>Unexpected reply from llama-server.</source>
+        <translation>Hindi inaasahang tugon mula sa llama-server.</translation>
+    </message>
+</context>
+<context>
+    <name>drift::manip::CurveGraphModel</name>
+    <message>
+        <source>Release to delete</source>
+        <translation>Bitawan upang burahin</translation>
+    </message>
+    <message>
+        <source>Hue %1° → %2</source>
+        <translation>Hue %1° → %2</translation>
+    </message>
+    <message>
+        <source>In %1 → Out %2</source>
+        <translation>In %1 → Out %2</translation>
+    </message>
+    <message>
+        <source>Add point</source>
+        <translation>Magdagdag ng punto</translation>
+    </message>
+    <message>
+        <source>Delete point</source>
+        <translation>Tanggalin ang punto</translation>
+    </message>
+    <message>
+        <source>Smooth point</source>
+        <translation>Makinis na punto</translation>
+    </message>
+    <message>
+        <source>Corner point</source>
+        <translation>Sulok na punto</translation>
+    </message>
+    <message>
+        <source>Reset point</source>
+        <translation>I-reset ang punto</translation>
+    </message>
+    <message>
+        <source>Reset curve</source>
+        <translation>I-reset ang kurba</translation>
+    </message>
+    <message>
+        <source>Nudge points</source>
+        <translation>I-nudge ang mga punto</translation>
+    </message>
+    <message>
+        <source>Edit curve</source>
+        <translation>I-edit ang curve</translation>
     </message>
 </context>
 <context>
@@ -30856,6 +36687,45 @@ Kung nag-i-stutter ang playback, subukan ang isa pa.</translation>
     <message>
         <source>Couldn’t reach the marketplace. Check your connection and try again.</source>
         <translation>Hindi maabot ang marketplace. Suriin ang iyong koneksyon at subukan muli.</translation>
+    </message>
+</context>
+<context>
+    <name>drift::otio</name>
+    <message>
+        <source>The file does not state a frame rate; 24 fps was assumed.</source>
+        <translation>Hindi nagsasaad ng frame rate ang file; ipinagpalagay ang 24 fps.</translation>
+    </message>
+    <message>
+        <source>The file does not state a resolution; 1920x1080 was assumed.</source>
+        <translation>Hindi nagsasaad ng resolution ang file; ipinagpalagay ang 1920x1080.</translation>
+    </message>
+    <message>
+        <source>Marker colours are not kept.</source>
+        <translation>Hindi pinananatili ang mga kulay ng marker.</translation>
+    </message>
+    <message>
+        <source>Track effects are not imported.</source>
+        <translation>Hindi ini-import ang mga epekto ng track.</translation>
+    </message>
+    <message>
+        <source>Transitions are not imported.</source>
+        <translation>Hindi ini-import ang mga transisyon.</translation>
+    </message>
+    <message>
+        <source>Nested stacks and tracks are left as a gap.</source>
+        <translation>Ang mga nested stack at track ay iniiwang puwang.</translation>
+    </message>
+    <message>
+        <source>Generated media (such as solid colours) is left as a gap.</source>
+        <translation>Ang nabuong media (tulad ng mga solidong kulay) ay iniiwang puwang.</translation>
+    </message>
+    <message>
+        <source>The clip has no media file and is left as a gap.</source>
+        <translation>Walang media file ang clip at iniiwang puwang.</translation>
+    </message>
+    <message>
+        <source>Effects other than a constant speed change are not imported.</source>
+        <translation>Hindi ini-import ang mga epektong bukod sa pare-parehong pagbabago ng bilis.</translation>
     </message>
 </context>
 <context>

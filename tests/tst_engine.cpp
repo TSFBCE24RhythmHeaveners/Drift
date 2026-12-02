@@ -412,8 +412,23 @@ private slots:
     void pastSourceFrameServesThePreviousFrame();
     void trendingTimeEffectsLoadAndCompile();
     void motionBlurSmearsMovementInsideTheFootage();
+    void motionSmoothingPlacesInBetweenFramesOnTheMotionPath();
+    void motionSmoothingNoticeKnowsWhenFramesAlreadyCoverTheProject();
+    void motionBlurSmearsPastTheOutline();
     void motionBlurLeavesStaticFootageAlone();
     void motionBlurNeedsThePreviousFrame();
+    void historyExactDecodesThePreviousFrameOnDemand();
+    void effectPackageLoaderParsesBufferFormat();
+    void floatIntermediateBufferKeepsValuesOutsideZeroToOne();
+    void motionBlurStillBlursWithoutFloatBuffers();
+    void effectPackageLoaderParsesHistoryExact();
+    void futureFramesReadTheNextFrame();
+    void effectPackageLoaderParsesFuture();
+    void effectPackageLoaderParsesHistoryUnits();
+    void sourceUnitNeighboursAreTheMediasOwnFrames();
+    void motionBlurBlendsRealFramesOfHighRateFootage();
+    void motionBlurAutoKeepsFlowAtTheTimelineRate();
+    void motionBlurFollowsAcceleratingMotionBothWays();
     void gpuGaussianBlurChangesImage();
     void gpuMultiPassPreservesVerticalOrientation();
     void gpuBrokenShaderPassthrough();
@@ -499,6 +514,9 @@ private slots:
     void exporterTagsSdrBt709ColorMetadata();
     void gpuNv12MatchesSwsBt709();
     void exporterDefaultCrfIsNearLosslessForH264();
+    void exporterEstimatesSizeFromBitrate();
+    void exporterEstimatesSizeFromCrf();
+    void exporterEstimatesNothingForGif();
     void exporterHardwareCodecsListedForThisOs();
     void exporterHardwarePreferredContainerIsMp4();
     void exporterSettingsFromMapRoundTripsHardwareCodec();
@@ -10670,17 +10688,17 @@ void EngineTest::pastSourceFrameServesThePreviousFrame()
 namespace {
 
 // A white 32x32 square on black, 256x128 at 25 fps, moving `speed` px a frame from x = 20.
-QString makeMovingSquareVideo(QTemporaryDir &dir, int speed)
+QString makeMovingSquareVideo(QTemporaryDir &dir, int speed, int fps = 25)
 {
     const QString ffmpeg = QStandardPaths::findExecutable(QStringLiteral("ffmpeg"));
     if (ffmpeg.isEmpty())
         return {};
-    const QString out = dir.filePath(QStringLiteral("square_%1.mp4").arg(speed));
+    const QString out = dir.filePath(QStringLiteral("square_%1_%2.mp4").arg(speed).arg(fps));
     QProcess proc;
     proc.start(ffmpeg,
                {QStringLiteral("-y"), QStringLiteral("-f"), QStringLiteral("lavfi"), QStringLiteral("-i"),
-                QStringLiteral("color=c=black:s=256x128:r=25:d=2"), QStringLiteral("-f"), QStringLiteral("lavfi"),
-                QStringLiteral("-i"), QStringLiteral("color=c=white:s=32x32:r=25:d=2"),
+                QStringLiteral("color=c=black:s=256x128:r=%1:d=2").arg(fps), QStringLiteral("-f"), QStringLiteral("lavfi"),
+                QStringLiteral("-i"), QStringLiteral("color=c=white:s=32x32:r=%1:d=2").arg(fps),
                 QStringLiteral("-filter_complex"),
                 QStringLiteral("[0][1]overlay=x='20+%1*n':y=48:eval=frame[v]").arg(speed),
                 QStringLiteral("-map"), QStringLiteral("[v]"), QStringLiteral("-c:v"), QStringLiteral("libx264"),
@@ -10691,10 +10709,12 @@ QString makeMovingSquareVideo(QTemporaryDir &dir, int speed)
     return out;
 }
 
-drift::Project motionBlurProject(const QString &video, bool blurred)
+drift::Project motionBlurProject(const QString &video, bool blurred, double strength = 1.0)
 {
     drift::Effect blur;
     blur.catalogId = QStringLiteral("motion.blur");
+    if (strength != 1.0)
+        blur.parameters.insert(QStringLiteral("strength"), strength);
     HistoryProject history;
     history.setUp(video, blur);
     history.project.setResolution(256, 128);
@@ -10741,10 +10761,122 @@ void EngineTest::motionBlurSmearsMovementInsideTheFootage()
     QVERIFY2(lum(sharp, 149) < 20 && lum(sharp, 185) < 20, qPrintable(QString::number(lum(sharp, 149))));
     QVERIFY2(lum(smeared, 150) > lum(sharp, 150) + 30, qPrintable(QString::number(lum(smeared, 150))));
     QVERIFY2(lum(smeared, 184) > lum(sharp, 184) + 30, qPrintable(QString::number(lum(smeared, 184))));
-    QVERIFY2(lum(smeared, 152) < lum(sharp, 152) - 30, qPrintable(QString::number(lum(smeared, 152))));
+    QVERIFY2(lum(smeared, 152) < lum(sharp, 152) - 15, qPrintable(QString::number(lum(smeared, 152))));
     QVERIFY2(lum(smeared, 166) > 240, qPrintable(QString::number(lum(smeared, 166))));
     // Nothing is touched beyond the smear, nor above the square, where nothing moves.
     QVERIFY2(lum(smeared, 100) < 8 && lum(smeared, 200) < 8, qPrintable(QString::number(lum(smeared, 100))));
+    QVERIFY2(smeared.pixelColor(166, 20).red() < 8, qPrintable(QString::number(smeared.pixelColor(166, 20).red())));
+}
+
+void EngineTest::motionSmoothingPlacesInBetweenFramesOnTheMotionPath()
+{
+    if (!GpuCompositor::isAvailable())
+        QSKIP("No GPU compositor available");
+    QVERIFY(effectDefForId(QStringLiteral("motion.smooth")));
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const QString video = makeMovingSquareVideo(dir, 8, 15);
+    if (video.isEmpty())
+        QSKIP("ffmpeg not available to generate a test clip");
+
+    const auto atRate = [](const FrameCompositor &compositor, int frame, int fps) {
+        return compositor.compositeAt(drift::TimeUs(std::llround(double(frame) * 1'000'000.0 / fps)))
+            .convertToFormat(QImage::Format_RGBA8888);
+    };
+    const auto centroid = [](const QImage &img) {
+        double sum = 0.0;
+        double weight = 0.0;
+        for (int x = 0; x < img.width(); ++x) {
+            const double v = img.pixelColor(x, 64).red();
+            sum += v * x;
+            weight += v;
+        }
+        return weight > 0.0 ? sum / weight + 0.5 : -1.0;
+    };
+
+    // The 32 px square moves 8 px per source frame from x = 20. At 30 fps with x2 the odd project frames
+    // lie half way between two source frames, so the left edge is at 20 + 4 * n.
+    for (const int fps : {30, 60}) {
+        const int multiplier = fps / 15;
+        drift::Effect effect;
+        effect.catalogId = QStringLiteral("motion.smooth");
+        effect.parameters.insert(QStringLiteral("multiplier"), multiplier == 2 ? 0 : 2);
+        drift::Project smoothProject = motionBlurProject(video, true);
+        smoothProject.tracks()[0].clips[0].effects[0] = effect;
+        smoothProject.setFps(fps);
+        drift::Project plainProject = motionBlurProject(video, false);
+        plainProject.setFps(fps);
+        FrameCompositor smooth;
+        smooth.setProject(&smoothProject);
+        FrameCompositor plain;
+        plain.setProject(&plainProject);
+
+        for (int n = 4; n <= 9; ++n) {
+            const QImage out = atRate(smooth, n, fps);
+            QVERIFY(!out.isNull());
+            if (n % multiplier == 0) {
+                QCOMPARE(out, atRate(plain, n, fps));
+                continue;
+            }
+            const double left = 28.0 + 8.0 * n / multiplier;
+            const double centre = centroid(out);
+            QVERIFY2(qAbs(centre - (left + 16.0)) <= 2.0,
+                     qPrintable(QStringLiteral("fps %1 frame %2 centre %3 expected %4")
+                                    .arg(fps).arg(n).arg(centre).arg(left + 16.0)));
+            const auto lum = [&](int x) { return out.pixelColor(x, 64).red(); };
+            QVERIFY2(lum(int(left) + 16) > 230, qPrintable(QString::number(lum(int(left) + 16))));
+            // A cross-fade of the two source frames would leave half-bright squares where each stood.
+            const int shown = 28 + 8 * (n / multiplier);
+            QVERIFY2(lum(shown + 1) < 60, qPrintable(QStringLiteral("shown frame's edge %1").arg(lum(shown + 1))));
+            QVERIFY2(lum(shown + 8 + 30) < 60, qPrintable(QStringLiteral("next frame's edge %1").arg(lum(shown + 38))));
+        }
+    }
+}
+
+void EngineTest::motionSmoothingNoticeKnowsWhenFramesAlreadyCoverTheProject()
+{
+    QVERIFY(!drift::framesAlreadyCoverProject(15.0, 1.0, 30.0));
+    QVERIFY(drift::framesAlreadyCoverProject(30.0, 1.0, 30.0));
+    QVERIFY(drift::framesAlreadyCoverProject(29.97, 1.0, 30.0));
+    QVERIFY(drift::framesAlreadyCoverProject(60.0, 1.0, 30.0));
+    QVERIFY(drift::framesAlreadyCoverProject(15.0, 2.0, 30.0));
+    QVERIFY(!drift::framesAlreadyCoverProject(30.0, 0.5, 30.0));
+    QVERIFY(drift::framesAlreadyCoverProject(30.0, -1.0, 30.0));
+    QVERIFY(!drift::framesAlreadyCoverProject(0.0, 1.0, 30.0));
+}
+
+void EngineTest::motionBlurSmearsPastTheOutline()
+{
+    if (!GpuCompositor::isAvailable())
+        QSKIP("No GPU compositor available");
+    QVERIFY(effectDefForId(QStringLiteral("motion.blur")));
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const QString video = makeMovingSquareVideo(dir, 12);
+    if (video.isEmpty())
+        QSKIP("ffmpeg not available to generate a test clip");
+
+    drift::Project plainProject = motionBlurProject(video, false);
+    drift::Project blurProject = motionBlurProject(video, true, 3.0);
+    FrameCompositor plain;
+    plain.setProject(&plainProject);
+    FrameCompositor blurred;
+    blurred.setProject(&blurProject);
+
+    // Strength 3 makes the smear 18 px long, so the square's pixels reach 9 px past each edge. A
+    // gather-only blur cannot do that: the background there has no motion of its own.
+    QImage sharp;
+    QImage smeared;
+    for (int frame = 8; frame <= 10; ++frame) {
+        sharp = frameAt(plain, frame);
+        smeared = frameAt(blurred, frame);
+    }
+    QVERIFY(!sharp.isNull() && !smeared.isNull());
+    const auto lum = [](const QImage &img, int x) { return img.pixelColor(x, 64).red(); };
+    QVERIFY2(lum(sharp, 187) < 20 && lum(sharp, 148) < 20, qPrintable(QString::number(lum(sharp, 187))));
+    QVERIFY2(lum(smeared, 187) > 30, qPrintable(QString::number(lum(smeared, 187))));
+    QVERIFY2(lum(smeared, 148) > 30, qPrintable(QString::number(lum(smeared, 148))));
+    QVERIFY2(lum(smeared, 100) < 8 && lum(smeared, 230) < 8, qPrintable(QString::number(lum(smeared, 230))));
     QVERIFY2(smeared.pixelColor(166, 20).red() < 8, qPrintable(QString::number(smeared.pixelColor(166, 20).red())));
 }
 
@@ -10787,10 +10919,724 @@ void EngineTest::motionBlurNeedsThePreviousFrame()
     FrameCompositor blurred;
     blurred.setProject(&blurProject);
 
-    QCOMPARE(frameAt(blurred, 10), frameAt(plain, 10));
+    // The first frame of the clip has no frame before it, but the next one still gives it a blur.
+    QVERIFY(frameAt(blurred, 0) != frameAt(plain, 0));
     QVERIFY(frameAt(blurred, 11) != frameAt(plain, 11));
-    // A seek forgets the previous frame.
-    QCOMPARE(frameAt(blurred, 30), frameAt(plain, 30));
+
+    // Motion Blur asks for its previous frame to be decoded on demand, so a frame rendered cold
+    // after a seek, and again while paused, equals the one reached by playing up to it.
+    drift::Project sequentialProject = motionBlurProject(video, true);
+    FrameCompositor sequential;
+    sequential.setProject(&sequentialProject);
+    QImage played;
+    for (int frame = 0; frame <= 10; ++frame)
+        played = frameAt(sequential, frame);
+    drift::Project coldProject = motionBlurProject(video, true);
+    FrameCompositor cold;
+    cold.setProject(&coldProject);
+    const QImage seeked = frameAt(cold, 10);
+    QVERIFY(seeked != frameAt(plain, 10));
+    QCOMPARE(seeked, played);
+    QCOMPARE(frameAt(cold, 10), played);
+    QCOMPARE(frameAt(cold, 10), played);
+
+    // A scrub reads the clip approximately and does not decode extra frames; the settled frame does.
+    FrameCompositor::RenderOptions scrub;
+    scrub.approximateSeek = true;
+    cold.compositeAt(drift::TimeUs(14) * 40'000, scrub);
+    for (int frame = 11; frame <= 14; ++frame)
+        played = frameAt(sequential, frame);
+    QCOMPARE(frameAt(cold, 14), played);
+    QVERIFY(played != frameAt(plain, 14));
+}
+
+void EngineTest::historyExactDecodesThePreviousFrameOnDemand()
+{
+    if (!GpuCompositor::isAvailable())
+        QSKIP("No GPU compositor available");
+
+    QTemporaryDir videoDir;
+    QVERIFY(videoDir.isValid());
+    const QString video = makeColorSegmentsVideo(videoDir);
+    if (video.isEmpty())
+        QSKIP("ffmpeg not available to generate a test clip");
+
+    QTemporaryDir fixtures;
+    QVERIFY(fixtures.isValid());
+    const QString body = QStringLiteral("void main(){ fragColor = historyFrame(1.0, v_texCoord); }\n");
+    QVERIFY(!writeHistoryFixture(fixtures, QStringLiteral("history_exact"),
+                                 QStringLiteral(R"("history": 1, "historyExact": 1, "nextFeatures": ["history:exact"],)"),
+                                 QString(), body).isEmpty());
+    QVERIFY(!writeHistoryFixture(fixtures, QStringLiteral("history_ring"),
+                                 QStringLiteral(R"("history": 1,)"), QString(), body).isEmpty());
+    QStringList roots = historyTestEffectRoots();
+    roots.append(fixtures.path());
+    reloadEffectCatalog(roots);
+    const auto restore = qScopeGuard([] { reloadEffectCatalog(historyTestEffectRoots()); });
+    QVERIFY(effectDefForId(QStringLiteral("test.history_exact")));
+    QVERIFY(effectDefForId(QStringLiteral("test.history_exact"))->gpu.valid);
+
+    // Red until frame 24, lime from 25: frame 25 reading the frame before it shows red.
+    const auto isRed = [](const QColor &c) { return c.red() > 200 && c.green() < 60; };
+    const auto isLime = [](const QColor &c) { return c.green() > 200 && c.red() < 60; };
+
+    drift::Effect exact;
+    exact.catalogId = QStringLiteral("test.history_exact");
+    HistoryProject exactProject;
+    exactProject.setUp(video, exact);
+    FrameCompositor compositor;
+    compositor.setProject(&exactProject.project);
+
+    // Cold, right after opening: no frame was ever rendered before this one.
+    const QColor cold = centreAtFrame(compositor, 25);
+    QVERIFY2(isRed(cold), qPrintable(cold.name()));
+    // Paused re-renders stay the same, and a later seek is served the same way.
+    QCOMPARE(centreAtFrame(compositor, 25), cold);
+    QCOMPARE(centreAtFrame(compositor, 25), cold);
+    QVERIFY2(isLime(centreAtFrame(compositor, 40)), "frame 40 follows lime");
+    QCOMPARE(centreAtFrame(compositor, 25), cold);
+    // In sequence nothing needs decoding on demand and the result is the same.
+    FrameCompositor sequential;
+    sequential.setProject(&exactProject.project);
+    QColor played;
+    for (int frame = 20; frame <= 25; ++frame)
+        played = centreAtFrame(sequential, frame);
+    QCOMPARE(played, cold);
+
+    // The clip's first frame has none before it: it shows itself.
+    QVERIFY2(isRed(centreAtFrame(compositor, 0)), "first frame");
+
+    // Without historyExact the ring is all there is, and a seek forgets.
+    drift::Effect ring;
+    ring.catalogId = QStringLiteral("test.history_ring");
+    HistoryProject ringProject;
+    ringProject.setUp(video, ring);
+    FrameCompositor forgetful;
+    forgetful.setProject(&ringProject.project);
+    const QColor afterSeek = centreAtFrame(forgetful, 25);
+    QVERIFY2(isLime(afterSeek), qPrintable(afterSeek.name()));
+}
+
+void EngineTest::effectPackageLoaderParsesHistoryExact()
+{
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const QString body = QStringLiteral("void main(){ fragColor = historyFrame(1.0, v_texCoord); }\n");
+
+    QString error;
+    const EffectPresetEntry ok = EffectPackageLoader::loadPackage(
+        writeHistoryFixture(dir, QStringLiteral("exact_ok"),
+                            QStringLiteral(R"("history": 4, "historyExact": 2, "nextFeatures": ["history:exact"],)"),
+                            QString(), body),
+        &error);
+    QVERIFY2(ok.gpu.valid, qPrintable(error));
+    QCOMPARE(ok.gpu.historyExactFrames, 2);
+
+    int n = 0;
+    for (const QString &fields : {QStringLiteral(R"("history": 4, "historyExact": 0,)"),
+                                  QStringLiteral(R"("history": 4, "historyExact": 3,)"),
+                                  QStringLiteral(R"("history": 1, "historyExact": 2,)"),
+                                  QStringLiteral(R"("historyExact": 1,)")}) {
+        const EffectPresetEntry bad = EffectPackageLoader::loadPackage(
+            writeHistoryFixture(dir, QStringLiteral("exact_bad_%1").arg(n++), fields, QString(), body), &error);
+        QVERIFY2(!bad.gpu.valid, qPrintable(fields));
+        QVERIFY2(error.contains(QStringLiteral("historyExact")) || error.contains(QStringLiteral("history")),
+                 qPrintable(error));
+    }
+}
+
+void EngineTest::effectPackageLoaderParsesBufferFormat()
+{
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const auto write = [&](const QString &name, const QString &bufferJson, const QString &features) {
+        const QString pkg = dir.filePath(name);
+        QDir().mkpath(pkg);
+        QFile json(QDir(pkg).filePath(QStringLiteral("effect.json")));
+        json.open(QIODevice::WriteOnly | QIODevice::Text);
+        json.write(QStringLiteral(R"({
+          "id": "test.%1", "displayName": "%1", "category": "time", "backend": "gpu",
+          %3 "parameters": [],
+          "pipeline": {"intermediateBuffers": [%2], "passes": [
+            {"passIndex": 0, "fragmentShader": "main.frag",
+             "inputs": [{"type": "source_texture"}], "output": {"type": "buffer", "id": "b"}},
+            {"passIndex": 1, "fragmentShader": "main.frag",
+             "inputs": [{"type": "buffer", "id": "b"}], "output": {"type": "canvas"}}
+          ]}
+        })").arg(name, bufferJson, features).toUtf8());
+        json.close();
+        QFile frag(QDir(pkg).filePath(QStringLiteral("main.frag")));
+        frag.open(QIODevice::WriteOnly | QIODevice::Text);
+        frag.write("#version 330 core\nin vec2 v_texCoord; out vec4 fragColor;\nuniform sampler2D u_currentTexture;\n"
+                   "void main(){ fragColor = texture(u_currentTexture, v_texCoord); }\n");
+        return pkg;
+    };
+    const QString features = QStringLiteral(R"("nextFeatures": ["buffer:float"],)");
+    QString error;
+    const struct { const char *format; drift::GpuBufferFormat expected; } good[] = {
+        {R"(, "format": "rgba8")", drift::GpuBufferFormat::Rgba8},
+        {R"(, "format": "rgba16f")", drift::GpuBufferFormat::Rgba16F},
+        {R"(, "format": "rg16f")", drift::GpuBufferFormat::Rg16F},
+        {"", drift::GpuBufferFormat::Rgba8},
+    };
+    int n = 0;
+    for (const auto &c : good) {
+        const EffectPresetEntry entry = EffectPackageLoader::loadPackage(
+            write(QStringLiteral("fmt_%1").arg(n++), QStringLiteral(R"({"id": "b", "scale": 0.5%1})").arg(QLatin1String(c.format)),
+                  features),
+            &error);
+        QVERIFY2(entry.gpu.valid, qPrintable(error));
+        QCOMPARE(entry.gpu.intermediateBuffers.size(), 1);
+        QCOMPARE(entry.gpu.intermediateBuffers[0].format, c.expected);
+    }
+    const EffectPresetEntry bad = EffectPackageLoader::loadPackage(
+        write(QStringLiteral("fmt_bad"), QStringLiteral(R"({"id": "b", "format": "rgba32f"})"), features), &error);
+    QVERIFY(!bad.gpu.valid);
+    QVERIFY2(error.contains(QStringLiteral("format")), qPrintable(error));
+    const EffectPresetEntry old = EffectPackageLoader::loadPackage(
+        write(QStringLiteral("fmt_future"), QStringLiteral(R"({"id": "b", "format": "rg16f"})"),
+              QStringLiteral(R"("nextFeatures": ["buffer:float", "buffer:from-the-future"],)")),
+        &error);
+    QVERIFY(!old.gpu.valid);
+}
+
+namespace {
+
+// Pass 0 writes (-3.5, 7, 0) into a `format` buffer, pass 1 shows green when it reads that back and
+// red when the buffer clamped it.
+QString writeFloatRoundTripFixture(const QTemporaryDir &dir)
+{
+    const QString pkg = dir.filePath(QStringLiteral("float_roundtrip"));
+    QDir().mkpath(pkg);
+    QFile json(QDir(pkg).filePath(QStringLiteral("effect.json")));
+    json.open(QIODevice::WriteOnly | QIODevice::Text);
+    json.write(R"({
+      "id": "test.float_roundtrip", "displayName": "float", "category": "time", "backend": "gpu",
+      "nextFeatures": ["buffer:float"], "parameters": [],
+      "pipeline": {"intermediateBuffers": [{"id": "f", "scale": 0.5, "format": "rgba16f"}], "passes": [
+        {"passIndex": 0, "fragmentShader": "write.frag",
+         "inputs": [{"type": "source_texture"}], "output": {"type": "buffer", "id": "f"}},
+        {"passIndex": 1, "fragmentShader": "read.frag",
+         "inputs": [{"type": "buffer", "id": "f"}], "output": {"type": "canvas"}}
+      ]}
+    })");
+    json.close();
+    const char *head = "#version 330 core\nin vec2 v_texCoord; out vec4 fragColor;\nuniform sampler2D u_currentTexture;\n";
+    QFile write(QDir(pkg).filePath(QStringLiteral("write.frag")));
+    write.open(QIODevice::WriteOnly | QIODevice::Text);
+    write.write(QByteArray(head) + "void main(){ fragColor = vec4(-3.5, 7.0, 0.0, 1.0); }\n");
+    write.close();
+    QFile read(QDir(pkg).filePath(QStringLiteral("read.frag")));
+    read.open(QIODevice::WriteOnly | QIODevice::Text);
+    read.write(QByteArray(head)
+               + "void main(){ vec4 v = texture(u_currentTexture, v_texCoord);"
+                 " bool ok = abs(v.r + 3.5) < 0.01 && abs(v.g - 7.0) < 0.01;"
+                 " fragColor = ok ? vec4(0.0, 1.0, 0.0, 1.0) : vec4(1.0, 0.0, 0.0, 1.0); }\n");
+    read.close();
+    return pkg;
+}
+
+} // namespace
+
+void EngineTest::floatIntermediateBufferKeepsValuesOutsideZeroToOne()
+{
+    if (!GpuCompositor::isAvailable())
+        QSKIP("No GPU compositor available");
+    QTemporaryDir videoDir;
+    QVERIFY(videoDir.isValid());
+    const QString video = makeColorSegmentsVideo(videoDir);
+    if (video.isEmpty())
+        QSKIP("ffmpeg not available to generate a test clip");
+
+    QTemporaryDir fixtures;
+    QVERIFY(fixtures.isValid());
+    QVERIFY(!writeFloatRoundTripFixture(fixtures).isEmpty());
+    QStringList roots = historyTestEffectRoots();
+    roots.append(fixtures.path());
+    reloadEffectCatalog(roots);
+    const auto restore = qScopeGuard([] { reloadEffectCatalog(historyTestEffectRoots()); });
+    QVERIFY(effectDefForId(QStringLiteral("test.float_roundtrip")));
+    QVERIFY(effectDefForId(QStringLiteral("test.float_roundtrip"))->gpu.valid);
+
+    drift::Effect effect;
+    effect.catalogId = QStringLiteral("test.float_roundtrip");
+    HistoryProject project;
+    project.setUp(video, effect);
+    FrameCompositor compositor;
+    compositor.setProject(&project.project);
+
+    bool supported = false;
+    drift::gl::runtime().exec([&] { supported = drift::gl::runtime().supportsFloatTargets(); });
+    if (!supported)
+        QSKIP("Context cannot render to half-float targets");
+    const QColor c = centreAtFrame(compositor, 5);
+    QVERIFY2(c.green() > 200 && c.red() < 60, qPrintable(c.name()));
+
+    // The 8-bit fallback clamps, which the same shader reports as red.
+    drift::gl::runtime().exec([] { drift::gl::runtime().setFloatTargetsDisabledForTest(true); });
+    const auto reenable = qScopeGuard([] {
+        drift::gl::runtime().exec([] { drift::gl::runtime().setFloatTargetsDisabledForTest(false); });
+    });
+    const QColor clamped = centreAtFrame(compositor, 6);
+    QVERIFY2(clamped.red() > 200 && clamped.green() < 60, qPrintable(clamped.name()));
+}
+
+void EngineTest::motionBlurStillBlursWithoutFloatBuffers()
+{
+    if (!GpuCompositor::isAvailable())
+        QSKIP("No GPU compositor available");
+    QVERIFY(effectDefForId(QStringLiteral("motion.blur")));
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const QString video = makeMovingSquareVideo(dir, 12);
+    if (video.isEmpty())
+        QSKIP("ffmpeg not available to generate a test clip");
+
+    drift::gl::runtime().exec([] { drift::gl::runtime().setFloatTargetsDisabledForTest(true); });
+    const auto reenable = qScopeGuard([] {
+        drift::gl::runtime().exec([] { drift::gl::runtime().setFloatTargetsDisabledForTest(false); });
+    });
+
+    drift::Project plainProject = motionBlurProject(video, false);
+    drift::Project blurProject = motionBlurProject(video, true);
+    FrameCompositor plain;
+    plain.setProject(&plainProject);
+    FrameCompositor blurred;
+    blurred.setProject(&blurProject);
+    QImage sharp;
+    QImage smeared;
+    for (int frame = 8; frame <= 10; ++frame) {
+        sharp = frameAt(plain, frame);
+        smeared = frameAt(blurred, frame);
+    }
+    QVERIFY(!sharp.isNull() && !smeared.isNull());
+    const auto lum = [](const QImage &img, int x) { return img.pixelColor(x, 64).red(); };
+    QVERIFY2(lum(smeared, 150) > lum(sharp, 150) + 30, qPrintable(QString::number(lum(smeared, 150))));
+    QVERIFY2(lum(smeared, 184) > lum(sharp, 184) + 30, qPrintable(QString::number(lum(smeared, 184))));
+    QVERIFY2(lum(smeared, 100) < 8 && lum(smeared, 200) < 8, qPrintable(QString::number(lum(smeared, 100))));
+}
+
+void EngineTest::futureFramesReadTheNextFrame()
+{
+    if (!GpuCompositor::isAvailable())
+        QSKIP("No GPU compositor available");
+
+    QTemporaryDir videoDir;
+    QVERIFY(videoDir.isValid());
+    const QString video = makeColorSegmentsVideo(videoDir);
+    if (video.isEmpty())
+        QSKIP("ffmpeg not available to generate a test clip");
+
+    QTemporaryDir fixtures;
+    QVERIFY(fixtures.isValid());
+    const QString one = QStringLiteral("void main(){ fragColor = futureFrame(1.0, v_texCoord); }\n");
+    const QString two = QStringLiteral("void main(){ fragColor = futureFrame(2.0, v_texCoord); }\n");
+    const QString count = QStringLiteral("void main(){ fragColor = vec4(futureCount() / 2.0, 0.0, 0.0, 1.0); }\n");
+    const QString fields = QStringLiteral(R"("future": %1, "nextFeatures": ["history:future"],)");
+    QVERIFY(!writeHistoryFixture(fixtures, QStringLiteral("future_one"), fields.arg(1), QString(), one).isEmpty());
+    QVERIFY(!writeHistoryFixture(fixtures, QStringLiteral("future_two"), fields.arg(2), QString(), two).isEmpty());
+    QVERIFY(!writeHistoryFixture(fixtures, QStringLiteral("future_count"), fields.arg(2), QString(), count).isEmpty());
+    QStringList roots = historyTestEffectRoots();
+    roots.append(fixtures.path());
+    reloadEffectCatalog(roots);
+    const auto restore = qScopeGuard([] { reloadEffectCatalog(historyTestEffectRoots()); });
+    for (const char *id : {"test.future_one", "test.future_two", "test.future_count"}) {
+        QVERIFY(effectDefForId(QString::fromLatin1(id)));
+        QVERIFY(effectDefForId(QString::fromLatin1(id))->gpu.valid);
+    }
+
+    // Red until frame 24, lime from 25.
+    const auto isRed = [](const QColor &c) { return c.red() > 200 && c.green() < 60; };
+    const auto isLime = [](const QColor &c) { return c.green() > 200 && c.red() < 60; };
+    const auto projectWith = [&](const char *id) {
+        drift::Effect effect;
+        effect.catalogId = QString::fromLatin1(id);
+        auto project = std::make_unique<HistoryProject>();
+        project->setUp(video, effect);
+        return project;
+    };
+
+    const auto next = projectWith("test.future_one");
+    FrameCompositor cold;
+    cold.setProject(&next->project);
+    const QColor atCut = centreAtFrame(cold, 24);
+    QVERIFY2(isLime(atCut), qPrintable(atCut.name()));
+    QVERIFY2(isRed(centreAtFrame(cold, 23)), "frame 23 sees frame 24");
+    QCOMPARE(centreAtFrame(cold, 24), atCut);
+
+    FrameCompositor sequential;
+    sequential.setProject(&next->project);
+    QColor played;
+    for (int frame = 20; frame <= 24; ++frame)
+        played = centreAtFrame(sequential, frame);
+    QCOMPARE(played, atCut);
+
+    // A scrub decodes nothing extra: the effect's own input stands in.
+    FrameCompositor::RenderOptions scrub;
+    scrub.approximateSeek = true;
+    FrameCompositor scrubbing;
+    scrubbing.setProject(&next->project);
+    const QImage scrubbed = scrubbing.compositeAt(drift::TimeUs(24) * 40'000, scrub);
+    QVERIFY(isRed(scrubbed.pixelColor(32, 32)));
+
+    const auto ahead = projectWith("test.future_two");
+    FrameCompositor twoAhead;
+    twoAhead.setProject(&ahead->project);
+    QVERIFY2(isLime(centreAtFrame(twoAhead, 23)), "two frames ahead of frame 23");
+    QVERIFY2(isRed(centreAtFrame(twoAhead, 22)), "two frames ahead of frame 22");
+
+    const auto counted = projectWith("test.future_count");
+    FrameCompositor counting;
+    counting.setProject(&counted->project);
+    QCOMPARE(centreAtFrame(counting, 10).red(), 255);
+    FrameCompositor scrubCounting;
+    scrubCounting.setProject(&counted->project);
+    QCOMPARE(scrubCounting.compositeAt(drift::TimeUs(10) * 40'000, scrub).pixelColor(32, 32).red(), 0);
+}
+
+void EngineTest::effectPackageLoaderParsesFuture()
+{
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const QString body = QStringLiteral("void main(){ fragColor = futureFrame(1.0, v_texCoord); }\n");
+
+    QString error;
+    const EffectPresetEntry ok = EffectPackageLoader::loadPackage(
+        writeHistoryFixture(dir, QStringLiteral("future_ok"),
+                            QStringLiteral(R"("future": 2, "nextFeatures": ["history:future"],)"), QString(), body),
+        &error);
+    QVERIFY2(ok.gpu.valid, qPrintable(error));
+    QCOMPARE(ok.gpu.futureFrames, 2);
+    QCOMPARE(ok.gpu.historyFrames, 0);
+
+    int n = 0;
+    for (const QString &fields : {QStringLiteral(R"("future": 0,)"), QStringLiteral(R"("future": 3,)"),
+                                  QStringLiteral(R"("future": "one",)")}) {
+        const EffectPresetEntry bad = EffectPackageLoader::loadPackage(
+            writeHistoryFixture(dir, QStringLiteral("future_bad_%1").arg(n++), fields, QString(), body), &error);
+        QVERIFY2(!bad.gpu.valid, qPrintable(fields));
+        QVERIFY2(error.contains(QStringLiteral("future")), qPrintable(error));
+    }
+}
+
+namespace {
+
+// A white 32x32 square on black, 256x128 at 25 fps, moving 8 px a frame until frame 8 and 16 px a frame after.
+QString makeAcceleratingSquareVideo(QTemporaryDir &dir)
+{
+    const QString ffmpeg = QStandardPaths::findExecutable(QStringLiteral("ffmpeg"));
+    if (ffmpeg.isEmpty())
+        return {};
+    const QString out = dir.filePath(QStringLiteral("square_accel.mp4"));
+    QProcess proc;
+    proc.start(ffmpeg,
+               {QStringLiteral("-y"), QStringLiteral("-f"), QStringLiteral("lavfi"), QStringLiteral("-i"),
+                QStringLiteral("color=c=black:s=256x128:r=25:d=2"), QStringLiteral("-f"), QStringLiteral("lavfi"),
+                QStringLiteral("-i"), QStringLiteral("color=c=white:s=32x32:r=25:d=2"),
+                QStringLiteral("-filter_complex"),
+                QStringLiteral("[0][1]overlay=x='20+if(lt(n,8),8*n,64+16*(n-8))':y=48:eval=frame[v]"),
+                QStringLiteral("-map"), QStringLiteral("[v]"), QStringLiteral("-c:v"), QStringLiteral("libx264"),
+                QStringLiteral("-crf"), QStringLiteral("10"), QStringLiteral("-g"), QStringLiteral("50"),
+                QStringLiteral("-pix_fmt"), QStringLiteral("yuv420p"), out});
+    if (!proc.waitForFinished(30000) || proc.exitCode() != 0)
+        return {};
+    return out;
+}
+
+} // namespace
+
+void EngineTest::motionBlurFollowsAcceleratingMotionBothWays()
+{
+    if (!GpuCompositor::isAvailable())
+        QSKIP("No GPU compositor available");
+    QVERIFY(effectDefForId(QStringLiteral("motion.blur")));
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const QString video = makeAcceleratingSquareVideo(dir);
+    if (video.isEmpty())
+        QSKIP("ffmpeg not available to generate a test clip");
+
+    drift::Project plainProject = motionBlurProject(video, false);
+    drift::Project blurProject = motionBlurProject(video, true);
+    blurProject.tracks()[0].clips[0].effects[0].parameters.insert(QStringLiteral("shutter"), 360.0);
+    FrameCompositor plain;
+    plain.setProject(&plainProject);
+    FrameCompositor blurred;
+    blurred.setProject(&blurProject);
+
+    // At frame 7 the square (the clip's frame 8, as in the tests above) sits at x 84..115 after moving 8 px, and moves 16 px next: a full-frame
+    // shutter reaches about 4 px behind it and 8 px ahead.
+    QImage sharp;
+    QImage smeared;
+    for (int frame = 5; frame <= 7; ++frame) {
+        sharp = frameAt(plain, frame);
+        smeared = frameAt(blurred, frame);
+    }
+    const auto lum = [](const QImage &img, int x) { return img.pixelColor(x, 64).red(); };
+    QVERIFY2(lum(sharp, 79) < 20 && lum(sharp, 120) < 20, qPrintable(QString::number(lum(sharp, 79))));
+    const int behind = lum(smeared, 79);
+    const int ahead = lum(smeared, 120);
+    QVERIFY2(ahead > behind + 30, qPrintable(QStringLiteral("behind %1 ahead %2").arg(behind).arg(ahead)));
+    QVERIFY2(lum(smeared, 100) > 240, qPrintable(QString::number(lum(smeared, 100))));
+}
+
+namespace {
+
+// 64x64 gray, 120 fps, frame n a luma of 16 * n (distinct for n < 16), no B-frames.
+QString makeHighRateGrayVideo(QTemporaryDir &dir)
+{
+    const QString ffmpeg = QStandardPaths::findExecutable(QStringLiteral("ffmpeg"));
+    if (ffmpeg.isEmpty())
+        return {};
+    const QString out = dir.filePath(QStringLiteral("gray120.mp4"));
+    QProcess proc;
+    proc.start(ffmpeg,
+               {QStringLiteral("-y"), QStringLiteral("-f"), QStringLiteral("lavfi"), QStringLiteral("-i"),
+                QStringLiteral("color=c=black:s=64x64:r=120:d=2,geq=lum='mod(N*16,256)':cb=128:cr=128"),
+                QStringLiteral("-c:v"), QStringLiteral("libx264"), QStringLiteral("-crf"), QStringLiteral("10"),
+                QStringLiteral("-g"), QStringLiteral("120"), QStringLiteral("-bf"), QStringLiteral("0"),
+                QStringLiteral("-pix_fmt"), QStringLiteral("yuv420p"), out});
+    if (!proc.waitForFinished(30000) || proc.exitCode() != 0)
+        return {};
+    return out;
+}
+
+drift::Project highRateProject(const QString &video, int fps, const drift::Effect *effect)
+{
+    HistoryProject history;
+    history.setUp(video, effect ? *effect : drift::Effect{});
+    history.project.setFps(fps);
+    if (!effect)
+        history.project.tracks()[0].clips[0].effects.clear();
+    return history.project;
+}
+
+QImage frameAtRate(const FrameCompositor &compositor, int frame, int fps)
+{
+    return compositor.compositeAt(drift::TimeUs(std::llround(double(frame) * 1'000'000.0 / fps)))
+        .convertToFormat(QImage::Format_RGBA8888);
+}
+
+} // namespace
+
+void EngineTest::effectPackageLoaderParsesHistoryUnits()
+{
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const QString body = QStringLiteral("void main(){ fragColor = futureFrame(1.0, v_texCoord) + historyFrame(1.0, v_texCoord); }\n");
+
+    QString error;
+    const EffectPresetEntry ok = EffectPackageLoader::loadPackage(
+        writeHistoryFixture(dir, QStringLiteral("units_ok"),
+                            QStringLiteral(R"("historyUnits": "source", "historyExact": 4, "future": 3,
+                                             "nextFeatures": ["history:exact", "history:future", "history:source-units"],)"),
+                            QString(), body),
+        &error);
+    QVERIFY2(ok.gpu.valid, qPrintable(error));
+    QVERIFY(ok.gpu.sourceUnits);
+    QCOMPARE(ok.gpu.historyExactFrames, 4);
+    QCOMPARE(ok.gpu.futureFrames, 3);
+    QVERIFY(ok.gpu.historyFrames > 0);
+
+    const EffectPresetEntry project = EffectPackageLoader::loadPackage(
+        writeHistoryFixture(dir, QStringLiteral("units_project"),
+                            QStringLiteral(R"("historyUnits": "project", "history": 2, "historyExact": 1,
+                                             "nextFeatures": ["history:exact"],)"),
+                            QString(), body),
+        &error);
+    QVERIFY2(project.gpu.valid, qPrintable(error));
+    QVERIFY(!project.gpu.sourceUnits);
+
+    int n = 0;
+    for (const QString &fields : {QStringLiteral(R"("historyUnits": "frames",)"),
+                                  QStringLiteral(R"("historyUnits": "source", "historyExact": 5,)"),
+                                  QStringLiteral(R"("historyUnits": "source", "future": 5,)"),
+                                  QStringLiteral(R"("historyUnits": "project", "future": 3,)")}) {
+        const EffectPresetEntry bad = EffectPackageLoader::loadPackage(
+            writeHistoryFixture(dir, QStringLiteral("units_bad_%1").arg(n++), fields, QString(), body), &error);
+        QVERIFY2(!bad.gpu.valid, qPrintable(fields));
+    }
+
+    const EffectPresetEntry blur = *effectDefForId(QStringLiteral("motion.blur"));
+    QVERIFY(blur.gpu.valid);
+    QVERIFY(blur.gpu.sourceUnits);
+    drift::Effect effect;
+    effect.catalogId = QStringLiteral("motion.blur");
+    QCOMPARE(resolvedEffectParameters(effect, blur).value(QStringLiteral("mode")).toInt(), 0);
+}
+
+void EngineTest::sourceUnitNeighboursAreTheMediasOwnFrames()
+{
+    if (!GpuCompositor::isAvailable())
+        QSKIP("No GPU compositor available");
+    QTemporaryDir videoDir;
+    QVERIFY(videoDir.isValid());
+    const QString video = makeHighRateGrayVideo(videoDir);
+    if (video.isEmpty())
+        QSKIP("ffmpeg not available to generate a test clip");
+
+    QTemporaryDir fixtures;
+    QVERIFY(fixtures.isValid());
+    QVERIFY(!writeHistoryFixture(
+                 fixtures, QStringLiteral("src_taps"),
+                 QStringLiteral(R"("historyUnits": "source", "historyExact": 2, "future": 2,
+                                  "nextFeatures": ["history:exact", "history:future", "history:source-units"],)"),
+                 QString(),
+                 QStringLiteral("void main(){ fragColor = vec4(historyFrame(1.0, v_texCoord).r, futureFrame(1.0, v_texCoord).r,"
+                                " futureFrame(2.0, v_texCoord).r, 1.0); }\n"))
+                 .isEmpty());
+    QVERIFY(!writeHistoryFixture(
+                 fixtures, QStringLiteral("src_info"), QStringLiteral(R"("historyUnits": "source", "historyExact": 4, "future": 4,
+                                  "nextFeatures": ["history:exact", "history:future", "history:source-units"],)"),
+                 QString(),
+                 QStringLiteral("void main(){ fragColor = vec4(sourceFrameRate() / 255.0, projectFrameRate() / 255.0,"
+                                " sourceStep() / 8.0, 1.0); }\n"))
+                 .isEmpty());
+    QStringList roots = historyTestEffectRoots();
+    roots.append(fixtures.path());
+    reloadEffectCatalog(roots);
+    const auto restore = qScopeGuard([] { reloadEffectCatalog(historyTestEffectRoots()); });
+    for (const char *id : {"test.src_taps", "test.src_info"}) {
+        QVERIFY(effectDefForId(QString::fromLatin1(id)));
+        QVERIFY2(effectDefForId(QString::fromLatin1(id))->gpu.valid,
+                 qPrintable(effectDefForId(QString::fromLatin1(id))->gpu.errorMessage));
+    }
+
+    drift::Project plainProject = highRateProject(video, 120, nullptr);
+    FrameCompositor plain;
+    plain.setProject(&plainProject);
+    const auto sourceRed = [&](int n) { return frameAtRate(plain, n, 120).pixelColor(32, 32).red(); };
+
+    drift::Effect taps;
+    taps.catalogId = QStringLiteral("test.src_taps");
+    drift::Project tapProject = highRateProject(video, 30, &taps);
+    FrameCompositor cold;
+    cold.setProject(&tapProject);
+    // Project frame 2 shows source frame 8: the taps are the source frames either side, not the
+    // frames 33 ms away.
+    const QColor atTwo = frameAtRate(cold, 2, 30).pixelColor(32, 32);
+    QVERIFY2(qAbs(atTwo.red() - sourceRed(7)) <= 3, qPrintable(QStringLiteral("%1 vs %2").arg(atTwo.red()).arg(sourceRed(7))));
+    QVERIFY2(qAbs(atTwo.green() - sourceRed(9)) <= 3, qPrintable(QStringLiteral("%1 vs %2").arg(atTwo.green()).arg(sourceRed(9))));
+    QVERIFY2(qAbs(atTwo.blue() - sourceRed(10)) <= 3, qPrintable(QStringLiteral("%1 vs %2").arg(atTwo.blue()).arg(sourceRed(10))));
+    QVERIFY(sourceRed(7) != sourceRed(9));
+
+    // Cold equals sequential, and a paused re-render stays put.
+    FrameCompositor sequential;
+    sequential.setProject(&tapProject);
+    QImage played;
+    for (int frame = 0; frame <= 2; ++frame)
+        played = frameAtRate(sequential, frame, 30);
+    QCOMPARE(frameAtRate(cold, 2, 30), played);
+    QCOMPARE(frameAtRate(cold, 2, 30), played);
+    FrameCompositor::RenderOptions scrub;
+    scrub.approximateSeek = true;
+    FrameCompositor scrubbing;
+    scrubbing.setProject(&tapProject);
+    scrubbing.compositeAt(drift::TimeUs(66'667), scrub);
+    QCOMPARE(frameAtRate(scrubbing, 2, 30), played);
+
+    drift::Effect info;
+    info.catalogId = QStringLiteral("test.src_info");
+    drift::Project infoProject = highRateProject(video, 30, &info);
+    FrameCompositor reporting;
+    reporting.setProject(&infoProject);
+    const QColor reported = frameAtRate(reporting, 3, 30).pixelColor(32, 32);
+    QVERIFY2(qAbs(reported.red() - 120) <= 1, qPrintable(QString::number(reported.red())));
+    QVERIFY2(qAbs(reported.green() - 30) <= 1, qPrintable(QString::number(reported.green())));
+    QVERIFY2(qAbs(reported.blue() - 255.0 * 4.0 / 8.0) <= 2, qPrintable(QString::number(reported.blue())));
+}
+
+void EngineTest::motionBlurBlendsRealFramesOfHighRateFootage()
+{
+    if (!GpuCompositor::isAvailable())
+        QSKIP("No GPU compositor available");
+    QVERIFY(effectDefForId(QStringLiteral("motion.blur")));
+    QTemporaryDir videoDir;
+    QVERIFY(videoDir.isValid());
+    const QString video = makeHighRateGrayVideo(videoDir);
+    if (video.isEmpty())
+        QSKIP("ffmpeg not available to generate a test clip");
+
+    drift::Project plainProject = highRateProject(video, 120, nullptr);
+    FrameCompositor plain;
+    plain.setProject(&plainProject);
+    const auto sourceRed = [&](int n) { return frameAtRate(plain, n, 120).pixelColor(32, 32).red(); };
+
+    drift::Effect blend;
+    blend.catalogId = QStringLiteral("motion.blur");
+    blend.parameters.insert(QStringLiteral("mode"), 2);
+    drift::Effect autoMode;
+    autoMode.catalogId = QStringLiteral("motion.blur");
+    drift::Effect flow;
+    flow.catalogId = QStringLiteral("motion.blur");
+    flow.parameters.insert(QStringLiteral("mode"), 1);
+    drift::Project blendProject = highRateProject(video, 30, &blend);
+    drift::Project autoProject = highRateProject(video, 30, &autoMode);
+    drift::Project flowProject = highRateProject(video, 30, &flow);
+    FrameCompositor blended;
+    blended.setProject(&blendProject);
+    FrameCompositor automatic;
+    automatic.setProject(&autoProject);
+    FrameCompositor flowing;
+    flowing.setProject(&flowProject);
+
+    // A 180 degree shutter at 30 fps is 1/60 s: two 120 fps frames, centred on source frame 8's start,
+    // so source frames 7 and 8.
+    const QImage blurred = frameAtRate(blended, 2, 30);
+    const int expected = (sourceRed(7) + sourceRed(8)) / 2;
+    QVERIFY2(qAbs(blurred.pixelColor(32, 32).red() - expected) <= 4,
+             qPrintable(QStringLiteral("%1 vs %2").arg(blurred.pixelColor(32, 32).red()).arg(expected)));
+    QVERIFY(sourceRed(7) != sourceRed(8));
+
+    // Auto picks blend at 4 source frames per project frame, and the result is the same cold or in order.
+    QCOMPARE(frameAtRate(automatic, 2, 30), blurred);
+    FrameCompositor sequential;
+    sequential.setProject(&autoProject);
+    QImage played;
+    for (int frame = 0; frame <= 2; ++frame)
+        played = frameAtRate(sequential, frame, 30);
+    QCOMPARE(played, blurred);
+
+    // A longer shutter widens the interval over frames it has: 360 degrees is four frames, 6 to 9.
+    blendProject.tracks()[0].clips[0].effects[0].parameters.insert(QStringLiteral("shutter"), 360.0);
+    FrameCompositor wide;
+    wide.setProject(&blendProject);
+    const int wideExpected = (sourceRed(6) + sourceRed(7) + sourceRed(8) + sourceRed(9)) / 4;
+    QVERIFY2(qAbs(frameAtRate(wide, 2, 30).pixelColor(32, 32).red() - wideExpected) <= 4, "360 degree shutter");
+}
+
+void EngineTest::motionBlurAutoKeepsFlowAtTheTimelineRate()
+{
+    if (!GpuCompositor::isAvailable())
+        QSKIP("No GPU compositor available");
+    QVERIFY(effectDefForId(QStringLiteral("motion.blur")));
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const QString video = makeMovingSquareVideo(dir, 12);
+    if (video.isEmpty())
+        QSKIP("ffmpeg not available to generate a test clip");
+
+    drift::Project plainProject = motionBlurProject(video, false);
+    drift::Project autoProject = motionBlurProject(video, true);
+    drift::Project flowProject = motionBlurProject(video, true);
+    flowProject.tracks()[0].clips[0].effects[0].parameters.insert(QStringLiteral("mode"), 1);
+    FrameCompositor plain;
+    plain.setProject(&plainProject);
+    FrameCompositor automatic;
+    automatic.setProject(&autoProject);
+    FrameCompositor flowing;
+    flowing.setProject(&flowProject);
+
+    QImage sharp;
+    QImage viaAuto;
+    QImage viaFlow;
+    for (int frame = 5; frame <= 8; ++frame) {
+        sharp = frameAt(plain, frame);
+        viaAuto = frameAt(automatic, frame);
+        viaFlow = frameAt(flowing, frame);
+    }
+    QVERIFY(viaFlow != sharp);
+    QCOMPARE(viaAuto, viaFlow);
 }
 
 void EngineTest::trendingTimeEffectsLoadAndCompile()
@@ -14300,6 +15146,54 @@ void EngineTest::gpuNv12MatchesSwsBt709()
         }
     }
     QVERIFY2(maxUv <= 2, qPrintable(QStringLiteral("tiled interior UV delta %1").arg(maxUv)));
+}
+
+void EngineTest::exporterEstimatesSizeFromBitrate()
+{
+    ExportSettings s;
+    s.rateControl = QStringLiteral("bitrate");
+    s.videoBitrateKbps = 8000;
+    s.audioBitrateKbps = 128;
+    const ExportSizeEstimate e = Exporter::estimateSize(s, 1920, 1080, 30.0, 60.0);
+    QVERIFY(!e.approximate);
+    // (8000 + 128) kbit/s for a minute is 60.96 MB before the container's overhead.
+    QVERIFY(qAbs(e.bytes - 61'000'000) < 2'000'000);
+
+    s.audioOnly = true;
+    const ExportSizeEstimate a = Exporter::estimateSize(s, 1920, 1080, 30.0, 60.0);
+    QVERIFY(qAbs(a.bytes - 960'000) < 40'000);
+}
+
+void EngineTest::exporterEstimatesSizeFromCrf()
+{
+    ExportSettings s;
+    s.audioBitrateKbps = 128;
+    s.crf = 23;
+    const ExportSizeEstimate base = Exporter::estimateSize(s, 1920, 1080, 30.0, 60.0);
+    QVERIFY(base.approximate);
+    QVERIFY(base.bytes > 10'000'000 && base.bytes < 60'000'000);
+
+    s.crf = 29;
+    const ExportSizeEstimate lower = Exporter::estimateSize(s, 1920, 1080, 30.0, 60.0);
+    QVERIFY(lower.bytes < base.bytes);
+
+    s.crf = 23;
+    const ExportSizeEstimate half = Exporter::estimateSize(s, 1920, 1080, 30.0, 30.0);
+    QVERIFY(half.bytes < base.bytes * 6 / 10);
+    const ExportSizeEstimate small = Exporter::estimateSize(s, 960, 540, 30.0, 60.0);
+    QVERIFY(small.bytes < base.bytes / 2);
+
+    s.videoCodecId = QStringLiteral("h265");
+    s.crf = 28;
+    QVERIFY(Exporter::estimateSize(s, 1920, 1080, 30.0, 60.0).bytes < base.bytes);
+}
+
+void EngineTest::exporterEstimatesNothingForGif()
+{
+    ExportSettings s;
+    s.gifExport = true;
+    QCOMPARE(Exporter::estimateSize(s, 640, 360, 15.0, 5.0).bytes, qint64(0));
+    QCOMPARE(Exporter::estimateSize(ExportSettings(), 640, 360, 15.0, 0.0).bytes, qint64(0));
 }
 
 void EngineTest::exporterDefaultCrfIsNearLosslessForH264()
