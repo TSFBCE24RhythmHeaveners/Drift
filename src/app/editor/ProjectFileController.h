@@ -1,0 +1,390 @@
+#pragma once
+
+#include "core/edit/commands/ProjectCommands.h"
+#include "core/interchange/InterchangeReport.h"
+#include "core/project/Project.h"
+#include "core/project/folder/ProjectFolder.h"
+#include "engine/project/ProjectBundle.h"
+
+#include <limits>
+#include <QAtomicInt>
+#include <QFuture>
+#include <QHash>
+#include <QList>
+#include <QJsonObject>
+#include <QObject>
+#include <functional>
+#include <QSet>
+#include <QString>
+#include <QStringList>
+#include <QUrl>
+#include <QVariantList>
+#include <QVariantMap>
+
+#include <memory>
+#include <optional>
+
+class QTimer;
+class AppController;
+class ProjectFolderController;
+
+// Project-file lifecycle and project setup: save, load, packaging, collect-media,
+// autosave and the startup queue. Reached from QML as EditorState.projectFile.
+// Document ↔ JSON conversion stays on AppController; this class calls it through m_app.
+class ProjectFileController : public QObject
+{
+    Q_OBJECT
+    Q_MOC_INCLUDE("app/editor/ProjectFolderController.h")
+    friend class EditorStateTest;
+    friend class ProjectFolderController;
+
+    Q_PROPERTY(QVariantMap background READ background NOTIFY backgroundChanged)
+    Q_PROPERTY(QString projectName READ projectName WRITE setProjectName NOTIFY projectNameChanged)
+    Q_PROPERTY(QVariantMap projectMetadata READ projectMetadata NOTIFY projectMetadataChanged)
+    Q_PROPERTY(bool packaging READ packaging NOTIFY packagingChanged)
+    Q_PROPERTY(double packageProgress READ packageProgress NOTIFY packageProgressChanged)
+    Q_PROPERTY(bool collectingMedia READ collectingMedia NOTIFY collectingMediaChanged)
+    Q_PROPERTY(double collectMediaProgress READ collectMediaProgress NOTIFY collectMediaProgressChanged)
+    // True from the moment loadProject()/loadProjectJson()/restoreAutosave() is called — by the header,
+    // the start screen, an external open, or a startup restore — until projectLoadFinished
+    // fires. Tracked here rather than by each QML call site so a load kicked off from C++
+    // (consumeStartupProject, restoreLastSessionIfEnabled) is just as visible as one QML
+    // started itself; nothing else may replace the document while this is true.
+    Q_PROPERTY(bool projectLoadPending READ projectLoadPending NOTIFY projectLoadPendingChanged)
+    // Fraction of embedded media unpacked; 0 while the load has no measurable work.
+    Q_PROPERTY(double projectLoadProgress READ projectLoadProgress NOTIFY projectLoadProgressChanged)
+    Q_PROPERTY(bool hasUnsavedChanges READ hasUnsavedChanges NOTIFY dirtyChanged)
+    Q_PROPERTY(QString currentProjectPath READ currentProjectPath NOTIFY currentProjectPathChanged)
+    Q_PROPERTY(bool recoveryAvailable READ recoveryAvailable NOTIFY recoveryChanged)
+    Q_PROPERTY(QVariantMap recoveryInfo READ recoveryInfo NOTIFY recoveryChanged)
+    Q_PROPERTY(QVariantList recentProjects READ recentProjects NOTIFY recentProjectsChanged)
+    // An instance an agent launched next to the user's editor (--isolated-session). It must
+    // not restore or prompt for the user's last session, and must leave the per-user state
+    // that session relies on alone: the crash-recovery file, lastSessionPath, recents. Set
+    // before the QML engine loads and never changed after.
+    Q_PROPERTY(bool isolatedSession READ isolatedSession CONSTANT)
+    // A project kept as a folder of JSON files. EditorState.projectFile.folder.
+    Q_PROPERTY(ProjectFolderController *folder READ folder CONSTANT)
+
+public:
+    explicit ProjectFileController(AppController *app, QObject *parent = nullptr);
+    ~ProjectFileController() override;
+
+    QVariantMap background() const;
+    Q_INVOKABLE void setBackground(const QVariantMap &background);
+
+    QString projectName() const;
+    Q_INVOKABLE void setProjectName(const QString &name);
+    QVariantMap projectMetadata() const;
+    Q_INVOKABLE void setProjectMetadata(const QString &title, const QString &author,
+                                        const QString &description);
+
+    Q_INVOKABLE int projectWidth() const;
+    Q_INVOKABLE int projectHeight() const;
+    Q_INVOKABLE int projectFps() const;
+    Q_INVOKABLE void setProjectResolution(int width, int height);
+    Q_INVOKABLE void setProjectFps(int fps);
+    Q_INVOKABLE void setProjectSetup(int width, int height, int fps);
+
+    bool packaging() const { return m_packaging; }
+    double packageProgress() const { return m_packageProgress; }
+    bool collectingMedia() const { return m_collectingMedia; }
+    double collectMediaProgress() const { return m_collectMediaProgress; }
+    bool projectLoadPending() const { return m_projectLoadPending; }
+    double projectLoadProgress() const { return m_projectLoadProgress; }
+    bool hasUnsavedChanges() const { return m_dirty; }
+    // The project as it was when it last became clean (saved, loaded or new): what
+    // inspect({dirty_detail}) compares the current state against.
+    const drift::Project &savedProject() const { return *m_savedProject; }
+    QString currentProjectPath() const { return m_currentProjectPath; }
+    bool recoveryAvailable() const { return m_recoveryAvailable; }
+    QVariantMap recoveryInfo() const { return m_recoveryInfo; }
+    QVariantList recentProjects() const;
+
+    ProjectFolderController *folder() const { return m_folder; }
+    // Opens a <name>.driftproj folder as the project of record (loadProject routes directories here).
+    void loadProjectFolder(const QString &path);
+    struct FolderCapture
+    {
+        std::shared_ptr<const drift::Project> project;
+        QJsonObject guides;
+        quint64 revision = 0;
+    };
+    // Called by the folder controller; they reach AppController, which only this class may touch.
+    FolderCapture captureFolder() const;
+    quint64 documentRevision() const { return m_dirtyRevision; }
+    QJsonObject currentDocument() const;
+    // The folder changed on disk: the open project becomes `project` as one undo step.
+    void applyFolderProject(drift::Project project, const QJsonObject &root, const QString &label);
+    // Clears generatedBy on one clip (and its track), or on everything `script` made (every script when
+    // empty). One undo step; not subject to the lock that generated clips are under.
+    void detachGenerated(const QString &clipId, const QString &script);
+    void markFolderClean(const std::shared_ptr<const drift::Project> &project);
+    // The open project is now the folder at `path`, which holds `files`.
+    void adoptFolder(const QString &path, const drift::projdir::FileMap &files,
+                     const std::shared_ptr<const drift::Project> &project);
+    void exportBundleCopy(const QUrl &url);
+    void notify(const QString &message, const QString &kind);
+
+    // Writes a .drift bundle keeping each asset's current storage mode, so a referencing project
+    // stays instant to save and a packaged one stays self-contained.
+    Q_INVOKABLE void saveProject(const QUrl &url);
+    // Save As: the same write, but the copy gets its own project id and takes its title from the
+    // chosen file name, and the open document only adopts that identity once the write lands. The
+    // file it was opened from is never touched, so the original stays as it was on disk and the
+    // session carries on in the duplicate — which is the point of the command.
+    Q_INVOKABLE void saveProjectAs(const QUrl &url);
+    // Same container, every source asset embedded. Runs off the GUI thread — it copies the media.
+    Q_INVOKABLE void packageProject(const QUrl &url);
+    Q_INVOKABLE void cancelPackage();
+    bool saveInFlight() const { return m_saveInFlight; }
+    // Blocks until every Save / Save As started so far has landed and its completion has run.
+    // For callers that need the file on disk (MCP, tests); the UI never waits.
+    void waitForSave();
+    // The outcome of the last Save / Save As to land.
+    bool lastSaveOk() const { return m_lastSaveOk; }
+    QString lastSaveError() const { return m_lastSaveError; }
+    bool lastSaveDroppedHistory() const { return m_lastSaveDroppedHistory; }
+    // Export-only: the raw document JSON, no container and no media. Leaves the open project's
+    // path, dirty flag and recents alone — the .drift stays the project of record.
+    Q_INVOKABLE void saveProjectJson(const QUrl &url);
+    // Inverse of saveProjectJson. Replaces the open timeline from that document; media stays as
+    // referenced paths. Does not become the project of record (no recents, empty path, dirty) so
+    // Save cannot overwrite the .json with a .drift bundle. loadProject routes here when the file
+    // is JSON, so a dropped / CLI / MCP path works without a second entry point.
+    Q_INVOKABLE void loadProjectJson(const QUrl &url);
+    // Opens an already-parsed interchange import (see InterchangeController) as a new untitled, dirty
+    // project through the same worker -> finishLoad path as loadProject. False if a load is pending.
+    bool loadInterchangeProject(const drift::Project &project, const drift::interchange::InterchangeReport &report);
+    // Copies (or moves) every file the project uses — bin media, the images Lottie/SVG documents
+    // load, textures and the derived mattes, face tracks, depth maps and stabilized renders — into
+    // Video/Audio/Images/Derived/Other under the chosen folder, then relinks the project to them.
+    // Runs off the GUI thread. A move leaves the undo history pointing at files that are gone, so
+    // it clears it; a copy is one undoable edit.
+    Q_INVOKABLE void collectMediaToFolder(const QUrl &folder, bool move);
+    Q_INVOKABLE void cancelCollectMedia();
+    Q_INVOKABLE void loadProject(const QUrl &url);
+    // silent skips the "New project" status message — used by Close Project, which
+    // reuses this reset but reports its own "Project closed" message instead; setting
+    // lastMessage twice would queue two toasts, since each change is its own toast.
+    Q_INVOKABLE void newProject(bool silent = false);
+    Q_INVOKABLE void openRecentProject(const QString &path);
+    Q_INVOKABLE void clearRecentProjects();
+    // Removes one path from the recents list without deleting the file on disk.
+    Q_INVOKABLE void removeRecentProject(const QString &path);
+    Q_INVOKABLE void restoreAutosave();
+    Q_INVOKABLE void discardAutosave();
+    // Clears dirty + recovery without mutating the timeline. Used when the user
+    // chooses Don't Save before quitting so the next launch does not offer restore.
+    Q_INVOKABLE void discardUnsavedChanges();
+    // When reopenLastProject is on: restore recovery silently, else load lastSessionPath.
+    // Returns true if a restore/load was started (caller should skip RecoveryDialog).
+    Q_INVOKABLE bool restoreLastSessionIfEnabled();
+    // The autosave timer and aboutToQuit cover desktop, but Android never emits aboutToQuit when
+    // the OS reclaims a backgrounded process — and backgrounding is how a phone app normally ends.
+    // The shell calls this on the way out so the floor is the last edit, not the last 15s tick.
+    Q_INVOKABLE void flushRecoverySnapshot();
+    // 0 stops the periodic snapshot; anything else restarts it at that many seconds.
+    void setAutosaveIntervalSeconds(int seconds);
+    // First non-flag positional argument as a local file URL (paths, file://, portal URIs).
+    static QUrl startupProjectUrlFromArguments(const QStringList &args);
+    // argv / QFileOpenEvent. Queued until consumeStartupProject(); after that, emits
+    // AppController::externalProjectOpenRequested so QML can confirm unsaved work.
+    void queueExternalProject(const QUrl &url);
+    // Load a queued startup document. True if a load started (skip recovery / last session).
+    Q_INVOKABLE bool consumeStartupProject();
+    // A startup document is queued and its load has not begun yet.
+    bool startupProjectQueued() const { return m_pendingStartupProject.isValid(); }
+
+    bool isolatedSession() const { return m_isolatedSession; }
+    void setIsolatedSession(bool isolated);
+
+    // C++ access for AppController. Not invokable.
+    void setDirty(bool dirty);
+    void setCurrentProjectPath(const QString &path);
+    QHash<QString, QString> &pendingPathRemap() { return m_pendingPathRemap; }
+    const QHash<QString, QString> &pendingPathRemap() const { return m_pendingPathRemap; }
+    QSet<QString> &embeddedSources() { return m_embeddedSources; }
+    const QSet<QString> &embeddedSources() const { return m_embeddedSources; }
+    void remapProjectPaths(const QHash<QString, QString> &remap);
+    static void remapPaths(drift::Project &project, const QHash<QString, QString> &remap);
+    // The same walk over every path that names a file (assets, clips, masks, transcripts, face
+    // tracks, effect files, ...): `map` returns a path's new form, or nothing to leave it.
+    using PathMap = std::function<std::optional<QString>(const QString &)>;
+    static void remapPaths(drift::Project &project, const PathMap &map);
+    void rehydrateMissingSources();
+    void reportMissingCatalogEntries();
+    void sweepExtractionDirs();
+    void sweepBrushMattes();
+    void detectRecoveryFile();
+
+signals:
+    // Every edit to the document, however small; the folder sync debounces it.
+    void documentEdited();
+    void projectNameChanged();
+    void projectMetadataChanged();
+    void packagingChanged();
+    void packageProgressChanged();
+    void packageFinished(bool ok, const QString &message);
+    void collectingMediaChanged();
+    void collectMediaProgressChanged();
+    // Save completion when saveProject took the Android streaming path (see saveProject). Never
+    // emitted on desktop or for a plain, synchronous save — setLastMessage already covers those.
+    void projectSaved(bool ok);
+    // A Save / Save As that did not reach the disk; the open project is still unsaved.
+    void saveFailed(const QString &error);
+    // Addons the freshly opened project needs but that are not installed. Each entry is
+    // id / name / version / kinds, for MissingAddonsDialog.
+    void missingAddons(const QVariantList &addons);
+    // Terminal result of loadProject()/loadProjectJson()/restoreAutosave(): exactly one per call that
+    // reaches a load generation still current when it finishes. A bundle with embedded
+    // media raises the "Unpacking project media…" lastMessage first and this only once
+    // extraction and apply are done — QML waiting to know whether an open landed (e.g.
+    // to dismiss a "pick a project" screen) needs this rather than lastMessageChanged,
+    // which fires for that progress message too.
+    void projectLoadFinished(bool ok, const QString &message);
+    void projectLoadPendingChanged();
+    void projectLoadProgressChanged();
+    void backgroundChanged();
+    void dirtyChanged();
+    void currentProjectPathChanged();
+    void recoveryChanged();
+    void recentProjectsChanged();
+    // File actions from the shortcut layer — QML owns dialogs and unsaved prompts.
+    void newProjectRequested();
+    void openRequested();
+    void saveRequested();
+    void saveAsRequested();
+    // MCP close_project / new_project / load_project: show or leave the start screen. GUI only; the
+    // headless app has no start screen and ignores it.
+    void startScreenRequested(bool visible);
+
+private:
+    // Bracket every loadProject()/loadProjectJson()/restoreAutosave() call, sync or async, success or
+    // failure, so projectLoadPending is accurate regardless of what triggered the load.
+    // beginProjectLoad() returns false (and acquires nothing) when a load already owns
+    // the flag — the caller must bail out without touching m_projectLoadPending itself,
+    // so a second, unrelated request can never clear the first one's pending state.
+    bool beginProjectLoad();
+    void finishProjectLoad(bool ok, const QString &message);
+    // What the load worker hands back to the GUI thread. Defined in the .cpp: it holds an
+    // AppController::ParsedProject, and this header only forward-declares AppController.
+    struct LoadResult;
+    // Applies a finished load unless a newer one has started since, then releases the
+    // pending flag either way the load went.
+    void finishLoad(int generation, const QUrl &url, const std::shared_ptr<LoadResult> &result);
+    // Everything a save reads from the open document, taken on the GUI thread and immutable after:
+    // a detached copy of the project, the view state, and the undo states (shared, never the live
+    // commands). The worker turns it into the document, so serializing, compressing and writing
+    // all happen off the GUI thread.
+    struct SaveCapture
+    {
+        // Metadata, addons and media of the current project; `document` is filled by the worker.
+        drift::bundle::WriteRequest request;
+        std::shared_ptr<const drift::Project> project;
+        QJsonObject session;
+        drift::HistoryCapture history;
+        bool embedSource = false;
+        quint64 dirtyRevision = 0;
+        QString projectId;
+        QSet<QString> embeddedSources;
+    };
+    // Shared by saveProject and packageProject. `embedSource` forces every source asset into the
+    // bundle; otherwise each keeps whatever mode it had, tracked in m_embeddedSources. GUI thread
+    // only.
+    SaveCapture captureSave(bool embedSource) const;
+    // Worker side of captureSave: the request with its document and history media filled in.
+    static drift::bundle::WriteRequest completeRequest(const SaveCapture &capture);
+    // completeRequest + bundle::write on a worker, with any exception turned into an error.
+    static bool writeBundle(const QString &path, const SaveCapture &capture,
+                            const drift::bundle::ProgressFn &progress,
+                            QList<drift::bundle::MediaEntry> *media, QString *error);
+    // Who the document becomes when a Save As write succeeds. A fresh id keeps the copy from
+    // sharing the original's extraction and derived-media directory, both of which are keyed on it.
+    struct ProjectIdentity {
+        QString id;
+        QString name;
+    };
+    // Body of saveProject / saveProjectAs. `adopt` is empty for a plain Save; when set, the copy is
+    // written under that identity and the open project only takes it on once the bytes are down.
+    void writeProjectBundle(const QUrl &url, const std::optional<ProjectIdentity> &adopt);
+    void runBundleSave(const QUrl &url, const std::optional<ProjectIdentity> &adopt);
+    void startNextQueuedSave();
+    void adoptProjectIdentity(const std::optional<ProjectIdentity> &adopt);
+    void rememberEmbeddedSources(const QList<drift::bundle::MediaEntry> &media);
+    void reportMissingAddons(const QList<drift::bundle::AddonRef> &addons);
+    void addRecentProject(const QString &path);
+    void queueSaveThumbnail(const QString &location);
+    // Off the GUI thread unless `synchronous` (quitting), which waits out any write in flight.
+    void writeRecoveryFile(bool synchronous = false);
+    void deleteRecoveryFile();
+    static QString recoveryFilePath();
+
+    AppController *m_app = nullptr;
+
+    // Source paths that were embedded when this project was last read or written, so a plain Save
+    // keeps a packaged project packaged instead of quietly making it depend on the cache dir.
+    QSet<QString> m_embeddedSources;
+    // Handed to applyProjectJson by loadProject, applied alongside the other load-time path
+    // migrations and cleared there.
+    QHash<QString, QString> m_pendingPathRemap;
+    bool m_packaging = false;
+    double m_packageProgress = 0.0;
+    QAtomicInt m_packageCancel = 0;
+    bool m_collectingMedia = false;
+    double m_collectMediaProgress = 0.0;
+    QAtomicInt m_collectMediaCancel = 0;
+    int m_loadGeneration = 0; // bumped per loadProject; stale extracts are dropped
+    bool m_projectLoadPending = false;
+    double m_projectLoadProgress = 0.0;
+
+    // Save state / autosave / crash recovery.
+    QString m_currentProjectPath;
+    bool m_dirty = false;
+    // Shared with the save that wrote it, so landing a save costs no copy.
+    std::shared_ptr<const drift::Project> m_savedProject;
+    // A save or package landed: the file now holds `written`; the project is clean only if
+    // nothing changed since it was captured.
+    void landWrite(const SaveCapture &capture, const std::optional<ProjectIdentity> &adopt);
+    // Clean, with `baseline` as what the file holds.
+    void markClean(std::shared_ptr<const drift::Project> baseline);
+    // Bumped by every setDirty(true). A save records it when it captures the document and only
+    // clears the dirty flag if it is unchanged when the write lands: an edit made during the
+    // write is not in the file.
+    quint64 m_dirtyRevision = 0;
+    // The dirty revision the recovery file on disk holds; none yet = the max value. The periodic
+    // snapshot is skipped while it matches: with a long undo history, rewriting an unchanged
+    // project and every history state each interval kept a core busy while Drift sat idle.
+    quint64 m_recoveryRevision = std::numeric_limits<quint64>::max();
+    bool recoveryUpToDate() const { return m_recoveryRevision == m_dirtyRevision; }
+    // From dispatching a background snapshot until its continuation has run on this thread.
+    bool m_recoveryPromotePending = false;
+    // The Save / Save As write running on a worker. Further saves wait here, in order, and each
+    // captures the document when it starts.
+    struct QueuedSave
+    {
+        QUrl url;
+        std::optional<ProjectIdentity> adopt;
+    };
+    QFuture<void> m_saveWrite;
+    bool m_saveInFlight = false;
+    bool m_lastSaveOk = true;
+    QString m_lastSaveError;
+    bool m_lastSaveDroppedHistory = false;
+    QList<QueuedSave> m_queuedSaves;
+    QTimer *m_autosaveTimer = nullptr;
+    // The recovery write running on a worker, and a counter that deleteRecoveryFile() bumps so a
+    // write that finishes after the file was meant to be gone does not bring it back.
+    QFuture<QString> m_recoveryWrite;
+    quint64 m_recoveryGeneration = 0;
+    bool m_recoveryAvailable = false;
+    QVariantMap m_recoveryInfo;
+    QUrl m_pendingStartupProject;
+    QUrl m_lastExternalProject;
+    bool m_uiReady = false;
+    bool m_isolatedSession = false;
+    ProjectFolderController *m_folder = nullptr;
+
+    static constexpr int kAutosaveIntervalMs = 15000;
+    static constexpr int kMaxRecentProjects = 10;
+};

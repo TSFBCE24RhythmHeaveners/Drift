@@ -2,6 +2,8 @@
   "id": "duotone",
   "displayName": "Duotone",
   "category": "artistic",
+  "keywords": ["two color", "gradient map", "poster", "spotify", "two tone"],
+  "thumbnail": "thumbnail.webp",
   "order": 530,
   "parameters": [
     {
@@ -15,13 +17,13 @@
     {
       "identifier": "shadowColor",
       "displayName": "Shadow",
-      "type": "string",
+      "type": "color",
       "defaultValue": "#0a1628"
     },
     {
       "identifier": "highlightColor",
       "displayName": "Highlight",
-      "type": "string",
+      "type": "color",
       "defaultValue": "#ff6b35"
     },
     {

@@ -1,19 +1,25 @@
 import QtQuick
 import QtQuick.Controls.Basic
 import Drift
-import ".."
-
 // Text tab: click a style pack to drop a styled text clip on the timeline
 // (placeholder copy + inline edit). Timed captions live under Subtitles.
-// Styles the user saved from the properties Text tab head the list under "My styles".
+// Styles the user saved from the properties Text tab sit behind the "My styles" chip.
 Item {
     id: root
 
     // A clip landed on the timeline. The phone shell closes the sheet on this —
     // the thing you came for is behind it.
+    property bool pickerMode: false
+    property var headerTabs: []
+    property string headerTabId: ""
+    signal headerTabSelected(string tabId)
+    readonly property bool tabbed: Theme.phone && headerTabs.length > 0
     signal added()
 
+    property string section: "builtin"
+
     readonly property var presets: EditorState.textPresets()
+    readonly property var titleTemplates: EditorState.titleTemplates()
 
     // A QVariantList from an invokable is not reactive, so the section is refreshed by poking
     // this counter from the controller's signal.
@@ -32,8 +38,10 @@ Item {
 
     function importStyle() {
         const url = FileDialogs.openFile(qsTr("Import text style"), [root.styleFileFilter])
-        if (url.toString().length > 0)
+        if (url.toString().length > 0) {
             EditorState.importUserTextPreset(url)
+            root.section = "mine"
+        }
     }
 
     function exportStyle(preset) {
@@ -43,236 +51,197 @@ Item {
             EditorState.exportUserTextPreset(preset.id, url)
     }
 
-    Flickable {
-        anchors.fill: parent
-        contentWidth: width
-        contentHeight: textColumn.height + Theme.spacing3xl
-        clip: true
-        ScrollBar.vertical: AppScrollBar { }
+    Item {
+        id: toolbar
+        width: parent.width
+        height: Theme.phone ? Theme.androidRowHeight : Theme.pagePadding + Theme.controlHeight
+        readonly property real rowY: Theme.phone ? (height - Theme.controlHeight) / 2 : Theme.pagePadding
 
-        Column {
-            id: textColumn
+        AndroidTabStrip {
+            visible: root.tabbed
+            anchors.left: parent.left
+            anchors.leftMargin: Theme.spacingSm
+            anchors.verticalCenter: parent.verticalCenter
+            width: Math.min(naturalWidth, parent.width - 2 * Theme.androidMinTouchTarget - Theme.pagePadding)
+            tabs: root.headerTabs
+            currentId: root.headerTabId
+            onTabSelected: tabId => root.headerTabSelected(tabId)
+        }
+
+        IconButton {
+            id: templatesButton
+            visible: root.tabbed
+            anchors.right: mineButton.left
+            anchors.verticalCenter: parent.verticalCenter
+            glyph: Theme.icons.layers
+            variant: "text"
+            active: root.section === "templates"
+            tooltip: root.section === "templates" ? qsTr("Show built-in styles") : qsTr("Show title templates")
+            onClicked: root.section = root.section === "templates" ? "builtin" : "templates"
+        }
+
+        IconButton {
+            id: mineButton
+            visible: root.tabbed
+            anchors.right: importButton.left
+            anchors.verticalCenter: parent.verticalCenter
+            glyph: Theme.icons.bookmark
+            variant: "text"
+            active: root.section === "mine"
+            tooltip: root.section === "mine" ? qsTr("Show built-in styles") : qsTr("Show my styles")
+            onClicked: root.section = root.section === "mine" ? "builtin" : "mine"
+        }
+
+        Row {
+            visible: !root.tabbed
             x: Theme.pagePadding
-            width: parent.width - Theme.pagePadding * 2
-            spacing: Theme.spacingMd
-            topPadding: Theme.pagePadding
+            y: toolbar.rowY
+            height: Theme.controlHeight
+            spacing: Theme.spacingSm
 
-            Text {
-                width: parent.width
-                wrapMode: Text.WordWrap
-                text: qsTr("Click a style to add text at the playhead. Double-click it on the preview to edit.")
-                color: Theme.mutedForeground
-                font.family: Theme.fontFamily
-                font.pixelSize: Theme.fontSizeXs
-            }
-
-            Item {
-                width: parent.width
-                height: Math.max(myStylesLabel.implicitHeight, importButton.height)
-
-                Text {
-                    id: myStylesLabel
-                    anchors.left: parent.left
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: qsTr("My styles")
-                    color: Theme.panelForeground
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSizeXs
-                    font.weight: Font.Medium
-                }
-
-                IconButton {
-                    id: importButton
-                    anchors.right: parent.right
-                    anchors.verticalCenter: parent.verticalCenter
-                    glyph: Theme.icons.folderInput
-                    variant: "ghost"
-                    tooltip: qsTr("Import a text style…")
-                    onClicked: root.importStyle()
-                }
-            }
-
-            Text {
-                width: parent.width
-                visible: root.userPresets.length === 0
-                wrapMode: Text.WordWrap
-                text: qsTr("Style some text, then use “Save style…” in the properties Text tab to keep it here.")
-                color: Theme.mutedForeground
-                font.family: Theme.fontFamily
-                font.pixelSize: Theme.fontSizeXs
-            }
-
-            Grid {
-                id: userGrid
-                width: parent.width
-                visible: root.userPresets.length > 0
-                columns: Math.max(1, Math.floor((width + Theme.assetCardGap)
-                                                / (Theme.assetCardWidth + Theme.assetCardGap)))
-                columnSpacing: Theme.assetCardGap
-                rowSpacing: Theme.assetCardGap
-
-                Repeater {
-                    model: root.userPresets
-                    delegate: Column {
-                        id: userCard
-                        required property var modelData
-                        width: Theme.assetCardWidth
-                        spacing: Theme.spacingSm
-
-                        scale: userPress.pressed ? 0.97 : (userHover.hovered ? 1.02 : 1.0)
-                        Behavior on scale {
-                            NumberAnimation { duration: Theme.durationFast; easing.type: Theme.easing }
-                        }
-
-                        TextStylePackThumb {
-                            width: parent.width
-                            height: Math.round(width * 0.55)
-                            presetId: userCard.modelData.id
-                            hovered: userHover.hovered
-
-                            HoverHandler {
-                                id: userHover
-                            }
-
-                            TapHandler {
-                                id: userPress
-                                gesturePolicy: TapHandler.ReleaseWithinBounds
-                                onTapped: {
-                                    EditorState.addTextClip("", -1, userCard.modelData.id)
-                                    root.added()
-                                }
-                            }
-
-                            TapHandler {
-                                acceptedButtons: Qt.RightButton
-                                onTapped: cardMenu.popup()
-                            }
-
-                            IconButton {
-                                anchors.top: parent.top
-                                anchors.right: parent.right
-                                anchors.margins: 2
-                                visible: userHover.hovered || cardMenu.visible
-                                glyph: Theme.icons.ellipsis
-                                variant: "ghost"
-                                buttonSize: 20
-                                iconSize: 12
-                                tooltip: qsTr("Style options")
-                                onClicked: cardMenu.popup()
-                            }
-
-                            ThemedContextMenu {
-                                id: cardMenu
-
-                                ThemedMenuItem {
-                                    text: qsTr("Rename…")
-                                    icon.name: Theme.icons.pencil
-                                    onTriggered: renameDialog.openFor(userCard.modelData)
-                                }
-                                ThemedMenuItem {
-                                    text: qsTr("Export…")
-                                    icon.name: Theme.icons.folderOutput
-                                    onTriggered: root.exportStyle(userCard.modelData)
-                                }
-                                ThemedMenuSeparator { }
-                                ThemedMenuItem {
-                                    text: qsTr("Delete")
-                                    icon.name: Theme.icons.trash
-                                    onTriggered: deleteDialog.openFor(userCard.modelData)
-                                }
-                            }
-                        }
-
-                        Text {
-                            width: parent.width
-                            text: userCard.modelData.label
-                            elide: Text.ElideRight
-                            horizontalAlignment: Text.AlignHCenter
-                            color: userHover.hovered ? Theme.panelForeground : Theme.mutedForeground
-                            font.family: Theme.fontFamily
-                            font.pixelSize: Theme.fontSizeXs
-
-                            Behavior on color {
-                                ColorAnimation { duration: Theme.durationFast; easing.type: Theme.easing }
-                            }
-                        }
-                    }
-                }
-            }
-
-            Rectangle {
-                width: parent.width
-                height: Theme.borderWidth
-                color: Theme.panelBorder
-            }
-
-            Text {
-                width: parent.width
+            ThemedChip {
+                anchors.verticalCenter: parent.verticalCenter
                 text: qsTr("Built-in")
-                color: Theme.panelForeground
-                font.family: Theme.fontFamily
-                font.pixelSize: Theme.fontSizeXs
-                font.weight: Font.Medium
+                variant: "outline"
+                selected: root.section === "builtin"
+                onClicked: root.section = "builtin"
             }
 
-            Grid {
-                id: packGrid
-                width: parent.width
-                columns: Math.max(1, Math.floor((width + Theme.assetCardGap)
-                                                / (Theme.assetCardWidth + Theme.assetCardGap)))
-                columnSpacing: Theme.assetCardGap
-                rowSpacing: Theme.assetCardGap
+            ThemedChip {
+                anchors.verticalCenter: parent.verticalCenter
+                text: qsTr("Templates")
+                variant: "outline"
+                selected: root.section === "templates"
+                onClicked: root.section = "templates"
+            }
 
-                Repeater {
-                    model: root.presets
-                    delegate: Column {
-                        id: packCard
-                        required property var modelData
-                        width: Theme.assetCardWidth
-                        spacing: Theme.spacingSm
-
-                        scale: packPress.pressed ? 0.97 : (packHover.hovered ? 1.02 : 1.0)
-                        Behavior on scale {
-                            NumberAnimation { duration: Theme.durationFast; easing.type: Theme.easing }
-                        }
-
-                        TextStylePackThumb {
-                            width: parent.width
-                            height: Math.round(width * 0.55)
-                            presetId: packCard.modelData.id
-                            hovered: packHover.hovered
-
-                            HoverHandler {
-                                id: packHover
-                            }
-
-                            TapHandler {
-                                id: packPress
-                                gesturePolicy: TapHandler.ReleaseWithinBounds
-                                onTapped: {
-                                    EditorState.addTextClip("", -1, packCard.modelData.id)
-                                    root.added()
-                                }
-                            }
-                        }
-
-                        Text {
-                            width: parent.width
-                            text: packCard.modelData.label
-                            elide: Text.ElideRight
-                            horizontalAlignment: Text.AlignHCenter
-                            color: packHover.hovered ? Theme.panelForeground : Theme.mutedForeground
-                            font.family: Theme.fontFamily
-                            font.pixelSize: Theme.fontSizeXs
-
-                            Behavior on color {
-                                ColorAnimation { duration: Theme.durationFast; easing.type: Theme.easing }
-                            }
-                        }
-                    }
-                }
+            ThemedChip {
+                anchors.verticalCenter: parent.verticalCenter
+                text: root.userPresets.length > 0 ? qsTr("My styles · %1").arg(root.userPresets.length)
+                                                  : qsTr("My styles")
+                variant: "outline"
+                selected: root.section === "mine"
+                onClicked: root.section = "mine"
             }
         }
+
+        IconButton {
+            id: importButton
+            anchors.right: parent.right
+            anchors.rightMargin: Theme.phone ? Theme.spacingSm : Theme.pagePadding
+            y: toolbar.rowY
+            buttonSize: Theme.controlHeight
+            glyph: Theme.icons.folderInput
+            variant: "ghost"
+            tooltip: qsTr("Import a text style…")
+            onClicked: root.importStyle()
+        }
+    }
+
+    FontMetrics {
+        id: labelMetrics
+        font.family: Theme.fontFamily
+        font.pixelSize: Theme.fontSizeXs
+    }
+
+    // Built-in packs and the user's own styles are separate grids, switched from the toolbar.
+    GridView {
+        id: packGrid
+        // As many columns as fit at the nominal card size, rounded, with the cards stretched or
+        // squeezed a little to fill the row — a fixed card left a column's worth of empty space.
+        readonly property int columnCount: Math.max(1, Math.round(width / (Theme.assetCardWidth + Theme.assetCardGap)))
+        readonly property real cardSize: Math.floor(width / columnCount) - Theme.assetCardGap
+        x: Theme.pagePadding
+        y: toolbar.height + Theme.spacingSm
+        width: parent.width - Theme.pagePadding * 2 + Theme.assetCardGap
+        height: parent.height - y
+        bottomMargin: Theme.spacing3xl
+        clip: true
+        reuseItems: true
+        boundsBehavior: Flickable.StopAtBounds
+        acceptedButtons: Theme.touchUi ? Qt.LeftButton : Qt.NoButton
+        ScrollBar.vertical: AppScrollBar { }
+        cellWidth: Math.floor(width / columnCount)
+        cellHeight: Math.round(cardSize * 0.55) + Theme.spacingSm
+                    + Math.ceil(labelMetrics.height) + Theme.assetCardGap
+        visible: root.section === "builtin"
+        model: root.presets
+
+        delegate: TextStylePackCard {
+            cardSize: packGrid.cardSize
+            pickerMode: root.pickerMode
+            onAdded: root.added()
+        }
+    }
+
+    GridView {
+        id: templateGrid
+        readonly property int columnCount: Math.max(1, Math.round(width / (Theme.assetCardWidth * 1.4 + Theme.assetCardGap)))
+        readonly property real cardSize: Math.floor(width / columnCount) - Theme.assetCardGap
+        x: Theme.pagePadding
+        y: toolbar.height + Theme.spacingSm
+        width: parent.width - Theme.pagePadding * 2 + Theme.assetCardGap
+        height: parent.height - y
+        bottomMargin: Theme.spacing3xl
+        clip: true
+        reuseItems: true
+        boundsBehavior: Flickable.StopAtBounds
+        acceptedButtons: Theme.touchUi ? Qt.LeftButton : Qt.NoButton
+        ScrollBar.vertical: AppScrollBar { }
+        cellWidth: Math.floor(width / columnCount)
+        cellHeight: Math.round(cardSize * 9 / 16) + Theme.spacingSm
+                    + Math.ceil(labelMetrics.height) + Theme.assetCardGap
+        visible: root.section === "templates"
+        model: root.titleTemplates
+
+        delegate: TitleTemplateCard {
+            cardSize: templateGrid.cardSize
+            onAdded: root.added()
+        }
+    }
+
+    GridView {
+        id: userGrid
+        // As many columns as fit at the nominal card size, rounded, with the cards stretched or
+        // squeezed a little to fill the row — a fixed card left a column's worth of empty space.
+        readonly property int columnCount: Math.max(1, Math.round(width / (Theme.assetCardWidth + Theme.assetCardGap)))
+        readonly property real cardSize: Math.floor(width / columnCount) - Theme.assetCardGap
+        x: Theme.pagePadding
+        y: toolbar.height + Theme.spacingSm
+        width: parent.width - Theme.pagePadding * 2 + Theme.assetCardGap
+        height: parent.height - y
+        bottomMargin: Theme.spacing3xl
+        clip: true
+        reuseItems: true
+        boundsBehavior: Flickable.StopAtBounds
+        acceptedButtons: Theme.touchUi ? Qt.LeftButton : Qt.NoButton
+        ScrollBar.vertical: AppScrollBar { }
+        cellWidth: Math.floor(width / columnCount)
+        cellHeight: Math.round(cardSize * 0.55) + Theme.spacingSm
+                    + Math.ceil(labelMetrics.height) + Theme.assetCardGap
+        visible: root.section === "mine" && root.userPresets.length > 0
+        model: root.userPresets
+
+        delegate: TextStyleUserCard {
+            cardSize: userGrid.cardSize
+            onAdded: root.added()
+            onExportRequested: (preset) => root.exportStyle(preset)
+            onRenameRequested: (preset) => renameDialog.openFor(preset)
+            onDeleteRequested: (preset) => deleteDialog.openFor(preset)
+        }
+    }
+
+    EmptyState {
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: toolbar.height + Math.max(0, (parent.height - toolbar.height - height) / 2)
+        width: Math.min(parent.width - Theme.spacing3xl, 260)
+        visible: root.section === "mine" && root.userPresets.length === 0
+        compact: true
+        glyph: Theme.icons.type
+        title: qsTr("No saved styles")
+        hint: qsTr("Style some text, then use “Save style…” in the properties Text tab to keep it here.")
+        actionText: qsTr("Import")
+        onActionTriggered: root.importStyle()
     }
 
     NameDialog {
@@ -313,7 +282,7 @@ Item {
             wrapMode: Text.WordWrap
             text: qsTr("Remove “%1” from your saved styles? Clips already using it keep their look.")
                       .arg(deleteDialog.presetLabel)
-            color: Theme.panelForeground
+            color: Theme.c.textAssetsTab.foreground
             font.family: Theme.fontFamily
             font.pixelSize: Theme.fontSizeSm
         }

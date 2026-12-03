@@ -1,12 +1,10 @@
 import QtQuick
-import QtQuick.Controls.Basic
 import Drift
-import ".."
 
-// Timeline toolbar: transport/edit actions, scene badge, snap/ripple toggles
-// and zoom controls. Zoom and the time readout are read from and written back
-// to the owning TimelinePanel via `panel`. New tracks are added from the
-// plus button above the track headers.
+// Timeline toolbar: transport, user-arranged edit actions with a More menu, timeline
+// switcher (main / composites), snap/ripple toggles, zoom controls and the overview toggle. Zoom and the
+// time readout are read from and written back to the owning TimelinePanel via `panel`.
+// New tracks are added from the plus button above the track headers.
 Item {
     id: toolbar
 
@@ -15,21 +13,130 @@ Item {
 
     height: Theme.timelineToolbarHeight
 
-    // Appends an action's current binding to its tooltip. Every action here has one,
-    // but only the header's Save button used to show it, so the keyboard route to
-    // anything on this toolbar was undiscoverable. Rebound keys follow automatically
-    // because shortcutFor reads the live map.
-    function withShortcut(label, actionId) {
-        const key = EditorState.shortcutFor(actionId)
-        return key.length > 0 ? qsTr("%1 (%2)").arg(label).arg(key) : label
+    ThemeSlot {
+        slot: "TimelineToolbarBackground"
+        control: toolbar
+        anchors.fill: parent
+        z: -1
+        fallback: Component {
+            Rectangle {
+                anchors.fill: parent
+                color: Theme.c.timelineToolbar.background
+            }
+        }
     }
 
     Rectangle {
         anchors.bottom: parent.bottom
         width: parent.width
         height: 1
-        color: Theme.panelBorder
+        color: Theme.c.timelineToolbar.border
     }
+
+    TimelineToolbarActions {
+        id: actions
+    }
+
+    readonly property var actionMeta: actions.actionMeta
+    readonly property var layout: actions.layout
+
+    function actionTooltip(id) {
+        const meta = actionMeta[id]
+        return meta.label
+    }
+
+    function triggerAction(id) {
+        switch (id) {
+        case "select": panel.timelineTool = ""; break
+        case "cut": panel.timelineTool = panel.timelineTool === "split" ? "" : "split"; break
+        case "trimStart": panel.timelineTool = panel.timelineTool === "trimStart" ? "" : "trimStart"; break
+        case "trimEnd": panel.timelineTool = panel.timelineTool === "trimEnd" ? "" : "trimEnd"; break
+        case "deleteLeft": EditorState.splitSelectedClipLeft(); break
+        case "deleteRight": EditorState.splitSelectedClipRight(); break
+        case "separateAudio": EditorState.separateAudioFromSelection(); break
+        case "unlink": EditorState.unlinkSelectedClips(); break
+        case "link": EditorState.linkSelectedClips(); break
+        case "undo": EditorState.undo(); break
+        case "redo": EditorState.redo(); break
+        case "delete": EditorState.deleteSelectedClip(); break
+        case "copy": EditorState.copySelection(); break
+        case "paste": EditorState.pasteAtPlayhead(); break
+        case "duplicate": EditorState.duplicateSelectedClip(); break
+        case "bookmark": EditorState.toggleBookmarkAtPlayhead(); break
+        case "markIn": EditorState.markWorkAreaIn(); break
+        case "markOut": EditorState.markWorkAreaOut(); break
+        case "loop": EditorState.toggleLoopWorkArea(); break
+        case "clearWorkArea": EditorState.clearWorkArea(); break
+        case "merge": EditorState.mergeSelectedClips(); break
+        case "freeze": EditorState.freezeFrameAtPlayhead(); break
+        case "adjustmentLayer": EditorState.addAdjustmentClip(-1, -1); break
+        case "transformLayer": EditorState.addTransformLayerForSelection(); break
+        case "camera": EditorState.addCameraTrack(); break
+        }
+    }
+
+    function actionEnabled(id) {
+        switch (id) {
+        case "separateAudio": return EditorState.separateAudioAvailable
+        case "unlink": return EditorState.unlinkAvailable
+        case "link": return EditorState.linkAvailable
+        case "undo": return EditorState.undoAvailable
+        case "redo": return EditorState.redoAvailable
+        case "loop": return EditorState.workAreaActive
+        case "clearWorkArea": return EditorState.workAreaInSeconds >= 0
+                                     || EditorState.workAreaOutSeconds >= 0
+        case "merge": return EditorState.mergeAvailable
+        }
+        return true
+    }
+
+    function actionActive(id) {
+        switch (id) {
+        case "select": return panel.timelineTool === ""
+        case "cut": return panel.timelineTool === "split"
+        case "trimStart": return panel.timelineTool === "trimStart"
+        case "trimEnd": return panel.timelineTool === "trimEnd"
+        case "markIn": return EditorState.workAreaInSeconds >= 0
+        case "markOut": return EditorState.workAreaOutSeconds >= 0
+        case "loop": return EditorState.loopWorkAreaEnabled
+        }
+        return false
+    }
+
+    // On the toolbar the A/V pair only appears when it applies to the selection, so a
+    // selection shows one or the other rather than two mostly-disabled buttons.
+    function actionShownOnToolbar(id) {
+        if (id === "separator")
+            return true
+        if (id === "separateAudio")
+            return EditorState.separateAudioAvailable
+        if (id === "unlink")
+            return EditorState.unlinkAvailable
+        if (id === "link")
+            return EditorState.linkAvailable
+        return true
+    }
+
+    // A separator only divides something: not at either end, and not next to another one
+    // (which happens when the buttons between them are all contextually hidden).
+    function separatorNeeded(list, i, shown) {
+        var before = false
+        for (var b = i - 1; b >= 0 && list[b] !== "separator"; b--) {
+            if (shown(list[b])) { before = true; break }
+        }
+        if (!before)
+            return false
+        for (var a = i + 1; a < list.length; a++) {
+            if (list[a] === "separator")
+                return false
+            if (shown(list[a]))
+                return true
+        }
+        return false
+    }
+
+
+    TimelineToolbarHairline { }
 
     Row {
         id: leftControls
@@ -38,305 +145,59 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         spacing: Theme.spacingXs
         // Never runs under the right-hand controls; buttons past the
-        // available width are clipped rather than overlapping.
-        width: Math.max(0, rightControls.x - x - Theme.spacingLg)
+        // available width are clipped rather than overlapping. Worked out from
+        // widths, not x: under RTL mirroring the two groups swap edges.
+        width: Math.max(0, toolbar.width - rightControls.width - Theme.spacingLg * 3)
         clip: true
 
-        IconButton {
+        ThemedButton {
+            variant: "primary"
+            glyph: Theme.icons.plus
+            text: qsTr("Import media")
+            tooltip: qsTr("Add video or audio files directly to the timeline at the playhead")
+            tooltipActionId: "importMedia"
+            height: Math.min(Theme.controlHeightSm, toolbar.height - Theme.spacingXs * 2)
+            topPadding: Theme.spacingXs
+            bottomPadding: Theme.spacingXs
+            enabled: !MediaImport.importing
+            onClicked: toolbar.panel.importMediaDirectlyToTimeline()
+        }
+
+        TimelineToolbarSeparator { }
+
+        TimelineToolbarToolButton {
             glyph: EditorState.playing ? Theme.icons.pause : Theme.icons.play
-            variant: "text"
             tooltip: EditorState.playing ? qsTr("Pause") : qsTr("Play")
             onClicked: EditorState.togglePlayback()
         }
 
-        Text {
-            text: toolbar.panel.formatTime(EditorState.playheadSeconds) + " / " + toolbar.panel.formatTime(EditorState.durationSeconds)
-            color: Theme.mutedForeground
-            font.family: Theme.monoFontFamily
-            font.pixelSize: Theme.fontSizeXs
-            anchors.verticalCenter: parent.verticalCenter
+        TimelineToolbarTimecode {
+            panel: toolbar.panel
         }
 
-        Rectangle {
-            width: Theme.borderWidth
-            height: Theme.spacing3xl
-            color: Theme.panelBorder
-            anchors.verticalCenter: parent.verticalCenter
+        TimelineToolbarSeparator { }
+
+        Repeater {
+            model: toolbar.layout.toolbar
+            delegate: TimelineToolbarActionSlot {
+                host: toolbar
+            }
         }
 
-        // CapCut-style exclusive tool modes: Select is the default; cut tools
-        // stay sticky until you switch back via Select (or V). Clicking the
-        // active cut tool again also returns to Select.
-        IconButton {
-            glyph: Theme.icons.mousePointer
-            variant: "text"
-            tooltip: toolbar.withShortcut(qsTr("Select — normal editing"), "selectTool")
-            active: toolbar.panel.timelineTool === ""
-            onClicked: toolbar.panel.timelineTool = ""
-        }
-        IconButton {
-            glyph: Theme.icons.scissors
-            variant: "text"
-            tooltip: toolbar.withShortcut(qsTr("Cut mode — click a clip to split it"), "bladeTool")
-            active: toolbar.panel.timelineTool === "split"
-            onClicked: toolbar.panel.timelineTool = toolbar.panel.timelineTool === "split" ? "" : "split"
-        }
-
-        // A/V actions belong beside the primary clip tools rather than at the end
-        // of the toolbar. On narrower desktop windows the old placement was clipped,
-        // which made an already-implemented feature look as if it did not exist.
-        // Keep only the action that is relevant to the current selection visible:
-        // embedded A/V -> show audio on its own linked lane; linked pair -> Unlink.
-        IconButton {
-            glyph: Theme.icons.audioLines
-            variant: "text"
-            tooltip: toolbar.withShortcut(qsTr("Show audio on separate track"), "separateAudio")
-            visible: EditorState.separateAudioAvailable
-            enabled: EditorState.separateAudioAvailable
-            onClicked: EditorState.separateAudioFromSelection()
-        }
-        IconButton {
-            glyph: Theme.icons.unlink
-            variant: "text"
-            tooltip: toolbar.withShortcut(qsTr("Unlink video and audio"), "unlink")
-            visible: EditorState.unlinkAvailable
-            enabled: EditorState.unlinkAvailable
-            onClicked: EditorState.unlinkSelectedClips()
-        }
-
-        IconButton {
-            glyph: Theme.icons.trimStart
-            variant: "text"
-            tooltip: qsTr("Trim start — click a clip to drop everything left of the cut")
-            active: toolbar.panel.timelineTool === "trimStart"
-            onClicked: toolbar.panel.timelineTool = toolbar.panel.timelineTool === "trimStart" ? "" : "trimStart"
-        }
-        IconButton {
-            glyph: Theme.icons.trimEnd
-            variant: "text"
-            tooltip: qsTr("Trim end — click a clip to drop everything right of the cut")
-            active: toolbar.panel.timelineTool === "trimEnd"
-            onClicked: toolbar.panel.timelineTool = toolbar.panel.timelineTool === "trimEnd" ? "" : "trimEnd"
-        }
-        // Undo/redo and the clipboard group come before the situational actions
-        // below. This Row clips, and at the minimum window width there is only room
-        // for roughly the first two thirds of it — so the buttons that must never
-        // vanish have to be the ones nearest the left edge. Everything past the
-        // second separator is also reachable from the overflow menu.
-        IconButton {
-            glyph: Theme.icons.undo
-            variant: "text"
-            tooltip: toolbar.withShortcut(qsTr("Undo"), "undo")
-            onClicked: EditorState.undo()
-            enabled: EditorState.undoAvailable
-        }
-        IconButton {
-            glyph: Theme.icons.redo
-            variant: "text"
-            tooltip: toolbar.withShortcut(qsTr("Redo"), "redo")
-            onClicked: EditorState.redo()
-            enabled: EditorState.redoAvailable
-        }
-        IconButton {
-            glyph: Theme.icons.trash
-            variant: "text"
-            tooltip: toolbar.withShortcut(qsTr("Delete clip"), "delete")
-            onClicked: EditorState.deleteSelectedClip()
-        }
-        IconButton {
-            glyph: Theme.icons.copy
-            variant: "text"
-            tooltip: toolbar.withShortcut(qsTr("Copy selection"), "copy")
-            onClicked: EditorState.copySelection()
-        }
-        IconButton {
-            glyph: Theme.icons.clipboardPaste
-            variant: "text"
-            tooltip: toolbar.withShortcut(qsTr("Paste at current time"), "paste")
-            onClicked: EditorState.pasteAtPlayhead()
-        }
-        IconButton {
-            glyph: Theme.icons.copyPlus
-            variant: "text"
-            tooltip: toolbar.withShortcut(qsTr("Duplicate clip"), "duplicate")
-            onClicked: EditorState.duplicateSelectedClip()
-        }
-
-        Rectangle {
-            width: Theme.borderWidth
-            height: Theme.spacing3xl
-            color: Theme.panelBorder
-            anchors.verticalCenter: parent.verticalCenter
-        }
-
-        IconButton {
-            glyph: Theme.icons.bookmark
-            variant: "text"
-            tooltip: toolbar.withShortcut(qsTr("Add/remove bookmark at current time"),
-                                         "toggleBookmark")
-            onClicked: EditorState.toggleBookmarkAtPlayhead()
-        }
-        IconButton {
-            glyph: Theme.icons.setStart
-            variant: "text"
-            tooltip: toolbar.withShortcut(qsTr("Mark work area in"), "markIn")
-            active: EditorState.workAreaInSeconds >= 0
-            onClicked: EditorState.markWorkAreaIn()
-        }
-        IconButton {
-            glyph: Theme.icons.setEnd
-            variant: "text"
-            tooltip: toolbar.withShortcut(qsTr("Mark work area out"), "markOut")
-            active: EditorState.workAreaOutSeconds >= 0
-            onClicked: EditorState.markWorkAreaOut()
-        }
-        IconButton {
-            glyph: Theme.icons.repeat
-            variant: "text"
-            tooltip: toolbar.withShortcut(qsTr("Loop work area playback"), "toggleLoop")
-            active: EditorState.loopWorkAreaEnabled
-            enabled: EditorState.workAreaActive
-            onClicked: EditorState.toggleLoopWorkArea()
-        }
-        IconButton {
-            glyph: Theme.icons.x
-            variant: "text"
-            tooltip: toolbar.withShortcut(qsTr("Clear work area"), "clearInOut")
-            enabled: EditorState.workAreaInSeconds >= 0 || EditorState.workAreaOutSeconds >= 0
-            onClicked: EditorState.clearWorkArea()
-        }
-        IconButton {
-            glyph: Theme.icons.linkTwo
-            variant: "text"
-            tooltip: toolbar.withShortcut(qsTr("Merge adjacent clips"), "merge")
-            enabled: EditorState.mergeAvailable
-            onClicked: EditorState.mergeSelectedClips()
-        }
-        IconButton {
-            glyph: Theme.icons.snowflake
-            variant: "text"
-            tooltip: qsTr("Freeze frame at current time")
-            onClicked: EditorState.freezeFrameAtPlayhead()
+        TimelineToolbarOverflowButton {
+            id: overflowButton
+            host: toolbar
+            onCustomizeRequested: customizeDialog.open()
         }
     }
 
-    // Reachable form of whatever `leftControls` had to clip. Appears only when the
-    // Row actually overflows, so at a normal window width nothing changes.
-    IconButton {
-        id: overflowButton
-        anchors.left: leftControls.left
-        anchors.leftMargin: Math.max(0, leftControls.width - width)
-        anchors.verticalCenter: parent.verticalCenter
-        visible: leftControls.implicitWidth > leftControls.width
-        glyph: Theme.icons.ellipsis
-        variant: "text"
-        tooltip: qsTr("More edit actions")
-        active: overflowMenu.opened
-        onClicked: overflowMenu.opened ? overflowMenu.close()
-                                       : overflowMenu.popup(0, overflowButton.height)
-
-        ThemedContextMenu {
-            id: overflowMenu
-
-            ThemedMenuItem {
-                text: qsTr("Add/remove bookmark at current time")
-                icon.name: Theme.icons.bookmark
-                onTriggered: EditorState.toggleBookmarkAtPlayhead()
-            }
-            ThemedMenuItem {
-                text: toolbar.withShortcut(qsTr("Mark work area in"), "markIn")
-                icon.name: Theme.icons.setStart
-                onTriggered: EditorState.markWorkAreaIn()
-            }
-            ThemedMenuItem {
-                text: toolbar.withShortcut(qsTr("Mark work area out"), "markOut")
-                icon.name: Theme.icons.setEnd
-                onTriggered: EditorState.markWorkAreaOut()
-            }
-            ThemedMenuItem {
-                text: toolbar.withShortcut(qsTr("Loop work area playback"), "toggleLoop")
-                icon.name: Theme.icons.repeat
-                enabled: EditorState.workAreaActive
-                onTriggered: EditorState.toggleLoopWorkArea()
-            }
-            ThemedMenuItem {
-                text: toolbar.withShortcut(qsTr("Clear work area"), "clearInOut")
-                icon.name: Theme.icons.x
-                enabled: EditorState.workAreaInSeconds >= 0 || EditorState.workAreaOutSeconds >= 0
-                onTriggered: EditorState.clearWorkArea()
-            }
-            ThemedMenuSeparator { }
-            ThemedMenuItem {
-                text: qsTr("Show audio on separate track")
-                icon.name: Theme.icons.audioLines
-                enabled: EditorState.separateAudioAvailable
-                onTriggered: EditorState.separateAudioFromSelection()
-            }
-            ThemedMenuItem {
-                text: qsTr("Unlink video and audio")
-                icon.name: Theme.icons.unlink
-                enabled: EditorState.unlinkAvailable
-                onTriggered: EditorState.unlinkSelectedClips()
-            }
-            ThemedMenuItem {
-                text: qsTr("Merge adjacent clips")
-                icon.name: Theme.icons.linkTwo
-                enabled: EditorState.mergeAvailable
-                onTriggered: EditorState.mergeSelectedClips()
-            }
-            ThemedMenuItem {
-                text: qsTr("Freeze frame at current time")
-                icon.name: Theme.icons.snowflake
-                onTriggered: EditorState.freezeFrameAtPlayhead()
-            }
-            ThemedMenuSeparator { }
-            ThemedMenuItem {
-                text: qsTr("Add adjustment layer")
-                icon.name: Theme.icons.wand
-                onTriggered: EditorState.addAdjustmentClip(-1, -1)
-            }
-        }
+    TimelineToolbarCustomizeDialog {
+        id: customizeDialog
     }
 
-    Rectangle {
-        id: sceneBadge
-
-        // Sits between the two button groups, which are anchored to the
-        // toolbar edges and grow freely. Prefer dead centre, but slide
-        // aside to stay clear of them, and drop out entirely once the
-        // gap can no longer fit the badge.
-        readonly property real gapStart: leftControls.x + leftControls.width + 12
-        readonly property real gapEnd: rightControls.x - 12
-
-        x: Math.max(gapStart, Math.min((toolbar.width - width) / 2, gapEnd - width))
-        anchors.verticalCenter: parent.verticalCenter
-        visible: gapEnd - gapStart >= width
-        width: sceneRow.implicitWidth + 20
-        height: 26
-        radius: Theme.radiusSm
-        color: "transparent"
-        border.width: 1
-        border.color: Qt.rgba(Theme.panelForeground.r, Theme.panelForeground.g, Theme.panelForeground.b, 0.1)
-
-        Row {
-            id: sceneRow
-            anchors.centerIn: parent
-            spacing: 6
-
-            Text {
-                text: qsTr("Scene 1")
-                color: Theme.panelForeground
-                font.family: Theme.fontFamily
-                font.pixelSize: Theme.fontSizeSm
-                anchors.verticalCenter: parent.verticalCenter
-            }
-            IconGlyph {
-                glyph: Theme.icons.layers
-                iconSize: 14
-                iconColor: Theme.mutedForeground
-                anchors.verticalCenter: parent.verticalCenter
-            }
-        }
+    TimelineSequenceTabs {
+        leftGroup: leftControls
+        rightGroup: rightControls
     }
 
     Row {
@@ -346,96 +207,74 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         spacing: Theme.spacingSm
 
-        IconButton {
-            id: magnetButton
-            glyph: Theme.icons.magnet
-            variant: "text"
-            tooltip: qsTr("Toggle snapping")
-            active: EditorState.snapEnabled
-            onClicked: EditorState.snapEnabled = !EditorState.snapEnabled
-        }
-        IconButton {
-            id: rippleButton
-            glyph: Theme.icons.foldHorizontal
-            variant: "text"
-            tooltip: qsTr("Close gaps when trimming")
-            active: EditorState.rippleEnabled
-            onClicked: EditorState.rippleEnabled = !EditorState.rippleEnabled
-        }
-        IconButton {
-            id: overlapButton
+        TimelineToolbarToolButton {
             glyph: Theme.icons.option
-            variant: "text"
             tooltip: qsTr("Allow clip overlap")
+            tooltipBody: qsTr("Let clips sit on top of each other on one track instead of pushing apart.")
+            tooltipActionId: "toggleOverlap"
             active: EditorState.allowClipOverlap
             onClicked: EditorState.allowClipOverlap = !EditorState.allowClipOverlap
         }
-
-        Rectangle {
-            width: Theme.borderWidth
-            height: Theme.spacing3xl
-            color: Theme.panelBorder
-            anchors.verticalCenter: parent.verticalCenter
+        TimelineToolbarToolButton {
+            glyph: Theme.icons.locateFixed
+            tooltip: qsTr("Auto-select")
+            tooltipBody: qsTr("Selects the clip under the playhead as you move it, so the inspector follows.")
+            tooltipIllustration: Component { AutoSelectIllustration { } }
+            tooltipActionId: "toggleAutoSelect"
+            active: EditorState.preferences.autoSelectUnderPlayhead
+            onClicked: EditorState.preferences.autoSelectUnderPlayhead = !EditorState.preferences.autoSelectUnderPlayhead
         }
 
-        IconButton {
-            glyph: Theme.icons.zoomOut
-            variant: "text"
-            tooltip: qsTr("Zoom out")
-            onClicked: toolbar.panel.setZoom(toolbar.panel.zoom / 1.5)
+        TimelineToolbarSeparator { }
+
+        // Keep the magnetic tools next to zoom, where CapCut users expect them.
+        TimelineToolbarToolButton {
+            glyph: Theme.icons.magnet
+            tooltip: qsTr("Snapping")
+            tooltipBody: qsTr("Clips and the playhead snap to neighbouring edges so cuts line up exactly.")
+            tooltipIllustration: Component { SnappingIllustration { } }
+            tooltipActionId: "toggleSnapping"
+            active: EditorState.snapEnabled
+            onClicked: EditorState.snapEnabled = !EditorState.snapEnabled
         }
-        ThemedSlider {
-            id: zoomSlider
-            label: qsTr("Timeline zoom")
-            width: 112
-            anchors.verticalCenter: parent.verticalCenter
-            // Logarithmic mapping so the wide zoom range stays controllable.
-            from: 0
-            to: 1
-            value: Math.log(toolbar.panel.zoom / toolbar.panel.minZoom) / Math.log(toolbar.panel.maxZoom / toolbar.panel.minZoom)
-            onMoved: toolbar.panel.setZoom(
-                toolbar.panel.minZoom * Math.pow(toolbar.panel.maxZoom / toolbar.panel.minZoom, value))
-            // There was no zoom readout anywhere, so the current level
-            // was simply unknowable.
-            valueFormatter: function () {
-                return qsTr("Zoom %1×").arg(toolbar.panel.zoom.toFixed(2))
-            }
+        TimelineToolbarToolButton {
+            glyph: Theme.icons.foldHorizontal
+            tooltip: qsTr("Ripple editing")
+            tooltipBody: qsTr("When you trim or delete, later clips shift to close or open the gap.")
+            tooltipIllustration: Component { RippleIllustration { } }
+            tooltipActionId: "toggleRipple"
+            active: EditorState.rippleEnabled
+            onClicked: EditorState.rippleEnabled = !EditorState.rippleEnabled
         }
 
-        // Numeric zoom level, and a click target to return to 1×.
-        Text {
-            anchors.verticalCenter: parent.verticalCenter
-            width: 44
-            text: toolbar.panel.zoom.toFixed(2) + "×"
-            color: Theme.mutedForeground
-            font.family: Theme.monoFontFamily
-            font.pixelSize: Theme.fontSizeTick
-            horizontalAlignment: Text.AlignHCenter
-
-            ThemedToolTip {
-                text: qsTr("Zoom level — click to reset to 1×. Ctrl+wheel over the timeline also zooms.")
-                visible: zoomLabelMouse.containsMouse
-            }
-
-            MouseArea {
-                id: zoomLabelMouse
-                anchors.fill: parent
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onClicked: toolbar.panel.setZoom(1.0)
-            }
+        TimelineToolbarZoomControl {
+            host: toolbar
         }
-        IconButton {
-            glyph: Theme.icons.zoomIn
-            variant: "text"
-            tooltip: qsTr("Zoom in")
-            onClicked: toolbar.panel.setZoom(toolbar.panel.zoom * 1.5)
+
+        TimelineToolbarSeparator { }
+
+        TimelineToolbarToolButton {
+            glyph: Theme.icons.slidersVertical
+            tooltip: qsTr("Toggle audio mixer strip")
+            tooltipActionId: "toggleMixerStrip"
+            active: EditorState.preferences.audioMixerVisible
+            onClicked: EditorState.preferences.audioMixerVisible = !EditorState.preferences.audioMixerVisible
         }
-        IconButton {
-            glyph: Theme.icons.zoomFit
-            variant: "text"
-            tooltip: qsTr("Fit timeline in view")
-            onClicked: toolbar.panel.fitZoom()
+
+        TimelineToolbarToolButton {
+            glyph: Theme.icons.spline
+            tooltip: qsTr("Toggle keyframe strip")
+            tooltipActionId: "toggleKeyframeStrip"
+            active: EditorState.preferences.keyframeStripVisible
+            onClicked: EditorState.preferences.keyframeStripVisible = !EditorState.preferences.keyframeStripVisible
+        }
+
+        TimelineToolbarToolButton {
+            glyph: Theme.icons.panelTop
+            tooltip: qsTr("Timeline overview — a minimap of the whole project; click or drag it to jump the view")
+            tooltipActionId: "toggleOverview"
+            active: EditorState.preferences.timelineOverviewVisible
+            onClicked: EditorState.preferences.timelineOverviewVisible = !EditorState.preferences.timelineOverviewVisible
         }
     }
 }

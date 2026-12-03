@@ -10,10 +10,12 @@ Column {
 
     required property var propDef       // {key, label, def, decimals}
     required property var keyframeList  // [{seconds, value}, ...] for this property
-    // Easing is a property of the key at the playhead, not of the whole track. Hand-dragged
-    // tangents match no preset, which is what leaves every chip unlit.
-    readonly property string interpolationMode:
-        (activeKey && !activeKey.custom) ? (activeKey.easing || "linear") : ""
+    property string aspectPartnerKey: "" // when set, edits also scale this property by the ratio taken at edit start
+    property real aspectPartnerDef: 0
+    property real aspectRatio: 1
+    property string linkedPropKey: ""   // partner property whose keyframes stay in lockstep (e.g. x with y)
+    // The phone shell opens easing in a bottom sheet instead of the popup.
+    property bool useSheet: ShellBridge.phoneShell
 
     // When true, the value is edited through a slider + readout instead of a
     // numeric text field. Drags are coalesced into a single undo entry via
@@ -21,13 +23,25 @@ Column {
     property bool useSlider: false
     property real sliderFrom: 0
     property real sliderTo: 1
+    // Snaps the slider to multiples of this (whole-number effect params); 0 is continuous.
+    property real sliderStep: 0
+    property var sliderGradient: []
+    // Static values can be dragged during playback. Keyed ones (or any with Auto keyframes on)
+    // stay locked: the write lands at the moving playhead, dropping a key per move.
+    property bool editableWhilePlaying: false
     property bool percent: false
+    // Stored value times this is what the row shows and accepts (a scale factor edited as pixels).
+    property real displayFactor: 1
+    // Phone layout: a reset button after the readout, running this EditorState transform group reset.
+    property string resetGroup: ""
     property string unit: "" // e.g. "°" — appended to the numeric readout
     // Show the slider readout in decibels with the percentage after it, for gain properties
     // where dB is the scale the value is actually read on. Only meaningful with `percent`,
     // and deliberately display-only: the stored value, the slider taper and typed input all
     // stay linear amplitude.
     property bool decibels: false
+    // Phone rows only: extra controls (a link toggle) after the readout.
+    default property alias trailing: compactExtra.data
 
     // An animated property is tinted with its curve colour so the row, its chip and its curve on
     // the keyframe strip read as one series. Clicking the label switches the animation off without
@@ -40,7 +54,15 @@ Column {
     }
     readonly property color graphColor: Theme.keyframeCurveColor(propDef.key)
 
-    spacing: 4
+    spacing: compactRow ? 0 : (Theme.touchInput ? Theme.spacingXs : 4)
+
+    // On a phone the readout joins the label above the slider and the slider takes the full width,
+    // and the key buttons grow to finger size.
+    readonly property bool phoneLayout: Theme.touchInput && useSlider
+    // On a phone each property is one line: key button, label, slider, readout.
+    readonly property bool compactRow: Theme.phone && useSlider
+    readonly property real keyButtonSize: Theme.touchInput ? (Theme.phone ? Theme.androidIconButtonVisual : Theme.androidMinTouchTarget) : 24
+    readonly property real navButtonSize: Theme.touchInput ? (Theme.phone ? 28 : Theme.androidMinTouchTarget - Theme.spacingMd) : 20
 
     // Bumped whenever external state that affects the displayed value changes.
     // TextField/Slider bindings are fragile once the user interacts; this forces
@@ -48,6 +70,10 @@ Column {
     property int valueRevision: 0
     property bool editing: false
     property real liveValue: 0
+    // Set while another control (a preview handle, a twin slider) is dragging this property.
+    // Those drags skip tracksChanged, so propDef.def is stale until they commit and the value
+    // has to come from the engine.
+    property bool liveSynced: false
 
     readonly property var activeKey: {
         void valueRevision
@@ -55,15 +81,26 @@ Column {
     }
     readonly property real currentValue: {
         void valueRevision
+        void liveSynced
         void keyframeList
-        void EditorState.playheadSeconds
         return valueAtPlayhead()
     }
     readonly property real displayedValue: editing ? liveValue : currentValue
 
     function bumpValue() {
+        liveSynced = false
         valueRevision++
         syncEditors()
+    }
+
+    function matchesKey(keys) {
+        const key = propDef.key
+        for (let i = 0; i < keys.length; ++i) {
+            const k = keys[i]
+            if (k === key || (k.endsWith(".*") && key.startsWith(k.slice(0, -1))))
+                return true
+        }
+        return false
     }
 
     function syncEditors() {
@@ -78,20 +115,20 @@ Column {
     function formatValue(v) {
         if (percent)
             return Math.round(v * 100).toString()
-        return Number(v).toFixed(propDef.decimals)
+        return Number(v * displayFactor).toFixed(propDef.decimals)
     }
 
     function parseInput(text) {
         const v = parseFloat(text)
         if (isNaN(v))
             return NaN
-        return percent ? v / 100 : v
+        return percent ? v / 100 : v / displayFactor
     }
 
     function displayReadout(v) {
         if (percent)
             return Math.round(v * 100) + "%"
-        const body = Number(v).toFixed(propDef.decimals)
+        const body = Number(v * displayFactor).toFixed(propDef.decimals)
         return unit.length > 0 ? body + unit : body
     }
 
@@ -113,18 +150,23 @@ Column {
     // Asks the engine rather than reimplementing evaluateAt here. This used to be a JS mirror
     // of the interpolation math that had to be kept in sync with Keyframe.h by hand — which
     // stopped being tractable once keys grew individual bezier tangents.
+    //
+    // The playhead is read only past the early returns, and as the inspector's throttled copy:
+    // a binding depends on what it actually read, so a row with no keys never re-evaluates for
+    // playback at all.
     function valueAtPlayhead() {
-        if (!keyframeList || keyframeList.length === 0)
+        if (!liveSynced && (!keyframeList || keyframeList.length === 0))
             return propDef.def
         return EditorState.propertyValueAt(EditorState.selectedTrack, EditorState.selectedClip,
-                                           propDef.key, EditorState.playheadSeconds, propDef.def)
+                                           propDef.key, EditorState.inspectorPlayheadSeconds,
+                                           propDef.def)
     }
 
     function keyframeAtPlayhead() {
-        if (!keyframeList)
+        if (!keyframeList || keyframeList.length === 0)
             return null
 
-        const t = EditorState.playheadSeconds
+        const t = EditorState.inspectorPlayheadSeconds
         const tolerance = 1 / 30
         let best = null
         for (let i = 0; i < keyframeList.length; ++i) {
@@ -136,25 +178,136 @@ Column {
         return best
     }
 
+    // Value per pixel of scrub and per arrow/wheel nudge. A continuous slider crosses its range
+    // in about 200 px; a typed field moves by its last displayed digit.
+    readonly property real scrubStep: {
+        const precision = percent ? 0.01 : Math.pow(10, -propDef.decimals) / displayFactor
+        if (!useSlider)
+            return precision
+        return sliderStep > 0 ? sliderStep : Math.max(precision, (sliderTo - sliderFrom) / 200)
+    }
+    readonly property bool scrubLocked: EditorState.playing
+                                        && (!editableWhilePlaying || animated || EditorState.autoKeyEnabled)
+    property real scrubStart: 0
+
+    function limitValue(v) {
+        if (useSlider) {
+            v = Math.max(sliderFrom, Math.min(sliderTo, v))
+            if (sliderStep > 0)
+                v = sliderFrom + Math.round((v - sliderFrom) / sliderStep) * sliderStep
+        }
+        if (displayFactor !== 1)
+            return Number((v * displayFactor).toFixed(propDef.decimals)) / displayFactor
+        return Number(v.toFixed(percent ? 2 : propDef.decimals))
+    }
+
+    function captureAspect() {
+        if (aspectPartnerKey === "")
+            return
+        const own = currentValue
+        const partner = EditorState.propertyValueAt(EditorState.selectedTrack, EditorState.selectedClip,
+                                                    aspectPartnerKey, EditorState.inspectorPlayheadSeconds,
+                                                    aspectPartnerDef)
+        aspectRatio = own > 0 ? partner / own : 1
+    }
+
+    function previewPartner(v) {
+        if (aspectPartnerKey === "")
+            return
+        EditorState.previewSetClipKeyframe(EditorState.selectedTrack, EditorState.selectedClip,
+                                           aspectPartnerKey, EditorState.playheadSeconds,
+                                           Math.max(0.05, Math.min(1, v * aspectRatio)))
+    }
+
+    function beginScrub() {
+        captureAspect()
+        editing = true
+        liveValue = currentValue
+        scrubStart = currentValue
+        EditorState.showKeyframeGraphProperty(propDef.key)
+        EditorState.beginPreviewDrag(qsTr("Edit %1").arg(propDef.label))
+    }
+
+    function scrubTo(steps) {
+        liveValue = limitValue(scrubStart + steps * scrubStep)
+        if (!useSlider)
+            valueField.text = formatValue(liveValue)
+        EditorState.previewSetClipKeyframe(EditorState.selectedTrack, EditorState.selectedClip,
+                                           propDef.key, EditorState.playheadSeconds, liveValue)
+        previewPartner(liveValue)
+    }
+
+    function endScrub() {
+        EditorState.commitPreviewDrag()
+        editing = false
+        syncEditors()
+    }
+
+    // Arrow keys and the wheel while a field is focused: step from what is typed and commit.
+    function nudge(field, steps) {
+        const typed = parseInput(field.text)
+        const v = limitValue((isNaN(typed) ? currentValue : typed) + steps * scrubStep)
+        liveValue = v
+        field.text = formatValue(v)
+        commitValue(v)
+    }
+
     function commitValue(v) {
         if (isNaN(v))
             return
         EditorState.showKeyframeGraphProperty(root.propDef.key)
+        if (root.aspectPartnerKey !== "") {
+            root.captureAspect()
+            EditorState.beginPreviewDrag(qsTr("Edit %1").arg(root.propDef.label))
+            EditorState.previewSetClipKeyframe(EditorState.selectedTrack, EditorState.selectedClip,
+                                               root.propDef.key, EditorState.playheadSeconds, v)
+            root.previewPartner(v)
+            EditorState.commitPreviewDrag()
+            return
+        }
         EditorState.setClipKeyframe(
             EditorState.selectedTrack, EditorState.selectedClip, root.propDef.key,
             EditorState.playheadSeconds, v)
     }
 
-    function setInterpolation(mode) {
+    // Read from the engine: the segment's easing is not a field on the key, and the preset
+    // match is what the button's tooltip names.
+    readonly property var easingState: {
+        void valueRevision
+        if (!activeKey || keyframeList.length < 2)
+            return ({})
+        return EditorState.keyframeSegmentEasing(EditorState.selectedTrack, EditorState.selectedClip,
+                                                 propDef.key, activeKey.seconds)
+    }
+    readonly property string easingLabel: {
+        void valueRevision
+        const id = easingState.presetId
+        if (!id)
+            return qsTr("Custom")
+        const presets = EditorState.easingPresets()
+        for (let i = 0; i < presets.length; ++i) {
+            if (presets[i].id === id)
+                return presets[i].label
+        }
+        return qsTr("Custom")
+    }
+
+    function openEasingPicker() {
         EditorState.showKeyframeGraphProperty(root.propDef.key)
-        EditorState.setKeyframeInterpolation(
-            EditorState.selectedTrack, EditorState.selectedClip, root.propDef.key, mode)
+        if (root.useSheet) {
+            ShellBridge.easingSheetRequested(EditorState.selectedTrack, EditorState.selectedClip,
+                                             root.propDef.key, root.propDef.label, activeKey.seconds)
+            return
+        }
+        easingPopupLoader.active = true
+        easingPopupLoader.item.openFor(EditorState.selectedTrack, EditorState.selectedClip,
+                                       root.propDef.key, activeKey.seconds)
     }
 
     readonly property bool hasPrevKeyframe: {
         if (!keyframeList || keyframeList.length === 0)
             return false
-        const t = EditorState.playheadSeconds
+        const t = EditorState.inspectorPlayheadSeconds
         const tolerance = 1 / 30
         for (let i = 0; i < keyframeList.length; ++i) {
             if (keyframeList[i].seconds < t - tolerance)
@@ -166,7 +319,7 @@ Column {
     readonly property bool hasNextKeyframe: {
         if (!keyframeList || keyframeList.length === 0)
             return false
-        const t = EditorState.playheadSeconds
+        const t = EditorState.inspectorPlayheadSeconds
         const tolerance = 1 / 30
         for (let i = 0; i < keyframeList.length; ++i) {
             if (keyframeList[i].seconds > t + tolerance)
@@ -214,25 +367,62 @@ Column {
     Connections {
         target: EditorState
         function onSelectedClipDataChanged() { root.bumpValue() }
-        function onPlayheadSecondsChanged() { root.bumpValue() }
         function onTracksChanged() { root.bumpValue() }
+        function onEasingPresetsChanged() { root.valueRevision++ }
+        function onClipPropertiesPreviewed(trackIndex, clipIndex, keys) {
+            if (root.editing || !root.matchesKey(keys))
+                return
+            root.liveSynced = true
+            root.valueRevision++
+            root.syncEditors()
+        }
+    }
+
+    Component.onDestruction: {
+        if (valueSlider.pressed)
+            EditorState.commitPreviewDrag()
     }
 
     Component.onCompleted: syncEditors()
     onKeyframeListChanged: bumpValue()
+    onCurrentValueChanged: syncEditors()
 
     Item {
+        visible: !root.compactRow
         width: root.width
-        height: headerRow.height
+        height: Math.max(headerRow.height, root.phoneLayout ? headerReadout.height : 0, headerReset.visible ? headerReset.height : 0)
+
+        IconButton {
+            id: headerReset
+            visible: root.phoneLayout && root.resetGroup !== ""
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            buttonSize: Theme.androidMinTouchTarget
+            iconSize: Theme.iconSizeBase
+            glyph: Theme.icons.reset
+            Accessible.name: qsTr("Reset %1").arg(root.propDef.label.toLowerCase())
+            onClicked: EditorState.resetClipTransformGroup(
+                           EditorState.selectedTrack, EditorState.selectedClip, root.resetGroup)
+        }
+
+        Item {
+            id: headerReadout
+            anchors.right: headerReset.visible ? headerReset.left : parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            width: root.phoneLayout ? readoutBox.width : 0
+            height: root.phoneLayout ? readoutBox.height : 0
+        }
 
         Row {
             id: headerRow
+            anchors.verticalCenter: parent.verticalCenter
             width: parent.width
             spacing: 6
 
             KeyframeDiamond {
                 id: diamond
                 anchors.verticalCenter: parent.verticalCenter
+                visible: !root.phoneLayout || root.animated
                 accentColor: root.graphColor
                 animated: root.animated
                 keysEnabled: root.keyframesEnabled
@@ -250,16 +440,20 @@ Column {
                 id: labelZone
                 anchors.verticalCenter: parent.verticalCenter
                 height: labelText.implicitHeight
-                width: Math.max(24, parent.width - diamond.width - linChip.width - easeChip.width
-                                      - holdChip.width - parent.spacing * 4)
+                width: Math.max(24, parent.width - diamond.width
+                                      - (easingButton.visible ? easingButton.width + parent.spacing : 0)
+                                      - (root.phoneLayout ? headerReadout.width + parent.spacing : 0)
+                                      - (headerReset.visible ? headerReset.width : 0)
+                                      - parent.spacing)
 
                 Text {
                     id: labelText
                     text: root.propDef.label
-                    color: root.animated && root.keyframesEnabled ? Theme.panelForeground
-                                                                  : Theme.mutedForeground
+                    color: root.animated && root.keyframesEnabled || root.phoneLayout
+                           ? Theme.c.propertyKeyframeRow.foreground
+                           : Theme.c.propertyKeyframeRow.foregroundMuted
                     font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSizeXs
+                    font.pixelSize: root.phoneLayout ? Theme.fontSizeSm : Theme.fontSizeXs
                     font.weight: root.animated && root.keyframesEnabled ? Font.Medium : Font.Normal
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
@@ -268,43 +462,57 @@ Column {
                 }
             }
 
-            ThemedChip {
-                id: linChip
-                text: qsTr("Straight")
-                tooltip: qsTr("Straight — changes at a steady rate between keyframes")
-                selected: root.interpolationMode === "linear"
-                enabled: root.activeKey !== null
-                chipHeight: 18
-                horizontalPadding: Theme.spacingSm
-                width: 28
+            Item {
+                id: easingButton
+                readonly property real buttonSize: Theme.touchInput ? (Theme.phone ? 28 : Theme.androidMinTouchTarget - Theme.spacingMd) : 22
+                parent: root.compactRow ? valueRow : headerRow
+                visible: root.activeKey !== null && root.keyframeList.length >= 2
                 anchors.verticalCenter: parent.verticalCenter
-                onClicked: root.setInterpolation("linear")
-            }
+                width: buttonSize
+                height: buttonSize
 
-            ThemedChip {
-                id: easeChip
-                text: qsTr("Ease")
-                tooltip: qsTr("Ease — accelerates out and decelerates in")
-                selected: root.interpolationMode === "ease"
-                enabled: root.activeKey !== null
-                chipHeight: 18
-                horizontalPadding: Theme.spacingSm
-                width: 36
-                anchors.verticalCenter: parent.verticalCenter
-                onClicked: root.setInterpolation("ease")
-            }
+                Rectangle {
+                    anchors.fill: parent
+                    radius: Theme.c.propertyKeyframeRow.radius
+                    color: easingArea.containsMouse ? Theme.c.propertyKeyframeRow.backgroundHover
+                                                    : "transparent"
 
-            ThemedChip {
-                id: holdChip
-                text: qsTr("Jump")
-                tooltip: qsTr("Jump — holds the value until the next keyframe")
-                selected: root.interpolationMode === "hold"
-                enabled: root.activeKey !== null
-                chipHeight: 18
-                horizontalPadding: Theme.spacingSm
-                width: 34
-                anchors.verticalCenter: parent.verticalCenter
-                onClicked: root.setInterpolation("hold")
+                    Behavior on color {
+                        ColorAnimation { duration: Theme.durationFast; easing.type: Theme.easing }
+                    }
+                }
+
+                EasingThumb {
+                    anchors.centerIn: parent
+                    width: easingButton.buttonSize - 4
+                    height: easingButton.buttonSize - 4
+                    showBackground: false
+                    samples: root.easingState.samples ? root.easingState.samples : []
+                    curveColor: root.graphColor
+                }
+
+                MouseArea {
+                    id: easingArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: root.openEasingPicker()
+                    onWheel: (wheel) => { wheel.accepted = false }
+                }
+
+                ThemedToolTip {
+                    text: qsTr("Easing: %1 — click to change").arg(root.easingLabel)
+                    visible: easingArea.containsMouse
+                }
+
+                Loader {
+                    id: easingPopupLoader
+                    active: false
+                    sourceComponent: EasingPickerPopup {
+                        anchorItem: easingButton
+                        propLabel: root.propDef.label
+                    }
+                }
             }
         }
     }
@@ -316,17 +524,22 @@ Column {
         spacing: 6
         // Width left for the editor once the key button has taken its share.
         readonly property real editorWidth: width - (root.animated ? keyframeNavRow.width : singleKeyButton.width) - spacing
+                                            - (root.compactRow ? compactLabel.width + spacing + compactReset.width
+                                                                 + (compactReset.visible ? spacing : 0)
+                                                                 + (compactExtra.children.length > 0 ? compactExtra.width + spacing : 0)
+                                                                 + (easingButton.visible ? easingButton.width + spacing : 0)
+                                                               : 0)
 
         Row {
             id: keyframeNavRow
-            spacing: 2
+            spacing: Theme.touchInput ? 0 : 2
             anchors.verticalCenter: parent.verticalCenter
             visible: root.animated
 
             IconButton {
                 id: prevKeyButton
-                buttonSize: 20
-                iconSize: 12
+                buttonSize: root.navButtonSize
+                iconSize: root.phoneLayout ? Theme.iconSizeBase : 12
                 glyph: Theme.icons.chevronLeft
                 tooltip: qsTr("Previous keyframe")
                 enabled: root.hasPrevKeyframe
@@ -338,8 +551,8 @@ Column {
 
             IconButton {
                 id: keyButton
-                buttonSize: 24
-                iconSize: 16
+                buttonSize: root.keyButtonSize
+                iconSize: root.phoneLayout ? Theme.iconSizeLg : 16
                 glyph: root.activeKey ? Theme.icons.diamondMinus : Theme.icons.diamondPlus
                 tooltip: root.activeKey
                          ? qsTr("Remove %1's keyframe at the playhead").arg(root.propDef.label)
@@ -358,8 +571,8 @@ Column {
 
             IconButton {
                 id: nextKeyButton
-                buttonSize: 20
-                iconSize: 12
+                buttonSize: root.navButtonSize
+                iconSize: root.phoneLayout ? Theme.iconSizeBase : 12
                 glyph: Theme.icons.chevronRight
                 tooltip: qsTr("Next keyframe")
                 enabled: root.hasNextKeyframe
@@ -374,13 +587,46 @@ Column {
             id: singleKeyButton
             visible: !root.animated
             anchors.verticalCenter: parent.verticalCenter
-            buttonSize: 24
-            iconSize: 16
+            buttonSize: root.keyButtonSize
+            iconSize: root.phoneLayout ? Theme.iconSizeLg : 16
             glyph: Theme.icons.diamondPlus
             tooltip: qsTr("Add a keyframe for %1 at the playhead").arg(root.propDef.label)
             onClicked: {
                 EditorState.showKeyframeGraphProperty(root.propDef.key)
                 root.commitValue(root.currentValue)
+            }
+        }
+
+        Row {
+            id: compactLabel
+            visible: root.compactRow
+            width: root.compactRow ? Theme.phoneLabelWidth : 0
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 4
+
+            KeyframeDiamond {
+                anchors.verticalCenter: parent.verticalCenter
+                visible: root.animated
+                accentColor: root.graphColor
+                animated: root.animated
+                keysEnabled: root.keyframesEnabled
+                tooltip: root.keyframesEnabled
+                         ? qsTr("Turn off %1's keyframes — they are kept, but stop animating")
+                           .arg(root.propDef.label)
+                         : qsTr("Turn %1's keyframes back on").arg(root.propDef.label)
+                onToggled: EditorState.toggleClipPropertyKeyframesEnabled(
+                               EditorState.selectedTrack, EditorState.selectedClip, root.propDef.key)
+            }
+
+            Text {
+                width: parent.width - (root.animated ? Theme.iconSizeBase + parent.spacing : 0)
+                anchors.verticalCenter: parent.verticalCenter
+                text: root.propDef.label
+                elide: Text.ElideRight
+                color: Theme.c.propertyKeyframeRow.foreground
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.fontSizeSm
+                font.weight: root.animated && root.keyframesEnabled ? Font.Medium : Font.Normal
             }
         }
 
@@ -416,6 +662,22 @@ Column {
                     if (!isNaN(v))
                         root.liveValue = v
                 }
+                Keys.onUpPressed: event => root.nudge(valueField, event.modifiers & Qt.ShiftModifier ? 10 : 1)
+                Keys.onDownPressed: event => root.nudge(valueField, event.modifiers & Qt.ShiftModifier ? -10 : -1)
+
+                ScrubArea {
+                    anchors.fill: parent
+                    enabled: !root.scrubLocked
+                    editing: valueField.activeFocus
+                    onScrubStarted: root.beginScrub()
+                    onScrubbed: steps => root.scrubTo(steps)
+                    onScrubFinished: root.endScrub()
+                    onActivated: {
+                        valueField.forceActiveFocus()
+                        valueField.selectAll()
+                    }
+                    onWheelStepped: steps => root.nudge(valueField, steps)
+                }
             }
 
             Text {
@@ -424,7 +686,7 @@ Column {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: root.unit.length > 0 || root.percent
                 text: root.percent ? "%" : root.unit
-                color: Theme.mutedForeground
+                color: Theme.c.propertyKeyframeRow.foregroundMuted
                 font.family: Theme.fontFamily
                 font.pixelSize: Theme.fontSizeXs
                 z: 1
@@ -433,34 +695,96 @@ Column {
 
         // Slider (opt-in), in place of the numeric field.
         Row {
+            id: sliderRow
             visible: root.useSlider
             width: valueRow.editorWidth
             spacing: 8
 
             ThemedSlider {
                 id: valueSlider
+                lockWhilePlaying: !root.editableWhilePlaying || root.animated || EditorState.autoKeyEnabled
                 label: root.propDef.label
-                width: parent.width - readoutBox.width - parent.spacing
+                width: root.compactRow ? parent.width - readoutBox.width - parent.spacing
+                                       : (root.phoneLayout ? parent.width : parent.width - readoutBox.width - parent.spacing)
+                height: root.compactRow ? Theme.androidControlHeight
+                                        : (root.phoneLayout ? Theme.androidRowHeight : implicitHeight)
+                containmentMask: root.compactRow ? sliderHit : null
+                Item {
+                    id: sliderHit
+                    anchors.fill: parent
+                    anchors.topMargin: -(Theme.androidMinTouchTarget - valueSlider.height) / 2
+                    anchors.bottomMargin: anchors.topMargin
+                }
                 anchors.verticalCenter: parent.verticalCenter
                 from: root.sliderFrom
                 to: root.sliderTo
+                stepSize: root.sliderStep
+                SurfaceLearnArea {
+                    propKey: root.propDef.key
+                    label: root.propDef.label
+                    from: root.sliderFrom
+                    to: root.sliderTo
+                }
                 // Keep the playhead/model binding off while pressed — same as
                 // PreviewPanel scrub — so preview ticks cannot fight the drag.
+                // displayedValue, so a scrub on the readout moves the thumb along with it.
                 Binding on value {
-                    when: !valueSlider.pressed && !root.editing
-                    value: root.currentValue
+                    when: !valueSlider.pressed
+                    value: root.displayedValue
+                }
+                Canvas {
+                    id: gradientTrack
+                    x: valueSlider.leftPadding
+                    y: valueSlider.topPadding + valueSlider.availableHeight / 2 - height / 2
+                    width: valueSlider.availableWidth
+                    height: Theme.spacingSm
+                    z: -0.5
+                    visible: root.sliderGradient.length >= 2
+                    onWidthChanged: requestPaint()
+                    onHeightChanged: requestPaint()
+                    Connections {
+                        target: root
+                        function onSliderGradientChanged() { gradientTrack.requestPaint() }
+                    }
+                    onPaint: {
+                        const ctx = getContext("2d")
+                        ctx.reset()
+                        const stops = root.sliderGradient
+                        if (!stops || stops.length < 2 || width < 2)
+                            return
+                        const g = ctx.createLinearGradient(0, 0, width, 0)
+                        for (let i = 0; i < stops.length; ++i)
+                            g.addColorStop(i / (stops.length - 1), String(stops[i]))
+                        const r = height / 2
+                        ctx.fillStyle = g
+                        ctx.beginPath()
+                        ctx.moveTo(r, 0)
+                        ctx.lineTo(width - r, 0)
+                        ctx.arc(width - r, r, r, -Math.PI / 2, Math.PI / 2)
+                        ctx.lineTo(r, height)
+                        ctx.arc(r, r, r, Math.PI / 2, 3 * Math.PI / 2)
+                        ctx.closePath()
+                        ctx.fill()
+                    }
                 }
                 onMoved: {
                     root.liveValue = value
-                    EditorState.showKeyframeGraphProperty(root.propDef.key)
+                    // Keyboard nudges arrive without a press.
+                    if (!pressed) {
+                        root.captureAspect()
+                        EditorState.showKeyframeGraphProperty(root.propDef.key)
+                    }
                     EditorState.previewSetClipKeyframe(
                         EditorState.selectedTrack, EditorState.selectedClip, root.propDef.key,
                         EditorState.playheadSeconds, value)
+                    root.previewPartner(value)
                 }
                 onPressedChanged: {
                     if (pressed) {
+                        root.captureAspect()
                         root.editing = true
                         root.liveValue = value
+                        EditorState.showKeyframeGraphProperty(root.propDef.key)
                         EditorState.beginPreviewDrag(qsTr("Edit %1").arg(root.propDef.label))
                     } else {
                         EditorState.commitPreviewDrag()
@@ -469,23 +793,47 @@ Column {
                 }
             }
 
-            // The readout doubles as a button: a slider cannot land on an exact
-            // value, so clicking it opens a small editor to type one.
+            // The readout scrubs like a number field: drag to adjust, click to type an exact
+            // value in place (a slider cannot land on one). Enter or clicking away commits,
+            // Escape discards.
             Item {
                 id: readoutBox
+                parent: root.phoneLayout && !root.compactRow ? headerReadout : sliderRow
                 // The dB readout's width swings with the value ("0.0 dB (100%)" vs "-∞ dB
                 // (0%)"), and the slider is sized off this — so hold a floor wide enough for
                 // the longest form, or the track resizes under the thumb mid-drag.
-                width: Math.max(root.decibels ? 112 : 48,
-                                readout.implicitWidth + Theme.spacingMd * 2)
-                height: Theme.controlHeightSm
+                width: Math.max(root.decibels && !root.compactRow ? 112 : (root.compactRow ? 52 : 48),
+                                readout.implicitWidth + (root.compactRow ? Theme.spacingSm : Theme.spacingMd) * 2)
+                height: root.compactRow ? Theme.androidControlHeight
+                                        : (root.phoneLayout ? readout.implicitHeight + Theme.spacingMd : Theme.controlHeightSm)
                 anchors.verticalCenter: parent.verticalCenter
+
+                property bool typing: false
+
+                function startTyping() {
+                    editField.text = root.formatValue(root.currentValue)
+                    typing = true
+                    editField.forceActiveFocus()
+                    editField.selectAll()
+                }
+
+                function finishTyping(apply) {
+                    if (!typing)
+                        return
+                    typing = false
+                    if (apply) {
+                        const v = root.parseInput(editField.text)
+                        if (!isNaN(v))
+                            root.commitValue(root.limitValue(v))
+                    }
+                }
 
                 Rectangle {
                     anchors.fill: parent
-                    radius: Theme.radiusSm
-                    color: readoutArea.containsMouse || valuePopup.opened
-                           ? Theme.panelAccent : "transparent"
+                    visible: !readoutBox.typing
+                    radius: Theme.c.propertyKeyframeRow.radius
+                    color: readoutArea.scrubbing
+                           ? Theme.c.propertyKeyframeRow.backgroundHover : "transparent"
 
                     Behavior on color {
                         ColorAnimation { duration: Theme.durationFast; easing.type: Theme.easing }
@@ -497,156 +845,70 @@ Column {
                     anchors.right: parent.right
                     anchors.rightMargin: Theme.spacingMd
                     anchors.verticalCenter: parent.verticalCenter
+                    visible: !readoutBox.typing
                     horizontalAlignment: Text.AlignRight
                     text: root.sliderReadout(root.displayedValue)
-                    color: Theme.panelForeground
-                    font.family: Theme.monoFontFamily
+                    color: Theme.c.propertyKeyframeRow.foreground
+                    font.family: root.phoneLayout ? Theme.fontFamily : Theme.monoFontFamily
                     font.pixelSize: Theme.fontSizeSm
                 }
 
-                MouseArea {
+                ThemedTextField {
+                    id: editField
+                    anchors.fill: parent
+                    visible: readoutBox.typing
+                    implicitHeight: Theme.controlHeightSm
+                    topPadding: 0
+                    bottomPadding: 0
+                    leftPadding: Theme.spacingMd
+                    rightPadding: Theme.spacingMd
+                    horizontalAlignment: TextInput.AlignRight
+                    verticalAlignment: TextInput.AlignVCenter
+                    onAccepted: readoutBox.finishTyping(true)
+                    onActiveFocusChanged: if (!activeFocus)
+                        readoutBox.finishTyping(true)
+                    Keys.onEscapePressed: readoutBox.finishTyping(false)
+                    Keys.onUpPressed: event => root.nudge(editField, event.modifiers & Qt.ShiftModifier ? 10 : 1)
+                    Keys.onDownPressed: event => root.nudge(editField, event.modifiers & Qt.ShiftModifier ? -10 : -1)
+                }
+
+                ScrubArea {
                     id: readoutArea
                     anchors.fill: parent
                     hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: valuePopup.openEditor()
-                    onWheel: (wheel) => { wheel.accepted = false }
+                    enabled: valueSlider.enabled
+                    editing: readoutBox.typing
+                    onScrubStarted: root.beginScrub()
+                    onScrubbed: steps => root.scrubTo(steps)
+                    onScrubFinished: root.endScrub()
+                    onActivated: readoutBox.startTyping()
+                    onWheelStepped: steps => root.nudge(editField, steps)
                 }
 
                 ThemedToolTip {
-                    text: qsTr("Click to type an exact %1").arg(root.propDef.label.toLowerCase())
-                    visible: readoutArea.containsMouse && !valuePopup.opened
-                }
-
-                Popup {
-                    id: valuePopup
-
-                    // Right-aligned under the readout, which keeps it inside the
-                    // inspector panel however narrow the panel is docked.
-                    x: readoutBox.width - width
-                    y: readoutBox.height + Theme.spacingXs
-                    width: 172
-                    padding: Theme.spacingLg
-                    modal: false
-                    dim: false
-                    closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
-
-                    // Escape and clicking away discard; only Enter writes a key.
-                    function openEditor() {
-                        editField.text = root.formatValue(root.currentValue)
-                        open()
-                        editField.forceActiveFocus()
-                        editField.selectAll()
-                    }
-
-                    function apply() {
-                        const v = root.parseInput(editField.text)
-                        if (!isNaN(v))
-                            root.commitValue(Math.max(root.sliderFrom,
-                                                      Math.min(root.sliderTo, v)))
-                        close()
-                    }
-
-                    background: Rectangle {
-                        color: Theme.panelBackground
-                        border.width: Theme.borderWidth
-                        border.color: Theme.panelBorder
-                        radius: Theme.radiusMd
-                    }
-
-                    // Opacity plus scale, matching ThemedContextMenu.
-                    enter: Transition {
-                        ParallelAnimation {
-                            NumberAnimation {
-                                property: "opacity"
-                                from: 0.0
-                                to: 1.0
-                                duration: Theme.durationBase
-                                easing.type: Theme.easing
-                            }
-                            NumberAnimation {
-                                property: "scale"
-                                from: 0.96
-                                to: 1.0
-                                duration: Theme.durationBase
-                                easing.type: Theme.easing
-                            }
-                        }
-                    }
-
-                    exit: Transition {
-                        ParallelAnimation {
-                            NumberAnimation {
-                                property: "opacity"
-                                from: 1.0
-                                to: 0.0
-                                duration: Theme.durationFast
-                                easing.type: Theme.easing
-                            }
-                            NumberAnimation {
-                                property: "scale"
-                                from: 1.0
-                                to: 0.96
-                                duration: Theme.durationFast
-                                easing.type: Theme.easing
-                            }
-                        }
-                    }
-
-                    contentItem: Column {
-                        spacing: Theme.spacingSm
-
-                        Row {
-                            width: parent.width
-
-                            Text {
-                                width: parent.width / 2
-                                text: root.propDef.label
-                                color: Theme.panelForeground
-                                font.family: Theme.fontFamily
-                                font.pixelSize: Theme.fontSizeXs
-                                font.weight: Font.Medium
-                                elide: Text.ElideRight
-                            }
-
-                            Text {
-                                width: parent.width / 2
-                                horizontalAlignment: Text.AlignRight
-                                text: root.displayReadout(root.sliderFrom) + "–"
-                                      + root.displayReadout(root.sliderTo)
-                                color: Theme.mutedForeground
-                                font.family: Theme.monoFontFamily
-                                font.pixelSize: Theme.fontSizeTiny
-                            }
-                        }
-
-                        Item {
-                            width: parent.width
-                            height: editField.height
-
-                            ThemedTextField {
-                                id: editField
-                                width: parent.width
-                                verticalAlignment: TextInput.AlignVCenter
-                                rightPadding: root.unit.length > 0 || root.percent
-                                              ? Theme.spacingLg + 14 : Theme.spacingLg
-                                onAccepted: valuePopup.apply()
-                            }
-
-                            Text {
-                                anchors.right: parent.right
-                                anchors.rightMargin: Theme.spacingLg
-                                anchors.verticalCenter: parent.verticalCenter
-                                visible: root.unit.length > 0 || root.percent
-                                text: root.percent ? "%" : root.unit
-                                color: Theme.mutedForeground
-                                font.family: Theme.fontFamily
-                                font.pixelSize: Theme.fontSizeXs
-                            }
-                        }
-                    }
+                    text: qsTr("Drag to adjust, click to type an exact %1").arg(root.propDef.label.toLowerCase())
+                    visible: readoutArea.containsMouse && !readoutBox.typing && !readoutArea.scrubbing
                 }
             }
+        }
+
+        IconButton {
+            id: compactReset
+            visible: root.compactRow && root.resetGroup !== ""
+            width: visible ? implicitWidth : 0
+            anchors.verticalCenter: parent.verticalCenter
+            buttonSize: Theme.androidIconButtonVisual
+            iconSize: Theme.iconSizeBase
+            glyph: Theme.icons.reset
+            Accessible.name: qsTr("Reset %1").arg(root.propDef.label.toLowerCase())
+            onClicked: EditorState.resetClipTransformGroup(
+                           EditorState.selectedTrack, EditorState.selectedClip, root.resetGroup)
+        }
+
+        Row {
+            id: compactExtra
+            visible: root.compactRow
+            anchors.verticalCenter: parent.verticalCenter
         }
     }
 }

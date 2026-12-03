@@ -5,7 +5,13 @@ import Drift
 Item {
     id: root
 
+    property alias searchText: browser.searchText
+    readonly property alias activeCategory: browser.activeCategory
+    function showCategory(id) { browser.showCategory(id) }
+    property alias categories: browser.categories
+
     AudioEffectBrowser {
+        id: browser
         anchors.fill: parent
     }
 }

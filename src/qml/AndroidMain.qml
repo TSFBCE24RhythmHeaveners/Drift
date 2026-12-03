@@ -2,18 +2,41 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Window
 import Drift
-import "components"
-
 // Android entry shell: home (layout + recent + import) → CapCut editor.
 ApplicationWindow {
     id: window
     visible: true
-    color: Theme.appBackground
+    // Android never starts translucent; windowBackground forces alpha to 1 so a
+    // theme token with alpha cannot clear this surface to black.
+    color: {
+        const opacity = ThemeManager.window.backgroundOpacity
+        const multiplier = (opacity === undefined || opacity === null) ? 1 : opacity
+        return WindowBackdrop.windowBackground(Theme.c.androidMain.background, multiplier)
+    }
     title: "CutWire Drift"
+
+    // On Android the platform sizes the window. Chosen on a desktop, this shell opens phone-shaped
+    // instead of filling a desktop-sized default; it stays resizable, and nothing is persisted.
+    readonly property bool _desktopHost: Qt.platform.os !== "android" && Qt.platform.os !== "ios"
+    width: _desktopHost ? 420 : 0
+    height: _desktopHost ? 860 : 0
+    minimumWidth: _desktopHost ? 320 : 0
+    minimumHeight: _desktopHost ? 560 : 0
 
     // Theme is a singleton and cannot see a window, so the size class it reports has to be fed
     // from whichever root is live. Screen is the wrong source: it ignores tiling and split view.
     onWidthChanged: Theme.windowWidth = width
+
+    Binding {
+        target: Theme
+        property: "keyboardInset"
+        value: {
+            if (Qt.platform.os !== "android" && Qt.platform.os !== "ios")
+                return 0
+            const r = Qt.inputMethod.keyboardRectangle
+            return Qt.inputMethod.visible && r.height > 0 ? Math.max(0, window.height - r.y) : 0
+        }
+    }
 
     // Qt creates some chrome itself — most visibly the Undo/Cut/Copy/Paste menu on every
     // TextField and TextArea (Basic/TextField.qml declares ContextMenu.menu). Drift styles
@@ -22,26 +45,26 @@ ApplicationWindow {
     // rendered in that scheme's colours next to Drift's own. Palette propagates down the item
     // hierarchy, popups included, so setting the roles the Basic style reads brings Qt's own
     // chrome under Theme — and binding them keeps it following the light/dark toggle.
-    palette.window: Theme.panelBackground
-    palette.windowText: Theme.panelForeground
-    palette.base: Theme.panelAccent
-    palette.text: Theme.panelForeground
-    palette.button: Theme.panelAccent
-    palette.buttonText: Theme.panelForeground
-    palette.placeholderText: Theme.mutedForeground
+    palette.window: Theme.c.androidMain.paletteWindow
+    palette.windowText: Theme.c.androidMain.paletteWindowText
+    palette.base: Theme.c.androidMain.paletteBase
+    palette.text: Theme.c.androidMain.paletteText
+    palette.button: Theme.c.androidMain.paletteButton
+    palette.buttonText: Theme.c.androidMain.paletteButtonText
+    palette.placeholderText: Theme.c.androidMain.palettePlaceholder
     // Menu border and item states: dark draws the frame, light the hovered row,
     // midlight the pressed one.
-    palette.dark: Theme.panelBorder
-    palette.mid: Theme.panelMuted
-    palette.midlight: Theme.panelAccent
-    palette.light: Theme.popoverHover
+    palette.dark: Theme.c.androidMain.paletteDark
+    palette.mid: Theme.c.androidMain.paletteMid
+    palette.midlight: Theme.c.androidMain.paletteMidlight
+    palette.light: Theme.c.androidMain.paletteLight
     // Drawn at 12% and 50% alpha for the menu's drop shadow; appBackground would
     // make that a white glow in light mode.
-    palette.shadow: "#000000"
-    palette.highlight: Theme.primary
-    palette.highlightedText: Theme.primaryForeground
-    palette.toolTipBase: Theme.panelBackground
-    palette.toolTipText: Theme.panelForeground
+    palette.shadow: Theme.c.androidMain.paletteShadow
+    palette.highlight: Theme.c.androidMain.paletteHighlight
+    palette.highlightedText: Theme.c.androidMain.paletteHighlightedText
+    palette.toolTipBase: Theme.c.androidMain.paletteToolTipBase
+    palette.toolTipText: Theme.c.androidMain.paletteToolTipText
 
     readonly property var projectFilter: [qsTr("Drift project (*.drift)")]
     property bool inEditor: false
@@ -74,9 +97,12 @@ ApplicationWindow {
     property var homePage: null
     // The preview-and-edit screen while it is on the stack; Back pops it before anything else.
     property var mediaPreviewPage: null
+    // The full-screen Settings or Extras page while it is on the stack; Back pops it first.
+    property var subPage: null
+    property string subPageKind: ""
 
     function confirmIfDirty(action) {
-        if (!EditorState.hasUnsavedChanges) {
+        if (!EditorState.projectFile.hasUnsavedChanges) {
             action()
             return
         }
@@ -85,16 +111,30 @@ ApplicationWindow {
     }
 
     function saveProject() {
-        if (EditorState.currentProjectPath && EditorState.currentProjectPath.length > 0) {
-            EditorState.saveProject(EditorState.fileUrl(EditorState.currentProjectPath))
-            return !EditorState.hasUnsavedChanges
+        if (EditorState.projectFile.currentProjectPath && EditorState.projectFile.currentProjectPath.length > 0) {
+            EditorState.projectFile.saveProject(EditorState.fileUrl(EditorState.projectFile.currentProjectPath))
+            return !EditorState.projectFile.hasUnsavedChanges
         }
+        // The name is the project's title, independent of the file name, so it is asked for
+        // before the picker. The save finishes later; onProjectSaved runs any queued action.
+        projectNameDialog.openWith(qsTr("Name your project"), EditorState.projectFile.projectName)
+        return false
+    }
+
+    function saveProjectToNewFile() {
         const url = FileDialogs.saveFile(qsTr("Save Project"), window.projectFilter,
-                                         EditorState.projectName, "drift")
-        if (url === "")
-            return false
-        EditorState.saveProject(url)
-        return !EditorState.hasUnsavedChanges
+                                         EditorState.projectFile.projectName, "drift")
+        if (url !== "")
+            EditorState.projectFile.saveProject(url)
+    }
+
+    NameDialog {
+        id: projectNameDialog
+        placeholder: qsTr("Untitled Project")
+        onSubmitted: function (name) {
+            EditorState.projectFile.projectName = name
+            Qt.callLater(window.saveProjectToNewFile)
+        }
     }
 
     // The canvas is inferred from the first clip instead of asked about. shouldConfigure...()
@@ -115,7 +155,7 @@ ApplicationWindow {
         const setup = EditorState.suggestedProjectSetupForAsset(assetIndex)
         if (!setup || !setup.width || !setup.height)
             return false
-        EditorState.setProjectSetup(setup.width, setup.height, setup.fps)
+        EditorState.projectFile.setProjectSetup(setup.width, setup.height, setup.fps)
         EditorState.markProjectLayoutChosen()
         Toasts.info(qsTr("Canvas set to %1×%2 at %3 fps from your first clip.")
                     .arg(setup.width).arg(setup.height).arg(setup.fps))
@@ -137,7 +177,7 @@ ApplicationWindow {
     // not care about.
     function startNewProject() {
         window.confirmIfDirty(function() {
-            EditorState.newProject()
+            EditorState.projectFile.newProject()
             window._afterLayoutChosen = function() { window.showEditor() }
             layoutSheet.openSheet()
         })
@@ -152,16 +192,20 @@ ApplicationWindow {
     // included, so anything imported before it is gone by the time addClipFromAsset() would
     // run. The import has to happen on the far side of the reset, which means the caller can
     // only hand over something that survives it. Pass nothing to open the picker.
-    function beginQuickEdit(urls) {
+    // `then(assetIndex)` runs once the editor is up with the clip on the timeline.
+    function beginQuickEdit(urls, then) {
         window.confirmIfDirty(function() {
-            EditorState.newProject()
+            EditorState.projectFile.newProject()
             const landed = function(added) {
+                let index = -1
                 if (added > 0) {
-                    const index = AssetLibrary.count - added
+                    index = AssetLibrary.count - added
                     window.applyInferredSetup(index)
                     EditorState.addClipFromAsset(index)
                 }
                 window.showEditor()
+                if (then && index >= 0)
+                    Qt.callLater(then, index)
             }
             if (urls && urls.length > 0)
                 MediaImport.importUrls(urls, false, landed)
@@ -170,8 +214,137 @@ ApplicationWindow {
         })
     }
 
+    // Asset waiting for its preview-and-edit save, after which it goes onto a timeline and into
+    // the export dialog. -1 when no crop/trim quick action is in flight.
+    property int _pendingMediaEdit: -1
+
+    // Crop and trim quick actions: the picked file opens in preview-and-edit on the matching tab,
+    // and its Save (a non-destructive trim, or a crop re-encode) carries on to export.
+    function beginMediaEdit(mode) {
+        window.confirmIfDirty(function() {
+            EditorState.projectFile.newProject()
+            MediaImport.pickAndImport(function(added) {
+                if (added <= 0)
+                    return
+                const index = AssetLibrary.count - added
+                const asset = AssetLibrary.assetAt(index)
+                const kind = asset ? asset.kind : ""
+                if (mode === "crop" ? kind === "audio" : kind === "image") {
+                    Toasts.info(mode === "crop" ? qsTr("Pick a video or image to crop.")
+                                                : qsTr("Pick a video or audio file to trim."))
+                    return
+                }
+                window._pendingMediaEdit = index
+                window.openMediaPreview(index)
+                if (window.mediaPreviewPage)
+                    window.mediaPreviewPage.mode = mode
+            })
+        })
+    }
+
+    Connections {
+        target: EditorState.surfaces
+        function onActionRequested(id) {
+            EditorState.triggerAction(id)
+        }
+    }
+
+    Connections {
+        target: EditorState.bin
+        function onEditFinished(ok, message) {
+            if (!ok || EditorState.bin.editIsConversion || window._pendingMediaEdit < 0)
+                return
+            const index = window._pendingMediaEdit
+            window._pendingMediaEdit = -1
+            Qt.callLater(function() {
+                window.applyInferredSetup(index)
+                EditorState.addClipFromAsset(index)
+                window.showEditor()
+                Qt.callLater(function() {
+                    if (window.editorPage)
+                        window.editorPage.openExport(false)
+                })
+            })
+        }
+    }
+
+    Connections {
+        target: EditorState
+        function onProjectReset() { window._pendingMediaEdit = -1 }
+    }
+
+    property real _stillSeconds: 5
+
+    ThemedDialog {
+        id: stillDurationDialog
+        title: qsTr("Video length")
+        acceptText: qsTr("Export")
+        preferredWidth: Theme.dialogWidthSm
+        onAccepted: {
+            EditorState.setClipDuration(0, 0, window._stillSeconds)
+            if (window.editorPage)
+                window.editorPage.openExport(false)
+        }
+
+        contentItem: Column {
+            spacing: Theme.spacingLg
+            width: parent ? parent.width : Theme.dialogWidthSm
+
+            ThemedLabel {
+                text: qsTr("How long should the image play?")
+                wrapMode: Text.WordWrap
+                width: parent.width
+            }
+
+            ThemedNumberField {
+                width: parent.width
+                from: 0.5
+                to: 300
+                step: 0.5
+                decimals: 1
+                unit: "s"
+                value: window._stillSeconds
+                onEdited: (v) => window._stillSeconds = v
+            }
+        }
+    }
+
     function openLayoutChooser() {
         layoutSheet.openSheet()
+    }
+
+    // Home's quick-action tiles other than "quick".
+    function runQuickAction(id) {
+        switch (id) {
+        case "filter":
+            window.beginQuickEdit(null, function() { window.editorPage.openTool("filters") })
+            break
+        case "adjust":
+        case "text":
+        case "sticker":
+            window.beginQuickEdit(null, function() { window.editorPage.openTool(id) })
+            break
+        case "crop":
+        case "trim":
+            window.beginMediaEdit(id)
+            break
+        case "toAudio":
+            window.beginQuickEdit(null, function() { window.editorPage.openExport(true) })
+            break
+        case "toVideo":
+            window.beginQuickEdit(null, function(index) {
+                const asset = AssetLibrary.assetAt(index)
+                if (asset && asset.kind === "image") {
+                    window._stillSeconds = 5
+                    stillDurationDialog.open()
+                } else {
+                    window.editorPage.openExport(false)
+                }
+            })
+            break
+        default:
+            window.beginQuickEdit(null)
+        }
     }
 
     function showHome() {
@@ -196,9 +369,9 @@ ApplicationWindow {
             })
             return
         }
-        if (EditorState.hasUnsavedChanges) {
+        if (EditorState.projectFile.hasUnsavedChanges) {
             confirmIfDirty(function () {
-                EditorState.discardUnsavedChanges()
+                EditorState.projectFile.discardUnsavedChanges()
                 window.forceClose = true
                 window.close()
             })
@@ -209,16 +382,20 @@ ApplicationWindow {
     }
 
     // A share that arrived from another app, cold or warm. Media goes onto a timeline; text is
-    // a link and belongs to the marketplace resolver, which step 6 fills in.
+    // a link and belongs to the marketplace resolver.
     function routeIncomingIntent(intent) {
         if (!intent || !intent.kind)
             return
         if (intent.kind === "view") {
             const url = intent.urls && intent.urls.length > 0 ? String(intent.urls[0]) : ""
-            if (url === "" || Market.handleIncomingUrl(url))
+            if (url === "")
                 return
+            if (Addons.isUserPackage(url)) {
+                window.importUserPackage(url)
+                return
+            }
             window.confirmIfDirty(function () {
-                EditorState.loadProject(url)
+                EditorState.projectFile.loadProject(url)
                 Qt.callLater(window.showEditor)
             })
             return
@@ -254,14 +431,12 @@ ApplicationWindow {
     // A shared link. The marketplace is what knows how to turn a page URL into media, so with no
     // marketplace configured there is nothing to degrade to but saying so.
     //
-    // Handled by the Market destination rather than by a sheet over whatever is on screen: it
-    // ends in a marketplace download and it asks the user to pick a catalog provider, so the
-    // store is where it belongs. Parked when Home is not built yet — a share can cold-start the
-    // app, and this runs from the window's own onCompleted.
+    // Handled by the editor's link-import sheet. Parked until an editor exists: a share can
+    // cold-start the app, and from Home it first opens an empty project to host the sheet.
     property string pendingLinkUrl: ""
 
     function openLinkImport(url) {
-        if (!Market.configured) {
+        if (!StockInstaller.configured) {
             Toasts.info(qsTr("Links can’t be opened in this build."))
             return
         }
@@ -297,20 +472,26 @@ ApplicationWindow {
     function deliverPendingLink() {
         if (window.pendingLinkUrl === "")
             return
-        if (window.inEditor)
-            window.showHome()
-        if (!window.homePage)
+        if (window.editorPage) {
+            const url = window.pendingLinkUrl
+            window.pendingLinkUrl = ""
+            window.editorPage.startLinkImport(url)
             return
-        const url = window.pendingLinkUrl
-        window.pendingLinkUrl = ""
-        window.homePage.startLinkImport(url)
+        }
+        // Editor is being pushed; its onCompleted delivers.
+        if (window.inEditor || !window.homePage)
+            return
+        window.confirmIfDirty(function() {
+            EditorState.projectFile.newProject()
+            window.showEditor()
+        })
     }
 
     function openProjectFile() {
         confirmIfDirty(function () {
             const url = FileDialogs.openFile(qsTr("Open Project"), window.projectFilter)
             if (url !== "") {
-                EditorState.loadProject(url)
+                EditorState.projectFile.loadProject(url)
                 showEditor()
             }
         })
@@ -318,7 +499,7 @@ ApplicationWindow {
 
     function openRecent(path) {
         confirmIfDirty(function () {
-            EditorState.openRecentProject(path)
+            EditorState.projectFile.openRecentProject(path)
             showEditor()
         })
     }
@@ -326,11 +507,11 @@ ApplicationWindow {
     onClosing: function (close) {
         // Opting in to reopening the last project means the autosave is restored on the
         // next launch, so asking to save on the way out is a question already answered.
-        if (window.forceClose || !EditorState.hasUnsavedChanges || EditorState.reopenLastProject)
+        if (window.forceClose || !EditorState.projectFile.hasUnsavedChanges || EditorState.preferences.reopenLastProject)
             return
         close.accepted = false
         confirmIfDirty(function () {
-            EditorState.discardUnsavedChanges()
+            EditorState.projectFile.discardUnsavedChanges()
             window.forceClose = true
             window.close()
         })
@@ -346,6 +527,14 @@ ApplicationWindow {
         sequences: [StandardKey.Back, "Esc"]
         context: Qt.ApplicationShortcut
         onActivated: {
+            if (window.subPage) {
+                if (window.closeTopMenu() || window.closeTopModal())
+                    return
+                if ((window.subPageKind === "marketplace" || window.subPageKind === "extras") && window.subPage.handleBack())
+                    return
+                window.closeSubPage()
+                return
+            }
             if (window.toolWindowOpen) {
                 window.closeTopToolWindow()
                 return
@@ -355,10 +544,6 @@ ApplicationWindow {
             if (window.closeTopModal())
                 return
             if (window.editorPage && window.editorPage.handleBack())
-                return
-            // Home owns a nav stack of its own now: a secondary destination, and any drill-down
-            // inside it, unwinds before Back means "leave".
-            if (!window.inEditor && window.homePage && window.homePage.handleBack())
                 return
             // A SAF copy is running and AssetLibrary has no cancel entry point, so
             // closing the window kills the worker part-way through a file. Swallow
@@ -376,18 +561,19 @@ ApplicationWindow {
     // without this Back left them on screen and walked out of the editor behind them.
     // Ordered by how they stack: newest-opened first.
     function closeTopModal() {
+        // A project open has no cancel; Back must not reach whatever sits under the dialog.
+        if (projectLoadDialog.visible)
+            return true
         // Not in the list below: it is a sheet, so it goes out through dismiss() — close()
         // would take the panel off screen in the frame Back is pressed instead of sliding it.
         if (layoutSheet.opened) {
             layoutSheet.dismiss()
             return true
         }
-        // debugInfoDialog before settingsDialog: it opens from inside Settings, so it is the
-        // one on top whenever both are up.
-        const modals = [debugInfoDialog, settingsDialog, projectPropertiesDialog,
-                        recoveryDialog, unsavedDialog, addonStartupDialog, addonManagerDialog,
-                        missingAddonsDialog, updateDialog, reverseProgressDialog,
-                        subtitleProgressDialog]
+        const modals = [shellSwitchDialogLoader.item, aboutDialogLoader.item, debugInfoDialogLoader.item, projectPropertiesDialog,
+                        recoveryDialog, unsavedDialog,
+                        missingAddonsDialogLoader.item, updateDialogLoader.item,
+                        reverseProgressDialogLoader.item, subtitleProgressDialogLoader.item]
         for (var i = 0; i < modals.length; ++i) {
             if (modals[i] && modals[i].visible) {
                 // The recovery prompt is the one modal with no dismissal: close() skips
@@ -399,8 +585,8 @@ ApplicationWindow {
                 // Same reasoning, different cause: these three cancel the job they
                 // are reporting on when they close, and Back is far too easy to
                 // hit for that. The dialog's own Cancel button stays the way out.
-                if (modals[i] === reverseProgressDialog
-                        || modals[i] === subtitleProgressDialog
+                if (modals[i] === reverseProgressDialogLoader.item
+                        || modals[i] === subtitleProgressDialogLoader.item
                         || modals[i] === packageProgressDialog)
                     return true
                 modals[i].close()
@@ -438,12 +624,16 @@ ApplicationWindow {
         return false
     }
 
-    LanguageChooserDialog {
-        id: languageChooserDialog
-        onClosed: window.continueStartupAfterLanguage()
+    LazyLoader {
+        id: languageChooserDialogLoader
+        sourceComponent: Component {
+            LanguageChooserDialog {
+                onClosed: window.continueStartupAfterLanguage()
+            }
+        }
     }
     // The phone view over LayoutPresets. Hosted here rather than in the editor because
-    // Settings → Video reaches it through Window.window.openLayoutChooser() too.
+    // Settings → Video reaches it through ShellBridge.main.openLayoutChooser() too.
     // Every marketplace download, whichever surface started it, gets a durable copy.
     //
     // Without this a download lives only in AppDataLocation — wiped by an uninstall or a "clear
@@ -452,9 +642,9 @@ ApplicationWindow {
     // why it runs off the GUI thread and why nothing waits on it: the import has already happened
     // and the clip is usable meanwhile.
     Connections {
-        target: Market
+        target: StockInstaller
         function onDownloadImported(itemId, name) {
-            const job = Market.downloadInfo(itemId)
+            const job = StockInstaller.downloadInfo(itemId)
             const path = job && job.filePath ? String(job.filePath) : ""
             // A download the user steered to their own folder is already somewhere they chose.
             if (path === "" || (job.destinationDir && String(job.destinationDir).length > 0))
@@ -514,9 +704,32 @@ ApplicationWindow {
     // hosting it here is what gives that bar's overflow something to open.
     ProjectPropertiesDialog { id: projectPropertiesDialog }
 
+    Connections {
+        target: EditorState.projectFile
+        function onProjectLoadFinished() { window.openPendingLaunch() }
+
+        // An agent's close_project (true) / new_project or load_project (false): Android's start screen is Home.
+        // The agent already discarded the document, so no unsaved prompt. Unwinds the whole
+        // stack rather than showHome()'s single pop — a media preview pushed over the editor
+        // would otherwise be all that came off.
+        function onStartScreenRequested(visible) {
+            if (!visible) {
+                window.showEditor()
+                return
+            }
+            window.mediaPreviewPage = null
+            if (stack.depth > 1)
+                stack.pop(null)
+            window.inEditor = false
+            EditorState.setLastMessage(qsTr("Project closed"))
+        }
+    }
+
     function openProjectProperties() {
         projectPropertiesDialog.openDialog()
     }
+
+    ProjectLoadDialog { id: projectLoadDialog }
 
     RecoveryDialog {
         id: recoveryDialog
@@ -537,10 +750,14 @@ ApplicationWindow {
     function openPendingLaunch() {
         if (window._pendingLaunchUrl === "")
             return false
+        // A recovery restore is still landing; onProjectLoadFinished comes back here so the
+        // unsaved prompt sees the recovered work.
+        if (EditorState.projectFile.projectLoadPending)
+            return true
         const url = window._pendingLaunchUrl
         window._pendingLaunchUrl = ""
         window.confirmIfDirty(function () {
-            EditorState.loadProject(url)
+            EditorState.projectFile.loadProject(url)
             Qt.callLater(window.showEditor)
         })
         return true
@@ -564,52 +781,55 @@ ApplicationWindow {
             const action = window._pendingAfterUnsaved
             window._pendingAfterUnsaved = null
             close()
-            EditorState.discardUnsavedChanges()
+            EditorState.projectFile.discardUnsavedChanges()
             if (action)
                 action()
         }
         onRejected: window._pendingAfterUnsaved = null
     }
 
-    AddonManagerDialog { id: addonManagerDialog }
-    AddonStartupDialog { id: addonStartupDialog }
-    MissingAddonsDialog { id: missingAddonsDialog }
-    UpdateDialog { id: updateDialog }
-    DebugInfoDialog { id: debugInfoDialog }
+    function importUserPackage(url) {
+        window.openExtrasTarget("").importUserPackage(url)
+    }
+    LazyLoader { id: missingAddonsDialogLoader; sourceComponent: Component { MissingAddonsDialog { } } }
+    LazyLoader { id: accelerationFailedDialogLoader; sourceComponent: Component { AccelerationFailedDialog { } } }
+    LazyLoader { id: updateDialogLoader; sourceComponent: Component { UpdateDialog { } } }
+    // Kept after its first close: it holds the last benchmark result.
+    LazyLoader { id: debugInfoDialogLoader; keepLoaded: true; sourceComponent: Component { DebugInfoDialog { } } }
 
-    SettingsDialog { id: settingsDialog }
-    SubtitleProgressDialog { id: subtitleProgressDialog }
-    ReverseProgressDialog { id: reverseProgressDialog }
+    LazyLoader { id: aboutDialogLoader; sourceComponent: Component { AboutDialog { } } }
+    LazyLoader { id: shellSwitchDialogLoader; sourceComponent: Component { ShellSwitchDialog { } } }
+    LazyLoader { id: subtitleProgressDialogLoader; sourceComponent: Component { SubtitleProgressDialog { } } }
+    LazyLoader { id: reverseProgressDialogLoader; sourceComponent: Component { ReverseProgressDialog { } } }
 
-    // Long-running clip tools. These are top-level Windows on desktop; on Android the
-    // platform gives each one the whole screen, so they read as full-screen pages that
-    // the system Back key dismisses (see the Back shortcut above).
-    SegmentationWindow { id: segmentationWindow }
-    DenoiseWindow { id: denoiseWindow }
-    SpeedCurveWindow { id: speedCurveWindow }
-    FadeCurveWindow { id: fadeCurveWindow }
-    MulticamWindow { id: multicamWindow }
+    // Long-running clip tools. ToolWindow hosts each as a full-screen popup in this window,
+    // so they read as pages that the system Back key dismisses (see the Back shortcut above).
+    LazyLoader { id: segmentationWindowLoader; sourceComponent: Component { SegmentationWindow { } } }
+    LazyLoader { id: denoiseWindowLoader; sourceComponent: Component { DenoiseWindow { } } }
+    LazyLoader { id: speedCurveWindowLoader; sourceComponent: Component { SpeedCurveWindow { } } }
+    LazyLoader { id: fadeCurveWindowLoader; sourceComponent: Component { FadeCurveWindow { } } }
+    LazyLoader { id: multicamWindowLoader; sourceComponent: Component { MulticamWindow { } } }
 
-    // Every inspector reaches these through Window.window.<name>() — the same contract
+    // Every inspector reaches these through ShellBridge.main.<name>() — the same contract
     // Main.qml offers on desktop. A missing one is a runtime TypeError, not a dead button.
     function openSegmentation(track, clip, startSeconds, durationSeconds) {
-        segmentationWindow.openFor(track, clip, startSeconds, durationSeconds)
+        segmentationWindowLoader.ensure().openFor(track, clip, startSeconds, durationSeconds)
     }
 
     function openDenoise(track, clip, durationSeconds) {
-        denoiseWindow.openFor(track, clip, durationSeconds)
+        denoiseWindowLoader.ensure().openFor(track, clip, durationSeconds)
     }
 
     function openSpeedCurve(track, clip) {
-        speedCurveWindow.openFor(track, clip)
+        speedCurveWindowLoader.ensure().openFor(track, clip)
     }
 
-    function openFadeCurve(track, clip) {
-        fadeCurveWindow.openFor(track, clip)
+    function openFadeCurve(track, clip, edge, target) {
+        fadeCurveWindowLoader.ensure().openFor(track, clip, edge || "in", target || "fade")
     }
 
     function openTransitionCurve(track, transitionId) {
-        fadeCurveWindow.openForTransition(track, transitionId)
+        fadeCurveWindowLoader.ensure().openForTransition(track, transitionId)
     }
 
     // Preview-and-edit is its own screen, not one of the Windows above: a secondary Window gets
@@ -633,60 +853,164 @@ ApplicationWindow {
     }
 
     function openMulticam() {
-        multicamWindow.openSession()
+        multicamWindowLoader.ensure().openSession()
     }
 
     // Opened from the overflow menu, which used to switch the asset sheet to a
     // settings tab.
     function openSettings() {
-        settingsDialog.open()
+        if (window.subPageKind === "settings")
+            return
+        window.closeSubPage()
+        window.subPage = stack.push(settingsPageComponent)
+        window.subPageKind = "settings"
+    }
+
+    // Settings and Extras are pages on the phone, not the dialogs the desktop shell opens.
+    function closeSubPage() {
+        const page = window.subPage
+        if (!page)
+            return
+        window.subPage = null
+        window.subPageKind = ""
+        if (stack.currentItem === page)
+            stack.pop()
+    }
+
+    function switchShell(target) {
+        shellSwitchDialogLoader.ensure().openFor(target, false)
+    }
+
+    // A mouse on a tablet or in DeX means the touch layout is probably the wrong one, so offer the
+    // desktop shell: at launch, or whenever one is plugged in, at most once per session. Held back
+    // while a startup prompt is up so the two do not stack.
+    property bool _mouseOfferMade: false
+    Timer {
+        interval: 1200
+        repeat: true
+        running: Qt.platform.os === "android" && PointerDevices.mousePresent && !window._mouseOfferMade
+        onTriggered: {
+            if (recoveryDialog.visible
+                    || (languageChooserDialogLoader.item && languageChooserDialogLoader.item.visible))
+                return
+            window._mouseOfferMade = true
+            shellSwitchDialogLoader.ensure().openFor("desktop", true)
+        }
+    }
+
+    // Shell.qml only builds a shell at startup, so applying a layout change is a relaunch. On
+    // Android the recovery snapshot carries unsaved work across; on a desktop running this shell
+    // the usual prompt runs first.
+    function restartToApplyShell() {
+        if (Qt.platform.os === "android") {
+            EditorState.projectFile.flushRecoverySnapshot()
+            EditorState.preferences.restartApp()
+            return
+        }
+        window.confirmIfDirty(function () {
+            EditorState.projectFile.discardUnsavedChanges()
+            EditorState.preferences.restartApp()
+            window.forceClose = true
+            window.close()
+        })
+    }
+
+    function rerunQuickSetup() {
+        if (Qt.platform.os === "android") {
+            EditorState.projectFile.flushRecoverySnapshot()
+            EditorState.preferences.rerunQuickSetup()
+            return
+        }
+        window.confirmIfDirty(function () {
+            EditorState.projectFile.discardUnsavedChanges()
+            EditorState.preferences.rerunQuickSetup()
+            window.forceClose = true
+            window.close()
+        })
+    }
+
+    function openRemote() {
+        if (window.subPageKind === "remote")
+            return
+        window.closeSubPage()
+        window.subPage = stack.push(remotePageComponent)
+        window.subPageKind = "remote"
+    }
+
+    function openMarketplace(pageOrTab, source, itemId) {
+        if (window.subPageKind !== "marketplace") {
+            window.closeSubPage()
+            window.subPage = stack.push(marketplacePageComponent)
+            window.subPageKind = "marketplace"
+        }
+        window.subPage.view.open(pageOrTab || "", source || "", itemId || "")
+    }
+
+    // target: "" | category id | "addon:<id>" | "kind:<kind>" | "installed" | "updates" | "custom".
+    // An open Extras page keeps its place unless a target is given.
+    function openExtrasTarget(target) {
+        if (window.subPageKind !== "extras") {
+            window.closeSubPage()
+            window.subPage = stack.push(extrasPageComponent, { target: target || "" })
+            window.subPageKind = "extras"
+        } else if (target) {
+            window.subPage.store.open(target)
+        }
+        return window.subPage
     }
 
     function openAddonManager(kind) {
-        if (kind === undefined)
-            addonManagerDialog.open()
-        else
-            addonManagerDialog.openForKind(kind)
+        openExtrasTarget(kind ? "kind:" + kind : "")
     }
 
     function openExtras() {
-        if (addonStartupDialog.openForAttention())
-            return
-        openAddonManager()
+        openExtrasTarget(addonAttentionTarget)
     }
 
     function openUpdateDialog() {
-        updateDialog.open()
+        updateDialogLoader.ensure().open()
     }
 
     function openDebugInfo() {
-        debugInfoDialog.open()
+        debugInfoDialogLoader.ensure().open()
     }
 
-    readonly property alias addonAttentionNeeded: addonStartupDialog.needsAttention
+    function openAboutDialog() {
+        aboutDialogLoader.ensure().open()
+    }
+
+    property string addonAttentionTarget: ""
+    readonly property bool addonAttentionNeeded: addonAttentionTarget !== ""
 
     function refreshAddonAttention() {
-        addonStartupDialog.refreshAttention()
+        if (Addons.refreshing)
+            return
+        const updates = Addons.remindUpdates && Addons.updatableAddons().length > 0
+        const essential = Addons.remindEssential && Addons.missingEssentialAddons().length > 0
+        addonAttentionTarget = updates ? "updates" : (essential ? "essentials" : "")
     }
 
     // True while any of the full-screen clip tools owns the display, so the editor's
     // Back handling defers to them instead of popping the stack behind them.
-    readonly property bool toolWindowOpen: segmentationWindow.visible || denoiseWindow.visible
-                                           || speedCurveWindow.visible || fadeCurveWindow.visible
-                                           || multicamWindow.visible
+    readonly property bool toolWindowOpen: segmentationWindowLoader.shown || denoiseWindowLoader.shown
+                                           || speedCurveWindowLoader.shown || fadeCurveWindowLoader.shown
+                                           || multicamWindowLoader.shown
                                            || window.mediaPreviewPage !== null
 
+    // A full-page tool (AndroidToolPage) is open in the editor; the editor's handleBack cancels it.
+    readonly property bool toolPageOpen: window.editorPage !== null && window.editorPage.toolPageOpen
+
     function closeTopToolWindow() {
-        if (segmentationWindow.visible)
-            segmentationWindow.close()
-        else if (denoiseWindow.visible)
-            denoiseWindow.close()
-        else if (speedCurveWindow.visible)
-            speedCurveWindow.close()
-        else if (fadeCurveWindow.visible)
-            fadeCurveWindow.close()
-        else if (multicamWindow.visible)
-            multicamWindow.close()
+        if (segmentationWindowLoader.shown)
+            segmentationWindowLoader.item.close()
+        else if (denoiseWindowLoader.shown)
+            denoiseWindowLoader.item.close()
+        else if (speedCurveWindowLoader.shown)
+            speedCurveWindowLoader.item.close()
+        else if (fadeCurveWindowLoader.shown)
+            fadeCurveWindowLoader.item.close()
+        else if (multicamWindowLoader.shown)
+            multicamWindowLoader.item.close()
         else if (window.mediaPreviewPage)
             window.mediaPreviewPage.close()
     }
@@ -699,9 +1023,9 @@ ApplicationWindow {
         onTriggered: {
             // Opting in to reopening the last project already restores the autosave, so
             // asking about it as well is a question the user has answered once already.
-            if (EditorState.needsUiLanguagePrompt || languageChooserDialog.visible)
+            if (EditorState.preferences.needsUiLanguagePrompt || languageChooserDialogLoader.shown)
                 return
-            if (!EditorState.recoveryAvailable || EditorState.reopenLastProject) {
+            if (!EditorState.projectFile.recoveryAvailable || EditorState.preferences.reopenLastProject) {
                 stop()
                 attempts = 0
                 return
@@ -713,10 +1037,17 @@ ApplicationWindow {
         }
     }
 
+    Component.onDestruction: if (ShellBridge.main === window) ShellBridge.main = null
+
     Component.onCompleted: {
+        WindowBackdrop.attach(window)
+        ShellBridge.main = window
         Theme.windowWidth = window.width
-        if (EditorState.needsUiLanguagePrompt) {
-            languageChooserDialog.openChooser()
+        // Independent of the language/recovery/launch-intent branching below — it
+        // neither gates nor is gated by any of it.
+        EditorState.mcp.applyStartOnLaunch()
+        if (EditorState.preferences.needsUiLanguagePrompt) {
+            languageChooserDialogLoader.ensure().openChooser()
             return
         }
         window.continueStartupAfterLanguage()
@@ -735,62 +1066,123 @@ ApplicationWindow {
             window.routeIncomingIntent(intent)
             return
         }
-        const launched = intent && intent.urls && intent.urls.length > 0
-                         ? String(intent.urls[0]) : ""
-        if (launched !== "" && !Market.handleIncomingUrl(launched)) {
+        let launched = intent && intent.urls && intent.urls.length > 0
+                       ? String(intent.urls[0]) : ""
+        // A .driftfx opened from a file manager installs over whatever startup does next.
+        if (launched !== "" && Addons.isUserPackage(launched)) {
+            Qt.callLater(window.importUserPackage, launched)
+            launched = ""
+        }
+        if (launched !== "") {
             // Unless the previous session left a snapshot: loading the launched project
             // deletes it unasked, so park the URL and let the recovery prompt run first.
-            if (EditorState.recoveryAvailable && !EditorState.reopenLastProject) {
+            if (EditorState.projectFile.recoveryAvailable && !EditorState.preferences.reopenLastProject) {
                 window._pendingLaunchUrl = launched
                 recoveryOpenTimer.start()
                 return
             }
             window.confirmIfDirty(function () {
-                EditorState.loadProject(launched)
+                EditorState.projectFile.loadProject(launched)
                 Qt.callLater(window.showEditor)
             })
             return
         }
-        // "Reopen last project" restores the autosave or the last clean .drift silently and
-        // lands straight in the editor; the home page would be a step backwards from it.
-        if (EditorState.restoreLastSessionIfEnabled()) {
+        // Quick Setup's "Start a project" finish: a fresh project on the canvas the user's
+        // answer implies, straight into the editor. Recovery is left alone: newProject() would
+        // delete the snapshot.
+        if (!EditorState.projectFile.recoveryAvailable && EditorState.preferences.takeStartProject()) {
+            const canvas = LayoutPresets.makeCanvas(EditorState.preferences.whatYouMake)
+            EditorState.projectFile.newProject(true)
+            if (canvas) {
+                EditorState.projectFile.setProjectSetup(canvas.width, canvas.height, EditorState.projectFile.projectFps())
+                EditorState.markProjectLayoutChosen()
+            }
             Qt.callLater(window.showEditor)
             return
         }
-        if (EditorState.recoveryAvailable)
+        // "Reopen last project" restores the autosave or the last clean .drift silently and
+        // lands straight in the editor; the home page would be a step backwards from it.
+        if (EditorState.projectFile.restoreLastSessionIfEnabled()) {
+            Qt.callLater(window.showEditor)
+            return
+        }
+        if (EditorState.projectFile.recoveryAvailable)
             recoveryOpenTimer.start()
         else
             Qt.callLater(window.refreshAddonAttention)
     }
 
     Connections {
+        target: EditorState.segmentation
+        function onOpenWindowRequested(track, clip, startSeconds, durationSeconds) {
+            segmentationWindowLoader.ensure().openFor(track, clip, startSeconds, durationSeconds, true)
+        }
+    }
+
+    Connections {
         target: EditorState
+
+        function onOpenMulticamWindowRequested() {
+            multicamWindowLoader.ensure().openSession()
+        }
+        // These two dialogs open themselves from the same signals, but only once they exist.
+        function onSubtitleGeneratingChanged() {
+            if (EditorState.subtitleGenerating)
+                subtitleProgressDialogLoader.ensure().open()
+        }
+        function onReverseConfirmRequested(trackIndex, clipIndex, seconds) {
+            const dialog = reverseProgressDialogLoader.ensure()
+            dialog.pendingTrack = trackIndex
+            dialog.pendingClip = clipIndex
+            dialog.pendingSeconds = seconds
+            dialog.open()
+        }
+        // Failures and cancellation surface through lastMessage, which carries the
+        // actual reason; a generic toast here used to blame disk space for everything.
+        function onExportFinished(success) {
+            if (success)
+                Toasts.success(qsTr("Export finished."))
+        }
+        function onSubtitleGenerationFinished(ok, message) {
+            if (ok)
+                Toasts.success(message.length > 0 ? message : qsTr("Captions created."))
+            else
+                Toasts.error(message.length > 0
+                             ? qsTr("Couldn’t create captions: %1").arg(message)
+                             : qsTr("Couldn’t create captions."))
+        }
+        // Severity comes from the backend. Inferring it by regexing the prose matched
+        // none of the real failure strings, so a corrupt-project open read as a neutral
+        // info toast that auto-dismissed like "Project saved".
+        function onLastMessageChanged() {
+            const message = EditorState.lastMessage
+            // An agent's own notification the "Notifications for agent actions" setting hides.
+            if (message.length === 0 || EditorState.lastMessageQuiet)
+                return
+            switch (EditorState.lastMessageSeverity) {
+            case "error":   Toasts.error(message); break
+            case "warning": Toasts.warning(message); break
+            case "success": Toasts.success(message); break
+            default:        Toasts.info(message); break
+            }
+        }
+        function onTransformBlocked(reason) {
+            Toasts.warning(reason)
+        }
+    }
+
+    Connections {
+        target: EditorState.projectFile
         function onRecoveryChanged() {
-            if (EditorState.needsUiLanguagePrompt || languageChooserDialog.visible)
+            if (EditorState.preferences.needsUiLanguagePrompt || languageChooserDialogLoader.shown)
                 return
-            if (EditorState.reopenLastProject)
+            if (EditorState.preferences.reopenLastProject)
                 return
-            if (EditorState.recoveryAvailable)
+            if (EditorState.projectFile.recoveryAvailable)
                 recoveryOpenTimer.start()
         }
-        function onOpenSegmentationWindowRequested(track, clip, startSeconds, durationSeconds) {
-            segmentationWindow.openFor(track, clip, startSeconds, durationSeconds, true)
-        }
-        function onOpenMulticamWindowRequested() {
-            multicamWindow.openSession()
-        }
         function onMissingAddons(addons) {
-            missingAddonsDialog.openFor(addons)
-        }
-        function onExportFinished(success) {
-            if (success) {
-                Toasts.success(qsTr("Export finished."))
-                return
-            }
-            if (EditorState.lastMessage === "Export cancelled")
-                Toasts.info(qsTr("Export cancelled."))
-            else
-                Toasts.error(qsTr("Export failed. Check the save location and free space."))
+            missingAddonsDialogLoader.ensure().openFor(addons)
         }
         // Saving a project whose media is embedded runs on a worker, so saveProject() returns
         // before the result exists and the action queued behind the unsaved-changes dialog
@@ -814,31 +1206,6 @@ ApplicationWindow {
             else
                 Toasts.error(qsTr("Couldn't create the shareable copy: %1").arg(message))
         }
-        function onSubtitleGenerationFinished(ok, message) {
-            if (ok)
-                Toasts.success(message.length > 0 ? message : qsTr("Captions created."))
-            else
-                Toasts.error(message.length > 0
-                             ? qsTr("Couldn’t create captions: %1").arg(message)
-                             : qsTr("Couldn’t create captions."))
-        }
-        // Severity comes from the backend. Inferring it by regexing the prose matched
-        // none of the real failure strings, so a corrupt-project open read as a neutral
-        // info toast that auto-dismissed like "Project saved".
-        function onLastMessageChanged() {
-            const message = EditorState.lastMessage
-            if (message.length === 0)
-                return
-            switch (EditorState.lastMessageSeverity) {
-            case "error":   Toasts.error(message); break
-            case "warning": Toasts.warning(message); break
-            case "success": Toasts.success(message); break
-            default:        Toasts.info(message); break
-            }
-        }
-        function onTransformBlocked(reason) {
-            Toasts.warning(reason)
-        }
     }
 
     // Tapping a .drift while we are already running arrives through onNewIntent, which
@@ -846,48 +1213,22 @@ ApplicationWindow {
     Connections {
         target: FileDialogs
         function onLaunchUrlReceived(url) {
-            if (Market.handleIncomingUrl(url))
+            if (Addons.isUserPackage(url)) {
+                window.importUserPackage(url)
                 return
+            }
             if (recoveryDialog.visible) {
                 window._pendingLaunchUrl = url
                 return
             }
             window.confirmIfDirty(function () {
-                EditorState.loadProject(url)
+                EditorState.projectFile.loadProject(url)
                 Qt.callLater(window.showEditor)
             })
         }
     }
 
-    // Backgrounding the app leaves the audio sink and the composite timer running, which
-    // keeps decoding video nobody can see and holds the audio focus. Android will kill the
-    // process for it eventually; pausing is the honest response to losing the foreground.
-    Connections {
-        target: Qt.application
-        function onStateChanged() {
-            if (Qt.application.state === Qt.ApplicationActive)
-                return
-            if (EditorState.playing)
-                EditorState.playback.pause()
-            // The two audition players are separate transports with their own audio sinks and
-            // decode timers; pausing only the main one left them playing to nobody.
-            EditorState.pauseSpeedCurvePreview()
-            denoiseWindow.stopPlayback()
-            // Losing the foreground is the last moment guaranteed to run: the OS can reclaim the
-            // process from here without another callback, and aboutToQuit does not fire when it does.
-            EditorState.flushRecoverySnapshot()
-            // Decoder buffers, GL targets and image caches are all rebuildable; holding them
-            // while backgrounded is what gets the process killed instead of resumed. Only for a
-            // real backgrounding though: Android reports Inactive for every SAF picker, share
-            // sheet and permission dialog, and tearing all of that down on a tap of Import would
-            // cost a full rebuild on the way back. A job still running needs its decoders.
-            if (Qt.application.state === Qt.ApplicationSuspended
-                    || Qt.application.state === Qt.ApplicationHidden) {
-                if (!EditorState.exportInProgress && !EditorState.packaging)
-                    EditorState.releaseTransientCaches()
-            }
-        }
-    }
+    AndroidLifecycle { denoiseWindow: denoiseWindowLoader.item }
 
     Connections {
         target: Addons
@@ -898,6 +1239,9 @@ ApplicationWindow {
         function onCatalogChanged() { Qt.callLater(window.refreshAddonAttention) }
         function onRemindEssentialChanged() { Qt.callLater(window.refreshAddonAttention) }
         function onRemindUpdatesChanged() { Qt.callLater(window.refreshAddonAttention) }
+        function onAccelerationFailed(variant, error, waiting) {
+            accelerationFailedDialogLoader.ensure().openFor(variant, error, waiting)
+        }
 
         // A download or signature failure only reaches the addon manager's status line,
         // so a pack that failed while that dialog was closed failed silently.
@@ -909,7 +1253,7 @@ ApplicationWindow {
     }
 
     Connections {
-        target: Market
+        target: StockInstaller
         function onAuthFinished(ok, message) {
             if (ok)
                 Toasts.success(message)
@@ -990,7 +1334,7 @@ ApplicationWindow {
         id: homeComponent
         AndroidHome {
             // Also flushes a link shared into a cold start: openLinkImport() can run from the
-            // window's onCompleted, before this page exists to route it to.
+            // window's onCompleted, before this page exists to start an editor from.
             Component.onCompleted: {
                 window.homePage = this
                 window.deliverPendingLink()
@@ -998,9 +1342,61 @@ ApplicationWindow {
             Component.onDestruction: if (window.homePage === this) window.homePage = null
             onEnterEditor: window.showEditor()
             onNewProjectRequested: window.startNewProject()
-            onQuickEditRequested: window.beginQuickEdit(null)
+            onQuickActionRequested: (id) => {
+                if (id === "quick")
+                    window.beginQuickEdit(null)
+                else
+                    window.runQuickAction(id)
+            }
             onOpenProjectRequested: window.openProjectFile()
             onOpenRecentRequested: (path) => window.openRecent(path)
+        }
+    }
+
+    Component {
+        id: settingsPageComponent
+        AndroidSubPage {
+            title: qsTr("Settings")
+            onBackRequested: window.closeSubPage()
+            Component.onDestruction: if (window.subPage === this) { window.subPage = null; window.subPageKind = "" }
+
+            SettingsPane { anchors.fill: parent; mobile: true }
+        }
+    }
+
+    Component {
+        id: marketplacePageComponent
+        AndroidMarketplacePage {
+            onBackRequested: if (!handleBack()) window.closeSubPage()
+            Component.onDestruction: if (window.subPage === this) { window.subPage = null; window.subPageKind = "" }
+        }
+    }
+
+    Connections {
+        target: Marketplace
+        function onOpenRequested(page, tab, source, itemId) {
+            window.openMarketplace(tab.length > 0 ? tab : page, source, itemId)
+        }
+    }
+
+    Component {
+        id: remotePageComponent
+        AndroidRemotePage {
+            onBackRequested: window.closeSubPage()
+            Component.onDestruction: if (window.subPage === this) { window.subPage = null; window.subPageKind = "" }
+        }
+    }
+
+    Connections {
+        target: SurfaceHub
+        function onRemoteRequested() { window.openRemote() }
+    }
+
+    Component {
+        id: extrasPageComponent
+        AndroidExtrasPage {
+            onBackRequested: if (!handleBack()) window.closeSubPage()
+            Component.onDestruction: if (window.subPage === this) { window.subPage = null; window.subPageKind = "" }
         }
     }
 
@@ -1019,11 +1415,20 @@ ApplicationWindow {
     Component {
         id: editorComponent
         AndroidEditor {
-            Component.onCompleted: window.editorPage = this
+            Component.onCompleted: {
+                window.editorPage = this
+                window.deliverPendingLink()
+            }
             Component.onDestruction: if (window.editorPage === this) window.editorPage = null
             onBackRequested: window.goBack()
         }
     }
 
-    ToastHost { parent: Overlay.overlay }
+    // Below the top bar and centered: the bottom is the timeline and the rail, where the
+    // thumb is.
+    ToastHost {
+        parent: Overlay.overlay
+        alignRight: false
+        topMargin: SafeArea.margins.top + Theme.androidTopBarHeight
+    }
 }

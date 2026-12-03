@@ -1,14 +1,13 @@
 import QtQuick
 import QtQuick.Controls.Basic
 import Drift
-
 // The full Unicode emoji set, offered next to the curated sticker packs — those only cover a
 // couple of hundred glyphs. Picking one rasterises it and drops it on an image track, so from the
 // timeline's point of view it is the same thing a sticker is.
 Popup {
     id: root
 
-    signal addonManagerRequested()
+    signal extrasRequested()
     // A clip landed on the timeline. The phone shell closes the sheet this picker
     // hangs off on this.
     signal added()
@@ -78,12 +77,7 @@ Popup {
         search.forceActiveFocus()
     }
 
-    background: Rectangle {
-        radius: Theme.radiusSm
-        color: Theme.panelBackground
-        border.width: Theme.borderWidth
-        border.color: Theme.panelBorder
-    }
+    background: EmojiPickerSurface { }
 
     contentItem: Item {
         EmptyState {
@@ -98,7 +92,7 @@ Popup {
             actionVariant: "primary"
             onActionTriggered: {
                 root.close()
-                root.addonManagerRequested()
+                root.extrasRequested()
             }
         }
 
@@ -119,16 +113,14 @@ Popup {
 
         // The group row scrolls sideways rather than wrapping: nine categories would otherwise eat
         // a third of the popup before a single emoji is visible.
-        Flickable {
+        ScrollStrip {
             id: groupBar
             anchors.top: search.bottom
             anchors.topMargin: Theme.spacingMd
             anchors.left: parent.left
             anchors.right: parent.right
             height: Theme.controlHeightSm
-            contentWidth: groupRow.width
-            flickableDirection: Flickable.HorizontalFlick
-            clip: true
+            fadeColor: Theme.c.emojiPickerSurface.background
             visible: root.available && root.query.length === 0
 
             Row {
@@ -150,6 +142,7 @@ Popup {
 
         GridView {
             id: grid
+            reuseItems: true
             anchors.top: groupBar.bottom
             anchors.topMargin: Theme.spacingMd
             anchors.left: parent.left
@@ -161,64 +154,28 @@ Popup {
             clip: true
             model: root.visibleEmoji
             boundsBehavior: Flickable.StopAtBounds
+            acceptedButtons: Theme.touchUi ? Qt.LeftButton : Qt.NoButton
             ScrollBar.vertical: AppScrollBar { }
 
-            delegate: Item {
-                id: cell
-                required property var modelData
-                width: grid.cellWidth
-                height: grid.cellHeight
-
-                Rectangle {
-                    anchors.fill: parent
-                    anchors.margins: 2
-                    radius: Theme.radiusSm
-                    color: cellHover.hovered ? Theme.popoverHover : "transparent"
-
-                    Behavior on color {
-                        ColorAnimation { duration: Theme.durationFast; easing.type: Theme.easing }
-                    }
-
-                    Text {
-                        anchors.centerIn: parent
-                        text: cell.modelData.emoji
-                        // The addon face, not the system one, so the grid shows what the
-                        // rasteriser will actually draw.
-                        font.family: root.fontFamily
-                        font.pixelSize: Math.round(grid.cellWidth * 0.6)
-                    }
-                }
-
-                HoverHandler {
-                    id: cellHover
-                    cursorShape: Qt.PointingHandCursor
-                }
-
-                ThemedToolTip {
-                    text: cell.modelData.name
-                    visible: cellHover.hovered
-                }
-
-                TapHandler {
-                    onTapped: {
-                        EditorState.addEmojiClip(cell.modelData.emoji, cell.modelData.name, -1)
-                        root.close()
-                        root.added()
-                    }
+            delegate: EmojiGridCell {
+                fontFamily: root.fontFamily
+                cellWidth: grid.cellWidth
+                cellHeight: grid.cellHeight
+                onPicked: function(emoji, name) {
+                    EditorState.addEmojiClip(emoji, name, -1)
+                    root.close()
+                    root.added()
                 }
             }
         }
 
-        Text {
+        EmojiPickerEmptyLabel {
             anchors.top: grid.top
             anchors.left: parent.left
             anchors.right: parent.right
-            visible: root.available && root.visibleEmoji.length === 0
-            text: qsTr("No emoji match “%1”.").arg(search.text)
-            color: Theme.mutedForeground
-            font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontSizeSm
-            elide: Text.ElideRight
+            available: root.available
+            matchCount: root.visibleEmoji.length
+            query: search.text
         }
     }
 }

@@ -14,29 +14,43 @@ Item {
 
     property real pxPerSecond: 50
     property real contentX: 0
+    // The canvases below cover the viewport plus a chunk either side, parked on a chunk boundary,
+    // so scrolling (and playback's auto-scroll) only repaints them when a boundary is crossed
+    // rather than on every frame.
+    readonly property real paintChunk: 256
+    readonly property real paintOriginX: Math.floor(contentX / paintChunk) * paintChunk - paintChunk
     property real contentWidth: 800
     property real labelsWidth: Theme.trackLabelsWidth
-    property string propertiesTab: ""
+    // Whether the open properties tab edits keyframeable properties (PropertiesPanel `keyframes`).
+    property bool keyframesTab: false
 
     readonly property bool hasClip: EditorState.selectedTrack >= 0 && EditorState.selectedClip >= 0
-    readonly property var clip: {
+    readonly property var clipData: {
         void EditorState.selectedClipData
         return EditorState.selectedClipData
     }
 
-    // Effect parameters are addressed as "fx.<effectIndex>.<paramKey>"; the label, range and
-    // color all come from the effect's own param spec on the selected clip.
+    // Effect parameters are addressed as "fx.<effectIndex>.<paramKey>", and audio effect ones as
+    // "afx.<effectIndex>.<paramKey>"; the label, range and color all come from the effect's own
+    // param spec on the selected clip.
     function effectParam(id) {
-        if (!clip || !clip.effects || id.substring(0, 3) !== "fx.")
+        if (!clipData)
             return null
-        const dot = id.indexOf(".", 3)
+        const audio = id.substring(0, 4) === "afx."
+        if (!audio && id.substring(0, 3) !== "fx.")
+            return null
+        const stack = audio ? clipData.audioEffects : clipData.effects
+        const start = audio ? 4 : 3
+        if (!stack)
+            return null
+        const dot = id.indexOf(".", start)
         if (dot < 0)
             return null
-        const effectIndex = parseInt(id.substring(3, dot))
+        const effectIndex = parseInt(id.substring(start, dot))
         const key = id.substring(dot + 1)
-        if (isNaN(effectIndex) || effectIndex < 0 || effectIndex >= clip.effects.length)
+        if (isNaN(effectIndex) || effectIndex < 0 || effectIndex >= stack.length)
             return null
-        const effect = clip.effects[effectIndex]
+        const effect = stack[effectIndex]
         const params = effect.params || []
         for (let i = 0; i < params.length; ++i) {
             if (params[i].key === key)
@@ -46,13 +60,33 @@ Item {
     }
 
     // Spelled-out names for the one-to-three character property chips.
+    readonly property bool cameraClip: !!clipData && clipData.kind === "adjustment" && clipData.adjustmentKind === "camera"
+
     function propertyLabel(id) {
+        if (cameraClip) {
+            switch (id) {
+            case "positionX": return qsTr("Position X")
+            case "positionY": return qsTr("Position Y")
+            case "rotation": return qsTr("Rotation Z")
+            case "anchorX": return qsTr("Point of Interest X")
+            case "anchorY": return qsTr("Point of Interest Y")
+            case "anchorZ": return qsTr("Point of Interest Z")
+            case "perspective": return qsTr("Zoom")
+            }
+        }
         switch (id) {
-        case "x": return qsTr("X position")
-        case "y": return qsTr("Y position")
-        case "width": return qsTr("Width")
-        case "height": return qsTr("Height")
+        case "positionX": return qsTr("X position")
+        case "positionY": return qsTr("Y position")
+        case "scaleX": return qsTr("Scale X")
+        case "scaleY": return qsTr("Scale Y")
         case "rotation": return qsTr("Rotation")
+        case "rotationX": return qsTr("Rotation X")
+        case "rotationY": return qsTr("Rotation Y")
+        case "z": return qsTr("Position Z")
+        case "anchorX": return qsTr("Anchor X")
+        case "anchorY": return qsTr("Anchor Y")
+        case "anchorZ": return qsTr("Anchor Z")
+        case "perspective": return qsTr("Perspective")
         case "opacity": return qsTr("Opacity")
         case "volume": return qsTr("Volume")
         case "mask.x": return qsTr("Mask X")
@@ -62,18 +96,35 @@ Item {
         case "mask.rotation": return qsTr("Mask rotation")
         case "mask.feather": return qsTr("Mask feather")
         }
+        // Text and shape properties are named by the engine ("Shadow · Blur"): the layer stack
+        // is per clip, so no static table could spell them.
+        if (id.substring(0, 5) === "text." || id.substring(0, 6) === "shape.") {
+            const label = EditorState.keyframePropertyLabel(
+                            EditorState.selectedTrack, EditorState.selectedClip, id)
+            if (label.length > 0)
+                return label
+        }
         const fx = effectParam(id)
         if (fx)
             return fx.effect.label + " · " + fx.param.label
         return id
     }
     function chipLabel(id) {
+        if (cameraClip && id === "perspective")
+            return "Zm"
         switch (id) {
-        case "x": return "X"
-        case "y": return "Y"
-        case "width": return "W"
-        case "height": return "H"
+        case "positionX": return "X"
+        case "positionY": return "Y"
+        case "scaleX": return "SX"
+        case "scaleY": return "SY"
         case "rotation": return "°"
+        case "rotationX": return "X°"
+        case "rotationY": return "Y°"
+        case "z": return "Z"
+        case "anchorX": return "AX"
+        case "anchorY": return "AY"
+        case "anchorZ": return "AZ"
+        case "perspective": return "Per"
         case "opacity": return "Op"
         case "volume": return "Vol"
         case "mask.x": return "MX"
@@ -88,80 +139,41 @@ Item {
             return fx.param.label.substring(0, 3)
         return id
     }
-    // Volume only exists on clips that carry audio; the rest are visual.
+    // Volume and audio effects only exist on clips that carry audio; the rest are visual.
     function supportsProperty(id) {
-        if (!clip)
+        if (!clipData)
+            return false
+        if (cameraClip && (id === "scaleX" || id === "scaleY"))
             return false
         if (id === "volume")
-            return clip.kind === "audio" || clip.kind === "video"
+            return clipData.kind === "audio" || clipData.kind === "video"
         if (id.substring(0, 3) === "fx.")
-            return clip.kind !== "audio" && effectParam(id) !== null
+            return clipData.kind !== "audio" && effectParam(id) !== null
+        if (id.substring(0, 4) === "afx.")
+            return effectParam(id) !== null
         // A mask lives on the clip's lane, so the strip offers it for the same clips the Masks
         // tab does. There is no per-id validation to do: the id set is fixed and closed.
         if (id.substring(0, 5) === "mask.")
-            return clip.kind !== "audio"
-        return clip.kind !== "audio"
+            return clipData.kind !== "audio"
+        return clipData.kind !== "audio"
     }
 
     // Each series is normalized against its own value range, so curves in wildly
     // different units (px vs. 0–1 opacity) stay comparable when overlaid.
     function valueRangeFor(id, pts, base) {
-        if (id === "opacity")
-            return { min: 0, max: 1 }
-        if (id === "volume")
-            return { min: 0, max: 2 }
-        if (id === "rotation" || id === "mask.rotation")
-            return { min: -180, max: 180 }
-        // Mask geometry is normalized to the clip frame, so a fixed 0..1 axis is meaningful and
-        // keeps the four curves comparable. Feather is in px and auto-fits like anything else.
-        if (id === "mask.x" || id === "mask.y" || id === "mask.w" || id === "mask.h")
-            return { min: 0, max: 1 }
         const fx = effectParam(id)
-        if (fx)
-            return { min: fx.param.min, max: fx.param.max }
-        let lo = Infinity
-        let hi = -Infinity
-        for (let i = 0; i < pts.length; ++i) {
-            const v = Number(pts[i].value)
-            lo = Math.min(lo, v)
-            hi = Math.max(hi, v)
-        }
-        // With no keys there is nothing to fit, so centre the axis on the value the property
-        // actually holds — otherwise a 1920px width would be drawn far off the top of a 0..100 lane.
-        if (!isFinite(lo))
-            lo = base
-        if (!isFinite(hi))
-            hi = base
-        return {
-            min: lo - Math.max(1, Math.abs(lo) * 0.1),
-            max: hi + Math.max(1, Math.abs(hi) * 0.1)
-        }
+        return EditorState.keyframes.curveRange(id, pts, base, fx !== null, fx ? fx.param.min : 0,
+                                                fx ? fx.param.max : 1)
     }
 
-    // A preview move emits tracksChanged, which would re-evaluate `series` and
-    // make the Repeater destroy the delegate owning the active DragHandler —
-    // killing the grab on the first mouse move. Freeze the model while dragging
-    // and track the in-flight key separately.
-    property bool draggingKey: false
-    property var frozenSeries: []
-    property string dragProp: ""
-    property int dragIndex: -1
-    property real dragSeconds: 0
-    property real dragValue: 0
-
-    // The in-flight tangent, for the same reason: the canvas paints from the frozen series,
-    // so without this the curve would not reshape until the handle was released.
-    property int dragTangentIndex: -1
-    property real dragTangentInDx: 0
-    property real dragTangentInDy: 0
-    property real dragTangentOutDx: 0
-    property real dragTangentOutDy: 0
+    // Bezier handles are opt-in; without them a curve is shaped by dragging the curve itself.
+    property bool showHandles: false
 
     // One entry per animated property of the clip — the chip row's model, hidden curves included.
     // [{ prop, label, color, points, enabled, shown, valueMin, valueMax }, ...]
     readonly property var allSeries: {
         void EditorState.selectedClipData
-        void EditorState.tracks
+        void EditorState.tracksRevision
         void EditorState.keyframeGraphHiddenProperties
         if (!hasClip)
             return []
@@ -181,6 +193,7 @@ Item {
                            EditorState.selectedTrack, EditorState.selectedClip, id, 0)
             const range = root.valueRangeFor(id, pts, base)
             out.push({
+                fixedRange: effectParam(id) !== null,
                 prop: id,
                 label: root.chipLabel(id),
                 color: Theme.keyframeCurveColor(id),
@@ -198,8 +211,6 @@ Item {
 
     // The curves actually drawn: everything the chips have left visible.
     readonly property var series: {
-        if (draggingKey)
-            return frozenSeries
         const out = []
         for (let i = 0; i < allSeries.length; ++i) {
             if (allSeries[i].shown)
@@ -208,60 +219,15 @@ Item {
         return out
     }
 
-    // Flattened key dots so a single Repeater can own every series' handles.
-    readonly property var keyHandles: {
-        const out = []
-        for (let s = 0; s < series.length; ++s) {
-            const entry = series[s]
-            for (let i = 0; i < entry.points.length; ++i) {
-                out.push({
-                    seriesIndex: s,
-                    pointIndex: i,
-                    prop: entry.prop,
-                    color: entry.color,
-                    seconds: entry.points[i].seconds,
-                    value: entry.points[i].value
-                })
-            }
-        }
-        return out
-    }
-    readonly property int keyCount: keyHandles.length
-
-    // Tangent grips for the focused series only: two per key (in / out), minus the ones that
-    // would dangle off the ends of the curve where there is no neighbouring segment.
-    readonly property var tangentHandles: {
-        const out = []
-        if (!curveEditing || focusedIndex < 0 || focusedIndex >= series.length)
-            return out
-        const entry = series[focusedIndex]
-        const pts = entry.points
-        for (let i = 0; i < pts.length; ++i) {
-            if (pts[i].hold)
-                continue // a step has no tangents to shape
-            if (i > 0)
-                out.push({ pointIndex: i, outgoing: false, color: entry.color, point: pts[i] })
-            if (i < pts.length - 1)
-                out.push({ pointIndex: i, outgoing: true, color: entry.color, point: pts[i] })
-        }
-        return out
+    readonly property int keyCount: {
+        let n = 0
+        for (let i = 0; i < series.length; ++i)
+            n += series[i].points.length
+        return n
     }
 
-    // A handle with no length still needs to be grabbable, so an unset tangent is drawn at a
-    // default reach into its segment rather than sitting exactly on the key.
-    readonly property real defaultHandleSeconds: 0.12
-    function handleSeconds(point, outgoing) {
-        const raw = outgoing ? (point.outDx || 0) : (point.inDx || 0)
-        if (Math.abs(raw) > 1e-6)
-            return raw
-        return outgoing ? defaultHandleSeconds : -defaultHandleSeconds
-    }
-    function handleValue(point, outgoing) {
-        return point.value + (outgoing ? (point.outDy || 0) : (point.inDy || 0))
-    }
-
-    readonly property real clipStart: clip.start || 0
-    readonly property real clipDuration: Math.max(0.1, clip.duration || 1)
+    readonly property real clipStart: clipData.start || 0
+    readonly property real clipDuration: Math.max(0.1, clipData.duration || 1)
 
     // Beat detection results for whatever range was last analyzed. Analysis is explicit
     // (the gutter buttons) because it renders the timeline mix — never on selection change.
@@ -284,36 +250,49 @@ Item {
         EditorState.analyzeBeats(root.clipStart, root.clipDuration)
     }
 
-    // An onset this close to a grid line is already represented by it — drawing both
-    // would just thicken the same line.
-    function nearAnyBeat(seconds) {
-        if (!beats || !beats.beats)
-            return false
-        for (let i = 0; i < beats.beats.length; ++i) {
-            if (Math.abs(beats.beats[i] - seconds) < 0.06)
-                return true
+    function lowerBound(list, value, key) {
+        let lo = 0
+        let hi = list.length
+        while (lo < hi) {
+            const mid = (lo + hi) >> 1
+            if ((key ? list[mid][key] : list[mid]) < value)
+                lo = mid + 1
+            else
+                hi = mid
         }
-        return false
+        return lo
     }
 
-    // Drag the bottom edge to grow the lane. Session-only by design: it is a working
-    // preference, not something worth persisting into settings or the project file.
+    // Drag the bottom edge or wheel over the header to grow the lane.
     property real laneHeight: 88
     readonly property real minLaneHeight: 60
     readonly property real maxLaneHeight: 460
+    readonly property real compactHeight: 88
+    readonly property real expandedHeight: 180
 
-    height: visible ? laneHeight : 0
-    // Open whenever the clip has an animation to show, even if every curve is currently folded
-    // away — otherwise hiding the last one would take the chips with it.
-    // "audio" belongs here for the same reason the rest do: volume is a keyframeable property
-    // (supportsProperty allows it for audio and video clips) and the Audio tab is where it is
-    // edited, so leaving the tab out hid the lane at exactly the moment it was wanted. The
-    // curve was still reachable by switching to Transform, which made it look inconsistent
-    // rather than missing.
-    visible: (propertiesTab === "transform" || propertiesTab === "effects"
-              || propertiesTab === "stabilize" || propertiesTab === "masks"
-              || propertiesTab === "audio")
-             && hasClip && clip && allSeries.length > 0
+    Behavior on laneHeight {
+        enabled: !resizeGrip.dragging
+        NumberAnimation { duration: 160; easing.type: Easing.OutCubic }
+    }
+
+    function toggleExpanded() {
+        if (curveEditing)
+            laneHeight = compactHeight
+        else
+            laneHeight = expandedHeight
+    }
+
+    readonly property bool hasKeys: allSeries.length > 0
+    readonly property real emptyHeight: 28
+
+    // Open even if every curve is currently folded away, otherwise hiding the last one would take
+    // the chips with it. A clip with nothing animated gets a slim empty lane so the toggle shows.
+    // Hosts gate on `shown`, not `visible`: visible reads back false while a hidden parent (the
+    // Loader that only becomes visible once this is) holds it, which would never open the lane.
+    readonly property bool shown: keyframesTab && hasClip && !!clipData
+
+    height: shown ? (hasKeys ? laneHeight : emptyHeight) : 0
+    visible: shown
 
     // Curve editing focuses one series: it gets tangent handles and owns the value axis,
     // while the others stay drawn as dimmed context. Handles from two series normalized to
@@ -328,25 +307,24 @@ Item {
     }
     // Tangent handles need room; below this the lane is an overview and shows keys only.
     readonly property bool curveEditing: laneHeight >= 140
-    function isFocused(index) { return index === focusedIndex }
 
-    // Double-click on empty graph inserts a key on the focused curve. The value comes from the
-    // curve itself rather than from the cursor's height, so dropping a node in never changes
-    // the animation — same contract as the speed editor's addPointAt/speedAtPos.
-    function addKeyAt(px) {
-        if (focusedIndex < 0 || focusedIndex >= series.length)
-            return
-        const entry = series[focusedIndex]
-        const seconds = Math.max(
-            clipStart,
-            Math.min(clipStart + clipDuration, EditorState.snapTime(secondsForX(px))))
-        const value = EditorState.propertyValueAt(
-                        EditorState.selectedTrack, EditorState.selectedClip, entry.prop,
-                        seconds, entry.baseValue)
-        EditorState.showKeyframeGraphProperty(entry.prop)
-        EditorState.setClipKeyframe(EditorState.selectedTrack, EditorState.selectedClip,
-                                    entry.prop, seconds, value)
-        focusedProp = entry.prop
+    function autoSmooth() {
+        const entries = focusedIndex >= 0 ? [series[focusedIndex]] : series
+        EditorState.beginEditGroup()
+        for (const entry of entries)
+            EditorState.setKeyframeSmooth(EditorState.selectedTrack, EditorState.selectedClip,
+                                          entry.prop, 0, true)
+        EditorState.endEditGroup(qsTr("Auto-smooth keyframes"))
+    }
+
+    function openKeyMenu(hit, x, y) {
+        const ref = hit.refs[0]
+        keyMenu.keyProp = ref.prop
+        keyMenu.keySeconds = ref.seconds
+        keyMenu.segment = EditorState.keyframeSegmentEasing(EditorState.selectedTrack,
+                                                            EditorState.selectedClip,
+                                                            keyMenu.keyProp, keyMenu.keySeconds)
+        keyMenu.popup(input, x, y)
     }
 
     // Absolute timeline X — same mapping as clips on the track.
@@ -356,90 +334,77 @@ Item {
     function secondsForX(x) {
         return x / pxPerSecond
     }
-    function yForValue(v, entry) {
-        const span = Math.max(1e-6, entry.valueMax - entry.valueMin)
-        return graph.height - ((v - entry.valueMin) / span) * graph.height
-    }
-    function valueForY(y, entry) {
-        const span = Math.max(1e-6, entry.valueMax - entry.valueMin)
-        const t = (graph.height - y) / Math.max(1, graph.height)
-        return entry.valueMin + t * span
-    }
 
-    Rectangle {
+    KeyframeGraphFrame { anchors.fill: parent }
+
+    Text {
         anchors.fill: parent
-        color: Theme.panelBackground
-        border.width: 1
-        border.color: Theme.panelBorder
+        anchors.leftMargin: root.labelsWidth + Theme.spacingMd
+        visible: !root.hasKeys
+        verticalAlignment: Text.AlignVCenter
+        elide: Text.ElideRight
+        text: qsTr("No keyframes on this clip")
+        color: Theme.c.keyframeGraphLaneStatus.foregroundMuted
+        font.pixelSize: Theme.fontSizeXs
     }
 
     Row {
         anchors.fill: parent
+        visible: root.hasKeys
 
         // Left gutter — same width as track labels so the graph lines up.
         Item {
+            id: leftGutter
             width: root.labelsWidth
             height: parent.height
+            clip: true
+
+            // DAW-style lane zoom: wheel over this header grows/shrinks the keyframe lane
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.NoButton
+                z: 30
+                onWheel: (wheel) => {
+                    // Modified wheel belongs to the timeline's zoom/pan.
+                    if (wheel.modifiers & (Qt.ControlModifier | Qt.ShiftModifier)) {
+                        wheel.accepted = false
+                        return
+                    }
+                    const dy = wheel.angleDelta.y !== 0 ? wheel.angleDelta.y
+                                                        : wheel.pixelDelta.y
+                    if (dy === 0)
+                        return
+                    const step = 20
+                    const next = root.laneHeight + (dy > 0 ? step : -step)
+                    root.laneHeight = Math.max(root.minLaneHeight,
+                                               Math.min(root.maxLaneHeight, next))
+                }
+            }
+
+            PinchHandler {
+                target: null
+                acceptedDevices: PointerDevice.TouchScreen
+                property real startHeight: 0
+                onActiveChanged: if (active) startHeight = root.laneHeight
+                onActiveScaleChanged: {
+                    if (active)
+                        root.laneHeight = Math.max(root.minLaneHeight,
+                                                   Math.min(root.maxLaneHeight, startHeight * activeScale))
+                }
+            }
+
+            TapHandler {
+                onDoubleTapped: root.toggleExpanded()
+            }
 
             Column {
                 anchors.fill: parent
                 anchors.margins: 6
                 spacing: 4
 
-                Row {
+                KeyframeGraphHeaderBar {
                     width: parent.width
-                    spacing: 4
-
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: qsTr("Keyframes")
-                        color: Theme.mutedForeground
-                        font.family: Theme.fontFamily
-                        font.pixelSize: Theme.fontSizeXs
-                        font.weight: Font.Medium
-                    }
-
-                    // Beat grid / tempo.
-                    IconButton {
-                        anchors.verticalCenter: parent.verticalCenter
-                        glyph: Theme.icons.music
-                        variant: "text"
-                        buttonSize: 20
-                        iconSize: 14
-                        active: EditorState.beatGridVisible
-                        enabled: !EditorState.beatAnalysisRunning
-                        tooltip: EditorState.beatAnalysisRunning
-                                 ? qsTr("Analyzing…")
-                                 : (EditorState.beatGridVisible ? qsTr("Hide the beat markers")
-                                                                : qsTr("Find the beat and show markers"))
-                        onClicked: {
-                            if (EditorState.beatGridVisible)
-                                EditorState.beatGridVisible = false
-                            else
-                                root.showBeatLayer(true)
-                        }
-                    }
-
-                    // Individual transients.
-                    IconButton {
-                        anchors.verticalCenter: parent.verticalCenter
-                        glyph: Theme.icons.audioLines
-                        variant: "text"
-                        buttonSize: 20
-                        iconSize: 14
-                        active: EditorState.onsetsVisible
-                        enabled: !EditorState.beatAnalysisRunning
-                        tooltip: EditorState.beatAnalysisRunning
-                                 ? qsTr("Analyzing…")
-                                 : (EditorState.onsetsVisible ? qsTr("Hide hits")
-                                                              : qsTr("Find beats and hits in the audio under this clip"))
-                        onClicked: {
-                            if (EditorState.onsetsVisible)
-                                EditorState.onsetsVisible = false
-                            else
-                                root.showBeatLayer(false)
-                        }
-                    }
+                    host: root
                 }
 
                 // One chip per animated property of the clip, tinted to its curve. Clicking folds
@@ -479,32 +444,11 @@ Item {
                     }
                 }
 
-                Text {
-                    width: parent.width
-                    wrapMode: Text.WordWrap
-                    text: {
-                        const keys = root.keyCount === 0 ? qsTr("No keyframes")
-                                                         : qsTr("%n keyframes", "", root.keyCount)
-                        if (!EditorState.beatGridVisible || !root.analyzed)
-                            return keys
-                        // The detector publishes no bpm when the tempo estimate was not
-                        // confident — say so, rather than leaving the grid button lit over
-                        // an empty lane. Onsets may still be perfectly usable.
-                        return root.bpm > 0 ? keys + " · " + Math.round(root.bpm) + qsTr(" BPM")
-                                            : keys + qsTr(" · no beat found")
-                    }
-                    color: Theme.mutedForeground
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSizeXs
-                }
+                KeyframeGraphLaneStatus { width: parent.width
+                    host: root }
             }
 
-            Rectangle {
-                anchors.right: parent.right
-                width: 1
-                height: parent.height
-                color: Theme.panelBorder
-            }
+            KeyframeGraphGutterRule { }
         }
 
         // Timeline-aligned viewport (scrolls with the tracks below).
@@ -530,454 +474,54 @@ Item {
                     anchors.bottomMargin: 6
 
                     // Selected clip's time span — sits under the same region as the clip.
-                    Rectangle {
-                        x: root.xForSeconds(root.clipStart)
-                        width: Math.max(2, root.clipDuration * root.pxPerSecond)
-                        height: parent.height
-                        color: Theme.panelAccent
-                        opacity: 0.55
-                        radius: 2
-                    }
+                    KeyframeGraphClipSpan { host: root }
 
-                    Rectangle {
-                        anchors.verticalCenter: parent.verticalCenter
-                        x: root.xForSeconds(root.clipStart)
-                        width: Math.max(2, root.clipDuration * root.pxPerSecond)
-                        height: 1
-                        color: Theme.panelBorder
-                    }
+                    KeyframeGraphValueAxis { host: root }
 
                     // Playhead — same absolute X as the timeline playhead.
-                    Rectangle {
-                        x: root.xForSeconds(EditorState.playheadSeconds) - Theme.playheadLineWidth / 2
-                        width: Theme.playheadLineWidth
-                        height: parent.height
-                        color: Theme.primary
-                        z: 3
-                    }
+                    KeyframeGraphPlayhead { host: root }
 
                     // Detected beat grid + onset ticks, under the curves and key dots.
-                    Canvas {
-                        id: beatCanvas
-                        // Viewport-sized, not content-sized — see curveCanvas.
+                    KeyframeGraphBeatCanvas {
+                        host: root
+                        viewportWidth: viewport.width
+                    }
+
+                    KeyframeCurvesItem {
                         x: root.contentX
                         width: viewport.width
-                        anchors.top: parent.top
-                        anchors.bottom: parent.bottom
-                        z: 0
-                        visible: root.hasGrid || root.hasOnsets
-
-                        onPaint: {
-                            const ctx = getContext("2d")
-                            ctx.clearRect(0, 0, width, height)
-                            const a = root.beats
-                            if (!a)
-                                return
-                            // Canvas-local x for an absolute timeline position. Rounding happens
-                            // after the shift, so a fractional scroll offset cannot push a 1px
-                            // tick onto a half-pixel and smear it across two columns.
-                            const localX = t => Math.round(root.xForSeconds(t) - root.contentX)
-
-                            if (root.hasGrid) {
-                                const perBar = a.beatsPerBar || 4
-                                const first = a.firstDownbeat || 0
-                                for (let i = 0; i < a.beats.length; ++i) {
-                                    const isBar = ((i - first) % perBar + perBar) % perBar === 0
-                                    const px = localX(a.beats[i])
-                                    if (px < -2 || px > width + 2)
-                                        continue
-                                    ctx.fillStyle = String(isBar ? Theme.beatBarColor
-                                                                 : Theme.beatGridColor)
-                                    ctx.fillRect(px, 0, isBar ? 2 : 1, height)
-                                }
-                            }
-
-                            if (!root.hasOnsets)
-                                return
-
-                            // With the grid up, only transients that miss it — the rest would
-                            // just double-draw lines already there. Height tracks strength.
-                            ctx.fillStyle = String(Theme.beatOnsetColor)
-                            const onsets = a.onsets || []
-                            for (let j = 0; j < onsets.length; ++j) {
-                                if (root.hasGrid && root.nearAnyBeat(onsets[j].seconds))
-                                    continue
-                                const ox = localX(onsets[j].seconds)
-                                if (ox < -2 || ox > width + 2)
-                                    continue
-                                // Centered rather than sitting on the floor: a 1px tick down
-                                // at the bottom edge read as chart furniture next to the
-                                // full-height beat lines.
-                                const h = Math.max(6, onsets[j].strength * height * 0.5)
-                                ctx.fillRect(ox - 1, (height - h) / 2, 2, h)
-                            }
-                        }
-
-                        // The canvas is hidden until the first analysis lands, and a
-                        // requestPaint issued while hidden is dropped.
-                        onVisibleChanged: if (visible) requestPaint()
-
-                        Connections {
-                            target: root
-                            function onBeatsChanged() { beatCanvas.requestPaint() }
-                            // Toggling a layer leaves beatAnalysis itself untouched, so
-                            // onBeatsChanged does not fire for it.
-                            function onHasGridChanged() { beatCanvas.requestPaint() }
-                            function onHasOnsetsChanged() { beatCanvas.requestPaint() }
-                            function onPxPerSecondChanged() { beatCanvas.requestPaint() }
-                            function onContentXChanged() { beatCanvas.requestPaint() }
-                        }
+                        height: parent.height
+                        model: curvesModel
+                        selection: selectionModel
+                        controller: EditorState.keyframes
+                        curveEditing: root.curveEditing
+                        pxPerSecond: root.pxPerSecond
+                        originX: root.contentX
+                        clipStart: root.clipStart
+                        clipDuration: root.clipDuration
+                        lineWidth: Theme.c.keyframeGraphCurveCanvas.lineWidth
+                        lineWidthMuted: Theme.c.keyframeGraphCurveCanvas.lineWidthMuted
+                        opacityContext: Theme.c.keyframeGraphCurveCanvas.opacityContext
+                        opacityDisabled: Theme.c.keyframeGraphCurveCanvas.opacityDisabled
+                        showKeys: true
+                        hoverId: interaction.hoverId
+                        keyOpacityContext: Theme.c.keyframeGraphKeyDot.opacityUnfocused
+                        animationDuration: Theme.durationFast
+                        dotStyle: Theme.plainMap(Theme.c.keyframesKeyDot)
+                        handleStyle: Theme.plainMap(Theme.c.keyframeGraphTangentHandle)
                     }
 
-                    Canvas {
-                        id: curveCanvas
-                        // Only as wide as the visible strip, parked at the viewport's left edge
-                        // (content is offset by -contentX, so x: contentX cancels the scroll).
-                        // Filling the scrollable content instead would size the backing texture
-                        // to the whole timeline, and QSGPlainTexture silently rescales anything
-                        // past GL_MAX_TEXTURE_SIZE to fit — 16384px, which at 40x zoom is barely
-                        // 8 seconds of timeline. Past that the curves are drawn correctly and
-                        // then downsampled onto the GPU, which is what smeared them.
+                    // Everything the pointer does on keys, handles and the curve goes through the
+                    // interaction; the strip behind scrolls with the timeline, so this sits on the viewport.
+                    KeyframeInputArea {
+                        id: input
                         x: root.contentX
                         width: viewport.width
-                        anchors.top: parent.top
-                        anchors.bottom: parent.bottom
-                        onPaint: {
-                            const ctx = getContext("2d")
-                            ctx.clearRect(0, 0, width, height)
-                            // Everything below is in absolute timeline coordinates.
-                            ctx.save()
-                            ctx.translate(-root.contentX, 0)
-                            const spanX0 = root.xForSeconds(root.clipStart)
-                            const spanX1 = root.xForSeconds(root.clipStart + root.clipDuration)
-
-                            for (let s = 0; s < root.series.length; ++s) {
-                                const entry = root.series[s]
-                                const live = entry.points.map(function (p, i) {
-                                    if (entry.prop !== root.dragProp)
-                                        return p
-                                    if (i === root.dragTangentIndex) {
-                                        // Handle being dragged: same key, reshaped.
-                                        return {
-                                            seconds: p.seconds, value: p.value, hold: p.hold,
-                                            inDx: root.dragTangentInDx, inDy: root.dragTangentInDy,
-                                            outDx: root.dragTangentOutDx, outDy: root.dragTangentOutDy
-                                        }
-                                    }
-                                    if (i !== root.dragIndex)
-                                        return p
-                                    // Key being moved: carry its tangents through, so the
-                                    // curve shape does not snap back to linear mid-drag.
-                                    return {
-                                        seconds: root.dragSeconds, value: root.dragValue,
-                                        inDx: p.inDx, inDy: p.inDy,
-                                        outDx: p.outDx, outDy: p.outDy, hold: p.hold
-                                    }
-                                })
-                                const sorted = live.sort((a, b) => a.seconds - b.seconds)
-
-                                // The focused series is the one being edited; the rest are
-                                // context and are drawn thinner and faded. A series whose
-                                // keyframes are switched off is faded further still — its curve
-                                // is a record of an animation that is not currently playing.
-                                const focused = root.isFocused(s)
-                                // Whole pixels. A 1.8px stroke lands ~40/100/40% across three
-                                // rows, which reads as a glow wherever the curve runs shallow —
-                                // exactly the flat tops and troughs between keys.
-                                ctx.lineWidth = focused ? 2 : 1
-                                ctx.globalAlpha = (root.curveEditing && !focused) ? 0.35 : 1.0
-                                if (entry.enabled === false)
-                                    ctx.globalAlpha *= 0.45
-                                ctx.strokeStyle = String(entry.color)
-                                ctx.beginPath()
-
-                                // An unkeyed property is a flat line at the value it actually
-                                // holds, so every selected property reads as an editable curve
-                                // spanning the clip rather than as nothing at all.
-                                if (sorted.length === 0) {
-                                    const by = root.yForValue(entry.baseValue, entry)
-                                    ctx.moveTo(spanX0, by)
-                                    ctx.lineTo(spanX1, by)
-                                    ctx.stroke()
-                                    continue
-                                }
-
-                                // Outside the keyed range the value is held flat, which is what
-                                // evaluateAt does — so the drawn line matches playback.
-                                const leadY = root.yForValue(sorted[0].value, entry)
-                                ctx.moveTo(spanX0, leadY)
-                                ctx.lineTo(root.xForSeconds(sorted[0].seconds), leadY)
-                                for (let i = 1; i < sorted.length; ++i) {
-                                    const a = sorted[i - 1]
-                                    const b = sorted[i]
-                                    const ax = root.xForSeconds(a.seconds)
-                                    const ay = root.yForValue(a.value, entry)
-                                    const bx = root.xForSeconds(b.seconds)
-                                    const by = root.yForValue(b.value, entry)
-
-                                    if (a.hold) {
-                                        // Step: hold the outgoing value, then jump.
-                                        ctx.lineTo(bx, ay)
-                                        ctx.lineTo(bx, by)
-                                        continue
-                                    }
-                                    // Handles are clamped into the segment exactly as the
-                                    // evaluator does, so the drawn curve matches playback.
-                                    const c1x = Math.min(bx, Math.max(ax, ax + root.xForSeconds(a.outDx || 0)))
-                                    const c2x = Math.min(bx, Math.max(ax, bx + root.xForSeconds(b.inDx || 0)))
-                                    const c1y = root.yForValue(a.value + (a.outDy || 0), entry)
-                                    const c2y = root.yForValue(b.value + (b.inDy || 0), entry)
-                                    ctx.bezierCurveTo(c1x, c1y, c2x, c2y, bx, by)
-                                }
-                                const tail = sorted[sorted.length - 1]
-                                ctx.lineTo(spanX1, root.yForValue(tail.value, entry))
-                                ctx.stroke()
-                            }
-                            ctx.globalAlpha = 1.0
-                            ctx.restore()
-                        }
-                        Connections {
-                            target: root
-                            function onSeriesChanged() { curveCanvas.requestPaint() }
-                            function onPxPerSecondChanged() { curveCanvas.requestPaint() }
-                            function onContentXChanged() { curveCanvas.requestPaint() }
-                            function onDragSecondsChanged() { curveCanvas.requestPaint() }
-                            function onDragValueChanged() { curveCanvas.requestPaint() }
-                            function onDragTangentOutDyChanged() { curveCanvas.requestPaint() }
-                            function onDragTangentOutDxChanged() { curveCanvas.requestPaint() }
-                            function onDragTangentInDyChanged() { curveCanvas.requestPaint() }
-                            function onDragTangentInDxChanged() { curveCanvas.requestPaint() }
-                            function onFocusedPropChanged() { curveCanvas.requestPaint() }
-                            function onLaneHeightChanged() { curveCanvas.requestPaint() }
-                        }
-                    }
-
-                    // Below the key dots (z 2) and tangent grips (z 4), so double-clicking an
-                    // existing node grabs it instead of inserting another one on top of it.
-                    MouseArea {
-                        anchors.fill: parent
-                        z: 1
-                        acceptedButtons: Qt.LeftButton
-                        onDoubleClicked: function (mouse) { root.addKeyAt(mouse.x) }
-                    }
-
-                    Repeater {
-                        model: root.keyHandles
-                        delegate: Rectangle {
-                            id: keyDot
-                            required property var modelData
-                            readonly property var entry: root.series[modelData.seriesIndex]
-                            width: 10
-                            height: 10
-                            rotation: 45
-                            radius: 1
-                            color: modelData.color
-                            border.width: 1
-                            border.color: "#ffffff"
-                            opacity: (root.curveEditing && !root.isFocused(modelData.seriesIndex))
-                                     ? 0.4 : 1.0
-                            x: root.xForSeconds(modelData.seconds) - width / 2 + dragDx
-                            y: root.yForValue(modelData.value, entry) - height / 2 + dragDy
-                            z: 2
-
-                            // Offsets rather than direct x/y writes, which would
-                            // clobber the bindings above for good.
-                            property real dragDx: 0
-                            property real dragDy: 0
-                            property real editSeconds: modelData.seconds
-
-                            // Touching a key moves focus to its series, which is what arms
-                            // that curve's tangent handles.
-                            TapHandler {
-                                onTapped: root.focusedProp = keyDot.modelData.prop
-                                onDoubleTapped: {
-                                    EditorState.removeClipKeyframe(
-                                        EditorState.selectedTrack,
-                                        EditorState.selectedClip,
-                                        keyDot.modelData.prop,
-                                        keyDot.modelData.seconds
-                                    )
-                                }
-                            }
-
-                            DragHandler {
-                                target: null
-                                onActiveChanged: {
-                                    if (active) {
-                                        root.focusedProp = keyDot.modelData.prop
-                                        keyDot.editSeconds = keyDot.modelData.seconds
-                                        root.frozenSeries = root.series
-                                        root.dragProp = keyDot.modelData.prop
-                                        root.dragIndex = keyDot.modelData.pointIndex
-                                        root.dragSeconds = keyDot.modelData.seconds
-                                        root.dragValue = keyDot.modelData.value
-                                        root.draggingKey = true
-                                        EditorState.beginPreviewDrag(qsTr("Move keyframe"))
-                                    } else {
-                                        EditorState.commitPreviewDrag()
-                                        root.draggingKey = false
-                                        root.dragProp = ""
-                                        root.dragIndex = -1
-                                        keyDot.dragDx = 0
-                                        keyDot.dragDy = 0
-                                    }
-                                }
-                                onTranslationChanged: {
-                                    if (!active)
-                                        return
-                                    const entry = keyDot.entry
-                                    const baseSec = keyDot.modelData.seconds
-                                    const baseVal = keyDot.modelData.value
-                                    // snapTime pulls in beats, clip edges and the playhead,
-                                    // and is a no-op when the toolbar's snap toggle is off.
-                                    const rawSec = baseSec + translation.x / root.pxPerSecond
-                                    const newSec = Math.max(
-                                        root.clipStart,
-                                        Math.min(root.clipStart + root.clipDuration,
-                                                 EditorState.snapTime(rawSec)))
-                                    const newVal = Math.max(
-                                        entry.valueMin,
-                                        Math.min(entry.valueMax,
-                                                 root.valueForY(
-                                                     root.yForValue(baseVal, entry) + translation.y,
-                                                     entry)))
-                                    EditorState.previewMoveClipKeyframe(
-                                        EditorState.selectedTrack, EditorState.selectedClip,
-                                        keyDot.modelData.prop, keyDot.editSeconds, newSec, newVal)
-                                    keyDot.editSeconds = newSec
-                                    keyDot.dragDx = root.xForSeconds(newSec) - root.xForSeconds(baseSec)
-                                    keyDot.dragDy = root.yForValue(newVal, entry)
-                                                  - root.yForValue(baseVal, entry)
-                                    root.dragSeconds = newSec
-                                    root.dragValue = newVal
-                                }
-                            }
-                        }
-                    }
-
-                    // Tangent grips for the focused curve, above the keys so they stay
-                    // grabbable where a handle folds back over its own key.
-                    Repeater {
-                        model: root.tangentHandles
-
-                        delegate: Item {
-                            id: tangent
-                            required property var modelData
-
-                            readonly property var entry: root.series[root.focusedIndex]
-                            readonly property real keyX: root.xForSeconds(modelData.point.seconds)
-                            readonly property real keyY: root.yForValue(modelData.point.value, entry)
-                            readonly property real tipX:
-                                root.xForSeconds(modelData.point.seconds
-                                                 + root.handleSeconds(modelData.point, modelData.outgoing))
-                            readonly property real tipY:
-                                root.yForValue(root.handleValue(modelData.point, modelData.outgoing), entry)
-
-                            anchors.fill: parent
-                            z: 4
-
-                            // Leader line from the key out to the grip.
-                            Rectangle {
-                                x: tangent.keyX
-                                y: tangent.keyY
-                                width: Math.hypot(tangent.tipX - tangent.keyX + tangent.dragDx,
-                                                  tangent.tipY - tangent.keyY + tangent.dragDy)
-                                height: 1
-                                color: tangent.modelData.color
-                                opacity: 0.55
-                                transformOrigin: Item.TopLeft
-                                rotation: Math.atan2(tangent.tipY - tangent.keyY + tangent.dragDy,
-                                                     tangent.tipX - tangent.keyX + tangent.dragDx)
-                                          * 180 / Math.PI
-                            }
-
-                            property real dragDx: 0
-                            property real dragDy: 0
-
-                            Rectangle {
-                                id: grip
-                                width: 8
-                                height: 8
-                                radius: 4
-                                color: Theme.panelBackground
-                                border.width: 1.5
-                                border.color: tangent.modelData.color
-                                x: tangent.tipX - width / 2 + tangent.dragDx
-                                y: tangent.tipY - height / 2 + tangent.dragDy
-
-                                HoverHandler { cursorShape: Qt.PointingHandCursor }
-
-                                DragHandler {
-                                    target: null
-                                    onActiveChanged: {
-                                        if (active) {
-                                            // Freeze the model exactly as a key drag does, so the
-                                            // Repeater cannot destroy this delegate mid-grab and
-                                            // so the value axis stops auto-fitting under the cursor.
-                                            const p = tangent.modelData.point
-                                            root.frozenSeries = root.series
-                                            root.dragProp = root.series[root.focusedIndex].prop
-                                            root.dragTangentIndex = tangent.modelData.pointIndex
-                                            root.dragTangentInDx = p.inDx || 0
-                                            root.dragTangentInDy = p.inDy || 0
-                                            root.dragTangentOutDx = p.outDx || 0
-                                            root.dragTangentOutDy = p.outDy || 0
-                                            root.draggingKey = true
-                                            EditorState.beginPreviewDrag(qsTr("Edit keyframe curve"))
-                                        } else {
-                                            EditorState.commitPreviewDrag()
-                                            root.draggingKey = false
-                                            root.dragProp = ""
-                                            root.dragTangentIndex = -1
-                                            tangent.dragDx = 0
-                                            tangent.dragDy = 0
-                                        }
-                                    }
-                                    onTranslationChanged: {
-                                        if (!active)
-                                            return
-                                        const p = tangent.modelData.point
-                                        const outgoing = tangent.modelData.outgoing
-
-                                        const newX = tangent.tipX + translation.x
-                                        const newY = tangent.tipY + translation.y
-                                        // dx keeps its sign: an out-handle may not reach back
-                                        // past its key, nor an in-handle forward past its own.
-                                        let dx = root.secondsForX(newX - tangent.keyX)
-                                        dx = outgoing ? Math.max(0, dx) : Math.min(0, dx)
-                                        const dy = root.valueForY(newY, tangent.entry) - p.value
-
-                                        const inDx = outgoing ? (p.inDx || 0) : dx
-                                        const outDx = outgoing ? dx : (p.outDx || 0)
-                                        let inDy = outgoing ? (p.inDy || 0) : dy
-                                        let outDy = outgoing ? dy : (p.outDy || 0)
-
-                                        // Unless the key is a corner, the far tangent takes the
-                                        // same slope so the curve stays smooth through the key.
-                                        // Its dx has the opposite sign, so its dy flips with it.
-                                        if (!p.corner && Math.abs(dx) > 1e-6) {
-                                            const slope = dy / dx
-                                            if (outgoing)
-                                                inDy = slope * inDx
-                                            else
-                                                outDy = slope * outDx
-                                        }
-
-                                        EditorState.previewSetKeyframeTangents(
-                                            EditorState.selectedTrack, EditorState.selectedClip,
-                                            root.series[root.focusedIndex].prop,
-                                            p.seconds, inDx, inDy, outDx, outDy, p.corner)
-
-                                        root.dragTangentInDx = inDx
-                                        root.dragTangentInDy = inDy
-                                        root.dragTangentOutDx = outDx
-                                        root.dragTangentOutDy = outDy
-                                        tangent.dragDx = newX - tangent.tipX
-                                        tangent.dragDy = newY - tangent.tipY
-                                    }
-                                }
-                            }
-                        }
+                        height: parent.height
+                        interaction: interaction
+                        focusTarget: root
+                        handlesWheel: false
+                        buttons: Qt.LeftButton | Qt.RightButton
                     }
                 }
             }
@@ -988,36 +532,181 @@ Item {
     // Bottom edge resize grip. A sibling of the Row rather than a child, so it anchors to the
     // lane instead of being laid out horizontally beside the graph, and sits above the lane's
     // content so a drag near the boundary resizes rather than grabbing what is underneath.
-    Rectangle {
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.bottom: parent.bottom
-        height: 5
-        z: 100
-        color: resizeHover.hovered || resizeDrag.active ? Theme.primary : "transparent"
-        opacity: 0.6
+    KeyframeGraphResizeGrip {
+        id: resizeGrip
+        host: root
+        visible: root.hasKeys
+    }
 
-        HoverHandler {
-            id: resizeHover
-            cursorShape: Qt.SizeVerCursor
+    KeyframeSelection {
+        id: selectionModel
+    }
+
+    KeyframeTimeView {
+        id: timeView
+        pxPerSecond: root.pxPerSecond
+        contentX: root.contentX
+        clipStart: root.clipStart
+        clipDuration: root.clipDuration
+    }
+
+    KeyframeCurvesModel {
+        id: curvesModel
+        selection: selectionModel
+        externalSeries: root.series
+        focusedProp: root.focusedIndex >= 0 && root.focusedIndex < root.series.length
+                     ? root.series[root.focusedIndex].prop : ""
+        showHandles: root.showHandles && root.curveEditing
+        graphMargin: 0
+        viewHeight: graph.height
+    }
+
+    KeyframeInteraction {
+        id: interaction
+
+        mode: "curves"
+        selection: selectionModel
+        track: EditorState.selectedTrack
+        clip: EditorState.selectedClip
+        viewWidth: viewport.width
+        viewHeight: graph.height
+        playhead: EditorState.playheadSeconds
+        fps: Math.max(1, EditorState.projectFile.projectFps())
+        curveEditing: root.curveEditing
+        doubleClickKey: "remove"
+        timelineSnap: true
+        entryTarget: "value"
+
+        Component.onCompleted: attach(null, curvesModel, timeView, EditorState.keyframes)
+        onFocusRequested: (track, rowProp) => root.focusedProp = track
+        onKeysAdded: (props) => {
+            EditorState.showKeyframeGraphProperty(props[0])
+            root.focusedProp = props[0]
         }
-        DragHandler {
-            id: resizeDrag
-            target: null
-            yAxis.enabled: true
-            xAxis.enabled: false
-            property real startHeight: 0
-            onActiveChanged: {
-                if (active)
-                    startHeight = root.laneHeight
+        onContextRequested: (x, y, hit) => {
+            if (hit.dot)
+                root.openKeyMenu(hit, x, y)
+        }
+    }
+
+    // Selection changes also fire for edits to the same clip, so only a different clip resets it.
+    readonly property string clipKey: EditorState.selectedTrack + ":" + EditorState.selectedClip
+    onClipKeyChanged: {
+        interaction.cancel()
+        selectionModel.clear()
+    }
+
+    Keys.onShortcutOverride: (event) => {
+        if (selectionModel.count === 0)
+            return
+        const arrows = [Qt.Key_Delete, Qt.Key_Backspace, Qt.Key_Left, Qt.Key_Right, Qt.Key_Up, Qt.Key_Down]
+        if (arrows.indexOf(event.key) >= 0)
+            event.accepted = true
+    }
+
+    Keys.onPressed: (event) => {
+        if (input.handleKey(event)) {
+            event.accepted = true
+            return
+        }
+        if (event.key === Qt.Key_Escape) {
+            event.accepted = interaction.escape()
+            return
+        }
+        if (event.key === Qt.Key_A && (event.modifiers & Qt.ControlModifier)) {
+            interaction.selectAll()
+            event.accepted = true
+            return
+        }
+        if (selectionModel.count === 0)
+            return
+        const shift = !!(event.modifiers & Qt.ShiftModifier)
+        switch (event.key) {
+        case Qt.Key_Delete:
+        case Qt.Key_Backspace:
+            event.accepted = interaction.deleteSelected()
+            break
+        case Qt.Key_Left:
+            event.accepted = interaction.nudge(-1, 0, shift)
+            break
+        case Qt.Key_Right:
+            event.accepted = interaction.nudge(1, 0, shift)
+            break
+        case Qt.Key_Up:
+            event.accepted = interaction.nudge(0, 1, shift)
+            break
+        case Qt.Key_Down:
+            event.accepted = interaction.nudge(0, -1, shift)
+            break
+        }
+    }
+
+    // Right-click on a key: how the segment leaving it moves. Checks the segment's current choice.
+    ThemedContextMenu {
+        id: keyMenu
+
+        property string keyProp: ""
+        property real keySeconds: 0
+        property var segment: ({})
+        readonly property string segmentKind: segment.spec ? segment.spec.kind : ""
+
+        function isPreset(id) {
+            return segment.presetId === id
+        }
+        function setSegment(spec) {
+            EditorState.setKeyframeSegmentEasing(EditorState.selectedTrack, EditorState.selectedClip,
+                                                 keyProp, keySeconds, spec)
+        }
+        function openEasing() {
+            if (ShellBridge.phoneShell) {
+                ShellBridge.easingSheetRequested(EditorState.selectedTrack, EditorState.selectedClip,
+                                                 keyProp, root.propertyLabel(keyProp), keySeconds)
+                return
             }
-            onTranslationChanged: {
-                if (!active)
-                    return
-                root.laneHeight = Math.max(root.minLaneHeight,
-                                           Math.min(root.maxLaneHeight,
-                                                    startHeight + translation.y))
+            easingPopupLoader.active = true
+            easingPopupLoader.item.anchorItem = input
+            easingPopupLoader.item.propLabel = root.propertyLabel(keyProp)
+            easingPopupLoader.item.openFor(EditorState.selectedTrack, EditorState.selectedClip,
+                                           keyProp, keySeconds)
+        }
+        function saveCurrentAsPreset() {
+            const n = EditorState.easingPresets().filter(p => p.user).length + 1
+            EditorState.saveEasingPreset(qsTr("My easing %1").arg(n), segment.spec)
+        }
+
+        ThemedContextMenu {
+            title: qsTr("Interpolation")
+
+            ThemedMenuItem {
+                text: qsTr("Smooth")
+                onTriggered: EditorState.setKeyframeSmooth(EditorState.selectedTrack, EditorState.selectedClip,
+                                                           keyMenu.keyProp, keyMenu.keySeconds, false)
+            }
+            ThemedMenuItem {
+                text: qsTr("Straight")
+                icon.name: keyMenu.isPreset("linear") ? Theme.icons.check : ""
+                onTriggered: keyMenu.setSegment({ kind: "linear" })
+            }
+            ThemedMenuItem {
+                text: qsTr("Hold")
+                icon.name: keyMenu.isPreset("hold") ? Theme.icons.check : ""
+                onTriggered: keyMenu.setSegment({ kind: "hold" })
             }
         }
+        ThemedMenuItem {
+            text: qsTr("Easing…")
+            onTriggered: keyMenu.openEasing()
+        }
+        ThemedMenuItem {
+            text: qsTr("Save curve as preset…")
+            enabled: keyMenu.segmentKind === "bezier" || keyMenu.segmentKind === "function"
+            onTriggered: keyMenu.saveCurrentAsPreset()
+        }
+    }
+
+    Loader {
+        id: easingPopupLoader
+        active: false
+        sourceComponent: EasingPickerPopup { }
     }
 }

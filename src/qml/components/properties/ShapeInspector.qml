@@ -1,11 +1,13 @@
 import QtQuick
 import QtQuick.Controls.Basic
 import Drift
-import ".."
-
+// The shape clip's inspector: which shape, its shading stack (the same layer rows text uses,
+// keyed "shape.layer.<id>.<field>") and the keyframable geometry knobs.
 Item {
     id: root
 
+    // The pen tool lives on the desktop preview; the phone shell has no tool to enter.
+    property bool canEditPath: true
     property int clipDataRevision: 0
     readonly property var clipData: {
         void clipDataRevision
@@ -17,13 +19,7 @@ Item {
     readonly property bool hasShapeStyle: hasSelection && clipKind === "shape" && !!clipData.shapeStyle
     readonly property var shapeStyle: hasShapeStyle ? clipData.shapeStyle : ({
                                                                        "kind": "rectangle",
-                                                                       "fillKind": "solid",
-                                                                       "fill": "#ff00b4ff",
-                                                                       "fillSecondary": "#ff7a00ff",
-                                                                       "gradientAngle": 90,
-                                                                       "stroke": "#ffffffff",
-                                                                       "strokeWidth": 4,
-                                                                       "strokeStyle": "solid",
+                                                                       "layers": [],
                                                                        "cornerRadius": 0,
                                                                        "points": 5,
                                                                        "innerRatio": 0.5,
@@ -32,17 +28,26 @@ Item {
                                                                        "tailX": 0.25,
                                                                        "tailSize": 0.2
                                                                    })
+    readonly property var layers: (shapeStyle && shapeStyle.layers) || []
     readonly property var shapeCatalog: EditorState.builtinShapes()
+    // Which rows are open, keyed by layer id so it survives reorders and delegate rebuilds.
+    property var expandedLayerIds: ({})
 
     // Which geometry controls apply to the selected kind. The catalog id and the stored kind are
     // not always the same word ("circle" is an ellipse), so match on the stored kind.
     readonly property var shapeFamilies: ({
-        "corner": ["rounded-rectangle", "speech-bubble-rect", "callout"],
-        "star": ["star", "burst"],
+        "points": ["star", "burst", "gear", "seal", "polygon"],
+        "inner": ["star", "burst", "gear", "seal"],
+        "sweep": ["pie", "arc"],
         "arrow": ["arrow", "double-arrow", "block-arrow", "chevron", "banner"],
-        "shaft": ["arrow", "double-arrow", "chevron", "cross", "curved-arrow"],
+        "shaft": ["arrow", "double-arrow", "chevron", "cross", "curved-arrow", "ring", "frame", "arc",
+                  "checkmark", "x-mark"],
         "bubble": ["speech-bubble", "speech-bubble-rect", "thought-bubble", "callout"]
     })
+    readonly property bool isPath: shapeStyle.kind === "path"
+    readonly property var pathKeyTimes: shapeStyle.pathKeyTimes || []
+    readonly property string pointsLabel: shapeStyle.kind === "polygon" ? qsTr("Sides")
+                                          : shapeStyle.kind === "gear" ? qsTr("Teeth") : qsTr("Points")
     function shapeHas(family) {
         return root.shapeFamilies[family].indexOf(root.shapeStyle.kind) >= 0
     }
@@ -52,32 +57,37 @@ Item {
         patch[key] = value
         EditorState.setShapeStyle(EditorState.selectedTrack, EditorState.selectedClip, patch)
     }
+    function knob(key, label, decimals) {
+        return { "key": "shape." + key, "label": label, "def": Number(root.shapeStyle[key]) || 0, "decimals": decimals }
+    }
+    function knobKeyframes(key) {
+        const keys = root.shapeStyle && root.shapeStyle.keyframes
+        const entry = keys && keys[key]
+        return (entry && entry.points) || []
+    }
+    function setLayerExpanded(id, on) {
+        const next = Object.assign({}, root.expandedLayerIds)
+        if (on)
+            next[id] = true
+        else
+            delete next[id]
+        root.expandedLayerIds = next
+    }
+    function addLayer(kind) {
+        const id = EditorState.addStyleLayer(EditorState.selectedTrack, EditorState.selectedClip, kind)
+        if (id && id.length > 0)
+            root.setLayerExpanded(id, true)
+    }
 
     height: shapeTabColumn.height
     implicitHeight: shapeTabColumn.height
 
-    function refreshFields() {
-        if (!root.hasShapeStyle)
-            return
-        const sh = root.shapeStyle
-        if (gradientAngleField && !gradientAngleField.activeFocus)
-            gradientAngleField.value = sh.gradientAngle
-        if (strokeWidthField && !strokeWidthField.activeFocus)
-            strokeWidthField.value = sh.strokeWidth
-        if (cornerRadiusField && !cornerRadiusField.activeFocus)
-            cornerRadiusField.value = sh.cornerRadius
-        if (shapePointsField && !shapePointsField.activeFocus)
-            shapePointsField.value = sh.points
-    }
-
     Connections {
         target: EditorState
-        function onSelectionChanged() { root.clipDataRevision++; root.refreshFields() }
-        function onSelectedClipDataChanged() { root.clipDataRevision++; root.refreshFields() }
-        function onTracksChanged() { root.clipDataRevision++; root.refreshFields() }
+        function onSelectionChanged() { root.clipDataRevision++ }
+        function onSelectedClipDataChanged() { root.clipDataRevision++ }
+        function onTracksChanged() { root.clipDataRevision++ }
     }
-
-    Component.onCompleted: refreshFields()
 
     Column {
         id: shapeTabColumn
@@ -91,11 +101,13 @@ Item {
             const out = []
             for (let i = 0; i < root.shapeCatalog.length; ++i) {
                 const entry = root.shapeCatalog[i]
-                if (seen[entry.kind])
+                if (seen[entry.kind] || entry.user === true || entry.kind === "path")
                     continue
                 seen[entry.kind] = true
                 out.push(entry)
             }
+            if (root.isPath)
+                out.push({ "id": "path", "kind": "path", "label": qsTr("Custom path") })
             return out
         }
 
@@ -103,12 +115,20 @@ Item {
             width: parent.width
             spacing: Theme.spacingXs
 
-            ThemedLabel { text: qsTr("Shape") }
+            ThemedLabel {
+                text: qsTr("Shape")
+                SearchAnchor {
+                    searchId: "shape-style"
+                    title: qsTr("Shape style")
+                    keywords: "fill stroke"
+                }
+            }
 
             ThemedLabel {
+                visible: !Theme.phone
                 width: parent.width
                 opacity: 0.8
-                text: qsTr("Swapping the shape keeps its position, size and effects.")
+                text: qsTr("Swapping the shape keeps its position, size, style and effects.")
             }
 
             ThemedComboBox {
@@ -126,297 +146,339 @@ Item {
                     }
                     return 0
                 }
-                onActivated: root.setShapeKey("kind", currentValue)
-            }
-        }
-
-        // ----- Fill -------------------------------------------------------
-        Column {
-            width: parent.width
-            spacing: Theme.spacingSm
-
-            ThemedLabel { text: qsTr("Fill") }
-
-            ThemedComboBox {
-                id: fillKindBox
-                width: parent.width
-                model: ["none", "solid", "linear", "radial"]
-                readonly property var labels: ({
-                    "none": qsTr("None"),
-                    "solid": qsTr("Solid"),
-                    "linear": qsTr("Linear gradient"),
-                    "radial": qsTr("Radial gradient")
-                })
-                displayText: labels[model[currentIndex]] || model[currentIndex]
-                tooltip: qsTr("How the shape's interior is painted")
-                currentIndex: Math.max(0, model.indexOf(root.shapeStyle.fillKind))
-                onActivated: root.setShapeKey("fillKind", model[currentIndex])
-            }
-
-            ColorSwatchField {
-                visible: root.shapeStyle.fillKind !== "none"
-                hex: root.shapeStyle.fill
-                tooltip: root.shapeStyle.fillKind === "solid"
-                         ? qsTr("Choose fill colour")
-                         : qsTr("Choose the gradient's start colour")
-                onEdited: value => root.setShapeKey("fill", value)
-            }
-
-            ColorSwatchField {
-                visible: root.shapeStyle.fillKind === "linear"
-                         || root.shapeStyle.fillKind === "radial"
-                hex: root.shapeStyle.fillSecondary
-                tooltip: qsTr("Choose the gradient's end colour")
-                onEdited: value => root.setShapeKey("fillSecondary", value)
-            }
-
-            Column {
-                visible: root.shapeStyle.fillKind === "linear"
-                width: parent.width
-                spacing: Theme.spacingXs
-
-                ThemedLabel { text: qsTr("Gradient angle") }
-
-                ThemedNumberField {
-                    id: gradientAngleField
-                    width: parent.width
-                    unit: "°"
-                    decimals: 0
-                    step: 15
-                    from: -360
-                    to: 360
-                    onEdited: v => root.setShapeKey("gradientAngle", v)
+                onActivated: {
+                    if (currentValue !== "path")
+                        root.setShapeKey("kind", currentValue)
                 }
             }
         }
 
-        // ----- Stroke -----------------------------------------------------
+        // ----- Custom path ------------------------------------------------
         Column {
             width: parent.width
-            spacing: Theme.spacingSm
+            spacing: Theme.spacingMd
 
-            ThemedLabel { text: qsTr("Stroke") }
-
-            ThemedComboBox {
-                id: strokeStyleBox
+            Column {
                 width: parent.width
-                model: ["none", "solid", "dash", "dot", "dashdot"]
-                readonly property var labels: ({
-                    "none": qsTr("None"),
-                    "solid": qsTr("Solid"),
-                    "dash": qsTr("Dashed"),
-                    "dot": qsTr("Dotted"),
-                    "dashdot": qsTr("Dash-dot")
-                })
-                displayText: labels[model[currentIndex]] || model[currentIndex]
-                tooltip: qsTr("Outline style")
-                currentIndex: Math.max(0, model.indexOf(root.shapeStyle.strokeStyle))
-                onActivated: root.setShapeKey("strokeStyle", model[currentIndex])
-            }
+                spacing: Theme.spacingXs
+                visible: !root.isPath && root.canEditPath
 
-            ColorSwatchField {
-                visible: root.shapeStyle.strokeStyle !== "none"
-                hex: root.shapeStyle.stroke
-                tooltip: qsTr("Choose stroke colour")
-                onEdited: value => root.setShapeKey("stroke", value)
+                ThemedButton {
+                    variant: "secondary"
+                    glyph: Theme.icons.penTool
+                    text: qsTr("Make editable")
+                    tooltip: qsTr("Turn this shape into a path you can reshape point by point")
+                    onClicked: {
+                        EditorState.convertShapeToPath(EditorState.selectedTrack, EditorState.selectedClip)
+                        EditorState.preview.shapePathMode = "edit"
+                    }
+
+                    SearchAnchor {
+                        searchId: "shape-make-editable"
+                        title: qsTr("Make shape editable")
+                        keywords: "path bezier points convert vector"
+                    }
+                }
+                ThemedLabel {
+                    width: parent.width
+                    opacity: 0.8
+                    text: qsTr("Its size, style and effects stay; knob animation on the shape is dropped.")
+                }
             }
 
             Column {
-                visible: root.shapeStyle.strokeStyle !== "none"
                 width: parent.width
-                spacing: Theme.spacingXs
+                spacing: Theme.spacingMd
+                visible: root.isPath
 
-                ThemedLabel { text: qsTr("Stroke width") }
+                ThemedButton {
+                    visible: root.canEditPath
+                    variant: "secondary"
+                    glyph: Theme.icons.penTool
+                    text: qsTr("Edit path")
+                    tooltip: qsTr("Edit this path's points and handles in the preview")
+                    onClicked: EditorState.preview.shapePathMode = "edit"
 
-                ThemedNumberField {
-                    id: strokeWidthField
+                    SearchAnchor {
+                        searchId: "shape-edit-path"
+                        title: qsTr("Edit path")
+                        keywords: "pen bezier points handles vector"
+                    }
+                }
+
+                PathPointModeRow { }
+
+                Column {
                     width: parent.width
-                    unit: "px"
-                    decimals: 0
-                    step: 1
-                    from: 0
-                    to: 200
-                    onEdited: v => root.setShapeKey("strokeWidth", v)
+                    spacing: Theme.spacingXs
+
+                    ThemedLabel { text: qsTr("Fill rule") }
+                    ThemedComboBox {
+                        width: parent.width
+                        model: [qsTr("Non-zero"), qsTr("Even-odd")]
+                        tooltip: qsTr("How overlapping or nested contours are filled")
+                        currentIndex: root.shapeStyle.fillRule === "evenodd" ? 1 : 0
+                        onActivated: root.setShapeKey("fillRule", currentIndex === 1 ? "evenodd" : "nonzero")
+                    }
+                }
+
+                Row {
+                    width: parent.width
+                    spacing: Theme.spacingSm
+
+                    Text {
+                        width: parent.width - pathKeyButton.width - parent.spacing
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: root.shapeStyle.pathAnimated
+                              ? qsTr("Path animation: %n key(s)", "", root.pathKeyTimes.length)
+                              : qsTr("Path animation")
+                        color: Theme.c.shapeInspector.foreground
+                        font.family: Theme.fontFamily
+                        font.pixelSize: Theme.fontSizeSm
+                    }
+                    ThemedButton {
+                        id: pathKeyButton
+                        variant: root.shapeStyle.pathAnimated ? "primary" : "secondary"
+                        glyph: root.shapeStyle.pathAnimated ? Theme.icons.diamondMinus : Theme.icons.diamondPlus
+                        text: root.shapeStyle.pathAnimated ? qsTr("Stop") : qsTr("Animate")
+                        tooltip: root.shapeStyle.pathAnimated
+                                 ? qsTr("Remove all path keys and keep the current outline")
+                                 : qsTr("Key the whole outline at the playhead, then edit it at other times")
+                        onClicked: EditorState.setShapePathKeyed(EditorState.selectedTrack, EditorState.selectedClip,
+                                                                 !root.shapeStyle.pathAnimated)
+
+                        SearchAnchor {
+                            searchId: "shape-path-animation"
+                            title: qsTr("Animate path")
+                            keywords: "keyframe morph path shape"
+                        }
+                    }
+                }
+
+                Repeater {
+                    model: root.pathKeyTimes.length
+                    delegate: Row {
+                        id: keyRow
+                        required property int index
+                        readonly property real keyTime: root.pathKeyTimes[index] || 0
+                        width: parent.width
+                        spacing: Theme.spacingSm
+
+                        ThemedButton {
+                            width: parent.width - removeKeyButton.width - parent.spacing
+                            variant: "ghost"
+                            text: qsTr("Key at %1 s").arg(keyRow.keyTime.toFixed(2))
+                            tooltip: qsTr("Move the playhead to this key")
+                            onClicked: EditorState.playheadSeconds = keyRow.keyTime
+                        }
+                        ThemedButton {
+                            id: removeKeyButton
+                            variant: "ghost"
+                            glyph: Theme.icons.trash
+                            tooltip: qsTr("Remove this key")
+                            onClicked: EditorState.removeShapePathKey(EditorState.selectedTrack, EditorState.selectedClip,
+                                                                      keyRow.keyTime)
+                        }
+                    }
+                }
+            }
+
+            ThemedButton {
+                variant: "secondary"
+                glyph: Theme.icons.shapes
+                text: qsTr("Save to My shapes")
+                tooltip: qsTr("Keep this shape's outline in the Shapes tab to reuse it")
+                onClicked: saveShapeDialog.openWith(qsTr("Save to My shapes"), qsTr("My shape"))
+
+                SearchAnchor {
+                    searchId: "shape-save-to-library"
+                    title: qsTr("Save shape to My shapes")
+                    keywords: "library custom svg"
+                }
+            }
+        }
+
+        // ----- Layers -----------------------------------------------------
+        Column {
+            width: parent.width
+            spacing: Theme.spacingMd
+
+            Row {
+                width: parent.width
+                spacing: Theme.spacingSm
+
+                Text {
+                    width: parent.width - addLayerButton.width - parent.spacing
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: qsTr("Layers")
+                    color: Theme.c.shapeInspector.foreground
+                    font.family: Theme.fontFamily
+                    font.pixelSize: Theme.fontSizeSm
+                    font.weight: Font.DemiBold
+                }
+                ThemedButton {
+                    id: addLayerButton
+                    variant: "secondary"
+                    glyph: Theme.icons.plus
+                    text: qsTr("Add layer")
+                    tooltip: qsTr("Add a fill, stroke, shadow, glow or extrude layer")
+                    onClicked: addLayerMenu.popup()
+
+                    ThemedContextMenu {
+                        id: addLayerMenu
+                        ThemedMenuItem { text: qsTr("Fill"); onTriggered: root.addLayer("fill") }
+                        ThemedMenuItem { text: qsTr("Stroke"); onTriggered: root.addLayer("stroke") }
+                        ThemedMenuItem { text: qsTr("Shadow"); onTriggered: root.addLayer("shadow") }
+                        ThemedMenuItem { text: qsTr("Glow"); onTriggered: root.addLayer("glow") }
+                        ThemedMenuItem { text: qsTr("Extrude"); onTriggered: root.addLayer("extrude") }
+                    }
+                }
+            }
+
+            Text {
+                visible: root.layers.length === 0
+                width: parent.width
+                wrapMode: Text.WordWrap
+                text: qsTr("No layers. Add a fill to start.")
+                color: Theme.c.shapeInspector.foregroundMuted
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.fontSizeXs
+            }
+
+            // Integer model so rows survive the fresh QVariantList every edit produces; the list
+            // is walked from the back so the front-most layer sits on top.
+            Repeater {
+                model: root.layers.length
+                delegate: ShadingLayerRow {
+                    required property int index
+                    width: parent.width
+                    layerData: root.layers[root.layers.length - 1 - index] || ({})
+                    styleData: root.shapeStyle
+                    keyPrefix: "shape"
+                    position: index
+                    count: root.layers.length
+                    expanded: root.expandedLayerIds[layerId] === true
+                    onToggleRequested: root.setLayerExpanded(layerId, !expanded)
                 }
             }
         }
 
         // ----- Geometry ---------------------------------------------------
-        Column {
-            visible: root.shapeHas("corner")
+        CollapsibleSection {
             width: parent.width
-            spacing: Theme.spacingXs
+            title: qsTr("Geometry")
 
-            ThemedLabel { text: qsTr("Corner radius") }
-
-            ThemedNumberField {
-                id: cornerRadiusField
+            Column {
                 width: parent.width
-                unit: "px"
-                decimals: 0
-                step: 4
-                from: 0
-                to: 2000
-                onEdited: v => root.setShapeKey("cornerRadius", v)
-            }
-        }
+                spacing: Theme.spacingMd
 
-        Column {
-            visible: root.shapeHas("star")
-            width: parent.width
-            spacing: Theme.spacingSm
-
-            ThemedLabel { text: qsTr("Points") }
-
-            ThemedNumberField {
-                id: shapePointsField
-                width: parent.width
-                decimals: 0
-                step: 1
-                from: 3
-                to: 60
-                onEdited: v => root.setShapeKey("points", v)
-            }
-
-            ThemedLabel { text: qsTr("Inner radius") }
-
-            ThemedLabel {
-                width: parent.width
-                opacity: 0.8
-                text: qsTr("How deep the notches cut between the points.")
-            }
-
-            ThemedSlider {
-                id: innerRatioSlider
-                label: qsTr("Inner radius")
-                width: parent.width
-                from: 0.05
-                to: 0.95
-                stepSize: 0.01
-                Binding on value {
-                    when: !innerRatioSlider.pressed
-                    value: root.shapeStyle.innerRatio
+                PropertyKeyframeRow {
+                    width: parent.width
+                    visible: root.shapeStyle.kind !== "ellipse"
+                    propDef: root.knob("cornerRadius", qsTr("Corner radius"), 0)
+                    keyframeList: root.knobKeyframes("cornerRadius")
+                    useSlider: true
+                    sliderFrom: 0
+                    sliderTo: 400
+                    unit: "px"
                 }
-                onMoved: root.setShapeKey("innerRatio", value)
-                onPressedChanged: {
-                    if (pressed)
-                        EditorState.beginPreviewDrag(qsTr("Shape style changed"))
-                    else
-                        EditorState.commitPreviewDrag()
+
+                Grid {
+                    width: parent.width
+                    columns: Theme.touchInput && Theme.compact ? 1 : 2
+                    spacing: 8
+                    visible: root.shapeHas("points")
+
+                    PropertyKeyframeRow {
+                        width: root.shapeHas("inner") && !(Theme.touchInput && Theme.compact) ? (parent.width - parent.spacing) / 2 : parent.width
+                        propDef: root.knob("points", root.pointsLabel, 0)
+                        keyframeList: root.knobKeyframes("points")
+                        useSlider: true
+                        sliderFrom: 3
+                        sliderTo: 60
+                    }
+                    PropertyKeyframeRow {
+                        width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
+                        visible: root.shapeHas("inner")
+                        propDef: root.knob("innerRatio", qsTr("Inner radius"), 2)
+                        keyframeList: root.knobKeyframes("innerRatio")
+                        useSlider: true
+                        sliderFrom: 0.05
+                        sliderTo: 0.95
+                        percent: true
+                    }
                 }
-            }
-        }
 
-        Column {
-            visible: root.shapeHas("arrow")
-            width: parent.width
-            spacing: Theme.spacingXs
-
-            ThemedLabel { text: qsTr("Head size") }
-
-            ThemedSlider {
-                id: headSizeSlider
-                label: qsTr("Head size")
-                width: parent.width
-                from: 0.05
-                to: 0.9
-                stepSize: 0.01
-                Binding on value {
-                    when: !headSizeSlider.pressed
-                    value: root.shapeStyle.headSize
+                PropertyKeyframeRow {
+                    width: parent.width
+                    visible: root.shapeHas("sweep")
+                    propDef: root.knob("sweep", qsTr("Sweep"), 0)
+                    keyframeList: root.knobKeyframes("sweep")
+                    useSlider: true
+                    sliderFrom: 1
+                    sliderTo: 359
+                    unit: "°"
                 }
-                onMoved: root.setShapeKey("headSize", value)
-                onPressedChanged: {
-                    if (pressed)
-                        EditorState.beginPreviewDrag(qsTr("Shape style changed"))
-                    else
-                        EditorState.commitPreviewDrag()
+
+                Grid {
+                    width: parent.width
+                    columns: Theme.touchInput && Theme.compact ? 1 : 2
+                    spacing: 8
+                    visible: root.shapeHas("arrow") || root.shapeHas("shaft")
+
+                    PropertyKeyframeRow {
+                        width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
+                        visible: root.shapeHas("arrow")
+                        propDef: root.knob("headSize", qsTr("Head size"), 2)
+                        keyframeList: root.knobKeyframes("headSize")
+                        useSlider: true
+                        sliderFrom: 0.05
+                        sliderTo: 0.9
+                        percent: true
+                    }
+                    PropertyKeyframeRow {
+                        width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
+                        visible: root.shapeHas("shaft")
+                        propDef: root.knob("thickness", qsTr("Thickness"), 2)
+                        keyframeList: root.knobKeyframes("thickness")
+                        useSlider: true
+                        sliderFrom: 0.05
+                        sliderTo: 1
+                        percent: true
+                    }
                 }
-            }
-        }
 
-        Column {
-            visible: root.shapeHas("shaft")
-            width: parent.width
-            spacing: Theme.spacingXs
+                Grid {
+                    width: parent.width
+                    columns: Theme.touchInput && Theme.compact ? 1 : 2
+                    spacing: 8
+                    visible: root.shapeHas("bubble")
 
-            ThemedLabel { text: qsTr("Thickness") }
-
-            ThemedSlider {
-                id: thicknessSlider
-                label: qsTr("Thickness")
-                width: parent.width
-                from: 0.05
-                to: 1.0
-                stepSize: 0.01
-                Binding on value {
-                    when: !thicknessSlider.pressed
-                    value: root.shapeStyle.thickness
-                }
-                onMoved: root.setShapeKey("thickness", value)
-                onPressedChanged: {
-                    if (pressed)
-                        EditorState.beginPreviewDrag(qsTr("Shape style changed"))
-                    else
-                        EditorState.commitPreviewDrag()
+                    PropertyKeyframeRow {
+                        width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
+                        propDef: root.knob("tailX", qsTr("Tail position"), 2)
+                        keyframeList: root.knobKeyframes("tailX")
+                        useSlider: true
+                        sliderFrom: 0.08
+                        sliderTo: 0.92
+                        percent: true
+                    }
+                    PropertyKeyframeRow {
+                        width: Theme.touchInput && Theme.compact ? parent.width : (parent.width - parent.spacing) / 2
+                        propDef: root.knob("tailSize", qsTr("Tail size"), 2)
+                        keyframeList: root.knobKeyframes("tailSize")
+                        useSlider: true
+                        sliderFrom: 0.05
+                        sliderTo: 0.5
+                        percent: true
+                    }
                 }
             }
         }
+    }
 
-        Column {
-            visible: root.shapeHas("bubble")
-            width: parent.width
-            spacing: Theme.spacingSm
-
-            ThemedLabel { text: qsTr("Tail position") }
-
-            ThemedLabel {
-                width: parent.width
-                opacity: 0.8
-                text: qsTr("Where the tail meets the bottom of the bubble.")
-            }
-
-            ThemedSlider {
-                id: tailXSlider
-                label: qsTr("Tail position")
-                width: parent.width
-                from: 0.08
-                to: 0.92
-                stepSize: 0.01
-                Binding on value {
-                    when: !tailXSlider.pressed
-                    value: root.shapeStyle.tailX
-                }
-                onMoved: root.setShapeKey("tailX", value)
-                onPressedChanged: {
-                    if (pressed)
-                        EditorState.beginPreviewDrag(qsTr("Shape style changed"))
-                    else
-                        EditorState.commitPreviewDrag()
-                }
-            }
-
-            ThemedLabel { text: qsTr("Tail size") }
-
-            ThemedSlider {
-                id: tailSizeSlider
-                label: qsTr("Tail size")
-                width: parent.width
-                from: 0.05
-                to: 0.5
-                stepSize: 0.01
-                Binding on value {
-                    when: !tailSizeSlider.pressed
-                    value: root.shapeStyle.tailSize
-                }
-                onMoved: root.setShapeKey("tailSize", value)
-                onPressedChanged: {
-                    if (pressed)
-                        EditorState.beginPreviewDrag(qsTr("Shape style changed"))
-                    else
-                        EditorState.commitPreviewDrag()
-                }
-            }
-        }
+    NameDialog {
+        id: saveShapeDialog
+        onSubmitted: name => EditorState.saveShapeToLibrary(EditorState.selectedTrack, EditorState.selectedClip, name)
     }
 }

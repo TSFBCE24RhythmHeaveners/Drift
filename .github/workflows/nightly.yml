@@ -1,0 +1,517 @@
+name: Nightly
+
+# One pre-release, tagged `nightly`, rewritten in place every night — rather than a tag per build,
+# which would bury the stable releases. The in-app update check reads the stable version from
+# the TXT record on drift-version.cutwire.org and is compiled out of nightly builds
+# (DRIFT_UPDATE_FEED_URL is empty), so a nightly never offers to replace itself.
+#
+# Nightly builds carry their own application identity on every platform — bundle id, Windows
+# AppId, Flatpak app id, Android package, Arch package name — so one can be installed and
+# uninstalled without disturbing a stable install. They deliberately share the settings and addon
+# directory with it: a nightly that starts with no fonts, no speech model and none of your
+# projects is not a nightly anyone will test with.
+on:
+  schedule:
+    # Midnight in UTC+05:30, which cron can only express in UTC: 18:30 the previous day.
+    # The guard below skips the run entirely when main has not moved.
+    - cron: "30 18 * * *"
+  workflow_dispatch:
+    inputs:
+      platforms:
+        description: "Which platform(s) to build"
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - flatpak
+          - linux
+          - windows
+          - macos
+          - arch
+          - android
+
+permissions:
+  contents: write
+
+# Never cancel in flight: a half-finished run would leave the pre-release holding a mix of two
+# nights' assets.
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Decide whether to build
+    runs-on: ubuntu-latest
+    outputs:
+      should_build: ${{ steps.decide.outputs.should_build }}
+      version: ${{ steps.decide.outputs.version }}
+      build_id: ${{ steps.decide.outputs.build_id }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Scheduled workflows run on forks too, where this would push a tag and a release nobody
+      # asked for. A manual dispatch on a fork is still allowed — that is someone opting in.
+      - name: Decide
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          if [ "${{ github.event_name }}" = "schedule" ] \
+             && [ "${GITHUB_REPOSITORY}" != "CutWire-Studios/Drift" ]; then
+            echo "Scheduled nightly is upstream-only; ${GITHUB_REPOSITORY} skipped."
+            echo "should_build=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # The nightly tag points at the commit the current pre-release was built from, so it is
+          # also the record of "have we already shipped this?". A manual dispatch rebuilds anyway.
+          tagged="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/nightly" \
+                      --jq '.object.sha' 2>/dev/null || true)"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${tagged}" = "${GITHUB_SHA}" ]; then
+            echo "No commits since the last nightly (${tagged}); nothing to build."
+            echo "should_build=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Computed once here rather than per job: six jobs each calling date(1) can straddle
+          # midnight and stamp one release with two dates.
+          build_id="$(date -u +%Y%m%d).${GITHUB_SHA::7}"
+          project_version="$(grep -oP '^project\(Drift VERSION \K[0-9]+\.[0-9]+\.[0-9]+' CMakeLists.txt)"
+
+          echo "should_build=true" >> "$GITHUB_OUTPUT"
+          echo "build_id=${build_id}" >> "$GITHUB_OUTPUT"
+          echo "version=${project_version}-nightly.${build_id}" >> "$GITHUB_OUTPUT"
+
+  package:
+    name: Package
+    permissions:
+      contents: write
+      actions: write
+    needs: check
+    if: needs.check.outputs.should_build == 'true'
+    uses: ./.github/workflows/package.yml
+    with:
+      version: ${{ needs.check.outputs.version }}
+      platforms: ${{ inputs.platforms || 'all' }}
+      channel: nightly
+      build_id: ${{ needs.check.outputs.build_id }}
+      android_identity: nightly
+      upload_symbols: true
+    secrets: inherit
+
+  publish:
+    name: Rewrite the nightly pre-release
+    runs-on: ubuntu-latest
+    needs: [check, package]
+    steps:
+      # Full history: the notes list what landed since the last stable tag.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+
+      # Move the tag before touching the release, so the release always points at a commit that
+      # actually produced the assets attached to it.
+      - name: Point the nightly tag at this commit
+        id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          previous="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/nightly" --jq '.object.sha' 2>/dev/null || true)"
+          echo "previous=${previous}" >> "$GITHUB_OUTPUT"
+          if [ -n "${previous}" ]; then
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/git/refs/tags/nightly" \
+              -f sha="${GITHUB_SHA}" -F force=true > /dev/null
+          else
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/git/refs" \
+              -f ref=refs/tags/nightly -f sha="${GITHUB_SHA}" > /dev/null
+          fi
+
+      - name: Write release notes
+        run: |
+          set -euo pipefail
+          last_stable="$(git describe --tags --abbrev=0 --match 'v*.*.*' "${GITHUB_SHA}" 2>/dev/null || true)"
+
+          {
+            echo "**${{ needs.check.outputs.version }}** — built from \`${GITHUB_SHA::7}\` on $(date -u '+%Y-%m-%d %H:%M UTC')."
+            echo
+            echo "> Untested build straight off \`main\`. It can lose work, fail to export, or refuse"
+            echo "> to start. If you need something that works, use the [latest stable release](https://github.com/${GITHUB_REPOSITORY}/releases/latest)."
+            echo
+            echo "This pre-release is replaced in place every night, so the download links above always"
+            echo "point at the newest build. Nightlies install **beside** a stable Drift and share its"
+            echo "settings, projects and installed addons — except on Arch, where \`drift-nightly\`"
+            echo "conflicts with \`drift\` because both own \`/usr/bin/drift\`."
+            echo
+            if [ -n "${last_stable}" ]; then
+              echo "## Changes since ${last_stable}"
+              echo
+              git log --no-merges -n 50 --pretty='- %s (%h)' "${last_stable}..${GITHUB_SHA}"
+              total="$(git log --no-merges --oneline "${last_stable}..${GITHUB_SHA}" | wc -l)"
+              if [ "${total}" -gt 50 ]; then
+                echo "- …and $((total - 50)) more ([full log](https://github.com/${GITHUB_REPOSITORY}/compare/${last_stable}...main))"
+              fi
+              echo
+            fi
+            cat <<'EOF'
+          ## Installing
+
+          - **AppImage** (Linux, any distro): `chmod +x Drift-nightly-x86_64.AppImage && ./Drift-nightly-x86_64.AppImage`
+            (`Drift-nightly-aarch64.AppImage` on ARM64 machines)
+          - **Windows installer**: run `Drift-Setup-nightly-x64.exe` (`Drift-Setup-nightly-arm64.exe` on
+            Windows on ARM). Installs as "Drift Nightly" in its own directory; it does not touch an
+            existing Drift install or take over `.drift` files.
+          - **Windows portable**: extract `Drift-Portable-nightly-x64.zip` (or `-arm64.zip`) and run
+            `drift.exe` from the `Drift Nightly` folder inside it.
+          - **macOS**: open `Drift-nightly-arm64.dmg` (Apple Silicon) or `Drift-nightly-x86_64.dmg`
+            (Intel) and drag *Drift Nightly* to Applications. Ad-hoc signed, so the first launch needs
+            right-click → Open.
+          - **Arch Linux**: `sudo pacman -U drift-nightly-x86_64.pkg.tar.zst` (replaces `drift`); on
+            Arch Linux ARM use `drift-nightly-aarch64.pkg.tar.zst`.
+          - **Flatpak**: `flatpak install --user Drift-nightly-x86_64.flatpak` (or `-aarch64.flatpak`) — app id
+            `org.cutwire.Drift.Nightly`, so it sits beside a Flathub install.
+          - **Android**: `adb install Drift-nightly-arm64-v8a.apk` (`x86_64` for emulators). Package id
+            `org.cutwire.drift.nightly`.
+
+          Fonts, stickers, speech models and GPU/CPU acceleration runtimes are not bundled — install
+          the ones you want from the Addon Manager in the app header.
+          EOF
+          } > notes.md
+
+          cat notes.md
+
+      # Edited, not deleted and recreated: recreating notifies every watcher of the repository
+      # every single night. Asset names are channel-constant (Drift-nightly-…), so --clobber
+      # replaces each one in place. A workflow_dispatch run for a subset of platforms therefore
+      # leaves the other platforms' assets from the previous night in place — stale but
+      # installable, which beats an empty release.
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          assets=(
+            dist/linux-appimage-*/*.AppImage
+            dist/linux-appimage-*/*.AppImage.zsync
+            dist/windows-installer-*/*.exe
+            dist/windows-portable-*/*.zip
+            dist/macos-dmg-*/*.dmg
+            dist/arch-package-*/*.pkg.tar.zst
+            dist/flatpak-bundle-*/*.flatpak
+            dist/android-apk-*/*.apk
+          )
+          if [ ${#assets[@]} -eq 0 ]; then
+            echo "::error::no artifacts were produced; refusing to rewrite the nightly release"
+            exit 1
+          fi
+
+          title="Drift Nightly — ${{ needs.check.outputs.version }}"
+          if gh release view nightly >/dev/null 2>&1; then
+            gh release edit nightly --prerelease --latest=false \
+              --title "${title}" --notes-file notes.md
+          else
+            gh release create nightly --prerelease --latest=false \
+              --title "${title}" --notes-file notes.md
+          fi
+          gh release upload nightly --clobber "${assets[@]}"
+
+      # Posts the build to CutWire Discord #releases-nightly. Stable releases go to #releases from
+      # release.yml; this one lists only what landed since the previous nightly.
+      - name: Notify Discord
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_NIGHTLY_WEBHOOK_URL }}
+          VERSION: ${{ needs.check.outputs.version }}
+          PREVIOUS: ${{ steps.tag.outputs.previous }}
+        run: |
+          set -euo pipefail
+          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/nightly" > release.json
+          if [ -n "${PREVIOUS}" ] && git cat-file -e "${PREVIOUS}^{commit}" 2>/dev/null \
+             && [ "${PREVIOUS}" != "${GITHUB_SHA}" ]; then
+            git log --no-merges --pretty='%h%x09%s' "${PREVIOUS}..${GITHUB_SHA}" > changes.txt
+          else
+            : > changes.txt
+          fi
+          python3 <<'PY'
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+          webhook = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
+          if not webhook:
+              raise SystemExit("DISCORD_NIGHTLY_WEBHOOK_URL secret is not set")
+
+          with open("release.json", encoding="utf-8") as f:
+              release = json.load(f)
+          with open("changes.txt", encoding="utf-8") as f:
+              changes = [line.rstrip("\n").split("\t", 1) for line in f if "\t" in line]
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          sha = os.environ["GITHUB_SHA"]
+          version = os.environ["VERSION"]
+          DRIFT_GOLD = 0xFCAD01
+          ICON = "https://raw.githubusercontent.com/CutWire-Studios/Drift/main/Drift_icon.png"
+
+          def clamp(text: str, limit: int) -> str:
+              if len(text) <= limit:
+                  return text
+              cut = text[: limit - 1]
+              if "\n" in cut:
+                  cut = cut.rsplit("\n", 1)[0]
+              return cut.rstrip() + "\n…"
+
+          def asset_label(name: str) -> str | None:
+              n = name.lower()
+              if n.endswith(".zsync"):
+                  return None
+              is_arm = "arm64" in n or "aarch64" in n
+              if n.endswith(".apk"):
+                  return "Android (x86_64)" if "x86_64" in n else "Android (arm64)"
+              if n.endswith(".appimage"):
+                  return "Linux AppImage (aarch64)" if is_arm else "Linux AppImage (x86_64)"
+              if n.endswith(".dmg"):
+                  return "macOS (Apple Silicon)" if is_arm else "macOS (Intel)"
+              if n.endswith(".zip"):
+                  return "Windows portable (arm64)" if is_arm else "Windows portable (x64)"
+              if n.endswith(".exe"):
+                  return "Windows installer (arm64)" if is_arm else "Windows installer (x64)"
+              if n.endswith(".flatpak"):
+                  return "Flatpak bundle (aarch64)" if is_arm else "Flatpak bundle (x86_64)"
+              if n.endswith(".pkg.tar.zst"):
+                  return "Arch Linux (aarch64)" if is_arm else "Arch Linux (x86_64)"
+              return name
+
+          if changes:
+              lines = [f"- {subject} ([`{short}`](https://github.com/{repo}/commit/{short}))"
+                       for short, subject in changes]
+              description = f"**{len(changes)} change(s) since the last nightly**\n" + "\n".join(lines)
+          else:
+              description = "Rebuilt from the same commit as the last nightly."
+          description += ("\n\n-# Untested build straight off main. Installs beside a stable Drift "
+                          "and shares its settings.")
+
+          downloads = [f"[{label}]({a['browser_download_url']})"
+                       for a in release.get("assets") or []
+                       if (label := asset_label(a.get("name") or ""))]
+          downloads.sort()
+
+          payload = {
+              "username": "Drift Nightly",
+              "avatar_url": ICON,
+              "allowed_mentions": {"parse": []},
+              "embeds": [{
+                  "title": f"Drift Nightly — {version}",
+                  "url": release["html_url"],
+                  "description": clamp(description, 4096),
+                  "color": DRIFT_GOLD,
+                  "fields": [{"name": "Downloads",
+                              "value": clamp("\n".join(downloads) or "No assets", 1024)}],
+                  "footer": {"text": f"GitHub · nightly · {sha[:7]}"},
+              }],
+          }
+
+          req = urllib.request.Request(
+              webhook.split("?")[0] + "?wait=true",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json",
+                       "User-Agent": "CutWire-Drift-Nightly-Notify"},
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(req) as resp:
+                  msg = json.load(resp)
+          except urllib.error.HTTPError as exc:
+              body = exc.read().decode("utf-8", errors="replace")
+              raise SystemExit(f"Discord webhook failed HTTP {exc.code}: {body}") from exc
+
+          print(f"Posted Discord message {msg.get('id')} in channel {msg.get('channel_id')}")
+          PY
+
+  # Not part of the release chain: `publish` does not wait for it, because a sanitizer finding
+  # should turn this job red, not stop a nightly from shipping. Mirrors tests.yml's Linux job, but
+  # clang with DRIFT_SANITIZE (see tools/sanitizers/ for the suppressions).
+  sanitize:
+    name: sanitize-${{ matrix.preset }}
+    if: github.event_name != 'schedule' || github.repository == 'CutWire-Studios/Drift'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 150
+    permissions:
+      contents: read
+      actions: write
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [asan-ubsan, tsan]
+    env:
+      QT_VERSION: "6.11.1"
+      FETCHCONTENT_BASE_DIR: ${{ github.workspace }}/.deps
+      FFMPEG_REPO: "CutWire-Studios/FFmpeg-Builds"
+      FFMPEG_TAG: "n7.1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out addon content
+        uses: actions/checkout@v4
+        with:
+          repository: CutWire-Studios/Drift-Addons
+          path: drift-addons
+          sparse-checkout: |
+            staging/fonts-essentials/fonts
+            staging/stickers-harmonyos/emoji-font
+            staging/stickers-harmonyos/stickers
+            staging/effects-core/effects
+
+      - name: Stage addon content where the tests expect it
+        run: |
+          cp -r drift-addons/staging/fonts-essentials/fonts "${GITHUB_WORKSPACE}/fonts"
+          cp -r drift-addons/staging/stickers-harmonyos/emoji-font "${GITHUB_WORKSPACE}/emoji-fonts"
+          ln -s "${GITHUB_WORKSPACE}/drift-addons" "${GITHUB_WORKSPACE}/../drift-addons"
+          test -f "${GITHUB_WORKSPACE}/fonts/anton/family.json"
+          test -f "${GITHUB_WORKSPACE}/emoji-fonts/HarmonyOS_4.0.ttf"
+
+      - name: Fetch test models and ONNX Runtime
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dl="${RUNNER_TEMP}/driftpkg"
+          mkdir -p "$dl"
+          gh release download packages -R CutWire-Studios/Drift-Addons -D "$dl" \
+            -p deepfilternet.v3-1.0.0.driftpkg -p silero.vad-1.0.0.driftpkg -p onnxruntime.cpu.linux-x64-1.0.0.driftpkg
+          python3 scripts/unpack-driftpkg.py "$dl/deepfilternet.v3-1.0.0.driftpkg" "${GITHUB_WORKSPACE}"
+          python3 scripts/unpack-driftpkg.py "$dl/silero.vad-1.0.0.driftpkg" "${GITHUB_WORKSPACE}/drift-addons/staging/silero-vad"
+          python3 scripts/unpack-driftpkg.py "$dl/onnxruntime.cpu.linux-x64-1.0.0.driftpkg" "${GITHUB_WORKSPACE}/.ort"
+
+      - name: Install native build dependencies
+        timeout-minutes: 10
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/*microsoft* /etc/apt/sources.list.d/*azure-cli*
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y -o Acquire::Retries=3 \
+            build-essential ninja-build pkg-config git xvfb ccache fonts-noto-core \
+            libgl1-mesa-dev libegl1-mesa-dev libglib2.0-dev libdbus-1-dev \
+            libzstd-dev libssl-dev libsoundtouch-dev zlib1g-dev \
+            libpulse-dev libasound2-dev \
+            libva2 libva-drm2 libva-x11-2 \
+            libfontconfig1-dev libfreetype6-dev libxkbcommon-dev libxkbcommon-x11-dev \
+            clang-15 lld libharfbuzz-dev libicu-dev libexpat1-dev libpng-dev \
+            libx11-dev libx11-xcb-dev libxext-dev libxfixes-dev libxi-dev libxrender-dev \
+            libxcb1-dev libxcb-glx0-dev libxcb-keysyms1-dev libxcb-image0-dev libxcb-shm0-dev \
+            libxcb-icccm4-dev libxcb-sync-dev libxcb-xfixes0-dev libxcb-shape0-dev \
+            libxcb-randr0-dev libxcb-render-util0-dev libxcb-xinerama0-dev libxcb-cursor-dev
+
+      # TSan maps shadow memory at fixed addresses; the runner kernel's default 32 ASLR bits make
+      # that collide ("unexpected memory mapping" and an immediate exit).
+      - name: Lower ASLR entropy for the sanitizer runtime
+        run: sudo sysctl -w vm.mmap_rnd_bits=28
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: linux
+          target: desktop
+          arch: linux_gcc_64
+          modules: qtmultimedia qtimageformats
+          cache: true
+          add-tools-to-path: true
+
+      - name: Cache FetchContent dependencies
+        uses: actions/cache@v4
+        with:
+          path: .deps
+          key: v2-deps-linux-${{ hashFiles('CMakeLists.txt') }}
+
+      - name: Restore ccache
+        uses: ./.github/actions/ccache
+        with:
+          phase: restore
+          key-prefix: ccache-sanitize-${{ matrix.preset }}-
+          max-size: 1G
+
+      # ASan changes Skia's class layouts, so the ASan job needs its own Skia (FindSkia looks for
+      # linux-x64-asan when DRIFT_SANITIZE includes address).
+      - name: Restore Skia
+        id: skia-cache
+        uses: actions/cache@v4
+        with:
+          path: third_party/prebuilt/skia/${{ matrix.preset == 'asan-ubsan' && 'linux-x64-asan' || 'linux-x64' }}
+          key: v2-skia-tests-${{ matrix.preset == 'asan-ubsan' && 'linux-x64-asan' || 'linux-x64' }}-${{ hashFiles('third_party/build-skia.sh') }}
+
+      - name: Build Skia
+        if: steps.skia-cache.outputs.cache-hit != 'true'
+        run: |
+          SKIA_ASAN=${{ matrix.preset == 'asan-ubsan' && '1' || '0' }} JOBS="$(nproc)" CC=clang-15 CXX=clang++-15 \
+            third_party/build-skia.sh linux-x64
+          rm -rf third_party/src
+
+      - name: Fetch pinned FFmpeg
+        run: |
+          rm -rf "${GITHUB_WORKSPACE}/.deps/ffmpeg"
+          mkdir -p "${GITHUB_WORKSPACE}/.deps/ffmpeg"
+          curl -fsSL "https://github.com/${FFMPEG_REPO}/releases/download/${FFMPEG_TAG}/ffmpeg-${FFMPEG_TAG}-linux64-gpl-shared.tar.xz" \
+            | tar -xJf - --strip-components=1 -C "${GITHUB_WORKSPACE}/.deps/ffmpeg"
+          echo "${GITHUB_WORKSPACE}/.deps/ffmpeg/bin" >> "${GITHUB_PATH}"
+
+      - name: Configure
+        run: |
+          export PKG_CONFIG_PATH="${GITHUB_WORKSPACE}/.deps/ffmpeg/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
+          cmake --preset ${{ matrix.preset }} \
+            -DCMAKE_C_COMPILER=clang-15 \
+            -DCMAKE_CXX_COMPILER=clang++-15 \
+            -DCMAKE_PREFIX_PATH="${QT_ROOT_DIR};${GITHUB_WORKSPACE}/.deps/ffmpeg" \
+            -DFETCHCONTENT_BASE_DIR="${FETCHCONTENT_BASE_DIR}" \
+            -DDRIFT_BUNDLE_ONNXRUNTIME=OFF \
+            -DDRIFT_WITH_SKIA=ON \
+            -DDRIFT_LINKER=lld \
+            -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+
+      - name: Build
+        id: build
+        run: cmake --build --preset ${{ matrix.preset }} --parallel
+
+      # Serial, as in tests.yml. A sanitizer report aborts the test binary (ASan abort_on_error,
+      # UBSan halt_on_error), so findings show up as ordinary ctest failures. The test preset
+      # carries the *SAN_OPTIONS; TSan runs with halt_on_error=0 so one race does not hide the rest,
+      # and ctest still fails because TSan exits non-zero at process end.
+      - name: Test
+        id: test
+        env:
+          DRIFT_ONNXRUNTIME_DIR: ${{ github.workspace }}/.ort/runtime
+          DRIFT_STICKERS_DIR: ${{ github.workspace }}/drift-addons/staging/stickers-harmonyos/stickers
+        run: |
+          export LD_LIBRARY_PATH="${GITHUB_WORKSPACE}/.deps/ffmpeg/lib:${LD_LIBRARY_PATH:-}"
+          QT_QPA_PLATFORM=xcb xvfb-run -a -s "-screen 0 1280x1024x24" \
+            ctest --preset ${{ matrix.preset }} --output-log ctest.log \
+            --test-output-size-passed 2000000 --test-output-size-failed 20000000
+
+      - name: Upload sanitizer logs
+        if: failure() && steps.test.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sanitize-${{ matrix.preset }}-ctest-log
+          path: |
+            ctest.log
+            build-*/ctest.log
+            build-*/Testing/Temporary/LastTest.log
+
+      - name: Save ccache
+        if: always() && steps.build.outcome == 'success'
+        uses: ./.github/actions/ccache
+        with:
+          phase: save
+          key-prefix: ccache-sanitize-${{ matrix.preset }}-
+          max-size: 1G

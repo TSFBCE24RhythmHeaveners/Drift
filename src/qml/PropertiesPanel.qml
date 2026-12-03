@@ -1,22 +1,45 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls.Basic
 import Drift
-import "components"
-import "components/properties"
-
 PanelFrame {
     id: root
 
     // Android bottom sheet: keep the inspector tab rail but drop the panel border
     // chrome that fights the sheet frame.
     property bool sheetMode: false
-    border.width: sheetMode ? 0 : 1
-    radius: sheetMode ? 0 : Theme.radiusSm
-    color: sheetMode ? "transparent" : Theme.panelBackground
+    // Pins the panel to one inspector tab and drops the rail: the standalone "Inspector tab"
+    // workspace panes. It never follows the selection to another tab, and leaves the
+    // timeline-facing state (subtitle lane, keyframe lane) to the full panel.
+    property string lockedTab: ""
+    readonly property bool locked: lockedTab !== ""
+    readonly property bool railHidden: sheetMode || locked
+    readonly property bool tabApplies: !locked || tabVisible(lockedTab)
+    border.color: Theme.c.propertiesPanel.border
+    border.width: sheetMode ? 0 : Theme.c.propertiesPanel.borderWidth
+    radius: sheetMode ? 0 : Theme.c.propertiesPanel.radius
+    color: "transparent"
+
+    // Surface lives in the slot so a theme can make the panel translucent
+    // without a second opaque layer underneath.
+    ThemeSlot {
+        slot: "PropertiesPanelBackground"
+        control: root
+        anchors.fill: parent
+        anchors.margins: root.border.width
+        z: -1
+        fallback: Component {
+            Rectangle {
+                color: root.sheetMode ? "transparent" : Theme.c.propertiesPanel.background
+            }
+        }
+    }
 
     // Raised by the Effects / Audio empty states; Main wires them to the
     // assets panel so the browse CTAs actually take the user somewhere.
     signal browseEffectsRequested()
+    // Sheet mode only: a subtitle row was tapped and its text is edited in the keyboard composer.
+    signal cueEditRequested(int index)
 
     // -1 while the prompt is saving the whole stack; otherwise the one effect it was raised on.
     property int savePresetEffectIndex: -1
@@ -25,7 +48,6 @@ PanelFrame {
     // selectedClipData is a QVariantMap; key the binding on an explicit revision
     // so nested fields such as effects refresh after project edits.
     property int clipDataRevision: 0
-    property int previousTab: 0
     readonly property var clipData: {
         void clipDataRevision
         return EditorState.selectedClipData
@@ -35,19 +57,23 @@ PanelFrame {
     readonly property bool hasTransitionSelection: !!transition && Object.keys(transition).length > 0
     readonly property int transitionTabIndex: tabIndexOf("transition")
     readonly property string clipKind: hasSelection ? (root.clipData.kind || "") : ""
-    readonly property bool hasTextStyle: hasSelection
-                                         && (clipKind === "text" || clipKind === "subtitle")
-                                         && !!root.clipData.textStyle
+    // What the selected clip supports, from AppController's inspectorCaps(). Tabs list the caps
+    // they need in `tabs` below.
+    readonly property var caps: hasSelection ? (root.clipData.caps || []) : []
 
-    property int activeTab: 0
-    readonly property string currentTabId: tabsModel.get(activeTab).tabId
-
-    onActiveTabChanged: {
-        if (tabsModel.get(root.previousTab).tabId === "transition")
-            transitionInspector.commitEdits()
-        root.previousTab = activeTab
-        transitionInspector.refreshFields()
+    // Inspector view state that outlives the tab being unloaded.
+    QtObject {
+        id: inspectorUi
+        property string textTab: "text"
+        property string animSlot: "in"
+        property string animCategory: ""
+        property var textExpandedLayerIds: ({})
+        property real contentFieldHeight: 96
+        property var shapeExpandedLayerIds: ({})
     }
+
+    property int activeTab: locked ? tabIndexOf(lockedTab) : 0
+    readonly property string currentTabId: tabs[activeTab].id
 
     // Kept for SubtitleEditor, which formats cue times through it.
     function formatSeconds(value) {
@@ -58,133 +84,104 @@ PanelFrame {
         target: EditorState
         function onSelectionChanged() {
             root.clipDataRevision++
-            root.syncSubtitlesTab()
-            root.syncShapeTab()
-            root.syncTextTab()
-            root.syncAnimationTab()
-            root.syncStabilizeTab()
             root.syncAdjustmentTab()
             root.syncActiveTab()
         }
         function onSelectedClipDataChanged() {
             root.clipDataRevision++
-            root.syncSubtitlesTab()
+            root.syncActiveTab()
         }
         function onSelectedTransitionDataChanged() {
-            if (root.hasTransitionSelection)
+            if (root.hasTransitionSelection && !root.locked)
                 root.activeTab = root.transitionTabIndex
         }
         function onTracksChanged() {
             root.clipDataRevision++
         }
+        // A text clip added with no text lands in its content field. addTextClip has already
+        // selected it, so the Text tab exists; callLater lets the tab switch settle before the
+        // focus lands on a child of the page that was hidden a moment ago.
+        function onInlineTextEditRequested(trackIndex, clipIndex) {
+            if (root.locked || !root.tabVisible("text"))
+                return
+            root.activeTab = root.textTabIndex
+            Qt.callLater(() => {
+                if (textLoader.item)
+                    textLoader.item.focusContent()
+            })
+        }
+    }
+
+    function applyPanelRequest() {
+        const request = ShellBridge.panelRequest
+        if (!request || request.panel !== "properties" || root.locked)
+            return
+        ShellBridge.panelRequest = null
+        const index = root.tabIndexOf(request.tab)
+        if (index >= 0)
+            root.activeTab = index
+    }
+    Connections {
+        target: ShellBridge
+        function onPanelRequestChanged() { root.applyPanelRequest() }
     }
 
     Component.onCompleted: {
-        root.syncSubtitlesTab()
+        root.syncActiveTab()
+        root.applyPanelRequest()
     }
-
-    // ListElement only accepts literal values; qsTr() calls are not
-    // evaluated. Labels are translated via tabLabels below.
-    property var tabLabels: ({
-        "general": qsTr("General"),
-        "text": qsTr("Text"),
-        "shape": qsTr("Shape"),
-        "subtitles": qsTr("Subtitles"),
-        "transform": qsTr("Transform"),
-        "stabilize": qsTr("Stabilization"),
-        "animation": qsTr("Animation"),
-        "audio": qsTr("Audio"),
-        "speed": qsTr("Speed"),
-        "blending": qsTr("Blending"),
-        "masks": qsTr("Masks"),
-        "effects": qsTr("Effects"),
-        "audioEffects": qsTr("Audio FX"),
-        "transition": qsTr("Transition")
-    })
 
     // Rail order: clip identity → geometry/timing → compositing / FX.
-    // Contextual tabs (text / shape / captions) share the first group so a
-    // separator still appears after General when they are hidden.
     // `group` drives hairlines between the next *visible* tab of a different group.
-    ListModel {
-        id: tabsModel
-        ListElement { tabId: "general"; icon: 0; group: 0 }
-        ListElement { tabId: "text"; icon: 1; group: 0 }
-        ListElement { tabId: "shape"; icon: 2; group: 0 }
-        ListElement { tabId: "subtitles"; icon: 3; group: 0 }
-        ListElement { tabId: "transform"; icon: 4; group: 1 }
-        ListElement { tabId: "stabilize"; icon: 5; group: 1 }
-        ListElement { tabId: "animation"; icon: 6; group: 1 }
-        ListElement { tabId: "audio"; icon: 7; group: 1 }
-        ListElement { tabId: "speed"; icon: 8; group: 1 }
-        ListElement { tabId: "blending"; icon: 9; group: 2 }
-        ListElement { tabId: "masks"; icon: 10; group: 2 }
-        ListElement { tabId: "effects"; icon: 11; group: 2 }
-        ListElement { tabId: "audioEffects"; icon: 12; group: 2 }
-        ListElement { tabId: "transition"; icon: 13; group: 2 }
-    }
-    property var tabIcons: [
-        Theme.icons.info,
-        Theme.icons.type,
-        Theme.icons.shapes,
-        Theme.icons.captions,
-        Theme.icons.maximize,
-        Theme.icons.locateFixed,
-        Theme.icons.sparkles,
-        Theme.icons.volumeHigh,
-        Theme.icons.gauge,
-        Theme.icons.blend,
-        Theme.icons.mask,
-        Theme.icons.wand,
-        Theme.icons.audioLines,
-        Theme.icons.chevronsRight
+    // A tab shows only when the clip has every cap in `needs`, so a tab or clip kind that nobody
+    // described stays hidden instead of turning up on every clip. `opens` is the adjustment
+    // payload the tab edits: selecting that adjustment jumps straight to it.
+    readonly property var tabs: [
+        { id: "general", label: qsTr("General"), icon: Theme.icons.info, group: 0, body: qsTr("Name, notes and basic details of the clip."), needs: [] },
+        { id: "text", label: qsTr("Text"), icon: Theme.icons.type, group: 0, body: qsTr("Edit the words, font, colour and animation."), needs: ["textStyled"] },
+        { id: "shape", label: qsTr("Shape"), icon: Theme.icons.shapes, group: 0, body: qsTr("Fill, outline and corners of the shape."), needs: ["shape"] },
+        { id: "vector", label: qsTr("Motion"), icon: Theme.icons.layers, group: 0, body: qsTr("Edit the animated vector graphic."), needs: ["vector"] },
+        { id: "model3d", label: qsTr("3D Model"), icon: Theme.icons.box, group: 0, body: qsTr("Position and light the 3D model."), needs: ["model3d"] },
+        { id: "pdf", label: qsTr("PDF"), icon: Theme.icons.fileText, group: 0, body: qsTr("Choose the pages to show."), needs: ["pdf"] },
+        { id: "procedural", label: qsTr("Procedural"), icon: Theme.icons.box, group: 0, body: qsTr("Adjust the generated visual."), needs: ["procedural"] },
+        { id: "generator", label: qsTr("Generator"), icon: Theme.icons.asterism, group: 0, body: qsTr("Adjust the generated picture."), needs: ["generator"] },
+        { id: "subtitles", label: qsTr("Subtitles"), icon: Theme.icons.captions, group: 0, body: qsTr("Edit caption lines and their timing."), needs: ["subtitle"] },
+        { id: "transform", label: qsTr("Transform"), icon: Theme.icons.maximize, group: 1, body: qsTr("Move, scale, rotate and crop the clip on the canvas."),
+          needs: ["transformable"], opens: "adj:transform" },
+        { id: "camera", label: qsTr("Camera"), icon: Theme.icons.video, group: 1, body: qsTr("Pan, zoom and move the viewpoint."),
+          needs: ["adj:camera"], opens: "adj:camera" },
+        { id: "stabilize", label: qsTr("Stabilization"), icon: Theme.icons.locateFixed, group: 1, body: qsTr("Smooth out shaky handheld footage."),
+          needs: ["stabilizable"] },
+        { id: "animation", label: qsTr("Animation"), icon: Theme.icons.sparkles, group: 1, body: qsTr("Add intro, outro and looping motion."), needs: ["animatable"] },
+        { id: "audio", label: qsTr("Audio"), icon: Theme.icons.volumeHigh, group: 1, body: qsTr("Volume, fades, noise removal and ducking."), needs: ["audible"] },
+        { id: "speed", label: qsTr("Speed"), icon: Theme.icons.gauge, group: 1, body: qsTr("Slow down, speed up, reverse or ramp the speed."), needs: ["retimable"] },
+        { id: "blending", label: qsTr("Blending"), icon: Theme.icons.blend, group: 2, body: qsTr("Opacity and how the clip mixes with layers below."), needs: ["blendable"] },
+        // Masks and effect stacks live on the adjustments pinned to a clip, and those adjustments
+        // are what you select to edit them. A clip can carry several mask adjustments, and
+        // reporting one clip-shaped stack for it could only ever show the first.
+        { id: "masks", label: qsTr("Masks"), icon: Theme.icons.mask, group: 2, body: qsTr("Show only part of the clip, or remove its background."),
+          needs: ["maskable"], opens: "adj:mask" },
+        { id: "effects", label: qsTr("Effects"), icon: Theme.icons.wand, group: 2, body: qsTr("Filters, blurs and colour looks on this clip."),
+          needs: ["effectable"], opens: "adj:videoEffects" },
+        { id: "audioEffects", label: qsTr("Audio FX"), icon: Theme.icons.audioLines, group: 2, body: qsTr("Echo, EQ and other sound effects."),
+          needs: ["adj:audioEffects"], opens: "adj:audioEffects" },
+        { id: "transition", label: qsTr("Transition"), icon: Theme.icons.chevronsRight, group: 2, body: qsTr("How this clip blends into the next one."),
+          needs: ["transitionable"] }
     ]
 
     function tabVisible(tabId) {
-        // An adjustment carries one kind of payload, so it shows the inspector for that and
-        // nothing else. It used to offer Transform and Speed, which the compositor ignores for
-        // an adjustment — the layer is the whole canvas, and there is no source to retime.
-        if (root.clipKind === "adjustment") {
-            const kind = root.clipData.adjustmentKind || "videoEffects"
-            if (tabId === "general" || tabId === "blending")
-                return true
-            if (tabId === "effects")
-                return kind === "videoEffects"
-            if (tabId === "audioEffects")
-                return kind === "audioEffects"
-            if (tabId === "masks")
-                return kind === "mask" || kind === "videoEffects"
-            return false
-        }
-        if (tabId === "subtitles")
-            return root.clipKind === "subtitle"
-        if (tabId === "shape")
-            return root.clipKind === "shape"
-        if (tabId === "text")
-            return root.hasTextStyle
-        if (tabId === "animation")
-            return root.clipKind === "video" || root.clipKind === "image"
-                   || root.clipKind === "shape" || root.clipKind === "text"
-                   || root.clipKind === "audio"
-        if (tabId === "stabilize")
-            return root.clipKind === "video"
-        // Masks and effect stacks live on the adjustments pinned to a clip, and those adjustments
-        // are what you select to edit them. The clip is where you *aim* one from — the assets
-        // panel does that — but not where it is configured: a clip can carry several mask
-        // adjustments, and reporting one clip-shaped stack for it can only ever show the first.
-        if (tabId === "masks" || tabId === "effects" || tabId === "audioEffects")
-            return false
-        return true
+        const tab = root.tabs[tabIndexOf(tabId)]
+        return !!tab && tab.needs.every(cap => root.caps.indexOf(cap) >= 0)
     }
 
     // Hairline after this index when the next visible tab belongs to another group.
     function showSeparatorAfter(index) {
-        const cur = tabsModel.get(index)
-        if (!tabVisible(cur.tabId))
+        const cur = root.tabs[index]
+        if (!tabVisible(cur.id))
             return false
-        for (let i = index + 1; i < tabsModel.count; ++i) {
-            const next = tabsModel.get(i)
-            if (!tabVisible(next.tabId))
+        for (let i = index + 1; i < root.tabs.length; ++i) {
+            const next = root.tabs[i]
+            if (!tabVisible(next.id))
                 continue
             return next.group !== cur.group
         }
@@ -192,78 +189,36 @@ PanelFrame {
     }
 
     function tabIndexOf(id) {
-        for (let i = 0; i < tabsModel.count; i++) {
-            if (tabsModel.get(i).tabId === id)
+        for (let i = 0; i < root.tabs.length; i++) {
+            if (root.tabs[i].id === id)
                 return i
         }
         return -1
     }
-    readonly property int subtitlesTabIndex: tabIndexOf("subtitles")
-    readonly property int shapeTabIndex: tabIndexOf("shape")
     readonly property int textTabIndex: tabIndexOf("text")
-    readonly property int animationTabIndex: tabIndexOf("animation")
-    readonly property int stabilizeTabIndex: tabIndexOf("stabilize")
-    // The one tab an adjustment exists for. Mirrors the kind switch in tabVisible above.
-    readonly property string adjustmentTabId: {
-        const kind = root.clipData.adjustmentKind || "videoEffects"
-        if (kind === "mask")
-            return "masks"
-        if (kind === "audioEffects")
-            return "audioEffects"
-        return "effects"
-    }
 
-    // The Subtitles tab only exists for subtitle clips, so leaving it selected would show a blank
-    // pane once the selection moves off one. Selecting a subtitle clip never opens the tab by
-    // itself: it took over whatever pane you were working in, and with it the timeline lane.
-    function syncSubtitlesTab() {
-        if (root.subtitlesTabIndex >= 0 && root.activeTab === root.subtitlesTabIndex
-                && root.clipKind !== "subtitle")
-            root.activeTab = 0
-    }
-
-    // The Shape tab is hidden for every other clip kind, so leaving it selected would show a blank
-    // pane after the selection moves off a shape.
-    function syncShapeTab() {
-        if (root.shapeTabIndex >= 0 && root.activeTab === root.shapeTabIndex
-                && root.clipKind !== "shape")
-            root.activeTab = 0
-    }
-
-    // Same for the Text tab, which only exists for clips carrying a text style.
-    function syncTextTab() {
-        if (root.textTabIndex >= 0 && root.activeTab === root.textTabIndex && !root.hasTextStyle)
-            root.activeTab = 0
-    }
-
-    function syncAnimationTab() {
-        if (root.animationTabIndex >= 0 && root.activeTab === root.animationTabIndex
-                && !root.tabVisible("animation"))
-            root.activeTab = 0
-    }
-
-    function syncStabilizeTab() {
-        if (root.stabilizeTabIndex >= 0 && root.activeTab === root.stabilizeTabIndex
-                && !root.tabVisible("stabilize"))
-            root.activeTab = 0
-    }
-
-    // Selecting an adjustment is how you edit its payload now, so it opens the pane that edits
+    // Selecting an adjustment is how you edit its payload, so it opens the pane that edits
     // one — the same courtesy selecting a transition already gets. A video-effects adjustment
-    // also offers the Masks tab (a mask there scopes where the chain lands), but its effect
-    // stack is what you came for, so kind decides and not tab order.
+    // also offers the Masks tab, but its effect stack is what you came for, so `opens` decides
+    // and not tab order.
     function syncAdjustmentTab() {
-        if (root.clipKind !== "adjustment")
+        if (root.locked)
             return
-        const target = tabIndexOf(root.adjustmentTabId)
-        if (target >= 0)
-            root.activeTab = target
+        for (let i = 0; i < root.tabs.length; i++) {
+            const opens = root.tabs[i].opens
+            if (opens && root.caps.indexOf(opens) >= 0) {
+                root.activeTab = i
+                return
+            }
+        }
     }
 
-    // The catch-all behind the per-tab syncs above: an adjustment hides most of the rail, so any
-    // tab open on the clip you came from can vanish under you and leave an empty pane.
+    // A tab that the new selection does not support would leave an empty pane. With nothing
+    // selected the tab is kept, so reselecting a clip lands where you were.
     function syncActiveTab() {
-        if (!root.tabVisible(root.currentTabId))
+        if (root.locked)
+            return
+        if (root.hasSelection && !root.tabVisible(root.currentTabId))
             root.activeTab = 0
     }
 
@@ -271,59 +226,48 @@ PanelFrame {
     Binding {
         target: EditorState
         property: "subtitleEditing"
+        when: !root.locked
         value: root.currentTabId === "subtitles" && root.clipKind === "subtitle"
     }
 
-    Column {
+    function openFromEmptyState(chip) {
+        if (chip === "captions") {
+            ShellBridge.goDeeper({ panel: "subtitles" })
+            return
+        }
+        if (chip === "background") {
+            ShellBridge.goDeeper({ panel: "masking", tool: "ai" })
+            return
+        }
+        const tabId = chip === "look" ? "effects" : chip
+        EditorState.selectClipUnderPlayhead()
+        if (!root.hasSelection) {
+            Toasts.info(qsTr("Move the playhead over a clip first"))
+            return
+        }
+        if (!root.tabVisible(tabId)) {
+            Toasts.info(qsTr("The clip at the playhead has no %1 tab").arg(root.tabs[root.tabIndexOf(tabId)].label))
+            return
+        }
+        root.activeTab = root.tabIndexOf(tabId)
+    }
+
+    PropertiesEmptyState {
         anchors.centerIn: parent
-        width: Math.min(260, root.width - 32)
-        visible: !root.hasSelection
-        spacing: 16
-
-        Rectangle {
-            anchors.horizontalCenter: parent.horizontalCenter
-            width: 48
-            height: 48
-            radius: Theme.radiusMd
-            color: "transparent"
-            border.width: 1
-            border.color: Theme.panelBorder
-
-            IconGlyph {
-                anchors.centerIn: parent
-                glyph: Theme.icons.sliders
-                iconSize: 22
-                iconColor: Theme.mutedForeground
-            }
-        }
-
-        Text {
-            width: parent.width
-            horizontalAlignment: Text.AlignHCenter
-            text: qsTr("It's empty here")
-            color: Theme.panelForeground
-            font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontSizeBase
-            font.weight: Font.Medium
-        }
-
-        Text {
-            width: parent.width
-            horizontalAlignment: Text.AlignHCenter
-            wrapMode: Text.WordWrap
-            text: root.sheetMode
-                  ? qsTr("Tap a clip on the timeline to edit its properties")
-                  : qsTr("Click a clip on the timeline to edit its properties")
-            color: Theme.mutedForeground
-            font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontSizeXs
-        }
+        panelWidth: root.width
+        sheetMode: root.sheetMode
+        visible: !root.hasSelection || !root.tabApplies
+        onChipRequested: (id) => root.openFromEmptyState(id)
+        hint: !root.locked ? ""
+              : !root.hasSelection ? qsTr("Select a clip to edit its %1").arg(root.tabs[root.activeTab].label)
+              : qsTr("%1 doesn't apply to this clip").arg(root.tabs[root.activeTab].label)
     }
 
     Item {
         id: content
         anchors.fill: parent
-        visible: root.hasSelection
+        anchors.margins: root.border.width
+        visible: root.hasSelection && root.tabApplies
 
         // === Phone: a labelled tab strip across the top ===============================
         // The desktop rail below is a column of thirteen unlabelled icons. Inside a
@@ -381,91 +325,14 @@ PanelFrame {
 
                     Repeater {
                         id: tabStripRepeater
-                        model: tabsModel
+                        model: root.tabs
                         // Not a ThemedChip: that one's contentItem is a single Text,
                         // and stacking a glyph over the label needs two rows.
-                        delegate: AbstractButton {
-                            id: tabChip
-                            required property int index
-                            required property var model
-
-                            readonly property bool current: root.activeTab === tabChip.index
-
-                            anchors.verticalCenter: parent.verticalCenter
-                            visible: root.tabVisible(tabChip.model.tabId)
-                            height: tabStripHost.tabChipHeight
-                            implicitWidth: Math.max(Theme.controlHeight + Theme.spacing2xl,
-                                                    tabChipLabel.implicitWidth + Theme.spacingXl * 2)
-                            hoverEnabled: true
-                            focusPolicy: Qt.StrongFocus
-
-                            Accessible.role: Accessible.PageTab
-                            Accessible.name: root.tabLabels[tabChip.model.tabId]
-                            Accessible.checked: tabChip.current
-
-                            scale: tabChip.down ? Theme.pressScale : 1.0
-
-                            Behavior on scale {
-                                NumberAnimation { duration: Theme.durationPress; easing.type: Theme.easing }
-                            }
-
-                            onClicked: {
-                                Haptics.select()
-                                root.activeTab = tabChip.index
-                            }
-
-                            background: Rectangle {
-                                radius: Theme.radiusMd
-                                color: tabChip.current
-                                       ? Theme.primary
-                                       : (tabChip.down ? Theme.panelMuted : Theme.panelAccent)
-                                border.width: Theme.borderWidth
-                                border.color: tabChip.current ? Theme.primary : Theme.panelBorder
-
-                                Behavior on color {
-                                    ColorAnimation { duration: Theme.durationFast; easing.type: Theme.easing }
-                                }
-                                Behavior on border.color {
-                                    ColorAnimation { duration: Theme.durationFast; easing.type: Theme.easing }
-                                }
-
-                                Rectangle {
-                                    anchors.fill: parent
-                                    radius: parent.radius
-                                    color: "transparent"
-                                    border.width: Theme.borderWidthFocus
-                                    border.color: Theme.focusRing
-                                    visible: tabChip.visualFocus
-                                }
-                            }
-
-                            // Wrapped in an Item so the two rows sit centred in the
-                            // pill; a bare Column would stack them against its top.
-                            contentItem: Item {
-                                Column {
-                                    anchors.centerIn: parent
-                                    spacing: Theme.spacingSm
-
-                                    IconGlyph {
-                                        anchors.horizontalCenter: parent.horizontalCenter
-                                        glyph: root.tabIcons[tabChip.model.icon]
-                                        iconSize: Theme.iconSizeLg
-                                        iconColor: tabChip.current ? Theme.primaryForeground
-                                                                   : Theme.panelForeground
-                                    }
-
-                                    Text {
-                                        id: tabChipLabel
-                                        anchors.horizontalCenter: parent.horizontalCenter
-                                        text: root.tabLabels[tabChip.model.tabId]
-                                        color: tabChip.current ? Theme.primaryForeground
-                                                               : Theme.panelForeground
-                                        font.family: Theme.fontFamily
-                                        font.pixelSize: Theme.fontSizeXs
-                                        font.weight: tabChip.current ? Font.Medium : Font.Normal
-                                    }
-                                }
-                            }
+                        delegate: PropertiesSheetTabChip {
+                            activeTab: root.activeTab
+                            chipHeight: tabStripHost.tabChipHeight
+                            visible: root.tabVisible(modelData.id)
+                            onTabActivated: function(index) { root.activeTab = index }
                         }
                     }
                 }
@@ -475,38 +342,31 @@ PanelFrame {
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
-                height: Theme.borderWidth
-                color: Theme.panelBorder
+                height: Theme.c.propertiesPanel.borderWidth
+                color: Theme.c.propertiesPanel.border
             }
         }
 
         // === Desktop: vertical icon rail + tab content ================================
         // Up/Down move between tabs once the rail has focus.
-        // Flickable so short panel heights can still reach lower icons.
-        Flickable {
+        // Scrolls so short panel heights can still reach lower icons.
+        ScrollStrip {
             id: propertiesTabRail
             anchors.top: parent.top
             anchors.bottom: parent.bottom
             anchors.left: parent.left
-            width: root.sheetMode ? 0 : Theme.tabRailWidth
-            visible: !root.sheetMode
-            contentWidth: width
-            contentHeight: propertiesTabRailColumn.height
-            clip: true
-            boundsBehavior: Flickable.StopAtBounds
-            interactive: contentHeight > height
-            ScrollBar.vertical: AppScrollBar {
-                policy: propertiesTabRail.contentHeight > propertiesTabRail.height
-                        ? ScrollBar.AlwaysOn : ScrollBar.AsNeeded
-            }
+            width: root.railHidden ? 0 : (EditorState.preferences.showRailLabels ? Theme.tabRailLabelWidth
+                                                                                  : Theme.tabRailWidth)
+            visible: !root.railHidden
+            vertical: true
 
             Accessible.role: Accessible.PageTabList
 
             Keys.onUpPressed: function(event) {
                 let next = root.activeTab
-                for (let step = 0; step < tabsModel.count; ++step) {
-                    next = (next - 1 + tabsModel.count) % tabsModel.count
-                    if (root.tabVisible(tabsModel.get(next).tabId)) {
+                for (let step = 0; step < root.tabs.length; ++step) {
+                    next = (next - 1 + root.tabs.length) % root.tabs.length
+                    if (root.tabVisible(root.tabs[next].id)) {
                         root.activeTab = next
                         break
                     }
@@ -515,9 +375,9 @@ PanelFrame {
             }
             Keys.onDownPressed: function(event) {
                 let next = root.activeTab
-                for (let step = 0; step < tabsModel.count; ++step) {
-                    next = (next + 1) % tabsModel.count
-                    if (root.tabVisible(tabsModel.get(next).tabId)) {
+                for (let step = 0; step < root.tabs.length; ++step) {
+                    next = (next + 1) % root.tabs.length
+                    if (root.tabVisible(root.tabs[next].id)) {
                         root.activeTab = next
                         break
                     }
@@ -532,44 +392,49 @@ PanelFrame {
                 spacing: Theme.spacingXs
 
                 Repeater {
-                    model: tabsModel
+                    model: root.tabs
                     delegate: Column {
                         required property int index
-                        required property var model
+                        required property var modelData
 
                         width: parent.width
                         spacing: 0
                         // Collapse so hidden contextual tabs leave no rail gap.
-                        visible: root.tabVisible(model.tabId)
+                        visible: root.tabVisible(modelData.id)
                         height: visible ? implicitHeight : 0
 
                         IconButton {
                             anchors.horizontalCenter: parent.horizontalCenter
-                            glyph: root.tabIcons[model.icon]
+                            glyph: modelData.icon
                             variant: "ghost"
-                            tooltip: root.tabLabels[model.tabId]
+                            tooltip: modelData.label
+                            tooltipBody: modelData.body ?? ""
                             active: root.activeTab === index
                             onClicked: root.activeTab = index
 
                             Accessible.role: Accessible.PageTab
-                            Accessible.name: root.tabLabels[model.tabId]
+                            Accessible.name: modelData.label
                             Accessible.checked: root.activeTab === index
                         }
 
-                        Item {
-                            visible: root.showSeparatorAfter(index)
-                            width: parent.width
-                            height: visible ? Theme.spacingLg + Theme.borderWidth : 0
+                        Text {
+                            width: parent.width - Theme.spacingXs * 2
+                            x: Theme.spacingXs
+                            visible: EditorState.preferences.showRailLabels
+                            horizontalAlignment: Text.AlignHCenter
+                            elide: Text.ElideRight
+                            text: modelData.label
+                            color: root.activeTab === index ? Theme.c.propertiesPanel.railLabelActive
+                                                            : Theme.c.propertiesPanel.railLabel
+                            font.family: Theme.fontFamily
+                            font.pixelSize: Theme.fontSizeXs
+                            font.weight: root.activeTab === index ? Font.Medium : Font.Normal
 
-                            Rectangle {
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                anchors.verticalCenter: parent.verticalCenter
-                                width: Theme.iconSizeSm
-                                height: Theme.borderWidth
-                                radius: height / 2
-                                color: Theme.panelBorder
-                                opacity: 0.85
-                            }
+                            TapHandler { onTapped: root.activeTab = index }
+                        }
+
+                        PropertiesTabRailSeparator {
+                            shown: root.showSeparatorAfter(index)
                         }
                     }
                 }
@@ -581,14 +446,23 @@ PanelFrame {
             anchors.top: parent.top
             anchors.bottom: parent.bottom
             anchors.left: propertiesTabRail.right
-            width: root.sheetMode ? 0 : Theme.borderWidth
-            visible: !root.sheetMode
-            color: Theme.panelBorder
+            width: root.railHidden ? 0 : Theme.c.propertiesPanel.borderWidth
+            visible: !root.railHidden
+            color: Theme.c.propertiesPanel.border
+        }
+
+        PropertiesSuggestionStrip {
+            id: suggestionStrip
+            anchors.top: tabStripHost.bottom
+            anchors.left: railDivider.right
+            anchors.right: parent.right
+            anchors.margins: visible ? Theme.spacingMd : 0
+            visible: !root.railHidden && suggestion !== null
         }
 
         Flickable {
             id: tabFlick
-            anchors.top: tabStripHost.bottom
+            anchors.top: suggestionStrip.bottom
             anchors.left: railDivider.right
             anchors.right: parent.right
             anchors.bottom: parent.bottom
@@ -637,103 +511,193 @@ PanelFrame {
                 spacing: root.sheetMode ? Theme.spacing2xl : Theme.spacingXl
                 topPadding: root.sheetMode ? Theme.spacing2xl : Theme.pagePadding
 
-                Text {
-                    // The strip above already names the tab, in a size you can read.
+                PropertiesInspectorHeading {
                     visible: !root.sheetMode
-                    text: root.tabLabels[tabsModel.get(root.activeTab).tabId]
-                    color: Theme.mutedForeground
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSizeXs
-                    font.weight: Font.Medium
+                    text: root.tabs[root.activeTab].label
                 }
 
-                GeneralInspector {
-                    width: tabColumn.width
-                    visible: root.currentTabId === "general"
+                // Only the open tab is instantiated. Hidden inspectors used to stay alive and
+                // re-read the whole selected clip on every edit; the view state that has to
+                // outlive a tab switch is kept in inspectorUi instead.
+                Loader {
+                    active: root.currentTabId === "general"
+                    visible: active
+                    sourceComponent: Component { GeneralInspector { width: tabColumn.width } }
                 }
 
-                TextInspector {
-                    width: tabColumn.width
-                    visible: root.currentTabId === "text"
-                }
-
-                TransformInspector {
-                    width: tabColumn.width
-                    visible: root.currentTabId === "transform"
-                }
-
-                StabilizeInspector {
-                    width: tabColumn.width
-                    visible: root.currentTabId === "stabilize"
-                }
-
-                AnimationInspector {
-                    width: tabColumn.width
-                    visible: root.currentTabId === "animation"
-                }
-
-                AudioInspector {
-                    width: tabColumn.width
-                    visible: root.currentTabId === "audio"
-                }
-
-                SpeedFadeInspector {
-                    width: tabColumn.width
-                    visible: root.currentTabId === "speed"
-                }
-
-                TransitionInspector {
-                    id: transitionInspector
-                    width: tabColumn.width
-                    visible: root.currentTabId === "transition"
-                }
-
-                BlendingInspector {
-                    width: tabColumn.width
-                    visible: root.currentTabId === "blending"
-                }
-
-                ShapeInspector {
-                    width: tabColumn.width
-                    visible: root.currentTabId === "shape"
-                }
-
-                MasksInspector {
-                    width: tabColumn.width
-                    visible: root.currentTabId === "masks"
-                }
-
-                EffectsInspector {
-                    width: tabColumn.width
-                    visible: root.currentTabId === "effects"
-                    onBrowseEffectsRequested: root.browseEffectsRequested()
-                    onSaveEffectPresetRequested: function(effectIndex) {
-                        root.savePresetEffectIndex = effectIndex
-                        effectPresetNameDialog.openWith(
-                            effectIndex < 0 ? qsTr("Save effect preset")
-                                            : qsTr("Save effect as preset"),
-                            root.hasSelection ? (root.clipData.name || "") : "")
+                Loader {
+                    id: textLoader
+                    active: root.currentTabId === "text"
+                    visible: active
+                    sourceComponent: Component {
+                        TextInspector {
+                            width: tabColumn.width
+                            textTab: inspectorUi.textTab
+                            animSlot: inspectorUi.animSlot
+                            animCategory: inspectorUi.animCategory
+                            expandedLayerIds: inspectorUi.textExpandedLayerIds
+                            contentFieldHeight: inspectorUi.contentFieldHeight
+                            onTextTabChanged: inspectorUi.textTab = textTab
+                            onAnimSlotChanged: inspectorUi.animSlot = animSlot
+                            onAnimCategoryChanged: inspectorUi.animCategory = animCategory
+                            onExpandedLayerIdsChanged: inspectorUi.textExpandedLayerIds = expandedLayerIds
+                            onContentFieldHeightChanged: inspectorUi.contentFieldHeight = contentFieldHeight
+                        }
                     }
                 }
 
-                AudioEffectsInspector {
-                    width: tabColumn.width
-                    visible: root.currentTabId === "audioEffects"
-                    onBrowseAudioEffectsRequested: root.browseAudioEffectsRequested()
+                Loader {
+                    active: root.currentTabId === "transform"
+                    visible: active
+                    sourceComponent: Component {
+                        TransformInspector {
+                            width: tabColumn.width
+                            positionLinked: EditorState.positionLinked
+                            onPositionLinkedChanged: EditorState.positionLinked = positionLinked
+                        }
+                    }
+                }
+
+                Loader {
+                    active: root.currentTabId === "camera"
+                    visible: active
+                    sourceComponent: Component { CameraInspector { width: tabColumn.width } }
+                }
+
+                Loader {
+                    active: root.currentTabId === "stabilize"
+                    visible: active
+                    sourceComponent: Component { StabilizeInspector { width: tabColumn.width } }
+                }
+
+                Loader {
+                    active: root.currentTabId === "animation"
+                    visible: active
+                    sourceComponent: Component { AnimationInspector { width: tabColumn.width } }
+                }
+
+                Loader {
+                    active: root.currentTabId === "audio"
+                    visible: active
+                    sourceComponent: Component { AudioInspector { width: tabColumn.width } }
+                }
+
+                Loader {
+                    active: root.currentTabId === "speed"
+                    visible: active
+                    sourceComponent: Component { SpeedFadeInspector { width: tabColumn.width } }
+                }
+
+                // Its kind box and duration field commit on their own (activate / editing
+                // finished), so nothing is lost when the tab switch destroys it.
+                Loader {
+                    active: root.currentTabId === "transition"
+                    visible: active
+                    sourceComponent: Component { TransitionInspector { width: tabColumn.width } }
+                }
+
+                Loader {
+                    active: root.currentTabId === "blending"
+                    visible: active
+                    sourceComponent: Component { BlendingInspector { width: tabColumn.width } }
+                }
+
+                Loader {
+                    active: root.currentTabId === "shape"
+                    visible: active
+                    sourceComponent: Component {
+                        ShapeInspector {
+                            width: tabColumn.width
+                            expandedLayerIds: inspectorUi.shapeExpandedLayerIds
+                            onExpandedLayerIdsChanged: inspectorUi.shapeExpandedLayerIds = expandedLayerIds
+                        }
+                    }
+                }
+
+                Loader {
+                    active: root.currentTabId === "vector"
+                    visible: active
+                    sourceComponent: Component { VectorInspector { width: tabColumn.width } }
+                }
+
+                Loader {
+                    active: root.currentTabId === "model3d"
+                    visible: active
+                    sourceComponent: Component { Model3DInspector { width: tabColumn.width } }
+                }
+
+                Loader {
+                    active: root.currentTabId === "procedural"
+                    visible: active
+                    sourceComponent: Component { ProceduralInspector { width: tabColumn.width } }
+                }
+
+                Loader {
+                    active: root.currentTabId === "generator"
+                    visible: active
+                    sourceComponent: Component { GeneratorInspector { width: tabColumn.width } }
+                }
+
+                Loader {
+                    active: root.currentTabId === "pdf"
+                    visible: active
+                    sourceComponent: Component { PdfInspector { width: tabColumn.width } }
+                }
+
+                Loader {
+                    active: root.currentTabId === "masks"
+                    visible: active
+                    sourceComponent: Component { MasksInspector { width: tabColumn.width } }
+                }
+
+                Loader {
+                    active: root.currentTabId === "effects"
+                    visible: active
+                    sourceComponent: Component {
+                        EffectsInspector {
+                            width: tabColumn.width
+                            onBrowseEffectsRequested: root.browseEffectsRequested()
+                            onSaveEffectPresetRequested: function(effectIndex) {
+                                root.savePresetEffectIndex = effectIndex
+                                effectPresetNameDialog.openWith(
+                                    effectIndex < 0 ? qsTr("Save effect preset")
+                                                    : qsTr("Save effect as preset"),
+                                    root.hasSelection ? (root.clipData.name || "") : "")
+                            }
+                        }
+                    }
+                }
+
+                Loader {
+                    active: root.currentTabId === "audioEffects"
+                    visible: active
+                    sourceComponent: Component {
+                        AudioEffectsInspector {
+                            width: tabColumn.width
+                            onBrowseAudioEffectsRequested: root.browseAudioEffectsRequested()
+                        }
+                    }
                 }
             }
         }
 
         // Full-height editor with its own internal cue list scrolling, so it
         // sits beside the tab Flickable rather than inside it.
-        SubtitleEditor {
-            anchors.top: tabStripHost.bottom
+        Loader {
+            anchors.top: suggestionStrip.bottom
             anchors.left: railDivider.right
             anchors.right: parent.right
             anchors.bottom: parent.bottom
-            visible: root.currentTabId === "subtitles"
-            clip: root.hasSelection ? root.clipData : null
-            formatSeconds: root.formatSeconds
+            active: root.currentTabId === "subtitles"
+            visible: active
+            sourceComponent: Component {
+                SubtitleEditor {
+                    clipData: root.hasSelection ? root.clipData : null
+                    formatSeconds: root.formatSeconds
+                    compactEdit: root.sheetMode
+                    onCueEditRequested: index => root.cueEditRequested(index)
+                }
+            }
         }
     }
 

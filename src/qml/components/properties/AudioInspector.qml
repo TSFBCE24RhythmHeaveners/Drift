@@ -2,8 +2,6 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Window
 import Drift
-import ".."
-
 Item {
     id: root
 
@@ -14,6 +12,8 @@ Item {
     }
     readonly property bool hasSelection: !!clipData && Object.keys(clipData).length > 0
     readonly property string clipKind: hasSelection ? (clipData.kind || "") : ""
+    // Read straight from a media file: stream choice, denoise and transcription need one.
+    readonly property bool fileAudio: (clipKind === "audio" || clipKind === "video") && !clipData.sequenceId
     readonly property var propVolume: { "key": "volume", "label": qsTr("Volume"), "def": 1.0, "decimals": 2 }
 
     // "Recommended" packs by display width like openai-whisper does; the numbered entries cap
@@ -41,23 +41,26 @@ Item {
     Column {
         id: audioTabColumn
         width: root.width
-        spacing: Theme.spacingXl
+        spacing: Theme.phone ? Theme.spacingMd : Theme.spacingXl
 
-        EmptyState {
-            visible: root.clipKind !== "audio" && root.clipKind !== "video"
-            width: parent.width
-            compact: true
-            glyph: Theme.icons.volumeOff
-            title: qsTr("No audio")
-            hint: qsTr("This clip has no audio track.")
+        SearchAnchor {
+            searchId: "audio-volume"
+            title: qsTr("Volume")
+            keywords: "loud gain level mute"
+            target: audioVolumeRow
         }
-
+        WorkspaceLink {
+            x: root.width - width
+            label: qsTr("Mixer ↗")
+            target: ({ panel: "audioMixer", track: EditorState.selectedTrack })
+        }
         PropertyKeyframeRow {
+            id: audioVolumeRow
             width: root.width
-            visible: root.clipKind === "audio" || root.clipKind === "video"
             propDef: root.propVolume
             keyframeList: (root.clipData.keyframes && root.clipData.keyframes.volume && root.clipData.keyframes.volume.points) || []
             useSlider: true
+            editableWhilePlaying: true
             sliderFrom: 0
             sliderTo: 2
             percent: true
@@ -69,7 +72,6 @@ Item {
             id: panSection
             width: parent.width
             spacing: Theme.spacingSm
-            visible: root.clipKind === "audio" || root.clipKind === "video"
 
             readonly property real panValue: {
                 void root.clipDataRevision
@@ -77,13 +79,26 @@ Item {
                        ? root.clipData.pan : 0.0
             }
 
+            readonly property string panText: {
+                const v = panValue
+                if (Math.abs(v) < 0.005)
+                    return qsTr("C")
+                return (v < 0 ? qsTr("L %1") : qsTr("R %1")).arg(Math.round(Math.abs(v) * 100))
+            }
+
             Row {
+                visible: !Theme.touchInput
                 width: parent.width
 
                 Text {
                     width: parent.width / 2
                     text: qsTr("Pan")
-                    color: Theme.mutedForeground
+                    SearchAnchor {
+                        searchId: "audio-pan"
+                        title: qsTr("Pan")
+                        keywords: "balance left right stereo"
+                    }
+                    color: Theme.c.audioInspector.foregroundMuted
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontSizeXs
                 }
@@ -100,14 +115,33 @@ Item {
                         return (v < 0 ? qsTr("L %1") : qsTr("R %1"))
                                    .arg(Math.round(Math.abs(v) * 100))
                     }
-                    color: Theme.panelForeground
+                    color: Theme.c.audioInspector.foreground
                     font.family: Theme.monoFontFamily
                     font.pixelSize: Theme.fontSizeSm
                 }
             }
 
+            AndroidSliderRow {
+                visible: Theme.touchInput
+                label: qsTr("Pan")
+                value: panSection.panValue
+                from: -1
+                to: 1
+                valueText: panSection.panText
+                resettable: true
+                resetEnabled: Math.abs(panSection.panValue) >= 0.005
+                resetTooltip: qsTr("Centre")
+                onMoved: (v) => EditorState.previewSetClipPan(
+                             EditorState.selectedTrack, EditorState.selectedClip, v)
+                onDragBegan: EditorState.beginPreviewDrag(qsTr("Pan changed"))
+                onDragEnded: EditorState.commitPreviewDrag()
+                onResetRequested: EditorState.setClipPan(
+                               EditorState.selectedTrack, EditorState.selectedClip, 0)
+            }
+
             ThemedSlider {
                 id: panSlider
+                visible: !Theme.touchInput
                 label: qsTr("Pan")
                 width: parent.width
                 from: -1
@@ -127,6 +161,7 @@ Item {
             }
 
             ThemedButton {
+                visible: !Theme.touchInput
                 text: qsTr("Centre")
                 enabled: Math.abs(panSection.panValue) >= 0.005
                 onClicked: EditorState.setClipPan(
@@ -139,7 +174,7 @@ Item {
             id: audioTrackSection
             width: parent.width
             spacing: Theme.spacingSm
-            visible: (root.clipKind === "audio" || root.clipKind === "video") && audioTrackModel.length > 1
+            visible: root.fileAudio && audioTrackModel.length > 1
 
             property var audioTrackModel: {
                 void root.clipDataRevision
@@ -151,9 +186,15 @@ Item {
             Text {
                 width: parent.width
                 text: qsTr("Audio track")
-                color: Theme.mutedForeground
+                SearchAnchor {
+                    searchId: "audio-track"
+                    title: qsTr("Audio track")
+                    keywords: "extract stream"
+                }
+                color: Theme.touchInput ? Theme.c.audioInspector.foreground : Theme.c.audioInspector.foregroundMuted
                 font.family: Theme.fontFamily
-                font.pixelSize: Theme.fontSizeXs
+                font.pixelSize: Theme.touchInput ? Theme.fontSizeSm : Theme.fontSizeXs
+                font.weight: Theme.touchInput ? Font.Medium : Font.Normal
             }
 
             ThemedComboBox {
@@ -178,7 +219,8 @@ Item {
             }
 
             ThemedButton {
-                visible: root.clipKind === "video" && EditorState.separateAudioAvailable
+                visible: (root.clipKind === "video" || root.clipKind === "composite")
+                         && EditorState.separateAudioAvailable
                 width: parent.width
                 text: qsTr("Extract all audio tracks")
                 onClicked: {
@@ -188,11 +230,11 @@ Item {
         }
 
         Rectangle {
-            visible: root.clipKind === "audio" || root.clipKind === "video"
+            visible: root.fileAudio
             width: parent.width
-            height: 1
-            color: Theme.panelBorder
-            opacity: 0.5
+            height: Theme.c.audioInspector.ruleWidth
+            color: Theme.c.audioInspector.rule
+            opacity: Theme.c.audioInspector.ruleOpacity
         }
 
         // ----- Noise removal ---------------------------------------------
@@ -200,19 +242,19 @@ Item {
             id: denoiseSection
             width: parent.width
             spacing: Theme.spacingSm
-            visible: root.clipKind === "audio" || root.clipKind === "video"
+            visible: root.fileAudio
 
             // Whether the model is on disk is a one-shot filesystem answer, not a
             // binding, hence the reset below when an addon of this kind appears.
             // The runtime that runs it is a second, separate addon.
-            property bool denoiseReady: EditorState.denoiseAvailable()
+            property bool denoiseReady: EditorState.denoise.available()
             property bool runtimeReady: Addons.runtimeAvailable()
 
             Connections {
                 target: Addons
                 function onKindChanged(kind) {
                     if (kind === "denoise-model")
-                        denoiseSection.denoiseReady = EditorState.denoiseAvailable()
+                        denoiseSection.denoiseReady = EditorState.denoise.available()
                     else if (kind === "onnxruntime")
                         denoiseSection.runtimeReady = Addons.runtimeAvailable()
                 }
@@ -221,19 +263,29 @@ Item {
             Text {
                 width: parent.width
                 text: qsTr("Noise")
-                color: Theme.mutedForeground
+                color: Theme.touchInput ? Theme.c.audioInspector.foreground : Theme.c.audioInspector.foregroundMuted
                 font.family: Theme.fontFamily
-                font.pixelSize: Theme.fontSizeXs
+                font.pixelSize: Theme.touchInput ? Theme.fontSizeSm : Theme.fontSizeXs
+                font.weight: Theme.touchInput ? Font.Medium : Font.Normal
             }
 
+            SearchAnchor {
+                searchId: "audio-remove-noise"
+                title: qsTr("Remove noise…")
+                keywords: "denoise hiss clean"
+                target: audioRemoveNoiseButton
+            }
             ThemedButton {
+                id: audioRemoveNoiseButton
                 visible: denoiseSection.denoiseReady && denoiseSection.runtimeReady
                 width: parent.width
                 text: qsTr("Remove noise…")
-                enabled: !EditorState.denoising
+                tooltip: qsTr("Remove noise")
+                tooltipBody: qsTr("Cleans hiss, hum and background noise from speech.")
+                enabled: !EditorState.denoise.running
                 onClicked: {
                     const data = EditorState.selectedClipData
-                    root.Window.window.openDenoise(
+                    ShellBridge.main.openDenoise(
                         EditorState.selectedTrack, EditorState.selectedClip,
                         data.duration !== undefined ? data.duration : 0)
                 }
@@ -246,25 +298,34 @@ Item {
                       ? qsTr("Download noise removal (about 9 MB)")
                       : qsTr("Install AI engine first")
                 variant: "primary"
-                onClicked: root.Window.window.openAddonManager(
+                tooltip: qsTr("Remove noise")
+                tooltipBody: qsTr("Cleans hiss, hum and background noise from speech.")
+                tooltipState: denoiseSection.runtimeReady ? qsTr("Needs noise model") : qsTr("Needs AI Engine")
+                onClicked: ShellBridge.main.openAddonManager(
                     denoiseSection.runtimeReady ? "denoise-model" : "onnxruntime")
             }
         }
 
         Rectangle {
-            visible: root.clipKind === "audio" || root.clipKind === "video"
+            visible: root.fileAudio
             width: parent.width
-            height: 1
-            color: Theme.panelBorder
-            opacity: 0.5
+            height: Theme.c.audioInspector.ruleWidth
+            color: Theme.c.audioInspector.rule
+            opacity: Theme.c.audioInspector.ruleOpacity
         }
 
         Text {
-            visible: root.clipKind === "audio" || root.clipKind === "video"
+            visible: root.fileAudio
             text: qsTr("Auto subtitles")
-            color: Theme.mutedForeground
+            SearchAnchor {
+                searchId: "audio-auto-subtitles"
+                title: qsTr("Auto subtitles")
+                keywords: "captions transcribe speech whisper"
+            }
+            color: Theme.touchInput ? Theme.c.audioInspector.foreground : Theme.c.audioInspector.foregroundMuted
             font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontSizeXs
+            font.pixelSize: Theme.touchInput ? Theme.fontSizeSm : Theme.fontSizeXs
+            font.weight: Theme.touchInput ? Font.Medium : Font.Normal
         }
 
         // The transcriber is an addon, and so is the runtime it needs; without
@@ -289,7 +350,7 @@ Item {
         ThemedComboBox {
             id: subtitleLanguageBox
             visible: parent.whisperReady
-                     && (root.clipKind === "audio" || root.clipKind === "video")
+                     && root.fileAudio
             width: parent.width
             enabled: !EditorState.subtitleGenerating
             textRole: "label"
@@ -301,7 +362,7 @@ Item {
         ThemedComboBox {
             id: subtitleWordsBox
             visible: parent.whisperReady
-                     && (root.clipKind === "audio" || root.clipKind === "video")
+                     && root.fileAudio
             width: parent.width
             enabled: !EditorState.subtitleGenerating
             textRole: "label"
@@ -315,38 +376,37 @@ Item {
             width: parent.width
             wrapMode: Text.WordWrap
             text: qsTr("Shorter captions are timed by splitting each phrase evenly, so they can drift slightly out of sync with the speech.")
-            color: Theme.mutedForeground
+            color: Theme.c.audioInspector.foregroundMuted
             font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontSizeXs
+            font.pixelSize: Theme.touchInput ? Theme.fontSizeSm : Theme.fontSizeXs
         }
 
         ThemedButton {
             visible: parent.whisperReady
-                     && (root.clipKind === "audio" || root.clipKind === "video")
+                     && root.fileAudio
             width: parent.width
             text: EditorState.subtitleGenerating
                   ? qsTr("Creating captions… %1%").arg(Math.round(EditorState.subtitleGenProgress * 100))
                   : qsTr("Create captions from speech")
             enabled: !EditorState.subtitleGenerating
+            tooltip: qsTr("Several selected clips become one caption clip")
             onClicked: {
                 const lang = subtitleLanguageBox.currentValue !== undefined
                              ? subtitleLanguageBox.currentValue
                              : ""
-                EditorState.generateSubtitlesForClip(
-                    EditorState.selectedTrack, EditorState.selectedClip, lang,
-                    subtitleWordsBox.currentValue)
+                EditorState.generateSubtitlesForSelection(lang, subtitleWordsBox.currentValue)
             }
         }
 
         ThemedButton {
             visible: !parent.whisperReady
-                     && (root.clipKind === "audio" || root.clipKind === "video")
+                     && root.fileAudio
             width: parent.width
             text: parent.runtimeReady
                   ? qsTr("Download speech recognition (about 670 MB)")
                   : qsTr("Install AI engine first")
             variant: "primary"
-            onClicked: root.Window.window.openAddonManager(
+            onClicked: ShellBridge.main.openAddonManager(
                 parent.runtimeReady ? "whisper-model" : "onnxruntime")
         }
     }

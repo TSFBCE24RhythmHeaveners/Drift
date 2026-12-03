@@ -2,49 +2,26 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Window
 import Drift
-import "assets"
-
 // Browsable effect preset picker: category chips + card grid.
 // Drag a card onto a timeline clip, or click / tap + to apply to the selection.
 Column {
     id: root
     spacing: 0
+    readonly property bool phone: Theme.touchInput && Theme.compact
 
-    readonly property string favoritesId: "__favorites__"
-    readonly property var categories: EditorState.effectCategories()
-    readonly property var catalog: EditorState.effectCatalog()
-    property string activeCategory: categories.length > 0 ? categories[0].id : ""
+    // Bumped when an addon changes the effects on disk (an imported .driftfx, a pack install).
+    property int catalogTick: 0
+    readonly property var categories: { void catalogTick; return EditorState.effectCategories() }
+    readonly property var catalog: { void catalogTick; return EditorState.effectCatalog() }
+    // The section at the top of the grid; showCategory() scrolls to one.
+    readonly property string activeCategory: presetGrid.currentSectionId
+    function showCategory(id) { presetGrid.scrollToSection(id) }
+    // Phone: the page's Applied / Browse tabs ride in the search bar's row.
+    property var headerTabs: []
+    property string headerTabId: ""
+    signal headerTabSelected(string tabId)
+    property alias searchText: search.text
     readonly property string query: search.text.trim().toLowerCase()
-    property int favoritesTick: 0
-
-    Connections {
-        target: EditorState
-        function onAssetFavoritesChanged() {
-            root.favoritesTick++
-        }
-    }
-
-    // Search spans every category — once you have a name, the sectors are in the way.
-    readonly property var visiblePresets: {
-        void root.favoritesTick
-        const q = root.query
-        if (q.length > 0) {
-            return root.catalog.filter(function(preset) {
-                const label = (preset.label || preset.displayName || "").toLowerCase()
-                const id = (preset.id || "").toLowerCase()
-                return label.indexOf(q) >= 0 || id.indexOf(q) >= 0
-            })
-        }
-        if (root.activeCategory === root.favoritesId) {
-            return root.catalog.filter(function(preset) {
-                return EditorState.isAssetFavorite("effects", preset.id)
-            })
-        }
-        return root.catalog.filter(function(preset) {
-            return preset.category === root.activeCategory
-        })
-    }
-
     function applyPreset(effectId) {
         if (EditorState.selectedClip < 0) {
             EditorState.addAdjustmentClipWithEffect(effectId, -1, -1)
@@ -66,7 +43,7 @@ Column {
         title: qsTr("No effects")
         hint: qsTr("Install the Effects pack from Extras to browse presets here.")
         actionText: qsTr("Get extras")
-        onActionTriggered: root.Window.window.openAddonManager()
+        onActionTriggered: ShellBridge.main.openAddonManager()
     }
 
     Column {
@@ -75,253 +52,184 @@ Column {
         height: parent.height
         spacing: 0
 
-        Text {
-            id: browserTip
-            width: parent.width - 24
-            leftPadding: 12
-            rightPadding: 12
-            topPadding: 8
-            bottomPadding: 4
-            wrapMode: Text.WordWrap
-            horizontalAlignment: Text.AlignHCenter
-            text: EditorState.selectedClip >= 0
-                  ? qsTr("Drag a preset onto a clip, or click to apply to the selection")
-                  : qsTr("Click to add as adjustment layer, or drag onto a clip")
-            color: Theme.mutedForeground
-            font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontSizeXs
-        }
-
-        ThemedTextField {
+        AssetSearchBar {
             id: search
-            width: parent.width - 24
-            x: 12
             placeholderText: qsTr("Search effects")
-            font.family: Theme.fontFamily
-        }
+            historyKey: "effects"
+            tabs: root.headerTabs
+            currentTabId: root.headerTabId
+            onTabSelected: tabId => root.headerTabSelected(tabId)
 
-        Item {
-            width: 1
-            height: Theme.spacingSm
-        }
+            IconButton {
+                visible: root.phone
+                glyph: Theme.icons.ellipsis
+                variant: "text"
+                tooltip: qsTr("More")
+                onClicked: effectsMenu.popup(0, height)
 
-        Row {
-            width: parent.width - 24
-            x: 12
-            spacing: Theme.spacingSm
+                ThemedContextMenu {
+                    id: effectsMenu
 
-            ThemedButton {
-                width: parent.width
-                text: qsTr("Add adjustment layer")
+                    ThemedMenuItem {
+                        text: qsTr("Add adjustment layer")
+                        icon.name: Theme.icons.wand
+                        onTriggered: EditorState.addAdjustmentClip(-1, -1)
+                    }
+                    ThemedMenuItem {
+                        text: qsTr("Import effect…")
+                        icon.name: Theme.icons.download
+                        onTriggered: ShellBridge.main.importUserPackage("")
+                    }
+                }
+            }
+
+            IconButton {
+                visible: !root.phone
                 glyph: Theme.icons.wand
-                variant: "secondary"
-                tooltip: qsTr("Add an adjustment layer to apply effects across all clips underneath")
-                onClicked: EditorState.addAdjustmentClip(-1, -1)
+                variant: "ghost"
+                buttonSize: Theme.controlHeight
+                tooltip: qsTr("Add adjustment layer — click, or drag it onto a track")
+                down: adjustmentDrag.pressed
+
+                // Tap adds at the playhead as before; drag places it on a track.
+                AssetDragSource {
+                    id: adjustmentDrag
+                    anchors.fill: parent
+                    kind: "adjustment"
+                    payload: "videoEffects"
+                    label: qsTr("Adjustment layer")
+                    glyph: Theme.icons.wand
+                    onTapped: EditorState.addAdjustmentClip(-1, -1)
+                }
+            }
+
+            IconButton {
+                visible: !root.phone
+                glyph: Theme.icons.download
+                variant: "ghost"
+                buttonSize: Theme.controlHeight
+                tooltip: qsTr("Install a custom effect or transition from a .driftfx or zip made in Drift Forge")
+                onClicked: ShellBridge.main.importUserPackage("")
+            }
+
+            IconButton {
+                visible: !ShellBridge.phoneShell && !root.phone
+                glyph: Theme.icons.sparkles
+                variant: "ghost"
+                buttonSize: Theme.controlHeight
+                tooltip: qsTr("Create a new effect in Forge")
+                onClicked: Forge.createNew("effect")
             }
         }
 
         Item {
+            id: chipsGap
             width: 1
-            height: Theme.spacingMd
+            height: root.phone ? 0 : Theme.spacingSm
         }
 
         AssetCategoryChips {
             id: categoryChips
+            flickable: presetGrid
             width: parent.width
-            categories: root.categories
+            sections: presetGrid.visibleSections
             activeCategory: root.activeCategory
             searching: root.query.length > 0
-            onCategoryActivated: (categoryId) => root.activeCategory = categoryId
+            onCategoryActivated: (categoryId) => presetGrid.scrollToSection(categoryId)
         }
 
-        Flickable {
+        Item {
             width: parent.width
-            height: Math.max(0, parent.height - browserTip.height - search.height - Theme.spacingMd
-                             - categoryChips.height)
-            contentHeight: Math.max(emptySearchHint.height, presetGrid.height) + 24
-            clip: true
-            ScrollBar.vertical: AppScrollBar { }
+            height: Math.max(0, parent.height - search.height - chipsGap.height - categoryChips.height)
 
-                Text {
-                    id: emptySearchHint
-                    x: 12
-                    y: 12
-                    width: parent.width - 24
-                    visible: root.visiblePresets.length === 0
-                    text: root.query.length > 0
-                          ? qsTr("No effects match “%1”.").arg(search.text.trim())
-                          : (root.activeCategory === root.favoritesId
-                             ? qsTr("No favorites yet. Star presets to save them here.")
-                             : qsTr("Nothing in this category."))
-                    color: Theme.mutedForeground
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSizeSm
-                    wrapMode: Text.WordWrap
-                }
+            Text {
+                id: emptySearchHint
+                x: 12
+                y: 12
+                width: parent.width - 24
+                visible: presetGrid.itemCount === 0
+                text: qsTr("No effects match “%1”.").arg(search.text.trim())
+                color: Theme.c.effectBrowser.foregroundMuted
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.fontSizeSm
+                wrapMode: Text.WordWrap
+            }
 
-                Grid {
-                    id: presetGrid
-                    x: 12
-                    y: 12
-                    width: parent.width - 24
-                    visible: root.visiblePresets.length > 0
-                    columns: Math.max(1, Math.floor((width + Theme.assetCardGap) / (Theme.assetCardWidth + Theme.assetCardGap)))
-                    columnSpacing: Theme.assetCardGap
-                    rowSpacing: Theme.assetCardGap
+            FontMetrics {
+                id: labelMetrics
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.fontSizeCard
+                font.weight: Font.Medium
+            }
 
-                    Repeater {
-                        model: root.visiblePresets
-                        delegate: Column {
-                            id: presetCard
-                            required property var modelData
-                            width: Theme.assetCardWidth
-                            spacing: 4
-                            // Lift on grab: the card dims and grows slightly, so it reads
-                            // as picked up rather than merely faded.
-                            opacity: presetDrag.active ? 0.85 : 1
-                            scale: presetDrag.active ? 1.04 : 1.0
+            FontMetrics {
+                id: badgeMetrics
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.fontSizeXs - 1
+            }
 
-                            Behavior on opacity {
-                                NumberAnimation { duration: Theme.durationFast; easing.type: Theme.easing }
-                            }
-                            Behavior on scale {
-                                NumberAnimation { duration: Theme.durationFast; easing.type: Theme.easing }
-                            }
-
-                            readonly property string thumb: presetCard.modelData.thumbnailPath || ""
-
-                            Drag.active: presetDrag.active
-                            Drag.dragType: Drag.Automatic
-                            Drag.supportedActions: Qt.CopyAction
-                            Drag.keys: ["application/x-drift-effect"]
-                            Drag.mimeData: ({ "application/x-drift-effect": presetCard.modelData.id })
-                            Drag.hotSpot.x: width / 2
-                            Drag.hotSpot.y: Theme.assetCardWidth / 2
-
-                            Rectangle {
-                                width: Theme.assetCardWidth
-                                height: Theme.assetCardWidth
-                                radius: Theme.radiusSm
-                                color: cardHover.hovered ? Theme.panelSecondaryBg : Theme.panelAccent
-                                border.width: presetDrag.active ? 1 : 0
-                                border.color: Theme.primary
-                                clip: true
-                                // Matches the media cards in MediaAssetsTab, which already
-                                // grow and animate on hover; these snapped.
-                                scale: cardHover.hovered ? 1.03 : 1.0
-
-                                Behavior on color {
-                                    ColorAnimation { duration: Theme.durationFast; easing.type: Theme.easing }
-                                }
-                                Behavior on scale {
-                                    NumberAnimation { duration: Theme.durationFast; easing.type: Theme.easing }
-                                }
-                                Behavior on border.width {
-                                    NumberAnimation { duration: Theme.durationFast; easing.type: Theme.easing }
-                                }
-
-                                HoverHandler { id: cardHover }
-
-                                Image {
-                                    anchors.fill: parent
-                                    visible: presetCard.thumb.length > 0
-                                    source: presetCard.thumb.length > 0
-                                            ? EditorState.imageUrl(presetCard.thumb) : ""
-                                    fillMode: Image.PreserveAspectCrop
-                                    asynchronous: true
-                                    smooth: true
-                                }
-
-                                // Fallback when no thumbnail is present yet.
-                                Text {
-                                    anchors.centerIn: parent
-                                    visible: presetCard.thumb.length === 0
-                                    width: parent.width - 12
-                                    text: presetCard.modelData.label
-                                    color: Theme.mutedForeground
-                                    font.family: Theme.fontFamily
-                                    font.pixelSize: Theme.fontSizeCard
-                                    font.weight: Font.Medium
-                                    wrapMode: Text.WordWrap
-                                    horizontalAlignment: Text.AlignHCenter
-                                    maximumLineCount: 3
-                                    elide: Text.ElideRight
-                                }
-
-                                TapHandler {
-                                    // Touch taps arrive through TouchLiftArea below, which
-                                    // holds the grab this one would need.
-                                    enabled: !presetDrag.active && !Theme.touchUi
-                                    onTapped: root.applyPreset(presetCard.modelData.id)
-                                }
-
-                                DragHandler {
-                                    id: presetDrag
-                                    target: null
-                                    // Touch lifts through TouchDrag instead: a platform
-                                    // drag has no touch gesture and cannot leave the sheet.
-                                    enabled: !Theme.touchUi
-                                    acceptedButtons: Qt.LeftButton
-                                }
-
-                                // Hold to carry the preset onto a specific clip; tap still
-                                // applies it to the selection.
-                                TouchLiftArea {
-                                    dragKind: "effect"
-                                    payload: presetCard.modelData.id
-                                    label: presetCard.modelData.label
-                                    thumbnail: presetCard.thumb
-                                    glyph: Theme.icons.wand
-                                    onLiftTapped: root.applyPreset(presetCard.modelData.id)
-                                }
-
-                                AssetFavoriteButton {
-                                    anchors.left: parent.left
-                                    anchors.top: parent.top
-                                    anchors.margins: 3
-                                    tabId: "effects"
-                                    itemId: presetCard.modelData.id
-                                }
-
-                                IconButton {
-                                    anchors.right: parent.right
-                                    anchors.top: parent.top
-                                    anchors.margins: 3
-                                    glyph: Theme.icons.plus
-                                    variant: "ghost"
-                                    buttonSize: 18
-                                    iconSize: 12
-                                    tooltip: qsTr("Apply to selected clip")
-                                    enabled: EditorState.selectedClip >= 0
-                                    onClicked: root.applyPreset(presetCard.modelData.id)
-                                }
-                            }
-
-                            Text {
-                                width: parent.width
-                                text: presetCard.modelData.label
-                                color: Theme.panelForeground
-                                font.family: Theme.fontFamily
-                                font.pixelSize: Theme.fontSizeCard
-                                font.weight: Font.Medium
-                                horizontalAlignment: Text.AlignHCenter
-                                elide: Text.ElideRight
-                                maximumLineCount: 2
-                                wrapMode: Text.WordWrap
-                            }
-
-                            Text {
-                                width: parent.width
-                                visible: presetCard.modelData.compositorOnly === true
-                                text: qsTr("Built-in")
-                                color: Theme.mutedForeground
-                                font.family: Theme.fontFamily
-                                font.pixelSize: Theme.fontSizeXs - 1
-                                horizontalAlignment: Text.AlignHCenter
-                            }
-                        }
+            // Rows are a fixed height (two label lines plus the "Built-in" line) since a row
+            // can't size itself to its tallest card.
+            SectionedAssetGrid {
+                id: presetGrid
+                anchors.fill: parent
+                sidePadding: 12
+                visible: itemCount > 0
+                items: root.catalog
+                categories: root.categories
+                isMine: function(preset) { return preset.user === true }
+                mineLabel: qsTr("My Effects")
+                favoritesKind: "effects"
+                query: root.query
+                searchFields: ["label", "displayName", "id"]
+                cellHeight: cardSize + 4 + Math.ceil(labelMetrics.height) * 2
+                            + 4 + Math.ceil(badgeMetrics.height) + Theme.assetCardGap
+                cardDelegate: EffectPresetCard {
+                    cardSize: presetGrid.cardSize
+                    onApplyRequested: (effectId) => {
+                        search.commitHistory()
+                        root.applyPreset(effectId)
                     }
+                    onDeleteRequested: (preset) => deleteEffectDialog.openFor(preset)
+                    onSearchClearRequested: search.text = ""
                 }
             }
         }
+        }
+
+    ThemedDialog {
+        id: deleteEffectDialog
+
+        property string effectId: ""
+        property string effectLabel: ""
+        property int uses: 0
+
+        title: qsTr("Delete effect")
+        acceptText: qsTr("Delete")
+        acceptVariant: "destructive"
+        preferredWidth: Theme.dialogWidthSm
+        acceptOnReturn: false
+
+        function openFor(preset) {
+            effectId = preset.id
+            effectLabel = preset.label
+            uses = EditorState.userEffectUses(preset.id)
+            open()
+        }
+
+        onAccepted: EditorState.deleteUserEffect(deleteEffectDialog.effectId)
+
+        contentItem: Text {
+            width: parent ? parent.width : 320
+            wrapMode: Text.WordWrap
+            text: deleteEffectDialog.uses > 0
+                  ? qsTr("Delete “%1” from My Effects? It is used %n time(s) in this project, and those clips will play without it.", "", deleteEffectDialog.uses)
+                        .arg(deleteEffectDialog.effectLabel)
+                  : qsTr("Delete “%1” from My Effects? You can import its .driftfx file again later.")
+                        .arg(deleteEffectDialog.effectLabel)
+            color: Theme.c.effectBrowser.foreground
+            font.family: Theme.fontFamily
+            font.pixelSize: Theme.fontSizeSm
+        }
+    }
 }

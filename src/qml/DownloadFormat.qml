@@ -3,7 +3,7 @@ import QtQuick
 import Drift
 
 // How a download job renders as words. Shared, because there are two hosts for the same jobs —
-// the desktop DownloadsWindow and the phone's AndroidDownloadsSheet — and a size or a status
+// the desktop Marketplace and the phone's download rows — and a size or a status
 // that reads differently in the two is a bug that nothing would catch.
 QtObject {
     id: downloadFormat
@@ -54,6 +54,8 @@ QtObject {
             return Theme.icons.image
         if (kind === "video")
             return Theme.icons.film
+        if (kind === "update")
+            return Theme.icons.package
         return Theme.icons.fileText
     }
 
@@ -64,17 +66,17 @@ QtObject {
             return Theme.icons.error
         if (job.status === "cancelled")
             return Theme.icons.x
-        if (job.status === "waiting")
+        if (job.status === "waiting" || job.status === "queued")
             return Theme.icons.clock
         return Theme.icons.download
     }
 
     function statusColor(job) {
         if (job.status === "failed")
-            return Theme.destructive
+            return Theme.c.downloadFormat.destructive
         if (job.status === "done")
-            return Theme.primary
-        return Theme.mutedForeground
+            return Theme.c.downloadFormat.accent
+        return Theme.c.downloadFormat.foregroundMuted
     }
 
     // The line under the title. Errors win: a failed job's reason is the whole reason the
@@ -84,9 +86,11 @@ QtObject {
             return job.errorMessage
         if (job.status === "cancelled")
             return qsTr("Cancelled")
-        if (job.status === "waiting")
+        if (job.status === "waiting" || job.status === "queued")
             return qsTr("Waiting for a free slot")
         if (job.status === "done") {
+            if (job.doneDetail)
+                return job.doneDetail
             const size = downloadFormat.formatBytes(job.bytesReceived)
             return size.length > 0 ? qsTr("%1 · in the media bin").arg(size)
                                    : qsTr("In the media bin")

@@ -1,14 +1,24 @@
-#include "PlaybackEngine.h"
+#include "playback/PlaybackEngine.h"
+#include "playback/AudioOutputChannel.h"
 
-#include "engine/AndroidUri.h"
-#include "engine/ClipReaderPool.h"
-#include "engine/GpuCompositor.h"
-#include "engine/HwAccel.h"
+#include "playback/stats/PerfLog.h"
+#include "engine/encode/bake/BakeFile.h"
+#include "engine/encode/bake/BakeReader.h"
+#include "engine/EngineTuning.h"
+
+#include <cstdio>
+
+#include "engine/platform/AndroidUri.h"
+#include "engine/decode/readers/ClipReaderPool.h"
+#include "engine/compositor/GpuCompositor.h"
+#include "engine/decode/hw/HwAccel.h"
+#include "engine/encode/proxies/ReverseProxyCache.h"
 
 #include <QSettings>
 #include <QVariantMap>
 
 #ifdef Q_OS_ANDROID
+#include <QCoreApplication>
 #include <QJniEnvironment>
 #include <QJniObject>
 #include <QtCore/qcoreapplication_platform.h>
@@ -68,7 +78,9 @@ inline void requestAudioFocus() {}
 inline void abandonAudioFocus() {}
 #endif
 
-constexpr int kPlayheadUpdateMs = 16; // ~60 Hz UI updates, independent of video decode
+// Below this a reported refresh rate is a driver placeholder, not a panel. No display
+// Drift can run on refreshes this slowly, and every real one clears it by a wide margin.
+constexpr double kMinPlausibleRefreshHz = 20.0;
 
 // GPU compositor readiness polling. The first ask is deferred past the window's
 // own bring-up so it neither delays launch nor reports a failure that has not
@@ -78,26 +90,22 @@ constexpr int kGpuProbeDelayMs = 300;
 constexpr int kGpuProbeIntervalMs = 250;
 constexpr int kGpuProbeMaxAttempts = 20;
 
-// How much decoded source each clip's reader keeps buffered ahead of the
-// playhead during fast playback. This absorbs frames that decode slower than
-// realtime (long GOPs, a heavy transition) by spending the slack on either side
-// of them. It is deliberately seconds and not minutes: the frames are held in
-// RAM per clip — 2 s of 720p NV12 is ~83 MB — and every edit or seek discards
-// the part of the buffer past the change.
-constexpr drift::TimeUs kReadAheadUs = 2 * drift::kUsPerSecond;
+constexpr qint64 kScopeIntervalMs = 100;
+constexpr int kScopeReadbackWidth = 256;
 
 // The rates the preview transport offers. All sit inside the stretcher's own clamp
 // (kMinCurveSpeed..kMaxCurveSpeed), and nothing outside this list is accepted.
 constexpr std::array<double, 6> kPlaybackRates{0.25, 0.5, 1.0, 1.5, 2.0, 4.0};
 
-// "full", "half" and "quarter" are fractions of the preview panel (device pixels),
-// never of the project: Full matches the panel, Half/Quarter are 1/2 and 1/4 of
+// "full", "half", "quarter" and "eighth" are fractions of the preview panel (device pixels),
+// never of the project: Full matches the panel, Half/Quarter/Eighth are 1/2, 1/4 and 1/8 of
 // that, all capped at project resolution. "auto" is Full plus a compositor ratchet
 // that trades remaining resolution for cadence when playback cannot keep up.
 bool isKnownPreviewQuality(const QString &quality)
 {
     return quality == QStringLiteral("full") || quality == QStringLiteral("half")
-        || quality == QStringLiteral("quarter") || quality == QStringLiteral("auto");
+        || quality == QStringLiteral("quarter") || quality == QStringLiteral("eighth")
+        || quality == QStringLiteral("auto");
 }
 
 constexpr QLatin1String kHwPrefix("hw:");
@@ -136,6 +144,24 @@ QString normalizeDecodeMode(const QString &mode)
     return {};
 }
 
+// The one sentence the picker row, the confirm dialog and the playback toast all say, so the
+// user meets the same explanation wherever they run into this.
+QString offGpuDecodeNote(drift::hwaccel::Backend backend,
+                         const drift::hwaccel::RenderMatchInfo &match)
+{
+    const QString name = QString::fromLatin1(drift::hwaccel::name(backend));
+    if (!match.decodeGpu.isEmpty() && !match.renderGpu.isEmpty()) {
+        return PlaybackEngine::tr("%1 decodes on %2, but Drift draws on %3. Every frame is copied "
+                                  "through system memory, which is slower than decoding on the "
+                                  "graphics card that draws.")
+            .arg(name, match.decodeGpu, match.renderGpu);
+    }
+    return PlaybackEngine::tr("%1 decodes on a different graphics card than the one Drift draws "
+                              "on. Every frame is copied through system memory, which is slower "
+                              "than decoding on the graphics card that draws.")
+        .arg(name);
+}
+
 ClipReader::HardwareDecodeMode decodeModeFromString(const QString &mode)
 {
     if (mode == QStringLiteral("software"))
@@ -143,6 +169,11 @@ ClipReader::HardwareDecodeMode decodeModeFromString(const QString &mode)
     if (mode == QStringLiteral("hardware") || mode.startsWith(kHwPrefix))
         return ClipReader::HardwareDecodeMode::Hardware;
     return ClipReader::HardwareDecodeMode::Auto;
+}
+
+bool isKnownProxySize(int shortSide)
+{
+    return shortSide == 360 || shortSide == 540 || shortSide == 720 || shortSide == 1080;
 }
 
 QString loadSavedDecodeMode()
@@ -164,8 +195,9 @@ QString loadSavedDecodeMode()
 
 PlaybackEngine::PlaybackEngine(QObject *parent)
     : QObject(parent)
-    , m_audio(QStringLiteral("PlaybackAudio"), this)
+    , m_audio(std::make_unique<AudioOutputChannel>(QStringLiteral("PlaybackAudio"), this))
 {
+    m_streams[int(PreviewStream::Camera)].enabled = true;
     const QString saved = QSettings().value(QStringLiteral("preview/quality")).toString().toLower();
     if (isKnownPreviewQuality(saved))
         m_previewQuality = saved;
@@ -175,21 +207,48 @@ PlaybackEngine::PlaybackEngine(QObject *parent)
                                                      decodeBackendFromString(m_decodeMode));
     m_hwFallbackCount = ClipReader::hardwareFallbackCount();
 
+    QSettings settings;
+    drift::ReverseProxyCache::previewProxiesEnabled =
+        settings.value(QStringLiteral("preview/useProxies"), true).toBool();
+    if (const int size = settings.value(QStringLiteral("preview/proxySize")).toInt();
+        isKnownProxySize(size))
+        drift::ReverseProxyCache::previewProxyShortSide = size;
+
     m_compositor.setDropLateFrames(true);
     m_compositor.setAdaptiveQuality(isAutoQuality());
     m_compositor.setStats(&m_stats);
 
-    m_audio.setFillCallback([this](float *stereo, int frames) { return fillAudio(stereo, frames); });
-    connect(&m_audio, &AudioOutputChannel::sampleRateChanged, this,
-            &PlaybackEngine::onAudioSampleRateChanged);
-    connect(&m_audio, &AudioOutputChannel::errorOccurred, this, &PlaybackEngine::audioError);
-    m_sampleRate = m_audio.sampleRate();
+    m_audio->setFillCallback([this](float *stereo, int frames) { return fillAudio(stereo, frames); });
+    connect(m_audio.get(), &AudioOutputChannel::sinkRebuilt, this, &PlaybackEngine::onAudioSinkRebuilt);
+    connect(m_audio.get(), &AudioOutputChannel::errorOccurred, this, &PlaybackEngine::audioError);
+    m_sampleRate = m_audio->sampleRate();
 
-    m_playheadTimer.setTimerType(Qt::PreciseTimer);
     m_compositeTimer.setTimerType(Qt::PreciseTimer);
-    connect(&m_playheadTimer, &QTimer::timeout, this, &PlaybackEngine::onPlayheadTick);
+    // Zero interval, single shot: fires at the end of the current event-loop turn, so a drag
+    // that lands a dozen edits before the loop spins again costs one composite, not a dozen.
+    // Goes straight to requestComposite — refreshFrame() would invalidate the snapshot a second
+    // time, and notifyProjectEdited() has already done that.
+    m_editRefreshTimer.setSingleShot(true);
+    m_editRefreshTimer.setInterval(0);
+    connect(&m_editRefreshTimer, &QTimer::timeout, this, [this] {
+        // Before the composite, which then reuses this same snapshot: one copy per edit batch.
+        if (m_playing)
+            pushAudioSnapshot();
+        requestStreams(m_playheadUs);
+    });
+    // A finger resting mid-scrub should see the exact frame, not wait for the lift.
+    m_scrubSettleTimer.setSingleShot(true);
+    m_scrubSettleTimer.setInterval(180);
+    connect(&m_scrubSettleTimer, &QTimer::timeout, this, [this] {
+        if (m_playing)
+            return;
+        m_scrubSeeks = 0;
+        requestStreams(m_playheadUs);
+    });
     connect(&m_compositeTimer, &QTimer::timeout, this, &PlaybackEngine::onCompositeTick);
     connect(&m_compositor, &CompositorService::frameReady, this, &PlaybackEngine::onFrameReady);
+    m_bakePool = std::make_shared<drift::BakeReaderPool>();
+    m_compositor.setBakeSource(m_bakePool);
 
     // The GPU compositor needs Qt Quick's global share context, which does not
     // exist until the first QQuickWindow initialises — after this constructor. So
@@ -212,40 +271,50 @@ PlaybackEngine::PlaybackEngine(QObject *parent)
 #endif
 }
 
+void PlaybackEngine::setAudioDeviceId(const QByteArray &id)
+{
+    m_audio->setDeviceId(id);
+}
+
 PlaybackEngine::~PlaybackEngine()
 {
 #ifdef Q_OS_ANDROID
     // A focus change already in flight on the Android UI thread must not find this engine.
     g_audioFocusEngine.store(nullptr, std::memory_order_release);
-    abandonAudioFocus();
+    // The editor is a static in main(), so this usually runs from exit() after the application and
+    // Qt's own globals are gone; runOnAndroidMainThread() then crashes. Android releases a dead
+    // process's focus itself.
+    if (QCoreApplication::instance())
+        abandonAudioFocus();
 #endif
     m_playing = false;
-    m_playheadTimer.stop();
     m_compositeTimer.stop();
     m_clock.stop();
 
     // Blocking, so the audio thread cannot be inside fillAudio() while the members it reads are
     // torn down under it. The channel closes the sink and joins its thread from its own destructor.
-    m_audio.stop();
+    m_audio->stop();
 }
 
 void PlaybackEngine::ensureAudioSink()
 {
     if (m_project)
-        m_audio.setPreferredSampleRate(m_project->sampleRate());
-    m_sampleRate = m_audio.sampleRate();
+        m_audio->setPreferredSampleRate(m_project->sampleRate());
+    m_sampleRate = m_audio->sampleRate();
 }
 
-// The device would not take the project's rate, or the sink moved to a device that runs at a
-// different one. Everything downstream of the sink counts in output samples, so re-anchor it.
-void PlaybackEngine::onAudioSampleRateChanged()
+// The sink was reopened, possibly at a rate other than the project's. Its played position restarts
+// and its queue was dropped unheard, so carry on from what was actually heard, and re-anchor
+// everything downstream of the sink, which counts in output samples.
+void PlaybackEngine::onAudioSinkRebuilt()
 {
-    m_sampleRate = m_audio.sampleRate();
+    if (m_playing)
+        m_playheadUs = m_clock.currentTimeUs();
+    m_sampleRate = m_audio->sampleRate();
     m_mixer.resetClipAudioState();
     m_audioStreamGeneration.fetch_add(1, std::memory_order_release);
     m_clock.reset(m_playheadUs, m_sampleRate);
     if (m_playing) {
-        m_sinkPlayedUsOffset = m_audio.processedUSecs();
         m_clock.start();
     }
 }
@@ -255,10 +324,115 @@ void PlaybackEngine::setProject(drift::Project *project)
     m_project = project;
     m_mixer.setProject(project);
     m_compositor.setProject(project);
+    m_audioSnapshot.reset();
+    m_retiredAudioSnapshot.reset();
+    if (m_playing)
+        pushAudioSnapshot();
     refreshFrame();
 }
 
+std::shared_ptr<const drift::Project> PlaybackEngine::projectSnapshot(const drift::Project *project)
+{
+    if (!project || project != m_project || m_compositor.hasPreviewPatch())
+        return {};
+    return m_compositor.snapshot();
+}
+
+void PlaybackEngine::pushAudioSnapshot()
+{
+    std::shared_ptr<const drift::Project> snapshot = m_compositor.snapshot();
+    if (snapshot == m_audioSnapshot)
+        return;
+    m_retiredAudioSnapshot = std::move(m_audioSnapshot);
+    m_audioSnapshot = std::move(snapshot);
+    m_mixer.setSnapshot(m_audioSnapshot, m_compositor.snapshotSerial());
+}
+
+void PlaybackEngine::notifyProjectEdited()
+{
+    m_compositor.invalidateSnapshot();
+    if (!m_editRefreshTimer.isActive())
+        m_editRefreshTimer.start();
+}
+
+void PlaybackEngine::setPreviewEffectBypass(const QSet<QString> &clipIds, const QSet<QString> &catalogIds)
+{
+    m_compositor.setPreviewBypass(clipIds, catalogIds);
+    refreshFrame();
+}
+
+void PlaybackEngine::setPreviewPatch(std::function<void(drift::Project &)> patch)
+{
+    m_compositor.setPreviewPatch(std::move(patch));
+    if (m_playing)
+        pushAudioSnapshot();
+    refreshFrame();
+}
+
+void PlaybackEngine::setBakeIndex(const QString &path, std::shared_ptr<const drift::BakeIndex> index)
+{
+    m_bakePool->setSource(path, std::move(index));
+    m_compositor.invalidateSnapshot();
+    refreshFrame();
+}
+
+QString PlaybackEngine::currentFrameBakeId() const
+{
+    QMutexLocker lock(&m_frameMutex);
+    return m_streams[int(PreviewStream::Camera)].frame.bakeId;
+}
+
+void PlaybackEngine::acquireScopes()
+{
+    if (m_scopeConsumers++ == 0 && !m_playing)
+        refreshFrame();
+}
+
+void PlaybackEngine::releaseScopes()
+{
+    if (m_scopeConsumers > 0)
+        --m_scopeConsumers;
+}
+
 void PlaybackEngine::setPlayheadUs(drift::TimeUs us)
+{
+    if (m_playing) {
+        resyncAudioAt(us);
+        return;
+    }
+    // Paused: play() re-anchors the mixer and the clock from m_playheadUs anyway, so a seek only
+    // has to move the position and draw it. A scrubbing timeline lands here once per scroll
+    // event, so everything here is paid dozens of times a second.
+    m_playheadUs = qMax<drift::TimeUs>(0, us);
+    m_lastRequestedFrameUs = -1;
+    m_lastEmittedFrameUs = -1;
+    // No invalidateSnapshot: every edit already does that through notifyProjectEdited(), so the
+    // shared snapshot is current and only the time changed.
+    if (m_scrubbing) {
+        ++m_scrubSeeks;
+        m_scrubSettleTimer.start();
+    }
+    requestStreams(m_playheadUs);
+}
+
+void PlaybackEngine::beginScrub()
+{
+    m_scrubbing = true;
+    m_scrubSeeks = 0;
+}
+
+void PlaybackEngine::endScrub()
+{
+    if (!m_scrubbing)
+        return;
+    m_scrubbing = false;
+    m_scrubSeeks = 0;
+    m_scrubSettleTimer.stop();
+    if (!m_playing)
+        requestStreams(m_playheadUs);
+}
+
+void PlaybackEngine::resyncAudioAt(drift::TimeUs us)
 {
     m_playheadUs = qMax<drift::TimeUs>(0, us);
     // Only real seeks reach here — the playhead tick emits its position directly rather than
@@ -270,32 +444,36 @@ void PlaybackEngine::setPlayheadUs(drift::TimeUs us)
     // The grid position is stale after a jump: without this the next display tick can
     // quantise to the frame that is already on screen and decline to redraw it.
     m_lastRequestedFrameUs = -1;
+    m_lastEmittedFrameUs = -1;
     // reset() clears the running flag; resume the clock if we are still in play
     // so edits/seeks during playback don't freeze audio at one timeline spot.
-    if (!m_playing) {
-        refreshFrame();
-    } else {
-        m_sinkPlayedUsOffset = m_audio.processedUSecs();
+    if (m_playing) {
         m_clock.start();
     }
+}
+
+GpuFrameTexture PlaybackEngine::previewFrame(PreviewStream stream) const
+{
+    QMutexLocker lock(&m_frameMutex);
+    return m_streams[int(stream)].frame;
 }
 
 int PlaybackEngine::previewTextureId() const
 {
     QMutexLocker lock(&m_frameMutex);
-    return static_cast<int>(m_currentFrame.textureId);
+    return static_cast<int>(m_streams[int(PreviewStream::Camera)].frame.textureId);
 }
 
 QSize PlaybackEngine::previewTextureSize() const
 {
     QMutexLocker lock(&m_frameMutex);
-    return m_currentFrame.size;
+    return m_streams[int(PreviewStream::Camera)].frame.size;
 }
 
 QImage PlaybackEngine::previewImage() const
 {
     QMutexLocker lock(&m_frameMutex);
-    return m_currentFrame.image;
+    return m_streams[int(PreviewStream::Camera)].frame.image;
 }
 
 QString PlaybackEngine::previewQuality() const
@@ -370,17 +548,54 @@ QString PlaybackEngine::decodeMode() const
 QVariantList PlaybackEngine::decodeModes() const
 {
     QVariantList modes;
-    auto append = [&modes](const QString &id, const QString &label) {
-        modes.append(QVariantMap{{QStringLiteral("id"), id}, {QStringLiteral("label"), label}});
+    auto append = [&modes](const QString &id, const QString &label, bool warn = false,
+                           const QString &note = {}) {
+        modes.append(QVariantMap{{QStringLiteral("id"), id},
+                                 {QStringLiteral("label"), label},
+                                 {QStringLiteral("warn"), warn},
+                                 {QStringLiteral("note"), note}});
     };
     append(QStringLiteral("auto"), tr("Auto"));
     append(QStringLiteral("software"), tr("Software"));
     // Only backends whose device opens here, so every listed choice is one that runs.
     for (const drift::hwaccel::Backend backend : drift::hwaccel::availableDecodeBackends()) {
+        const drift::hwaccel::RenderMatchInfo match = drift::hwaccel::describeRenderMatch(backend);
+        const bool warn = match.match == drift::hwaccel::RenderMatch::Mismatch;
         append(kHwPrefix + drift::hwaccel::id(backend),
-               tr("Hardware (%1)").arg(QString::fromLatin1(drift::hwaccel::name(backend))));
+               tr("Hardware (%1)").arg(QString::fromLatin1(drift::hwaccel::name(backend))), warn,
+               warn ? offGpuDecodeNote(backend, match) : QString());
     }
     return modes;
+}
+
+bool PlaybackEngine::useProxies() const
+{
+    return drift::ReverseProxyCache::previewProxiesEnabled;
+}
+
+void PlaybackEngine::setUseProxies(bool use)
+{
+    if (drift::ReverseProxyCache::previewProxiesEnabled == use)
+        return;
+    drift::ReverseProxyCache::previewProxiesEnabled = use;
+    QSettings().setValue(QStringLiteral("preview/useProxies"), use);
+    emit useProxiesChanged();
+    refreshFrame();
+}
+
+int PlaybackEngine::proxySize() const
+{
+    return drift::ReverseProxyCache::previewProxyShortSide;
+}
+
+void PlaybackEngine::setProxySize(int shortSide)
+{
+    if (!isKnownProxySize(shortSide) || drift::ReverseProxyCache::previewProxyShortSide == shortSide)
+        return;
+    drift::ReverseProxyCache::previewProxyShortSide = shortSide;
+    QSettings().setValue(QStringLiteral("preview/proxySize"), shortSide);
+    emit proxySizeChanged();
+    refreshFrame();
 }
 
 void PlaybackEngine::setDecodeMode(const QString &mode)
@@ -400,6 +615,7 @@ void PlaybackEngine::setDecodeMode(const QString &mode)
     // A new path gets a fresh benefit of the doubt: a fallback under the old one says
     // nothing about this one, and leaving the count behind would suppress the notice.
     m_hwFallbackCount = ClipReader::hardwareFallbackCount();
+    m_zeroCopyWarned = false;
     emit decodeModeChanged();
     refreshFrame();
 }
@@ -422,6 +638,28 @@ void PlaybackEngine::checkHardwareFallback()
                                     : QString::fromLatin1(drift::hwaccel::name(backend)));
 }
 
+// A pin that decodes on the wrong GPU still decodes — the frames just take the long way to
+// OpenGL, which looks like nothing at all until playback is measured. Called per composited
+// frame beside checkHardwareFallback(), and latched so it speaks once per choice.
+void PlaybackEngine::checkZeroCopyFallback()
+{
+    if (m_zeroCopyWarned || !m_decodeMode.startsWith(kHwPrefix))
+        return;
+    if (GpuCompositor::previewUploadPathId() != QStringLiteral("cpu-roundtrip"))
+        return;
+    // cpu-roundtrip is also the ordinary path for a frame no importer was ever offered — a
+    // software decode, or a surface format none of them take. Only a decline reason means an
+    // importer looked at this frame and turned it down.
+    const QString reason = GpuCompositor::zeroCopyDeclineReason();
+    if (reason.isEmpty())
+        return;
+
+    m_zeroCopyWarned = true;
+    const drift::hwaccel::Backend backend = decodeBackendFromString(m_decodeMode);
+    emit zeroCopyUnavailable(offGpuDecodeNote(backend, drift::hwaccel::describeRenderMatch(backend)),
+                             reason);
+}
+
 // Ask the GPU compositor whether it is up, and republish the answer when it
 // changes. Also the recovery path: the share context can appear after the
 // preview's one and only composite request has already failed, so a compositor
@@ -436,8 +674,12 @@ void PlaybackEngine::probeGpuCompositor()
     // The compositor's context is the one that actually draws, so its vendor is the
     // authoritative answer to "which GPU should be decoding". Startup seeds this from a
     // throwaway probe; this corrects it if the two ever disagree.
-    if (!info.vendor.isEmpty())
+    if (!info.vendor.isEmpty() && info.vendor != drift::hwaccel::renderVendor()) {
         drift::hwaccel::setRenderVendor(info.vendor);
+        // Which backends decode off the render GPU just changed with it, and the picker is
+        // usually already built by the time this runs.
+        emit decodeModesChanged();
+    }
 
     const QString id = QString::fromLatin1(drift::gl::statusId(info.status));
     const QString detail = drift::gl::describeGl(info);
@@ -471,15 +713,20 @@ drift::TimeUs PlaybackEngine::frameStepUs() const
     return drift::frameDurationUs(m_project ? qMax(1, m_project->fps()) : 30);
 }
 
-void PlaybackEngine::setPreviewRenderSize(int width, int height)
+void PlaybackEngine::setPreviewRenderSize(int stream, int width, int height)
 {
+    if (stream < 0 || stream >= kPreviewStreamCount)
+        return;
     width = qMax(0, width);
     height = qMax(0, height);
-    if (m_previewRenderWidth == width && m_previewRenderHeight == height)
+    Stream &s = m_streams[stream];
+    if (s.renderWidth == width && s.renderHeight == height)
         return;
 
-    m_previewRenderWidth = width;
-    m_previewRenderHeight = height;
+    s.renderWidth = width;
+    s.renderHeight = height;
+    if (!s.enabled)
+        return;
     // Every quality mode sizes the canvas from the panel, so a resize has to
     // rebuild the frame. Decode size is quantized, which keeps the reader cache
     // from dropping on every pixel of a drag.
@@ -492,42 +739,45 @@ void PlaybackEngine::setPreviewRenderSize(int width, int height)
 bool PlaybackEngine::hasFrame() const
 {
     QMutexLocker lock(&m_frameMutex);
-    return m_currentFrame.isValid();
+    return m_streams[int(PreviewStream::Camera)].frame.isValid();
 }
 
 void PlaybackEngine::play()
 {
     if (m_playing)
         return;
+    m_scrubbing = false;
+    m_scrubSeeks = 0;
+    m_scrubSettleTimer.stop();
 
     m_mixer.resetClipAudioState();
     m_audioStreamGeneration.fetch_add(1, std::memory_order_release);
     m_clock.setRate(m_playbackRate);
     m_clock.reset(m_playheadUs, m_sampleRate);
+    requestAudioFocus();
+    ensureAudioSink();
+    m_clock.start();
     m_playing = true;
     m_compositor.setPlaybackActive(true);
     // Android dims and locks on its own idle timer, which would be wrong mid-playback even
     // without touch input; no-op on desktop.
     drift::android::acquireKeepScreenOn();
 
-    requestAudioFocus();
-    ensureAudioSink();
-    m_sinkPlayedUsOffset = m_audio.processedUSecs();
-    m_clock.start();
+    pushAudioSnapshot();
 
     // Opening the device may settle on a rate the project did not ask for, which comes back as
-    // sampleRateChanged and re-anchors the clock — so this has to follow m_playing being set.
-    m_audio.start();
+    // sinkRebuilt and re-anchors the clock — so this has to follow m_playing being set.
+    m_audio->start();
 
     emit playingChanged();
 
     m_stats.reset();
     m_lastRequestedFrameUs = -1;
-    m_playheadTimer.start(kPlayheadUpdateMs);
+    m_lastEmittedFrameUs = -1;
     syncDisplayCadence();
 
-    onPlayheadTick();
-    onCompositeTick();
+    advancePlayhead();
+    requestFrameForPresentation();
 }
 
 void PlaybackEngine::syncDisplayCadence()
@@ -566,7 +816,11 @@ qint64 PlaybackEngine::refreshIntervalNs() const
 
 void PlaybackEngine::setDisplayRefreshRate(double hz)
 {
-    const double rate = hz > 0.0 ? hz : 0.0;
+    // Not just "> 0": Windows fills QScreen::refreshRate() from GetDeviceCaps(VREFRESH),
+    // which answers 0 or 1 for "the adapter's default mode". Taking 1 Hz literally would
+    // give requestFrameForPresentation a one-second lead and drive the backstop timer at
+    // two seconds — worse than admitting the rate is unknown and running on the timer.
+    const double rate = hz >= kMinPlausibleRefreshHz ? hz : 0.0;
     if (qFuzzyCompare(m_refreshRate, rate))
         return;
     m_refreshRate = rate;
@@ -589,6 +843,7 @@ void PlaybackEngine::onDisplayTick()
     m_lastDisplayTickNs = PlaybackClock::nowNs();
     if (!m_playing || !m_project)
         return;
+    advancePlayhead();
     requestFrameForPresentation();
 }
 
@@ -614,7 +869,7 @@ void PlaybackEngine::requestFrameForPresentation()
         return;
     m_lastRequestedFrameUs = frameUs;
 
-    m_compositor.requestComposite(frameUs, playbackRenderOptions());
+    requestStreams(frameUs);
 }
 
 void PlaybackEngine::pause()
@@ -626,16 +881,16 @@ void PlaybackEngine::pause()
     m_compositor.setPlaybackActive(false);
     drift::android::releaseKeepScreenOn();
     abandonAudioFocus();
-    m_playheadTimer.stop();
     m_compositeTimer.stop();
     m_clock.pause();
     m_playheadUs = m_clock.pausedAt();
     m_mixer.resetClipAudioState();
     m_audioStreamGeneration.fetch_add(1, std::memory_order_release);
-    m_audio.stop();
+    emitPlayhead();
     emit playingChanged();
-    emit playheadUsChanged(static_cast<quint64>(m_playheadUs));
     refreshFrame();
+    if (qEnvironmentVariableIsSet("DRIFT_PLAYBACK_STATS"))
+        std::fprintf(stderr, "%s\n", qPrintable(m_stats.summaryLine()));
 }
 
 void PlaybackEngine::refreshFrame()
@@ -643,8 +898,8 @@ void PlaybackEngine::refreshFrame()
     // Edits / seeks take a fresh project snapshot; the play loop reuses one.
     m_compositor.invalidateSnapshot();
     // Use the same RenderOptions as the play loop so paused/scrubbed frames
-    // match what playback shows (preview scale + temporal-effect history).
-    m_compositor.requestComposite(m_playheadUs, playbackRenderOptions());
+    // match what playback shows (preview scale).
+    requestStreams(m_playheadUs);
 }
 
 void PlaybackEngine::checkEndOfTimeline(drift::TimeUs timeUs)
@@ -654,6 +909,11 @@ void PlaybackEngine::checkEndOfTimeline(drift::TimeUs timeUs)
 
     drift::TimeUs loopIn = 0;
     drift::TimeUs loopOut = 0;
+    if (hasPreviewRange()) {
+        if (timeUs >= m_previewRangeEndUs)
+            setPlayheadUs(m_previewRangeStartUs);
+        return;
+    }
     if (shouldLoopWorkArea(&loopIn, &loopOut)) {
         if (timeUs >= loopOut) {
             setPlayheadUs(loopIn);
@@ -662,8 +922,11 @@ void PlaybackEngine::checkEndOfTimeline(drift::TimeUs timeUs)
         return;
     }
 
+    if (m_voiceoverRecording)
+        return;
+
     const drift::TimeUs durationUs = m_project->durationUs();
-    if (timeUs >= durationUs) {
+    if (durationUs > 0 && timeUs >= durationUs) {
         m_playheadUs = durationUs;
         emit playheadUsChanged(static_cast<quint64>(m_playheadUs));
         QMetaObject::invokeMethod(this, &PlaybackEngine::pause, Qt::QueuedConnection);
@@ -687,18 +950,32 @@ bool PlaybackEngine::shouldLoopWorkArea(drift::TimeUs *loopInOut, drift::TimeUs 
     return true;
 }
 
-void PlaybackEngine::onPlayheadTick()
+void PlaybackEngine::advancePlayhead()
 {
     if (!m_playing || !m_project)
         return;
 
     const drift::TimeUs timeUs = m_clock.currentTimeUs();
-    if (timeUs == m_playheadUs)
-        return;
-
-    m_playheadUs = timeUs;
-    emit playheadUsChanged(static_cast<quint64>(timeUs));
+    // Listeners hear about the playhead once per project frame, not once per refresh: nothing
+    // they show can change between two frames, and on a 144 Hz panel the difference is most of
+    // the GUI thread. The timeline needle interpolates between these on its own.
+    const drift::TimeUs step = frameStepUs();
+    const drift::TimeUs frameUs = step > 0 ? (timeUs / step) * step : timeUs;
+    if (frameUs != m_lastEmittedFrameUs) {
+        m_lastEmittedFrameUs = frameUs;
+        m_playheadUs = timeUs;
+        emitPlayhead();
+    }
+    // Every tick, not only on emits, so a loop boundary is honoured at display precision.
     checkEndOfTimeline(timeUs);
+}
+
+void PlaybackEngine::emitPlayhead()
+{
+    const qint64 startNs = PlaybackClock::nowNs();
+    emit playheadUsChanged(static_cast<quint64>(m_playheadUs));
+    if (m_playing)
+        m_stats.noteGuiTick(double(PlaybackClock::nowNs() - startNs) / 1'000'000.0);
 }
 
 void PlaybackEngine::onCompositeTick()
@@ -715,29 +992,72 @@ void PlaybackEngine::onCompositeTick()
         return;
     }
 
+    advancePlayhead();
     requestFrameForPresentation();
 }
 
-void PlaybackEngine::onFrameReady(const GpuFrameTexture &frame)
+void PlaybackEngine::setStreamEnabled(int stream, bool enabled)
+{
+    if (stream < 0 || stream >= kPreviewStreamCount)
+        return;
+    Stream &s = m_streams[stream];
+    if (s.enabled == enabled)
+        return;
+    s.enabled = enabled;
+    if (!enabled) {
+        m_compositor.cancelStream(PreviewStream(stream));
+        return;
+    }
+    if (m_playing)
+        requestStreams(m_playheadUs);
+    else
+        refreshFrame();
+}
+
+void PlaybackEngine::requestStreams(drift::TimeUs timeUs)
+{
+    for (int i = 0; i < kPreviewStreamCount; ++i) {
+        if (m_streams[i].enabled)
+            m_compositor.requestComposite(PreviewStream(i), timeUs, playbackRenderOptions(PreviewStream(i)));
+    }
+}
+
+void PlaybackEngine::onFrameReady(int stream, const GpuFrameTexture &frame)
 {
     checkHardwareFallback();
+    checkZeroCopyFallback();
 
     if (!frame.isValid())
         return;
 
     {
         QMutexLocker lock(&m_frameMutex);
-        m_currentFrame = frame;
+        m_streams[stream].frame = frame;
+    }
+    if (stream == int(PreviewStream::Camera) && !frame.scopeImage.isNull()) {
+        m_scopeTimer.restart();
+        emit scopeFrame(frame.scopeImage);
     }
     m_stats.setUploadPath(GpuCompositor::previewUploadPathId());
-    emit currentFrameChanged();
+    if (drift::perf::enabled() && !frame.image.isNull())
+        drift::perf::record("frame.readback", 0.0);
+    const drift::perf::Scope perfScope("frame.arrive");
+    if (stream == int(PreviewStream::Camera))
+        emit currentFrameChanged();
+    emit streamFrameChanged(stream);
 }
 
-FrameCompositor::RenderOptions PlaybackEngine::playbackRenderOptions() const
+FrameCompositor::RenderOptions PlaybackEngine::playbackRenderOptions(PreviewStream stream) const
 {
+    const Stream &streamState = m_streams[int(stream)];
     FrameCompositor::RenderOptions options;
+    options.stream = int(stream);
     double qualityFraction = 1.0;
-    if (m_previewQuality == QStringLiteral("quarter"))
+    // Eighth is for machines that cannot keep up even at Quarter — dual-core laptops on
+    // integrated graphics — where a soft preview beats a stuttering one.
+    if (m_previewQuality == QStringLiteral("eighth"))
+        qualityFraction = 0.125;
+    else if (m_previewQuality == QStringLiteral("quarter"))
         qualityFraction = 0.25;
     else if (m_previewQuality == QStringLiteral("half"))
         qualityFraction = 0.5;
@@ -746,39 +1066,78 @@ FrameCompositor::RenderOptions PlaybackEngine::playbackRenderOptions() const
     // the export frame. Until the panel has reported a size, stay at project
     // resolution so the first composite is not a stub.
     double fit = 1.0;
-    if (m_project && m_previewRenderWidth > 0 && m_previewRenderHeight > 0) {
+    if (m_project && streamState.renderWidth > 0 && streamState.renderHeight > 0) {
         const double widthScale =
-            static_cast<double>(m_previewRenderWidth) / qMax(1, m_project->width());
+            static_cast<double>(streamState.renderWidth) / qMax(1, m_project->width());
         const double heightScale =
-            static_cast<double>(m_previewRenderHeight) / qMax(1, m_project->height());
+            static_cast<double>(streamState.renderHeight) / qMax(1, m_project->height());
         fit = qMin(1.0, qMin(widthScale, heightScale));
     }
     options.previewScale = qBound(kMinPreviewScale, fit * qualityFraction, 1.0);
 
-    // During playback, cap temporal history so time_echo cannot multiply decode
-    // work unboundedly. Paused and scrubbed frames keep the full history: those
-    // are exactly the cases where fidelity is the point.
-    options.maxTimeEchoHistoryFrames = m_playing ? 12 : -1;
-
     // Buffer decoded frames ahead of the playhead only while playback is actually
     // running: paused frames have no deadline to miss, and read-ahead during
     // editing is thrown away by the next edit.
-    options.readAheadUs = m_playing ? kReadAheadUs : 0;
+    options.readAheadUs =
+        m_playing ? drift::TimeUs(drift::tuning::readAheadMs.load(std::memory_order_relaxed)) * 1000 : 0;
 
-    // Hide the text clip being edited in place so the QML inline editor stands in
-    // for it. Never applies while playing (no inline edit during playback).
+    // Never while playing: the editor is a paused-preview tool, and the rest pose would be wrong.
     if (!m_playing)
-        options.skipClipId = m_editingClipId;
+        options.textEdit = m_textEditDecor;
 
+    options.allowProxies = true;
+    options.deferAudioAnalysis = true;
+    options.editor = streamState.editorView;
+    options.maskView = m_maskView;
+    if (m_scopeConsumers > 0
+        && (!m_playing || !m_scopeTimer.isValid() || m_scopeTimer.hasExpired(kScopeIntervalMs)))
+        options.scopeReadbackWidth = kScopeReadbackWidth;
+    // The 3D view fills the panel, and is antialiased by rendering it at twice the panel's
+    // resolution, which the scene graph's linear filter averages back down. Orbiting re-renders
+    // the whole scene per step, so it drops to one sample per pixel until the release.
+    if (streamState.editorView.active && streamState.renderWidth > 0 && streamState.renderHeight > 0) {
+        const double area = double(streamState.renderWidth) * double(streamState.renderHeight);
+        const double factor =
+            streamState.editorView.navigating ? 1.0 : qBound(1.0, std::sqrt(3840.0 * 2160.0 / area), 2.0);
+        options.editor.target = QSize(qMax(1, int(std::lround(streamState.renderWidth * factor))),
+                                      qMax(1, int(std::lround(streamState.renderHeight * factor))));
+    }
+
+    // The first seek of a scrub is often all there is (a tap on the ruler), so it stays exact;
+    // the ones after it are passing through.
+    if (m_scrubbing && !m_playing && m_scrubSeeks >= 2) {
+        options.approximateSeek = true;
+    }
     return options;
 }
 
-void PlaybackEngine::setEditingClipId(const QString &id)
+void PlaybackEngine::setStreamEditorView(PreviewStream stream,
+                                         const FrameCompositor::RenderOptions::EditorView &view)
 {
-    if (m_editingClipId == id)
+    Stream &s = m_streams[int(stream)];
+    if (s.editorView.active == view.active && s.editorView.serial == view.serial
+        && s.editorView.navigating == view.navigating)
         return;
-    m_editingClipId = id;
+    s.editorView = view;
     if (!m_playing)
+        refreshFrame();
+}
+
+void PlaybackEngine::setMaskView(const FrameCompositor::RenderOptions::MaskView &view)
+{
+    if (m_maskView == view)
+        return;
+    m_maskView = view;
+    if (!m_playing)
+        refreshFrame();
+}
+
+void PlaybackEngine::setTextEditDecor(const FrameCompositor::RenderOptions::TextEditDecor &decor, bool refresh)
+{
+    if (m_textEditDecor == decor)
+        return;
+    m_textEditDecor = decor;
+    if (refresh && !m_playing)
         refreshFrame();
 }
 
@@ -792,9 +1151,20 @@ int PlaybackEngine::fillAudio(float *buffer, int sampleCount)
         return sampleCount;
     }
 
+    // The first fill after a play, seek or rate change is the first sample of the new stream, but
+    // the sink still has whatever it pulled before — silence while paused, the old position after a
+    // seek — queued ahead of it. Anchoring to processedUSecs() at play time instead put the picture
+    // that whole queue ahead of the sound.
+    const quint64 generation = m_audioStreamGeneration.load(std::memory_order_acquire);
+    if (generation != m_anchoredGeneration) {
+        m_anchoredGeneration = generation;
+        m_sinkPlayedUsOffset = m_audio->deliveredUSecs();
+    }
+
     // Mix at the produce position (audio we are generating into the buffer),
     // then anchor the visible playhead to what the sink has actually played so
     // video follows audio rather than leading it by the buffer depth.
+    const qint64 mixStartNs = PlaybackClock::nowNs();
     if (qFuzzyCompare(m_playbackRate, 1.0)) {
         m_mixer.mix(m_clock.produceTimeUs(), sampleCount, m_sampleRate, buffer);
     } else {
@@ -820,8 +1190,55 @@ int PlaybackEngine::fillAudio(float *buffer, int sampleCount)
             },
             sampleCount, buffer);
     }
+    if (m_sampleRate > 0) {
+        const double blockNs = 1e9 * sampleCount / m_sampleRate;
+        m_stats.noteAudioMixLoad(double(PlaybackClock::nowNs() - mixStartNs) / blockNs);
+    }
     m_clock.onAudioSamplesRendered(sampleCount);
-    const qint64 playedUs = qMax(qint64(0), m_audio.processedUSecs() - m_sinkPlayedUsOffset);
+    const qint64 playedUs = qMax(qint64(0), m_audio->processedUSecs() - m_sinkPlayedUsOffset);
     m_clock.syncPlaybackUs(static_cast<drift::TimeUs>(playedUs));
     return sampleCount;
 }
+
+QPair<float, float> PlaybackEngine::trackAudioLevels(int trackIndex) const
+{
+    if (!m_playing)
+        return {0.0f, 0.0f};
+    return m_mixer.trackLevels(trackIndex);
+}
+
+QPair<float, float> PlaybackEngine::masterAudioLevels() const
+{
+    if (!m_playing)
+        return {0.0f, 0.0f};
+    return m_mixer.masterLevels();
+}
+
+QList<float> PlaybackEngine::takeMeterPeaks(const QList<int> &trackIndexes) const
+{
+    if (!m_playing)
+        return QList<float>(2 + trackIndexes.size() * 2, 0.0f);
+    return m_mixer.takeMeterPeaks(trackIndexes);
+}
+
+void PlaybackEngine::setMasterVolume(double vol)
+{
+    m_mixer.setMasterVolume(vol);
+}
+
+double PlaybackEngine::masterVolume() const
+{
+    return m_mixer.masterVolume();
+}
+
+void PlaybackEngine::setMasterMuted(bool muted)
+{
+    m_mixer.setMasterMuted(muted);
+}
+
+bool PlaybackEngine::masterMuted() const
+{
+    return m_mixer.masterMuted();
+}
+
+#include "moc_PlaybackEngine.cpp"

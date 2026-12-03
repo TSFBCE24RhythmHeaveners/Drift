@@ -2,14 +2,11 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Window
 import Drift
-import "components"
-import "components/timeline"
-
 // CapCut-style phone timeline: multi-track, seek, select/move/trim/blade, pinch zoom,
 // plus the keyframe, subtitle-cue and beat lanes and transition chrome.
 // Omits the marquee and library drops — neither has a touch gesture; box-select is
 // replaced by the long-press multi-select mode below.
-// Edit tools live in AndroidEditActions (above the bottom rail), not on this panel.
+// Edit tools live in AndroidClipToolbar (above the bottom rail), not on this panel.
 Item {
     id: root
 
@@ -23,7 +20,7 @@ Item {
     property real zoom: 1.0
 
     // Keyframe lane: opened from the lane bar, and only offered when the selected
-    // clip has something animated. KeyframeGraph gates itself on propertiesTab, so
+    // clip has something animated. KeyframeGraph gates itself on keyframesTab, so
     // the collapse goes through that rather than through `visible` — otherwise the
     // lane would keep its height while folded away.
     property bool keyframeLaneOpen: false
@@ -54,6 +51,7 @@ Item {
 
     signal openMediaRequested()
     signal openPropertiesRequested()
+    signal subtitleCueTapped(int index)
 
     function openClipProperties() {
         openPropertiesRequested()
@@ -63,6 +61,14 @@ Item {
     property int renameClipIndex: -1
     property int savePresetTrack: -1
     property int savePresetClip: -1
+
+    function requestConvertTextToSubtitle() {
+        convertToSubtitleDialog.open()
+    }
+
+    function trackNameAt(i) {
+        return trackLabelsArea.trackNameAt(i)
+    }
 
     // TimelineClipItem's context menu calls this on its `panel`, so the touch timeline
     // has to answer it exactly as TimelinePanel does or "Rename…" is a TypeError.
@@ -86,6 +92,60 @@ Item {
         const clips = root.tracks[trackIndex].clips || []
         const name = clipIndex < clips.length ? (clips[clipIndex].name || "") : ""
         effectPresetNameDialog.openWith(qsTr("Save effect preset"), name)
+    }
+
+    // === Voiceover control bar (top-right of mobile timeline) ===
+    VoiceoverControlBar {
+        id: voiceoverBar
+        anchors.top: parent.top
+        anchors.topMargin: 4
+        anchors.right: parent.right
+        anchors.rightMargin: Math.max(8, root.rightInset + 8)
+        z: 200
+        visible: EditorState.isRecordingAudio
+        opacity: visible ? 1 : 0
+        Behavior on opacity {
+            NumberAnimation { duration: 180 }
+        }
+    }
+
+    // One gap menu for the whole timeline, rather than one built up front inside every gap.
+    property int gapMenuTrack: -1
+    property real gapMenuStart: 0
+    function openGapMenu(trackIndex, start) {
+        gapMenuTrack = trackIndex
+        gapMenuStart = start
+        gapContextMenu.popup()
+    }
+
+    ThemedContextMenu {
+        id: gapContextMenu
+        ThemedMenuItem {
+            text: qsTr("Close gap")
+            icon.name: Theme.icons.chevronsRightLeft
+            onTriggered: EditorState.closeGap(root.gapMenuTrack, root.gapMenuStart)
+        }
+        ThemedMenuItem {
+            text: qsTr("Close gap on all tracks")
+            icon.name: Theme.icons.chevronsRightLeft
+            onTriggered: EditorState.closeGapOnAllTracks(root.gapMenuTrack, root.gapMenuStart)
+        }
+    }
+
+    ThemedDialog {
+        id: convertToSubtitleDialog
+        title: qsTr("Convert to subtitle?")
+        acceptText: qsTr("Convert")
+        preferredWidth: Theme.dialogWidthSm
+
+        contentItem: ThemedLabel {
+            width: parent ? parent.width : Theme.dialogWidthSm
+            wrapMode: Text.WordWrap
+            size: "sm"
+            text: qsTr("The selected text clips will be replaced by one subtitle clip. Every caption will use the position and style of the first text clip.")
+        }
+
+        onAccepted: EditorState.convertSelectionToSubtitle()
     }
 
     ThemedDialog {
@@ -192,6 +252,7 @@ Item {
     readonly property real minZoom: 0.0001
     readonly property real maxZoom: 40.0
     readonly property real pxPerSecond: Theme.pixelsPerSecondBase * zoom
+    onPxPerSecondChanged: EditorState.setSnapRadius(14, pxPerSecond)
     // Trailing runway after the last clip: a constant strip of viewport, not a fixed
     // number of seconds, so it does not become 10000px of dead scroll when zoomed in.
     readonly property real timelineEndPadPx: Math.max(
@@ -248,9 +309,9 @@ Item {
         zoom = Math.max(minZoom, Math.min(maxZoom, fit))
         filmstripRefreshEpoch++
     }
-    readonly property real labelsWidth: Theme.androidTrackLabelsWidth
+    readonly property real labelsWidth: EditorState.preferences.androidTrackLabelsWidth
 
-    // Beat analysis is triggered from AndroidEditActions (the music button, which sets
+    // Beat analysis is triggered from AndroidMoreToolsSheet (the beat toggle, which sets
     // beatGridVisible / onsetsVisible and calls analyzeBeats over the whole timeline);
     // this panel only draws what came back.
     readonly property var beatData: EditorState.beatAnalysis
@@ -261,16 +322,17 @@ Item {
     readonly property bool beatLaneVisible: beatGridOn || onsetsOn
     readonly property real beatLaneHeight: beatLaneVisible ? 14 : 0
 
-    // An onset this close to a grid line is already drawn as one.
-    function nearAnyBeat(seconds) {
-        const list = beatData ? beatData.beats : null
-        if (!list)
-            return false
-        for (var i = 0; i < list.length; i++) {
-            if (Math.abs(list[i] - seconds) < 0.06)
-                return true
+    function lowerBound(list, value, key) {
+        var lo = 0
+        var hi = list.length
+        while (lo < hi) {
+            const mid = (lo + hi) >> 1
+            if ((key ? list[mid][key] : list[mid]) < value)
+                lo = mid + 1
+            else
+                hi = mid
         }
-        return false
+        return lo
     }
 
     // Both beat canvases are viewport-sized and shifted by contentX rather than sized
@@ -287,20 +349,28 @@ Item {
         if (root.beatGridOn) {
             const perBar = a.beatsPerBar || 4
             const first = a.firstDownbeat || 0
-            for (var i = 0; i < a.beats.length; i++) {
+            const t0 = (flick.contentX - 3) / root.pxPerSecond
+            const t1 = (flick.contentX + w + 3) / root.pxPerSecond
+            for (var i = Math.max(0, root.lowerBound(a.beats, t0) - 1); i < a.beats.length; i++) {
+                if (a.beats[i] > t1)
+                    break
                 const px = localX(a.beats[i])
                 if (px < -2 || px > w + 2)
                     continue
                 const isBar = ((i - first) % perBar + perBar) % perBar === 0
-                ctx.fillStyle = String(isBar ? Theme.beatBarColor : Theme.beatGridColor)
+                ctx.fillStyle = String(isBar ? Theme.c.androidTimeline.beatBar : Theme.c.androidTimeline.beatGrid)
                 ctx.fillRect(px, isBar ? 0 : h * 0.35, isBar ? 2 : 1, isBar ? h : h * 0.65)
             }
         }
         if (root.onsetsOn) {
-            ctx.fillStyle = String(Theme.beatOnsetColor)
+            ctx.fillStyle = String(Theme.c.androidTimeline.beatOnset)
             const onsets = a.onsets || []
-            for (var j = 0; j < onsets.length; j++) {
-                if (root.beatGridOn && root.nearAnyBeat(onsets[j].seconds))
+            const t0 = (flick.contentX - 3) / root.pxPerSecond
+            const t1 = (flick.contentX + w + 3) / root.pxPerSecond
+            for (var j = Math.max(0, root.lowerBound(onsets, t0, "seconds") - 1); j < onsets.length; j++) {
+                if (onsets[j].seconds > t1)
+                    break
+                if (root.beatGridOn && onsets[j].nearBeat)
                     continue
                 const ox = localX(onsets[j].seconds)
                 if (ox < -2 || ox > w + 2)
@@ -315,8 +385,10 @@ Item {
     // Ruler, bookmark lane and (when analysis is showing) the beat marker lane. Also
     // the playhead's scrub target and, in its left corner, the add-track button — so it
     // is deliberately taller than the desktop ruler.
+    readonly property real bookmarkRowHeight: EditorState.bookmarks.length > 0 || EditorState.workAreaActive
+                                              ? Theme.timelineBookmarkRowHeight : 0
     readonly property real seekHeaderHeight:
-        Theme.timelineRulerHeight + Theme.timelineBookmarkRowHeight + beatLaneHeight
+        Theme.timelineRulerHeight + bookmarkRowHeight + beatLaneHeight
     // Exposed for clip filmstrip viewport culling (Flickable id is local).
     readonly property real timelineViewX: flick.contentX
     readonly property real timelineViewW: flick.width
@@ -354,6 +426,106 @@ Item {
     }
 
     readonly property var tracks: EditorState.tracks
+    // What the scene-graph clip renderer reads from this panel, bound once here instead of once
+    // per clip.
+    TimelineViewState {
+        id: timelineViewState
+        viewX: root.timelineViewX
+        viewW: root.timelineViewW
+        pxPerSecond: root.pxPerSecond
+        touchMode: true
+        multiSelectActive: root.multiSelectActive === true
+        totalTracksHeight: root.totalTracksHeight()
+        moveFollowActive: root.moveFollowActive
+        moveLeaderTrack: root.moveLeaderTrack
+        moveLeaderClip: root.moveLeaderClip
+        moveFollowDeltaX: root.moveFollowDeltaX
+        moveFollowDeltaY: root.moveFollowDeltaY
+        trimFollowActive: root.trimFollowActive
+        trimFollowLinkId: root.trimFollowLinkId
+        trimFollowClipId: root.trimFollowClipId
+        trimFollowStart: root.trimFollowStart
+        trimFollowDuration: root.trimFollowDuration
+        trimFollowIn: root.trimFollowIn
+        trimFollowOut: root.trimFollowOut
+        rippleShiftIds: root.rippleShiftIds
+        rippleShiftDelta: root.rippleShiftDelta
+        effectDropTrack: root.effectDropTrackIndex
+        effectDropClip: root.effectDropClipIndex
+        style: ({
+            "clipVideo": Theme.c.androidTimeline.clipVideo,
+            "clipAudio": Theme.c.androidTimeline.clipAudio,
+            "clipText": Theme.c.androidTimeline.clipText,
+            "clipSubtitle": Theme.c.androidTimeline.clipSubtitle,
+            "clipGraphic": Theme.c.androidTimeline.clipGraphic,
+            "clipEffect": Theme.c.androidTimeline.clipEffect,
+            "clipComposite": Theme.c.androidTimeline.clipComposite,
+            "adjustmentVideo": Theme.c.androidTimeline.adjustmentVideo,
+            "adjustmentAudio": Theme.c.androidTimeline.adjustmentAudio,
+            "adjustmentMask": Theme.c.androidTimeline.adjustmentMask,
+            "adjustmentTransform": Theme.c.androidTimeline.adjustmentTransform,
+            "primary": Theme.c.androidTimeline.primary,
+            "scrim": Theme.c.androidTimeline.scrim,
+            "proxyBand": Theme.c.androidTimeline.proxyBand,
+            "onMedia": Theme.c.androidTimeline.onMedia,
+            "waveform": Theme.c.androidTimeline.waveform,
+            "mutedForeground": Theme.c.androidTimeline.mutedForeground,
+            "panelBorder": Theme.c.androidTimeline.panelBorder,
+            "proxyPill": Theme.c.androidTimeline.proxyPill,
+            "proxyPillForeground": Theme.c.androidTimeline.proxyPillForeground,
+            "editFriendlyPill": Theme.c.androidTimeline.editFriendlyPill,
+            "editFriendlyPillForeground": Theme.c.androidTimeline.editFriendlyPillForeground,
+            "warning": Theme.c.androidTimeline.warning,
+            "missing": Theme.c.androidTimeline.missing,
+            "loopMarker": Theme.c.androidTimeline.loopMarker,
+            "disabledScrim": Theme.c.androidTimeline.disabledScrim,
+            "disabledStripe": Theme.c.androidTimeline.disabledStripe,
+            "gapOutline": Theme.c.androidTimeline.gapOutline,
+            "keyframeMarker": Theme.c.androidTimeline.keyframeMarker,
+            "keyframeMarkerRim": Theme.c.androidTimeline.keyframeMarkerRim,
+            "waveformBarBackground": Theme.c.androidTimeline.waveformBarBackground,
+            "fadeFill": Theme.c.androidTimeline.fadeFill,
+            "fadeStroke": Theme.c.androidTimeline.fadeStroke,
+            "disabledChipForegroundOpacity": Theme.c.androidTimeline.disabledChipForegroundOpacity,
+            "clipEdgeOpacity": Theme.c.androidTimeline.clipEdgeOpacity,
+            "effectDropTintOpacity": Theme.c.androidTimeline.effectDropTintOpacity,
+            "rippleTintOpacity": Theme.c.androidTimeline.rippleTintOpacity,
+            "rippleOutlineOpacity": Theme.c.androidTimeline.rippleOutlineOpacity,
+            "waveformDividerOpacity": Theme.c.androidTimeline.waveformDividerOpacity,
+            "clipEdgeWidth": Theme.c.androidTimeline.clipEdgeWidth,
+            "rippleOutlineWidth": Theme.c.androidTimeline.rippleOutlineWidth,
+            "fadeStrokeWidth": Theme.c.androidTimeline.fadeStrokeWidth,
+            "fontFamily": Theme.fontFamily,
+            "fontSizeTiny": Theme.fontSizeTiny,
+            "fontSizeXs": Theme.fontSizeXs,
+            "radiusSm": Theme.c.androidTimeline.radiusSm,
+            "radiusXs": Theme.c.androidTimeline.radiusXs,
+            "ringWidth": Theme.clipSelectionRingWidth,
+            "borderWidthFocus": Theme.c.androidTimeline.borderWidthFocus,
+            "headerBandHeight": Theme.clipHeaderBandHeight,
+            "clipMinWidth": Theme.clipMinWidth,
+            "iconSizeSm": Theme.iconSizeSm,
+            "spacingLg": Theme.spacingLg,
+            "spacingMd": Theme.spacingMd,
+            "edgeMarginDesktop": 14,
+            "edgeMarginTouch": Theme.androidClipEdgeMargin,
+            "clipControlsMinWidth": Theme.clipControlsMinWidth,
+            "trimHotspotExtraDesktop": 10,
+            "trimHotspotExtraTouch": Theme.androidTrimHotspotExtra,
+            "proxyLabel": qsTr("Proxy"),
+            "proxyTooltip": qsTr("Previewing from a low-resolution proxy. Export uses the original."),
+            "editFriendlyLabel": qsTr("Edit-friendly"),
+            "editFriendlyTooltip": qsTr("Converted to a constant frame rate for smooth editing"),
+            "vfrTooltip": qsTr("Variable frame rate. This clip can drift out of sync with its audio. Right-click it and choose Convert to edit-friendly format."),
+            "missingTooltip": qsTr("Media file not found. Use Replace media… on this item to point it at the file again."),
+            "spanToolTip": qsTr("Transform layer: moves, scales and turns every track its bracket covers")
+        })
+    }
+
+    PlayheadInterpolator {
+        id: needle
+        active: root.visible
+    }
 
     property real snapGuideSeconds: -1
     // The guide is where the panel already records that a drag is held by a snap target, and it
@@ -369,8 +541,56 @@ Item {
     property real dropDurationSeconds: 0
     property bool dropCreatesNewTrack: false
     property int dropNewTrackIndex: 0
+    // Clip type of a non-media drag headed for a new track (see TimelineDropRouter); sizes the
+    // ghost lane when there is no asset index to ask.
+    property string pendingDropKind: ""
+    readonly property TimelineDropRouter dropRouter: TimelineDropRouter { panel: root }
     property int effectDropTrackIndex: -1
     property int effectDropClipIndex: -1
+
+    // A trim in progress, broadcast so the dragged clip's linked A/V companion can follow it on
+    // screen. The commit gives the partner identical timing (syncLinkedTiming), so the preview
+    // is simply the same geometry applied to both.
+    property bool trimFollowActive: false
+    property string trimFollowLinkId: ""
+    property string trimFollowClipId: ""
+    property real trimFollowStart: 0
+    property real trimFollowDuration: 0
+    property real trimFollowIn: 0
+    property real trimFollowOut: 0
+    // With ripple on, the clips the trim will push along and by how much. The map is for
+    // per-clip lookups in QML; the list feeds the scene-graph renderer.
+    property var rippleShiftIds: []
+    property var rippleShiftMap: ({})
+    property real rippleShiftDelta: 0
+
+    function setTrimFollow(linkId, clipId, start, duration, inPoint, outPoint, rippleIds, rippleDelta) {
+        trimFollowLinkId = linkId || ""
+        trimFollowClipId = clipId || ""
+        trimFollowStart = start
+        trimFollowDuration = duration
+        trimFollowIn = inPoint
+        trimFollowOut = outPoint
+        trimFollowActive = trimFollowLinkId !== ""
+        const ids = rippleIds || []
+        if (ids.join("\n") !== rippleShiftIds.join("\n")) {
+            const map = {}
+            for (let i = 0; i < ids.length; ++i)
+                map[ids[i]] = true
+            rippleShiftMap = map
+            rippleShiftIds = ids
+        }
+        rippleShiftDelta = ids.length > 0 ? (rippleDelta || 0) : 0
+    }
+
+    function clearTrimFollow() {
+        trimFollowActive = false
+        trimFollowLinkId = ""
+        trimFollowClipId = ""
+        rippleShiftIds = []
+        rippleShiftMap = {}
+        rippleShiftDelta = 0
+    }
 
     property bool moveFollowActive: false
     property int moveLeaderTrack: -1
@@ -406,7 +626,29 @@ Item {
     // still moves the view — it writes contentX/contentY directly, which an inactive
     // Flickable honours.
     property bool scrollLocked: false
-    function setScrollLocked(locked) { scrollLocked = locked }
+    property real scrollLockContentX: 0
+    function setScrollLocked(locked) {
+        if (locked === scrollLocked)
+            return
+        if (locked) {
+            scrollLockContentX = flick.contentX
+        } else if (flick.contentX !== scrollLockContentX) {
+            // Edge autoscroll moved the view without moving time; unlocking would let the
+            // contentX Binding snap it back to the old playhead.
+            EditorState.playheadSeconds = EditorState.snapTime(root.viewCentreSeconds)
+        }
+        scrollLocked = locked
+    }
+
+    property bool laneBarShown: false
+    readonly property bool laneBarWanted: root.multiSelectActive
+                                          || keyframeLane.allSeries.length > 0
+    Binding {
+        target: root
+        property: "laneBarShown"
+        value: root.laneBarWanted
+        when: !root.scrollLocked
+    }
 
     // Edge autoscroll for an in-progress clip drag. The timeline pane is barely two
     // track rows tall and a few seconds wide on a phone, so without this a clip could
@@ -425,8 +667,8 @@ Item {
         return applied
     }
 
-    function showLandingPreview(trackIndex, desiredStart, duration) {
-        const snapped = snapClipStart(desiredStart, duration)
+    function showLandingPreview(trackIndex, desiredStart, duration, excludeClipId) {
+        const snapped = snapClipStart(desiredStart, duration, excludeClipId)
         dropTrackIndex = trackIndex
         dropStartSeconds = snapped.start
         dropDurationSeconds = duration
@@ -453,9 +695,12 @@ Item {
         return snapped
     }
 
-    function snapClipStart(desiredStart, duration) {
-        const l = EditorState.snapTime(desiredStart)
-        const rEdge = EditorState.snapTime(desiredStart + duration)
+    // `excludeClipId` is the clip being dragged, if any: it is still parked at its old start in
+    // the model, so leaving its edges in the target set pins every short drag back to the origin.
+    function snapClipStart(desiredStart, duration, excludeClipId) {
+        const ex = excludeClipId || ""
+        const l = EditorState.snapTime(desiredStart, ex)
+        const rEdge = EditorState.snapTime(desiredStart + duration, ex)
         const lSnapped = Math.abs(l - desiredStart) > 0.0005
         const rSnapped = Math.abs(rEdge - (desiredStart + duration)) > 0.0005
         if (lSnapped && (!rSnapped || Math.abs(l - desiredStart) <= Math.abs(rEdge - duration - desiredStart)))
@@ -487,7 +732,8 @@ Item {
             return 5.0
         if (asset.kind === "image" || !(asset.durationSeconds > 0))
             return 5.0
-        return asset.durationSeconds
+        // A bin-preview trim shortens what actually lands, so the landing preview matches it.
+        return asset.placedDurationSeconds
     }
 
     function timelineHasClips() {
@@ -606,62 +852,23 @@ Item {
                 EditorState.addClipFromAssetAt(assetIndex, target.track, atSeconds)
         }
 
-        if (typeof Window !== "undefined" && Window.window && Window.window.configureAndAddAsset)
-            Window.window.configureAndAddAsset(assetIndex, runAdd)
+        if (ShellBridge.main && ShellBridge.main.configureAndAddAsset)
+            ShellBridge.main.configureAndAddAsset(assetIndex, runAdd)
         else
             runAdd()
     }
 
-    // Outgoing (earlier) clip of the boundary a transition dropped at this x
-    // would bridge.
-    function transitionLeftClipAtPosition(trackIndex, xPixels) {
-        if (trackIndex < 0 || trackIndex >= tracks.length)
-            return -1
-        const track = tracks[trackIndex]
-        if (track.type !== "video" && track.type !== "shape" && track.type !== "text")
-            return -1
-        const seconds = xPixels / pxPerSecond
-        const clips = track.clips
-        let best = -1
-        let bestDist = 1e9
-        for (let i = 0; i < clips.length; i++) {
-            const left = clips[i]
-            for (let j = 0; j < clips.length; j++) {
-                if (i === j)
-                    continue
-                const right = clips[j]
-                if (right.start < left.start)
-                    continue
-                const leftEnd = left.start + left.duration
-                const gap = right.start - leftEnd
-                if (gap > 0.001)
-                    continue
-                let regionStart
-                let regionEnd
-                if (right.start < leftEnd) {
-                    regionStart = right.start
-                    regionEnd = leftEnd
-                } else {
-                    regionStart = leftEnd - 0.25
-                    regionEnd = leftEnd + 0.25
-                }
-                if (seconds >= regionStart && seconds <= regionEnd) {
-                    const mid = (regionStart + regionEnd) / 2
-                    const dist = Math.abs(seconds - mid)
-                    if (dist < bestDist) {
-                        bestDist = dist
-                        best = i
-                    }
-                }
-            }
-        }
-        return best
-    }
-
     // --- TouchDrag drop target ------------------------------------------------
 
-    Component.onCompleted: TouchDrag.dropTarget = root
-    Component.onDestruction: if (TouchDrag.dropTarget === root) TouchDrag.dropTarget = null
+    Component.onCompleted: {
+        TouchDrag.registerTarget(root)
+        EditorState.setSnapRadius(14, pxPerSecond)
+    }
+    Component.onDestruction: TouchDrag.unregisterTarget(root)
+
+    function touchDropContains(sceneX, sceneY) {
+        return touchDropPoint(sceneX, sceneY).inside
+    }
 
     // Scene point → { inside, x (content px), y (track-column px), viewX, viewY }.
     // The seek strip is pinned to the top of the viewport, so anything under it is
@@ -678,8 +885,13 @@ Item {
     }
 
     function clearTouchDrop() {
+        if (dropEdgeScroll.scrolled) {
+            dropEdgeScroll.scrolled = false
+            EditorState.playheadSeconds = EditorState.snapTime(root.viewCentreSeconds)
+        }
         clearLandingPreview()
         clearEffectDropHighlight()
+        pendingDropKind = ""
         dropEdgeScroll.stop()
     }
 
@@ -701,21 +913,7 @@ Item {
             updateAssetDropPreview(payload, pt.x, pt.y)
             return true
         }
-
-        clearLandingPreview()
-        const trackIdx = trackIndexAtY(pt.y)
-        if (trackIdx < 0) {
-            clearEffectDropHighlight()
-            return false
-        }
-        if (kind === "transition") {
-            const leftClip = transitionLeftClipAtPosition(trackIdx, Math.max(0, pt.x))
-            effectDropTrackIndex = leftClip >= 0 ? trackIdx : -1
-            effectDropClipIndex = leftClip
-            return leftClip >= 0
-        }
-        updateEffectDropHighlight(trackIdx, Math.max(0, pt.x))
-        return effectDropClipIndex >= 0
+        return dropRouter.hover(kind, payload, pt.x, pt.y)
     }
 
     function performTouchDrop(kind, payload, sceneX, sceneY) {
@@ -728,33 +926,7 @@ Item {
             performAssetDrop(payload, pt.x, pt.y)
             return
         }
-
-        const trackIdx = trackIndexAtY(pt.y)
-        const clipX = Math.max(0, pt.x)
-
-        if (kind === "transition") {
-            const leftClip = trackIdx >= 0
-                             ? transitionLeftClipAtPosition(trackIdx, clipX) : -1
-            if (leftClip < 0) {
-                Toasts.info(qsTr("Drop a transition where two clips meet."))
-                return
-            }
-            EditorState.addTransition(trackIdx, leftClip, payload, 0.5)
-            return
-        }
-
-        const clipIdx = trackIdx >= 0 ? clipIndexAtPosition(trackIdx, clipX) : -1
-        if (clipIdx < 0) {
-            Toasts.info(qsTr("Drop that onto a clip to apply it."))
-            return
-        }
-        if (kind === "effect")
-            EditorState.addEffect(trackIdx, clipIdx, payload)
-        else if (kind === "audioEffect")
-            EditorState.addAudioEffect(trackIdx, clipIdx, payload)
-        else if (kind === "template")
-            EditorState.applyEffectTemplate(trackIdx, clipIdx, payload)
-        EditorState.selectClip(trackIdx, clipIdx)
+        dropRouter.drop(kind, payload, TouchDrag.label, pt.x, pt.y)
     }
 
     // The pane is a couple of track rows tall and a few seconds wide, so without
@@ -767,6 +939,7 @@ Item {
         running: false
         property real viewX: 0
         property real viewY: 0
+        property bool scrolled: false
         readonly property real band: 48
         readonly property real speed: 12
 
@@ -790,6 +963,8 @@ Item {
             const applied = root.dragEdgeScroll(dx, dy)
             if (applied.x === 0 && applied.y === 0)
                 return
+            if (applied.x !== 0)
+                scrolled = true
             // Re-resolve against the view that just moved, or the landing outline
             // would stay pinned to the content the finger has scrolled away from.
             root.updateTouchDrop(TouchDrag.kind, TouchDrag.payload,
@@ -818,7 +993,8 @@ Item {
             "subtitle": Theme.trackHeightSubtitle,
             "shape": Theme.trackHeightShape,
             "adjustment": Theme.trackHeightAdjustment,
-            "lane": Theme.adjustmentLaneHeight
+            "lane": Theme.adjustmentLaneHeight,
+            "ribbon": Theme.adjustmentLaneHeight
         })
     }
 
@@ -828,36 +1004,33 @@ Item {
         return index >= 0 && index < tracks.length && !tracks[index].isAdjustmentLane
     }
 
-    // Track indices of the nested lanes belonging to `trackIndex`, topmost first. Derived from
-    // `tracks` rather than asked of EditorState so it re-evaluates on its own.
-    function adjustmentLanesFor(trackIndex) {
-        var out = []
-        if (trackIndex < 0 || trackIndex >= tracks.length)
-            return out
-        const parentId = tracks[trackIndex].id
-        if (!parentId)
-            return out
-        for (var i = 0; i < tracks.length; i++) {
-            if (tracks[i].isAdjustmentLane && tracks[i].parentTrackId === parentId)
-                out.push(i)
-        }
-        return out
-    }
-
     // Adjustment layers are tinted by what they act on, so a glance at a lane says whether it is
     // grading the picture, treating the audio, or cutting a mask.
     function adjustmentColor(kind) {
-        if (kind === "audioEffects") return Theme.clipAdjustmentAudio
-        if (kind === "mask") return Theme.clipAdjustmentMask
-        return Theme.clipAdjustmentVideo
+        if (kind === "audioEffects") return Theme.c.androidTimeline.adjustmentAudio
+        if (kind === "mask") return Theme.c.androidTimeline.adjustmentMask
+        if (kind === "transform") return Theme.c.androidTimeline.adjustmentTransform
+        return Theme.c.androidTimeline.adjustmentVideo
     }
     function clipColor(type) {
-        if (type === "text") return Theme.clipText
-        if (type === "subtitle") return Theme.clipSubtitle
-        if (type === "audio") return Theme.clipAudio
-        if (type === "graphic") return Theme.clipGraphic
-        if (type === "effect" || type === "adjustment") return Theme.clipEffect
-        return Theme.clipVideoPlaceholder
+        if (type === "text") return Theme.c.androidTimeline.clipText
+        if (type === "subtitle") return Theme.c.androidTimeline.clipSubtitle
+        if (type === "audio") return Theme.c.androidTimeline.clipAudio
+        if (type === "graphic") return Theme.c.androidTimeline.clipGraphic
+        if (type === "effect" || type === "adjustment") return Theme.c.androidTimeline.clipEffect
+        if (type === "composite") return Theme.c.androidTimeline.clipComposite
+        return Theme.c.androidTimeline.clipVideo
+    }
+
+    // Top of a row inside the track column, which stacks the visible rows with a gap.
+    function trackRowTop(index) {
+        var cursor = 0
+        for (var i = 0; i < index && i < tracks.length; i++) {
+            if (!trackOccupiesARow(i))
+                continue
+            cursor += trackHeight(i) + Theme.trackGap
+        }
+        return cursor
     }
 
     function totalTracksHeight() {
@@ -885,24 +1058,6 @@ Item {
         return -1
     }
 
-    // Empty stretches on a track, sorted left-to-right. Gaps are never stored —
-    // they are whatever time is not covered by a clip.
-    function gapsForTrack(trackIndex) {
-        if (trackIndex < 0 || trackIndex >= tracks.length)
-            return []
-        const sorted = tracks[trackIndex].clips.slice().sort(function (a, b) {
-            return a.start - b.start
-        })
-        const gaps = []
-        for (var i = 0; i < sorted.length - 1; i++) {
-            const gapStart = sorted[i].start + sorted[i].duration
-            const gapEnd = sorted[i + 1].start
-            if (gapEnd > gapStart)
-                gaps.push({ start: gapStart, end: gapEnd })
-        }
-        return gaps
-    }
-
     function trackIndexAtY(y) {
         var cursor = 0
         for (var i = 0; i < tracks.length; i++) {
@@ -920,13 +1075,15 @@ Item {
     // sink's processedUSecs is cumulative from play(), so the visible playhead
     // becomes tapTime + elapsed. Pause for the gesture and resume on release.
     function beginPlayheadSeek() {
-        if (!EditorState.playing)
-            return
-        resumePlaybackAfterSeek = true
-        EditorState.playing = false
+        if (EditorState.playing) {
+            resumePlaybackAfterSeek = true
+            EditorState.playing = false
+        }
+        EditorState.beginScrub()
     }
 
     function endPlayheadSeek() {
+        EditorState.endScrub()
         if (!resumePlaybackAfterSeek)
             return
         resumePlaybackAfterSeek = false
@@ -938,82 +1095,15 @@ Item {
         anchors.leftMargin: root.leftInset
         anchors.rightMargin: root.rightInset
 
-        // Lane bar: the keyframe lane's collapse toggle, and — while multi-select is
-        // armed — the controls that gesture has no other home for.
-        Item {
+        AndroidTimelineLaneBar {
             id: laneBar
             width: parent.width
-            visible: root.multiSelectActive || keyframeLane.allSeries.length > 0
+            visible: root.laneBarShown
             height: visible ? 32 : 0
-
-            Rectangle {
-                anchors.fill: parent
-                color: Theme.panelBackground
-            }
-            Rectangle {
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.bottom: parent.bottom
-                height: 1
-                color: Theme.panelBorder
-            }
-
-            Row {
-                anchors.left: parent.left
-                anchors.leftMargin: Theme.spacingLg
-                anchors.right: parent.right
-                anchors.rightMargin: Theme.spacingLg
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: Theme.spacingSm
-                visible: !root.multiSelectActive
-
-                ThemedChip {
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: qsTr("Keyframes")
-                    chipHeight: 26
-                    selected: root.keyframeLaneOpen
-                    onClicked: root.keyframeLaneOpen = !root.keyframeLaneOpen
-                }
-            }
-
-            Row {
-                anchors.left: parent.left
-                anchors.leftMargin: Theme.spacingLg
-                anchors.right: parent.right
-                anchors.rightMargin: Theme.spacingLg
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: Theme.spacingSm
-                visible: root.multiSelectActive
-
-                Text {
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: qsTr("%n clip(s)", "", EditorState.selection.length)
-                    color: Theme.panelForeground
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSizeXs
-                }
-                ThemedChip {
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: qsTr("All")
-                    chipHeight: 26
-                    variant: "outline"
-                    onClicked: EditorState.selectAllClips()
-                }
-                ThemedChip {
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: qsTr("None")
-                    chipHeight: 26
-                    variant: "outline"
-                    onClicked: EditorState.clearSelection()
-                }
-                ThemedChip {
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: qsTr("Done")
-                    chipHeight: 26
-                    selected: true
-                    onClicked: root.multiSelectActive = false
-                }
-            }
+            multiSelectActive: root.multiSelectActive
+            keyframeLaneOpen: root.keyframeLaneOpen
+            onKeyframesToggled: root.keyframeLaneOpen = !root.keyframeLaneOpen
+            onMultiSelectFinished: root.multiSelectActive = false
         }
 
         // Both lanes size themselves to zero when they have nothing to show, so the
@@ -1023,7 +1113,7 @@ Item {
             width: parent.width
             pxPerSecond: root.pxPerSecond
             labelsWidth: root.labelsWidth
-            propertiesTab: root.keyframeLaneOpen ? "transform" : ""
+            keyframesTab: root.keyframeLaneOpen
             contentX: flick.contentX
             contentWidth: flick.contentWidth
             // Tangent grips are only armed above 140px, so on a phone the lane opens
@@ -1046,6 +1136,7 @@ Item {
             labelsWidth: root.labelsWidth
             contentX: flick.contentX
             contentWidth: flick.contentWidth
+            onCueTapped: index => root.subtitleCueTapped(index)
         }
 
         // Not a Row: a Row positioner assigns x to every child, which silently
@@ -1068,16 +1159,16 @@ Item {
                     Rectangle {
                         anchors.right: parent.right
                         anchors.bottom: parent.bottom
-                        width: 1
+                        width: Theme.c.androidTimeline.labelBorderWidth
                         height: parent.height
-                        color: Theme.panelBorder
+                        color: Theme.c.androidTimeline.labelBorder
                     }
                     Rectangle {
                         anchors.left: parent.left
                         anchors.right: parent.right
                         anchors.bottom: parent.bottom
-                        height: 1
-                        color: Theme.panelBorder
+                        height: Theme.c.androidTimeline.labelBorderWidth
+                        color: Theme.c.androidTimeline.labelBorder
                     }
 
                     // Desktop puts the add-track button in this exact corner; on the
@@ -1102,6 +1193,7 @@ Item {
                 }
 
                 TrackHeaderColumn {
+                    id: trackLabelsArea
                     width: parent.width
                     height: Math.max(0, parent.height - root.seekHeaderHeight)
                     tracks: root.tracks
@@ -1109,6 +1201,12 @@ Item {
                     labelsWidth: root.labelsWidth
                     compact: true
                     touchMode: true
+                    resizable: true
+                    phone: true
+                    onScrollRequested: (dy) => {
+                        flick.contentY = Math.max(0, Math.min(flick.contentHeight - flick.height,
+                                                              flick.contentY + dy))
+                    }
                 }
             }
 
@@ -1120,59 +1218,22 @@ Item {
             // Being outside the content item is also what deletes the four
             // `y: flick.contentY` compensations the old head needed to stay put while the
             // tracks panned vertically.
-            Item {
+            AndroidTimelineTrimNudge {
+                id: trimNudge
+                anchors.right: parent.right
+                anchors.bottom: parent.bottom
+                anchors.margins: Theme.spacingSm
+                z: 40
+            }
+
+            AndroidTimelinePlayhead {
                 id: playhead
+                visible: EditorState.clipCount > 0
                 x: root.labelsWidth + flick.width / 2 - Theme.androidPlayheadCentreWidth / 2
                 y: 0
                 z: 30
                 width: Theme.androidPlayheadCentreWidth
                 height: parent.height
-
-                Rectangle {
-                    anchors.left: parent.left
-                    y: Theme.timelineRulerHeight * 0.55
-                    width: parent.width
-                    height: parent.height - y
-                    color: Theme.primary
-                }
-
-                Item {
-                    width: Theme.playheadHandleSize
-                    height: Theme.playheadHandleSize + 2
-                    x: -width / 2 + parent.width / 2
-                    y: 3
-
-                    Rectangle {
-                        anchors.top: parent.top
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        width: parent.width
-                        height: parent.height * 0.55
-                        radius: 2
-                        color: Theme.primary
-                    }
-
-                    Canvas {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        anchors.top: parent.top
-                        anchors.topMargin: parent.height * 0.4
-                        width: parent.width
-                        height: parent.height * 0.6
-                        onPaint: {
-                            const ctx = getContext("2d")
-                            ctx.reset()
-                            ctx.beginPath()
-                            ctx.moveTo(0, 0)
-                            ctx.lineTo(width, 0)
-                            ctx.lineTo(width * 0.5, height)
-                            ctx.closePath()
-                            ctx.fillStyle = Theme.primary
-                            ctx.fill()
-                        }
-                        onWidthChanged: requestPaint()
-                        onHeightChanged: requestPaint()
-                        Component.onCompleted: requestPaint()
-                    }
-                }
             }
 
             Flickable {
@@ -1182,8 +1243,11 @@ Item {
                 height: parent.height
                 contentWidth: Math.max(width, EditorState.durationSeconds * root.pxPerSecond
                                               + root.timelineEndPadPx)
+                // Room under the last track for the trim nudge, which floats over the bottom right:
+                // without it the nudge covered the lowest clips with nowhere to scroll them to.
                 contentHeight: Math.max(height,
-                                        root.seekHeaderHeight + root.totalTracksHeight() + Theme.trackGap)
+                                        root.seekHeaderHeight + root.totalTracksHeight() + Theme.trackGap
+                                        + (trimNudge.shown ? trimNudge.height + Theme.spacingSm * 2 : 0))
                 clip: true
                 interactive: !root.scrollLocked
                 boundsBehavior: Flickable.StopAtBounds
@@ -1198,7 +1262,7 @@ Item {
                 Binding {
                     target: flick
                     property: "contentX"
-                    value: root.clampContentX(EditorState.playheadSeconds * root.pxPerSecond
+                    value: root.clampContentX(needle.seconds * root.pxPerSecond
                                               - flick.width / 2)
                     when: !root.userDrivingView
                     restoreMode: Binding.RestoreNone
@@ -1284,59 +1348,24 @@ Item {
 
                         Rectangle {
                             anchors.fill: parent
-                            color: Theme.panelBackground
+                            color: Theme.c.androidTimeline.seekBackground
                         }
                         Rectangle {
                             anchors.left: parent.left
                             anchors.right: parent.right
                             anchors.bottom: parent.bottom
-                            height: 1
-                            color: Theme.panelBorder
+                            height: Theme.c.androidTimeline.seekBorderWidth
+                            color: Theme.c.androidTimeline.seekBorder
                         }
 
-                        Item {
+                        AndroidTimelineRuler {
                             id: ruler
-                            width: parent.width
-                            height: Theme.timelineRulerHeight
-                            z: 0
-
-                            readonly property real tickStepPx: root.tickStepSeconds * root.pxPerSecond
-                            readonly property int tickIndexMax: Math.max(0,
-                                Math.ceil(flick.contentWidth / Math.max(1, tickStepPx)))
-                            readonly property int firstVisibleTick: Math.max(0,
-                                Math.floor(flick.contentX / Math.max(1, tickStepPx)) - 1)
-                            readonly property int visibleTickCount: Math.min(
-                                tickIndexMax - firstVisibleTick + 1,
-                                Math.ceil(flick.width / Math.max(1, tickStepPx)) + 3)
-
-                            Repeater {
-                                model: Math.max(0, ruler.visibleTickCount)
-                                delegate: Item {
-                                    readonly property real tickSeconds:
-                                        (ruler.firstVisibleTick + index) * root.tickStepSeconds
-                                    x: tickSeconds * root.pxPerSecond
-                                    width: root.tickStepSeconds * root.pxPerSecond
-                                    height: ruler.height
-
-                                    Rectangle {
-                                        x: 0
-                                        y: parent.height - 10
-                                        width: 1
-                                        height: 8
-                                        color: Qt.rgba(Theme.mutedForeground.r,
-                                                       Theme.mutedForeground.g,
-                                                       Theme.mutedForeground.b, 0.28)
-                                    }
-                                    Text {
-                                        x: 4
-                                        y: 4
-                                        text: root.formatTick(parent.tickSeconds)
-                                        color: Theme.mutedForeground
-                                        font.pixelSize: Theme.fontSizeTick
-                                        font.family: Theme.fontFamily
-                                    }
-                                }
-                            }
+                            pxPerSecond: root.pxPerSecond
+                            tickStepSeconds: root.tickStepSeconds
+                            contentWidth: flick.contentWidth
+                            contentX: flick.contentX
+                            viewWidth: flick.width
+                            formatTick: function(seconds) { return root.formatTick(seconds) }
                         }
 
                         // Bookmark lane. Tap a flag to jump; hold it for the menu desktop
@@ -1348,7 +1377,7 @@ Item {
                             id: bookmarkRow
                             y: Theme.timelineRulerHeight
                             width: parent.width
-                            height: Theme.timelineBookmarkRowHeight
+                            height: root.bookmarkRowHeight
                             z: 2
 
                             Rectangle {
@@ -1359,7 +1388,7 @@ Item {
                                 width: Math.max(0, (EditorState.workAreaOutSeconds
                                                     - EditorState.workAreaInSeconds)
                                              * root.pxPerSecond)
-                                color: Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.18)
+                                color: Qt.alpha(Theme.c.androidTimeline.primary, Theme.c.androidTimeline.primaryOpacity)
                             }
 
                             ThemedContextMenu {
@@ -1399,79 +1428,20 @@ Item {
 
                             Repeater {
                                 model: EditorState.bookmarks
-                                delegate: Item {
-                                    id: bookmarkFlag
-                                    required property int index
-                                    required property var modelData
-
-                                    x: modelData.seconds * root.pxPerSecond - width / 2
-                                    width: 10
-                                    height: parent.height
-
-                                    Rectangle {
-                                        anchors.horizontalCenter: parent.horizontalCenter
-                                        y: -6
-                                        width: 1
-                                        height: parent.height + 6
-                                        color: Theme.primary
-                                        opacity: 0.7
-                                    }
-
-                                    Rectangle {
-                                        anchors.horizontalCenter: parent.horizontalCenter
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        width: 8
-                                        height: 8
-                                        rotation: 45
-                                        radius: 1
-                                        color: Theme.primary
-                                    }
-
-                                    // A project marked up on desktop arrived as a row of
-                                    // anonymous diamonds; the label is the whole point of
-                                    // a bookmark. Overflows the 10px flag deliberately.
-                                    Text {
-                                        x: 8
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        text: bookmarkFlag.modelData.label
-                                        color: Theme.mutedForeground
-                                        font.family: Theme.fontFamily
-                                        font.pixelSize: Theme.fontSizeTiny
-                                    }
-
-                                    MouseArea {
-                                        anchors.fill: parent
-                                        // The flag is 10px; the target is a fingertip.
-                                        anchors.margins: -14
-                                        preventStealing: true
-                                        pressAndHoldInterval: 400
-
-                                        property bool held: false
-
-                                        onPressed: held = false
-                                        onPressAndHold: {
-                                            held = true
-                                            Haptics.pickUp()
-                                            bookmarkContextMenu.bookmarkIndex = bookmarkFlag.index
-                                            bookmarkContextMenu.bookmarkLabel = bookmarkFlag.modelData.label
-                                            bookmarkContextMenu.popup()
-                                        }
-                                        onClicked: if (!held) {
-                                            Haptics.select()
-                                            EditorState.goToBookmark(bookmarkFlag.index)
-                                        }
-                                    }
+                                delegate: AndroidTimelineBookmarkFlag {
+                                    pxPerSecond: root.pxPerSecond
+                                    menu: bookmarkContextMenu
                                 }
                             }
                         }
 
                         // Beat / onset markers. Analysis itself is triggered from
-                        // AndroidEditActions; this lane only appears once a result is in
+                        // AndroidMoreToolsSheet; this lane only appears once a result is in
                         // and the corresponding layer is switched on.
                         Canvas {
                             id: beatLane
                             x: flick.contentX
-                            y: Theme.timelineRulerHeight + Theme.timelineBookmarkRowHeight
+                            y: Theme.timelineRulerHeight + root.bookmarkRowHeight
                             width: flick.width
                             height: root.beatLaneHeight
                             visible: root.beatLaneVisible
@@ -1493,6 +1463,17 @@ Item {
                         }
                     }
 
+                    TransformCoverageOverlay {
+                        y: trackColumn.y
+                        width: trackColumn.width
+                        height: root.totalTracksHeight()
+                        z: 2
+                        tracks: root.tracks
+                        pxPerSecond: root.pxPerSecond
+                        rowTop: root.trackRowTop
+                        rowHeight: root.trackHeight
+                    }
+
                     Column {
                         id: trackColumn
                         y: root.seekHeaderHeight
@@ -1504,14 +1485,27 @@ Item {
                             model: root.tracks.length
                             delegate: Rectangle {
                                 id: trackRow
+                                // Above the rows below it while one of its clips is dragged, so the clip draws over them.
+                                z: trackClipsRenderer.dragging ? 20 : 0
                                 property int trackIndex: index
                                 // A nested lane is drawn inside its parent's row, not given one
                                 // of its own. Column skips invisible children, so no gap either.
                                 visible: !root.tracks[trackIndex].isAdjustmentLane
                                 width: flick.contentWidth
                                 height: root.trackHeight(trackIndex)
-                                color: Qt.rgba(Theme.panelAccent.r, Theme.panelAccent.g,
-                                               Theme.panelAccent.b, 0.22)
+                                color: Qt.alpha(Theme.c.androidTimeline.track, Theme.c.androidTimeline.trackOpacity)
+
+                                // A transform layer's row carries a faint wash of its colour.
+                                AndroidTimelineTrackWash {
+                                    shown: root.tracks[trackRow.trackIndex].isTransformLayer === true
+                                }
+
+                                // A tap on empty track clears the selection. Clips take their
+                                // own presses first, and a drag still belongs to the Flickable.
+                                TapHandler {
+                                    enabled: !root.multiSelectActive
+                                    onTapped: EditorState.clearSelection()
+                                }
 
                                 // Nested adjustment lanes as strips across the top of this row.
                                 Column {
@@ -1521,31 +1515,12 @@ Item {
                                     z: 4
 
                                     Repeater {
-                                        model: root.adjustmentLanesFor(trackRow.trackIndex)
-                                        delegate: Item {
-                                            id: laneStrip
-                                            required property var modelData
-                                            // See the desktop panel: this Item is what
-                                            // TimelineClipItem reads as its `trackRow`.
-                                            property int trackIndex: modelData
+                                        model: EditorState.clipsModel(trackRow.trackIndex).adjustmentLanes
+                                        delegate: AndroidTimelineAdjustmentStrip {
                                             width: trackRow.width
-                                            height: Theme.adjustmentLaneHeight
-
-                                            Rectangle {
-                                                anchors.fill: parent
-                                                color: Qt.rgba(Theme.clipEffect.r, Theme.clipEffect.g,
-                                                               Theme.clipEffect.b, 0.12)
-                                            }
-
-                                            Repeater {
-                                                model: root.tracks[laneStrip.trackIndex].clips.length
-                                                delegate: TimelineClipItem {
-                                                    panel: root
-                                                    timelineColumn: trackColumn
-                                                    trackIndex: laneStrip.trackIndex
-                                                    touchMode: true
-                                                }
-                                            }
+                                            panel: root
+                                            timelineColumn: trackColumn
+                                            viewState: timelineViewState
                                         }
                                     }
                                 }
@@ -1555,6 +1530,10 @@ Item {
                                 // what is left without knowing lanes exist.
                                 Item {
                                     id: trackClipArea
+                                    // Above the gap presses, which are declared later: the trim
+                                    // handles reach outside their clips and a gap tap there would
+                                    // clear the selection. The renderer only claims clip areas.
+                                    z: 2
                                     // Explicit for the same reason as the desktop panel: this
                                     // Item becomes TimelineClipItem's `trackRow`, shadowing the
                                     // outer id at the binding below.
@@ -1563,206 +1542,45 @@ Item {
                                     width: trackRow.width
                                     height: Math.max(0, trackRow.height - adjustmentLaneStrips.height)
 
-                                    Repeater {
-                                        model: root.tracks[trackClipArea.trackIndex].clips.length
-                                        delegate: TimelineClipItem {
-                                            panel: root
-                                            timelineColumn: trackColumn
-                                            trackIndex: trackClipArea.trackIndex
-                                            touchMode: true
-                                        }
+                                    TimelineTrackArea {
+                                        id: trackClipsRenderer
+                                        anchors.fill: parent
+                                        panel: root
+                                        timelineColumn: trackColumn
+                                        trackIndex: trackClipArea.trackIndex
+                                        viewState: timelineViewState
+                                        touchMode: true
+                                    }
+
+                                    AndroidTimelineLiveRecording {
+                                        trackIndex: trackClipArea.trackIndex
+                                        pxPerSecond: root.pxPerSecond
                                     }
                                 }
 
-                                // Long-press a gap to ripple everything after it left.
+                                // Long-press a gap to ripple everything after it left; a tap
+                                // clears the selection like any other empty stretch of track.
                                 Repeater {
-                                    model: root.gapsForTrack(trackRow.trackIndex)
-                                    delegate: Item {
-                                        id: gapItem
-                                        required property var modelData
-                                        x: modelData.start * root.pxPerSecond
-                                        width: Math.max(Theme.androidClipEdgeMargin,
-                                                        (modelData.end - modelData.start) * root.pxPerSecond)
-                                        height: trackRow.height
-                                        z: 1
-
-                                        Rectangle {
-                                            anchors.fill: parent
-                                            visible: gapPress.pressed
-                                            color: Qt.rgba(Theme.panelAccent.r, Theme.panelAccent.g,
-                                                           Theme.panelAccent.b, 0.35)
-                                        }
-
-                                        MouseArea {
-                                            id: gapPress
-                                            anchors.fill: parent
-                                            pressAndHoldInterval: 400
-                                            onPressAndHold: gapContextMenu.popup()
-
-                                            ThemedContextMenu {
-                                                id: gapContextMenu
-                                                ThemedMenuItem {
-                                                    text: qsTr("Close gap")
-                                                    icon.name: Theme.icons.chevronsRightLeft
-                                                    onTriggered: EditorState.closeGap(trackRow.trackIndex,
-                                                                                      gapItem.modelData.start)
-                                                }
-                                            }
-                                        }
+                                    model: EditorState.clipsModel(trackRow.trackIndex).gaps
+                                    delegate: AndroidTimelineGapPress {
+                                        trackIndex: trackRow.trackIndex
+                                        pxPerSecond: root.pxPerSecond
+                                        multiSelectActive: root.multiSelectActive
+                                        onGapHeld: (trackIndex, startSeconds) =>
+                                                   root.openGapMenu(trackIndex, startSeconds)
                                     }
                                 }
 
-                                // Transition chrome. Same geometry as the desktop panel,
-                                // minus its DropArea — there is no drag-and-drop here, so
-                                // a tap on a bare overlap creates the crossfade instead.
-                                // No preventStealing: a pan across an overlap must still
-                                // reach the Flickable.
+                                // Transition chrome: "+" on empty cuts, a toffee on
+                                // existing transitions. Taps open the transition picker sheet.
                                 Repeater {
-                                    model: root.tracks[trackRow.trackIndex].clips.length
-                                    delegate: Item {
-                                        id: transitionRegion
-                                        required property int index
-                                        readonly property int leftClipIndex: index
-                                        readonly property var leftClip:
-                                            root.tracks[trackRow.trackIndex].clips[leftClipIndex]
-                                        readonly property string trackType: root.tracks[trackRow.trackIndex].type
-                                        // transitionBetweenClips is a plain call with no
-                                        // notifier of its own, and adding a transition
-                                        // leaves the clip count — the Repeater's model —
-                                        // untouched, so this has to depend on tracks
-                                        // explicitly or the region never repaints.
-                                        readonly property var transitionData: {
-                                            void EditorState.tracks
-                                            return EditorState.transitionBetweenClips(
-                                                       trackRow.trackIndex, leftClipIndex)
-                                        }
-                                        readonly property bool hasTransition:
-                                            transitionData && Object.keys(transitionData).length > 0
-                                        readonly property bool transitionSelected:
-                                            EditorState.selectedTransitionTrack === trackRow.trackIndex
-                                            && EditorState.selectedTransitionLeftClip === leftClipIndex
-
-                                        // Nearest later clip that abuts or overlaps this one.
-                                        readonly property int partnerIndex: {
-                                            const clips = root.tracks[trackRow.trackIndex].clips
-                                            const left = leftClip
-                                            if (!left)
-                                                return -1
-                                            var best = -1
-                                            var bestStart = 1e12
-                                            for (var i = 0; i < clips.length; i++) {
-                                                if (i === leftClipIndex)
-                                                    continue
-                                                const right = clips[i]
-                                                if (right.start < left.start)
-                                                    continue
-                                                if (right.start - (left.start + left.duration) > 0.001)
-                                                    continue
-                                                if (right.start < bestStart) {
-                                                    bestStart = right.start
-                                                    best = i
-                                                }
-                                            }
-                                            return best
-                                        }
-                                        readonly property var rightClip: partnerIndex >= 0
-                                            ? root.tracks[trackRow.trackIndex].clips[partnerIndex]
-                                            : null
-                                        readonly property bool physicallyOverlapping:
-                                            leftClip && rightClip
-                                            && rightClip.start < (leftClip.start + leftClip.duration)
-                                        readonly property real regionStart: {
-                                            if (!leftClip || !rightClip)
-                                                return 0
-                                            if (hasTransition && transitionData.start !== undefined)
-                                                return transitionData.start
-                                            return physicallyOverlapping ? rightClip.start : 0
-                                        }
-                                        readonly property real regionEnd: {
-                                            if (!leftClip || !rightClip)
-                                                return 0
-                                            if (hasTransition && transitionData.end !== undefined)
-                                                return transitionData.end
-                                            return physicallyOverlapping
-                                                   ? leftClip.start + leftClip.duration : 0
-                                        }
-                                        readonly property bool showRegion:
-                                            (trackType === "video" || trackType === "shape"
-                                             || trackType === "text")
-                                            && leftClip && rightClip
-                                            && (physicallyOverlapping || hasTransition)
-                                            && regionEnd > regionStart
-
-                                        z: 10
-                                        visible: showRegion
-                                        x: regionStart * root.pxPerSecond
-                                        // Floored to a fingertip rather than the desktop's
-                                        // 8px, so a half-second crossfade is still tappable.
-                                        width: Math.max(Theme.androidIconButtonSize,
-                                                        (regionEnd - regionStart) * root.pxPerSecond)
-                                        y: Theme.clipSelectionRingWidth
-                                        height: parent.height - Theme.clipSelectionRingWidth * 2
-
-                                        Rectangle {
-                                            anchors.fill: parent
-                                            radius: Theme.radiusSm
-                                            color: Qt.rgba(Theme.transitionOverlap.r,
-                                                           Theme.transitionOverlap.g,
-                                                           Theme.transitionOverlap.b,
-                                                           transitionRegion.transitionSelected ? 0.85
-                                                           : (transitionRegion.hasTransition ? 0.65 : 0.35))
-                                            border.width: transitionRegion.transitionSelected ? 2 : 1
-                                            border.color: Theme.transitionOverlap
-
-                                            Canvas {
-                                                anchors.fill: parent
-                                                anchors.margins: 1
-                                                opacity: 0.35
-                                                onPaint: {
-                                                    const ctx = getContext("2d")
-                                                    ctx.clearRect(0, 0, width, height)
-                                                    ctx.strokeStyle = Theme.onMedia
-                                                    ctx.lineWidth = 1
-                                                    for (var x = -height; x < width; x += 6) {
-                                                        ctx.beginPath()
-                                                        ctx.moveTo(x, height)
-                                                        ctx.lineTo(x + height, 0)
-                                                        ctx.stroke()
-                                                    }
-                                                }
-                                                onWidthChanged: requestPaint()
-                                                onHeightChanged: requestPaint()
-                                            }
-
-                                            Text {
-                                                anchors.centerIn: parent
-                                                text: transitionRegion.hasTransition
-                                                      ? (transitionRegion.transitionData.label
-                                                         ? transitionRegion.transitionData.label.charAt(0)
-                                                         : "≫")
-                                                      : "≫"
-                                                color: Theme.onMedia
-                                                font.family: Theme.fontFamily
-                                                font.pixelSize: Theme.fontSizeTiny
-                                                font.weight: Font.Bold
-                                            }
-                                        }
-
-                                        MouseArea {
-                                            anchors.fill: parent
-                                            onClicked: {
-                                                if (transitionRegion.hasTransition) {
-                                                    Haptics.select()
-                                                    EditorState.selectTransition(trackRow.trackIndex,
-                                                                                 transitionRegion.leftClipIndex)
-                                                } else {
-                                                    Haptics.confirm()
-                                                    EditorState.addTransition(trackRow.trackIndex,
-                                                                              transitionRegion.leftClipIndex,
-                                                                              "crossfade", 0.5)
-                                                }
-                                            }
-                                        }
+                                    model: EditorState.clipsModel(trackRow.trackIndex).transitionRegions
+                                    delegate: AndroidTimelineTransitionMark {
+                                        panel: root
+                                        trackIndex: trackRow.trackIndex
+                                        pxPerSecond: root.pxPerSecond
+                                        clipAreaTop: trackClipArea.y
+                                        clipAreaHeight: trackClipArea.height
                                     }
                                 }
                             }
@@ -1799,164 +1617,36 @@ Item {
                         }
                     }
 
-                    Item {
-                        id: workAreaOverlay
-                        z: 1
-                        y: root.seekHeaderHeight
-                        width: parent.width
-                        height: Math.max(root.totalTracksHeight() + Theme.trackGap,
-                                         flick.height - root.seekHeaderHeight)
-
-                        readonly property real inX: EditorState.workAreaInSeconds >= 0
-                                                   ? EditorState.workAreaInSeconds * root.pxPerSecond
-                                                   : -1
-                        readonly property real outX: EditorState.workAreaOutSeconds >= 0
-                                                    ? EditorState.workAreaOutSeconds * root.pxPerSecond
-                                                    : -1
-
-                        Rectangle {
-                            visible: EditorState.workAreaActive
-                            x: parent.inX
-                            width: Math.max(0, parent.outX - parent.inX)
-                            anchors.top: parent.top
-                            anchors.bottom: parent.bottom
-                            color: Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.08)
-                        }
-
-                        Rectangle {
-                            visible: EditorState.workAreaInSeconds >= 0
-                            x: parent.inX
-                            width: 2
-                            anchors.top: parent.top
-                            anchors.bottom: parent.bottom
-                            color: Theme.primary
-                            opacity: 0.85
-                        }
-
-                        Rectangle {
-                            visible: EditorState.workAreaOutSeconds >= 0
-                            x: parent.outX - width
-                            width: 2
-                            anchors.top: parent.top
-                            anchors.bottom: parent.bottom
-                            color: Theme.primary
-                            opacity: 0.85
-                        }
+                    AndroidTimelineWorkArea {
+                        pxPerSecond: root.pxPerSecond
+                        seekHeaderHeight: root.seekHeaderHeight
+                        tracksHeight: root.totalTracksHeight()
+                        viewHeight: flick.height
                     }
 
-                    Rectangle {
-                        visible: root.dropTrackIndex >= 0
-                        x: root.dropStartSeconds * root.pxPerSecond
-                        y: root.seekHeaderHeight + root.trackOffsetY(root.dropTrackIndex)
-                        width: root.dropDurationSeconds * root.pxPerSecond
-                        height: root.dropTrackIndex >= 0 ? root.trackHeight(root.dropTrackIndex) : 0
-                        radius: Theme.radiusSm
-                        color: Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.12)
-                        border.width: 2
-                        border.color: Theme.primary
-                        z: 5
+                    AndroidTimelineDropGhost {
+                        dropTrackIndex: root.dropTrackIndex
+                        dropStartSeconds: root.dropStartSeconds
+                        dropDurationSeconds: root.dropDurationSeconds
+                        pxPerSecond: root.pxPerSecond
+                        seekHeaderHeight: root.seekHeaderHeight
+                        trackOffsetY: root.dropTrackIndex >= 0
+                                      ? root.trackOffsetY(root.dropTrackIndex) : 0
+                        trackHeight: root.dropTrackIndex >= 0
+                                     ? root.trackHeight(root.dropTrackIndex) : 0
                     }
 
-                    // New-track indicator: a ghost lane straddling the boundary the
-                    // track would be inserted at, drawn at real track height so it
-                    // reads as a track rather than a hairline. Aiming at the top or
-                    // bottom band of a row is the only way to say "put this on its
-                    // own track" without a keyboard.
-                    Item {
-                        id: newTrackIndicator
-                        visible: root.dropCreatesNewTrack
-                        readonly property real laneHeight: {
-                            const t = EditorState.trackTypeForAsset(EditorState.draggingAssetIndex)
-                            if (t === "video") return Theme.trackHeightVideo
-                            if (t === "audio") return Theme.trackHeightAudio
-                            if (t === "shape") return Theme.trackHeightShape
-                            if (t === "subtitle") return Theme.trackHeightSubtitle
-                            return Theme.trackHeightText
-                        }
-                        x: 0
-                        y: root.seekHeaderHeight
-                           + root.newTrackBoundaryY(root.dropNewTrackIndex)
-                           - laneHeight / 2
-                        width: parent.width
-                        height: laneHeight
-                        z: 7
-
-                        Rectangle {
-                            anchors.fill: parent
-                            radius: Theme.radiusSm
-                            color: Qt.rgba(Theme.panelBackground.r, Theme.panelBackground.g,
-                                           Theme.panelBackground.b, 0.92)
-                            border.width: Theme.borderWidth
-                            border.color: Theme.primary
-                        }
-
-                        // The boundary itself, so which gap the lane is going into
-                        // is unambiguous.
-                        Rectangle {
-                            width: parent.width
-                            height: 2
-                            anchors.verticalCenter: parent.verticalCenter
-                            color: Theme.primary
-                        }
-
-                        // Where in time the clip would land, inside the lane it would
-                        // land on — the outline on an existing row is suppressed while
-                        // this is up.
-                        Rectangle {
-                            x: root.dropStartSeconds * root.pxPerSecond
-                            width: root.dropDurationSeconds * root.pxPerSecond
-                            height: parent.height
-                            radius: Theme.radiusSm
-                            color: Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.18)
-                            border.width: 2
-                            border.color: Theme.primary
-                        }
-
-                        // Pinned to the viewport: the lane spans the whole timeline,
-                        // and a label at its centre is usually off screen.
-                        Text {
-                            x: flick.contentX + Theme.spacingLg
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: qsTr("New track")
-                            color: Theme.primary
-                            font.family: Theme.fontFamily
-                            font.pixelSize: Theme.fontSizeXs
-                            font.weight: Font.Medium
-                        }
+                    AndroidTimelineNewTrackGhost {
+                        panel: root
+                        viewX: flick.contentX
                     }
 
-                    Rectangle {
-                        visible: opacity > 0
-                        opacity: root.snapGuideSeconds >= 0 ? 1 : 0
-                        x: root.snapGuideSeconds * root.pxPerSecond
-                        y: root.seekHeaderHeight
-                        width: Theme.borderWidth
-                        height: root.totalTracksHeight()
-                        color: Theme.snapGuide
-                        z: 6
-
-                        Behavior on opacity {
-                            NumberAnimation { duration: Theme.durationFast; easing.type: Theme.easing }
-                        }
-
-                        Rectangle {
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            anchors.top: parent.top
-                            anchors.topMargin: Theme.spacingSm
-                            width: snapLabel.implicitWidth + Theme.spacingMd * 2
-                            height: snapLabel.implicitHeight + Theme.spacingSm
-                            radius: Theme.radiusSm
-                            color: Theme.snapGuide
-
-                            Text {
-                                id: snapLabel
-                                anchors.centerIn: parent
-                                text: root.formatTime(root.snapGuideSeconds)
-                                color: Theme.primaryForeground
-                                font.family: Theme.monoFontFamily
-                                font.pixelSize: Theme.fontSizeTick
-                            }
-                        }
+                    AndroidTimelineSnapGuide {
+                        snapSeconds: root.snapGuideSeconds
+                        pxPerSecond: root.pxPerSecond
+                        seekHeaderHeight: root.seekHeaderHeight
+                        tracksHeight: root.totalTracksHeight()
+                        formatTime: function(seconds) { return root.formatTime(seconds) }
                     }
 
                 }
@@ -1964,4 +1654,27 @@ Item {
         }
     }
 
+    property point dragPointer
+    function setDragPointer(sceneX, sceneY) {
+        dragPointer = dragReadout.parent.mapFromItem(null, sceneX, sceneY)
+    }
+    function formatTimecode(seconds, withFrames) {
+        const fps = Math.max(1, EditorState.projectFile.projectFps())
+        const total = Math.round(Math.max(0, seconds) * fps)
+        const whole = Math.floor(total / fps)
+        const pad = (n) => (n < 10 ? "0" : "") + n
+        const hms = Math.floor(whole / 3600) + ":" + pad(Math.floor(whole / 60) % 60) + ":" + pad(whole % 60)
+        return withFrames ? hms + ":" + pad(total - whole * fps) : hms
+    }
+    function formatDelta(seconds) {
+        return (seconds < 0 ? "-" : "+") + formatTimecode(Math.abs(seconds), false)
+    }
+
+    LiveReadout {
+        id: dragReadout
+        visible: EditorState.drag.interacting && text.length > 0
+                 && ["fadeIn", "fadeOut", "trimStart", "trimEnd", "transitionResize"].indexOf(EditorState.drag.kind) >= 0
+        text: EditorState.drag.hudText
+        pointer: root.dragPointer
+    }
 }

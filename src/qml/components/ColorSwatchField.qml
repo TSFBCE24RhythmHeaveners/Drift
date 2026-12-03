@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Dialogs
 import Drift
 
 // Colour swatch that opens a picker, paired with a hex field for exact values.
@@ -11,6 +10,13 @@ Row {
     property string tooltip: qsTr("Choose colour")
     // Emitted once the user commits, never on every keystroke.
     signal edited(string value)
+    // With livePreview set, the open picker's colour is sent through previewed() inside one
+    // preview drag, so the caller can apply it without an undo step: OK commits the final colour
+    // through edited(), closing any other way reverts.
+    property bool livePreview: false
+    signal previewed(string value)
+    signal eyedropperStarted()
+    signal eyedropperEnded()
 
     spacing: 6
 
@@ -22,35 +28,14 @@ Row {
         return "#" + pad(c.a) + pad(c.r) + pad(c.g) + pad(c.b)
     }
 
-    Rectangle {
-        width: Theme.spacing3xl
-        height: Theme.spacing3xl
-        radius: Theme.radiusSm
-        anchors.verticalCenter: parent.verticalCenter
-        color: root.hex
-        border.width: swatchMouse.containsMouse ? Theme.borderWidthFocus : Theme.borderWidth
-        border.color: swatchMouse.containsMouse ? Theme.primary : Theme.panelBorder
-
-        Behavior on border.color {
-            ColorAnimation { duration: Theme.durationFast; easing.type: Theme.easing }
-        }
-
-        ThemedToolTip {
-            text: root.tooltip
-            visible: swatchMouse.containsMouse
-        }
-
-        MouseArea {
-            id: swatchMouse
-            anchors.fill: parent
-            hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
-            onClicked: {
-                Haptics.press()
-                colorDialog.selectedColor = root.hex
-                colorDialog.open()
-            }
-            onWheel: (wheel) => { wheel.accepted = false }
+    ColorSwatchButton {
+        hex: root.hex
+        tip: root.tooltip
+        onActivated: {
+            Haptics.press()
+            const dialog = colorDialogLoader.ensure()
+            dialog.selectedColor = root.hex
+            dialog.open()
         }
     }
 
@@ -58,7 +43,7 @@ Row {
         id: hexField
         width: 92
         text: root.hex
-        color: Theme.panelForeground
+        color: Theme.c.colorSwatchField.foreground
         font.family: Theme.monoFontFamily
         font.pixelSize: Theme.fontSizeSm
         // Rejects malformed input instead of silently applying a typo.
@@ -77,9 +62,38 @@ Row {
         }
     }
 
-    ColorDialog {
-        id: colorDialog
-        title: qsTr("Select Color")
-        onAccepted: root.edited(root._toHex(selectedColor))
+    LazyLoader {
+        id: colorDialogLoader
+        sourceComponent: Component {
+            ThemedColorDialog {
+                title: qsTr("Select Color")
+                property bool _live: false
+                property bool _previewing: false
+                function _endPreview() {
+                    _live = false
+                    if (_previewing) {
+                        _previewing = false
+                        EditorState.cancelPreviewDrag()
+                    }
+                }
+                onOpened: _live = root.livePreview
+                onSelectedColorChanged: {
+                    if (!_live)
+                        return
+                    if (!_previewing) {
+                        _previewing = true
+                        EditorState.beginPreviewDrag(qsTr("Edit colour"))
+                    }
+                    root.previewed(root._toHex(selectedColor))
+                }
+                onClosed: _endPreview()
+                onAccepted: {
+                    _endPreview()
+                    root.edited(root._toHex(selectedColor))
+                }
+                onEyedropperStarted: root.eyedropperStarted()
+                onEyedropperEnded: root.eyedropperEnded()
+            }
+        }
     }
 }

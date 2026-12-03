@@ -12,7 +12,9 @@
 #include <functional>
 
 class QAudioSink;
+class QTimer;
 class AudioOutputChannel;
+struct AAudioStreamStruct;
 
 namespace drift {
 
@@ -78,11 +80,15 @@ public:
 
     // Microseconds the device has actually played. Audio thread only.
     qint64 processedUSecs() const;
+    // Microseconds handed to the sink since it started, on the same scale as processedUSecs(). The
+    // gap between the two is what is still queued ahead of the next fill. Audio thread only.
+    qint64 deliveredUSecs() const;
 
 signals:
-    // The device took a different rate than the one asked for; the caller's clock and mixer have
-    // to follow it.
-    void sampleRateChanged();
+    // A new sink was opened — a different rate, a different device, or recovery from an error. Its
+    // played position starts over from zero and whatever the old one had queued is gone, so the
+    // caller's clock and mixer have to re-anchor, at sampleRate() if that moved too.
+    void sinkRebuilt();
     // Playback cannot produce sound, with a message fit to show the user.
     void errorOccurred(const QString &message);
 
@@ -97,10 +103,25 @@ private:
     void buildSink(const QAudioDevice &device, const QAudioFormat &format);
     void destroySink();
 
+    // Android, following the system default: Qt's sink pins AAudio to the device id of whatever it
+    // thinks the default is, and its device list drops USB and LE Audio headsets, so those never
+    // got sound (#391). An AAudio stream with no device set lets Android route it instead.
+    bool useNativeStream() const;
+    // Audio thread only. Returns the format the stream opened with, invalid on failure.
+    QAudioFormat openNativeStream(int preferredRate);
+    void startNativeStream();
+    void pumpNativeStream();
+    void onNativeStreamError(int error);
+
     QMediaDevices m_mediaDevices;
     QThread m_thread;
     AudioPullDevice *m_pull = nullptr;
     QAudioSink *m_sink = nullptr;
+    // Audio thread only, Android.
+    AAudioStreamStruct *m_stream = nullptr;
+    QTimer *m_pump = nullptr;
+    qint64 m_readBase = 0;
+    QByteArray m_bytes;
     FillCallback m_fill;
 
     QByteArray m_requestedId;  // owner thread
@@ -116,5 +137,6 @@ private:
     // Audio thread only, written when the sink is built.
     QAudioFormat m_format;
     bool m_direct = true; // format is float stereo, so the callback can fill the sink buffer
+    qint64 m_deliveredFrames = 0;
     QVector<float> m_scratch;
 };

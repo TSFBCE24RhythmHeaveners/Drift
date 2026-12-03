@@ -1,9 +1,6 @@
 import QtQuick
 import QtQuick.Controls.Basic
 import Drift
-import ".."
-import "."
-
 // Shapes tab. Shapes used to be a page inside the Stickers tab, where they came
 // and went with the sticker addon and had no room for categories of their own.
 Item {
@@ -12,189 +9,150 @@ Item {
     // A clip landed on the timeline. The phone shell closes the sheet on this —
     // the thing you came for is behind it.
     signal added()
+    // Set by the phone's add page: tap adds, hold opens the card menu, and the last pick is marked.
+    property bool pickerMode: false
+    property var headerTabs: []
+    property string headerTabId: ""
+    signal headerTabSelected(string tabId)
+    property string pickedId: ""
 
-    readonly property string favoritesId: "__favorites__"
     readonly property var categories: EditorState.builtinShapeCategories()
-    readonly property var allShapes: EditorState.builtinShapes()
-    property string activeCategory: categories.length > 0 ? categories[0].id : ""
+    // The section at the top of the grid; showCategory() scrolls to one.
+    readonly property string activeCategory: shapeGrid.currentSectionId
+    function showCategory(id) { shapeGrid.scrollToSection(id) }
+    // Bumped when the library changes, so the lists are read again.
+    property int userShapesTick: 0
+    readonly property var allShapes: { void userShapesTick; return EditorState.builtinShapes() }
+    readonly property bool hasUserShapes: allShapes.some(s => s.user === true)
+    property alias searchText: search.text
     readonly property string query: search.text.trim().toLowerCase()
-    property int favoritesTick: 0
-
     Connections {
         target: EditorState
-        function onAssetFavoritesChanged() {
-            root.favoritesTick++
-        }
+        function onUserShapesChanged() { root.userShapesTick++ }
     }
 
-    readonly property var currentShapes: {
-        void root.favoritesTick
-        const q = root.query
-        if (q.length > 0) {
-            return root.allShapes.filter(function(s) {
-                const label = (s.label || "").toLowerCase()
-                const id = (s.id || "").toLowerCase()
-                return label.indexOf(q) >= 0 || id.indexOf(q) >= 0
-            })
-        }
-        if (root.activeCategory === root.favoritesId) {
-            return root.allShapes.filter(function(s) {
-                return EditorState.isAssetFavorite("shapes", s.id)
-            })
-        }
-        return root.allShapes.filter(function(s) { return s.category === root.activeCategory })
+    function importSvg() {
+        const url = FileDialogs.openFile(qsTr("Import SVG"), [qsTr("SVG images (*.svg)")])
+        if (url.toString().length > 0)
+            EditorState.importSvgToLibrary(url)
     }
 
     Column {
         anchors.fill: parent
         spacing: 0
 
-        Item {
-            width: 1
-            height: Theme.pagePadding
-        }
-
-        ThemedTextField {
+        AssetSearchBar {
             id: search
-            width: parent.width - Theme.pagePadding * 2
-            x: Theme.pagePadding
+            tabs: root.headerTabs
+            currentTabId: root.headerTabId
+            onTabSelected: tabId => root.headerTabSelected(tabId)
             placeholderText: qsTr("Search shapes")
-            font.family: Theme.fontFamily
+            historyKey: "shapes"
+
+            IconButton {
+                visible: Theme.phone && root.pickerMode
+                glyph: Theme.icons.penTool
+                variant: "text"
+                tooltip: qsTr("Draw a line or custom shape")
+                onClicked: EditorState.preview.shapePathMode = "draw"
+            }
         }
 
         Item {
+            id: chipsGap
             width: 1
-            height: Theme.spacingMd
+            height: Theme.phone ? 0 : Theme.spacingSm
+        }
+
+        Row {
+            id: toolbar
+            x: Theme.pagePadding
+            width: parent.width - Theme.pagePadding * 2
+            visible: !(Theme.phone && root.pickerMode)
+            height: visible ? implicitHeight + Theme.spacingSm : 0
+            spacing: Theme.spacingSm
+
+            ThemedButton {
+                variant: "secondary"
+                glyph: Theme.icons.penTool
+                text: qsTr("Draw")
+                tooltip: qsTr("Draw a line or custom shape")
+                onClicked: EditorState.preview.shapePathMode = "draw"
+            }
+            ThemedButton {
+                variant: "secondary"
+                visible: !root.pickerMode
+                glyph: Theme.icons.upload
+                text: qsTr("Import SVG")
+                tooltip: qsTr("Add an SVG file to My shapes")
+                onClicked: root.importSvg()
+            }
+        }
+
+        Text {
+            id: userHint
+            visible: !root.pickerMode && !root.hasUserShapes && root.query.length === 0
+            x: Theme.pagePadding
+            width: parent.width - Theme.pagePadding * 2
+            height: visible ? implicitHeight + Theme.spacingSm : 0
+            text: qsTr("My shapes: draw or import a shape, then Save to My shapes.")
+            color: Theme.c.shapesTab.foregroundMuted
+            font.family: Theme.fontFamily
+            font.pixelSize: Theme.fontSizeXs
+            wrapMode: Text.WordWrap
         }
 
         AssetCategoryChips {
             id: categoryChips
+            flickable: shapeGrid
             width: parent.width
-            categories: root.categories
+            sections: shapeGrid.visibleSections
             activeCategory: root.activeCategory
             searching: root.query.length > 0
-            onCategoryActivated: (categoryId) => root.activeCategory = categoryId
+            onCategoryActivated: (categoryId) => shapeGrid.scrollToSection(categoryId)
         }
 
-        Flickable {
+        Item {
             width: parent.width
-            height: Math.max(0, parent.height - Theme.pagePadding - search.height
-                             - Theme.spacingMd - categoryChips.height)
-            contentHeight: Math.max(emptySearchHint.height, shapeGrid.height) + Theme.pagePadding * 2
-            clip: true
-            ScrollBar.vertical: AppScrollBar { }
+            height: Math.max(0, parent.height - search.height - chipsGap.height - toolbar.height - userHint.height - categoryChips.height)
 
             Text {
                 id: emptySearchHint
                 x: Theme.pagePadding
                 y: Theme.pagePadding
                 width: parent.width - Theme.pagePadding * 2
-                visible: root.currentShapes.length === 0
-                text: root.query.length > 0
-                      ? qsTr("No shapes match “%1”.").arg(search.text.trim())
-                      : (root.activeCategory === root.favoritesId
-                         ? qsTr("No favorites yet. Star shapes to save them here.")
-                         : qsTr("Nothing in this category."))
-                color: Theme.mutedForeground
+                visible: shapeGrid.itemCount === 0
+                text: qsTr("No shapes match “%1”.").arg(search.text.trim())
+                color: Theme.c.shapesTab.foregroundMuted
                 font.family: Theme.fontFamily
                 font.pixelSize: Theme.fontSizeSm
                 wrapMode: Text.WordWrap
             }
 
-            Grid {
+            FontMetrics {
+                id: labelMetrics
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.fontSizeCard
+            }
+
+            SectionedAssetGrid {
                 id: shapeGrid
-                x: Theme.pagePadding
-                y: Theme.pagePadding
-                width: parent.width - Theme.pagePadding * 2
-                visible: root.currentShapes.length > 0
-                columns: Math.max(1, Math.floor((width + Theme.assetCardGap) / (Theme.assetCardWidth + Theme.assetCardGap)))
-                columnSpacing: Theme.assetCardGap
-                rowSpacing: Theme.assetCardGap
-
-                Repeater {
-                    model: root.currentShapes
-                    delegate: Column {
-                        id: shapeCard
-                        required property var modelData
-                        width: Theme.assetCardWidth
-                        spacing: Theme.spacingSm
-
-                        opacity: shapeDrag.active ? 0.85 : 1
-                        scale: shapeDrag.active ? 1.04 : 1.0
-
-                        Behavior on opacity {
-                            NumberAnimation { duration: Theme.durationFast; easing.type: Theme.easing }
-                        }
-                        Behavior on scale {
-                            NumberAnimation { duration: Theme.durationFast; easing.type: Theme.easing }
-                        }
-
-                        Drag.active: shapeDrag.active
-                        Drag.dragType: Drag.Automatic
-                        Drag.supportedActions: Qt.CopyAction
-                        Drag.keys: ["application/x-drift-shape"]
-                        Drag.mimeData: { "application/x-drift-shape": shapeCard.modelData.id }
-
-                        Rectangle {
-                            width: Theme.assetCardWidth
-                            height: Theme.assetCardWidth
-                            radius: Theme.radiusSm
-                            color: shapeHover.hovered ? Theme.popoverHover : Theme.panelAccent
-
-                            Behavior on color {
-                                ColorAnimation { duration: Theme.durationFast; easing.type: Theme.easing }
-                            }
-
-                            ShapePreview {
-                                anchors.fill: parent
-                                anchors.margins: Theme.pagePadding
-                                shapeKind: shapeCard.modelData.id
-                            }
-
-                            HoverHandler {
-                                id: shapeHover
-                                cursorShape: Qt.PointingHandCursor
-                            }
-
-                            ThemedToolTip {
-                                text: qsTr("%1 — click to add, or drag to the timeline").arg(shapeCard.modelData.label)
-                                visible: shapeHover.hovered
-                            }
-
-                            TapHandler {
-                                onTapped: {
-                                    EditorState.addShapeClip(shapeCard.modelData.id, -1)
-                                    root.added()
-                                }
-                            }
-                            DragHandler {
-                                id: shapeDrag
-                                target: null
-                                // Touch adds at the playhead and closes the sheet; a
-                                // platform drag has no gesture there and only competes
-                                // with the tap for the grab.
-                                enabled: !Theme.touchUi
-                                acceptedButtons: Qt.LeftButton
-                            }
-
-                            AssetFavoriteButton {
-                                anchors.right: parent.right
-                                anchors.top: parent.top
-                                anchors.margins: 3
-                                tabId: "shapes"
-                                itemId: shapeCard.modelData.id
-                            }
-                        }
-
-                        Text {
-                            width: parent.width
-                            text: modelData.label
-                            color: Theme.mutedForeground
-                            font.family: Theme.fontFamily
-                            font.pixelSize: Theme.fontSizeCard
-                            horizontalAlignment: Text.AlignHCenter
-                            elide: Text.ElideRight
-                        }
+                anchors.fill: parent
+                visible: itemCount > 0
+                items: root.allShapes
+                categories: root.categories
+                favoritesKind: "shapes"
+                isMine: function(item) { return item.user === true }
+                mineLabel: qsTr("My shapes")
+                query: root.query
+                cellHeight: cardSize + Theme.spacingSm + Math.ceil(labelMetrics.height) + Theme.assetCardGap
+                cardDelegate: ShapePresetCard {
+                    cardSize: shapeGrid.cardSize
+                    pickerMode: root.pickerMode
+                    picked: root.pickerMode && root.pickedId === modelData.id
+                    onAdded: {
+                        root.pickedId = modelData.id
+                        root.added()
                     }
                 }
             }

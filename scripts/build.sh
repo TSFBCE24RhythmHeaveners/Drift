@@ -14,6 +14,10 @@
 #   ANDROID_NDK_ROOT the NDK version the Qt kit was built against, NOT simply the newest installed.
 #                    Mixing NDK majors between Qt, FFmpeg and the app produces libc++ symbol
 #                    errors and dlopen failures that get misattributed to something else.
+#   DRIFT_CHANNEL               stable (default) or nightly; sets the reported version string
+#   DRIFT_BUILD_ID              nightly build stamp, YYYYMMDD.<short sha>
+#   DRIFT_DISTRIBUTION          package type reported to the marketplace: android-github,
+#                               android-play, or source (default, local builds)
 #   DRIFT_ANDROID_PACKAGE_NAME  application id (default org.cutwire.drift.debug for a local
 #                               non-Release build, org.cutwire.drift for Release; CI uses .ci)
 #   DRIFT_ANDROID_APP_NAME      launcher label (default "Drift Debug" / "Drift", same rule)
@@ -69,6 +73,11 @@ else
     : "${DRIFT_ANDROID_PACKAGE_NAME:=org.cutwire.drift.debug}"
     : "${DRIFT_ANDROID_APP_NAME:=Drift Debug}"
 fi
+# The package id and launcher label are set independently above, so the channel here only
+# decides the version string the app reports (0.7.0-nightly.<stamp>).
+: "${DRIFT_CHANNEL:=stable}"
+: "${DRIFT_BUILD_ID:=}"
+: "${DRIFT_DISTRIBUTION:=source}"
 : "${QT_ANDROID_ABIS:=$ABI}"
 : "${BUILD_AAB:=0}"
 : "${SKIP_APK:=0}"
@@ -101,6 +110,10 @@ for _abi in "${_abis[@]}"; do
         echo "==> no prebuilt dependencies for $_abi; building them first"
         "$ROOT/third_party/build-android.sh" "$_abi"
     fi
+    if [ ! -f "$ROOT/third_party/prebuilt/skia/android-$_abi/SkiaConfig.cmake" ]; then
+        echo "==> no prebuilt Skia for $_abi; building it first"
+        "$ROOT/third_party/build-skia.sh" "android-$_abi"
+    fi
 done
 
 # --- configure and build -----------------------------------------------------
@@ -112,8 +125,13 @@ CMAKE_ARGS=(
     -DANDROID_NDK_ROOT="$ANDROID_NDK_ROOT"
     -DQT_ANDROID_ABIS="$QT_ANDROID_ABIS"
     -DDRIFT_BUNDLE_ONNXRUNTIME=OFF
+    -DDRIFT_BUNDLE_CORE_PACKAGES_ONLY=ON
+    -DDRIFT_WITH_SKIA=ON
     -DDRIFT_ANDROID_PACKAGE_NAME="$DRIFT_ANDROID_PACKAGE_NAME"
     -DDRIFT_ANDROID_APP_NAME="$DRIFT_ANDROID_APP_NAME"
+    -DDRIFT_CHANNEL="$DRIFT_CHANNEL"
+    -DDRIFT_BUILD_ID="$DRIFT_BUILD_ID"
+    -DDRIFT_DISTRIBUTION="$DRIFT_DISTRIBUTION"
 )
 if [ -n "${DRIFT_ANDROID_VERSION_CODE:-}" ]; then
     CMAKE_ARGS+=(-DDRIFT_ANDROID_VERSION_CODE="$DRIFT_ANDROID_VERSION_CODE")

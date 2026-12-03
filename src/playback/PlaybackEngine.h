@@ -1,22 +1,31 @@
 #pragma once
 
-#include "AudioOutputChannel.h"
-#include "CompositorService.h"
-#include "PlaybackClock.h"
-#include "PlaybackStats.h"
-#include "core/Project.h"
-#include "core/Time.h"
-#include "engine/AudioMixer.h"
-#include "engine/audio/ClipAudioRetimer.h"
+#include "playback/preview/CompositorService.h"
+#include "playback/PlaybackClock.h"
+#include "playback/stats/PlaybackStats.h"
+#include "core/project/Project.h"
+#include "core/base/Time.h"
+#include "engine/audio/AudioMixer.h"
+#include "engine/audio/dsp/ClipAudioRetimer.h"
 
+#include <memory>
+#include <QElapsedTimer>
 #include <QImage>
 #include <QMutex>
+#include <QSet>
 #include <QObject>
 #include <QTimer>
 
 #include <atomic>
 
+namespace drift {
+class BakeIndex;
+class BakeReaderPool;
+}
+class AudioOutputChannel;
+
 // Audio-master playback: mixes timeline audio and composites preview frames off the GUI thread.
+
 class PlaybackEngine : public QObject
 {
     Q_OBJECT
@@ -27,6 +36,8 @@ class PlaybackEngine : public QObject
     Q_PROPERTY(QSize previewTextureSize READ previewTextureSize NOTIFY currentFrameChanged)
     Q_PROPERTY(QImage previewImage READ previewImage NOTIFY currentFrameChanged)
     Q_PROPERTY(bool hasFrame READ hasFrame NOTIFY currentFrameChanged)
+    // The bake the Camera frame was read from, empty when it was composited live.
+    Q_PROPERTY(QString currentFrameBakeId READ currentFrameBakeId NOTIFY currentFrameChanged)
     // hasFrame alone cannot tell "the playhead is over a gap" from "the GPU
     // compositor never started", and the preview used to report the second as the
     // first. These carry the difference. The status is a stable id, not a
@@ -39,6 +50,9 @@ class PlaybackEngine : public QObject
     Q_PROPERTY(QString previewQuality READ previewQuality WRITE setPreviewQuality NOTIFY previewQualityChanged)
     Q_PROPERTY(double playbackRate READ playbackRate WRITE setPlaybackRate NOTIFY playbackRateChanged)
     Q_PROPERTY(QString decodeMode READ decodeMode WRITE setDecodeMode NOTIFY decodeModeChanged)
+    Q_PROPERTY(QVariantList decodeModes READ decodeModes NOTIFY decodeModesChanged)
+    Q_PROPERTY(bool useProxies READ useProxies WRITE setUseProxies NOTIFY useProxiesChanged)
+    Q_PROPERTY(int proxySize READ proxySize WRITE setProxySize NOTIFY proxySizeChanged)
     // Live playback counters for the diagnostics report and the preview overlay. Constant
     // because the block itself is owned here for the engine's lifetime; its contents change.
     Q_PROPERTY(PlaybackStats *stats READ stats CONSTANT)
@@ -48,11 +62,49 @@ public:
     ~PlaybackEngine() override;
 
     void setProject(drift::Project *project);
+    // The project the engine already points at was edited in place. setProject(sameProject) was
+    // the only way to say so, and it round-tripped through AudioMixer::setProject (a no-op for an
+    // unchanged pointer) and invalidated the compositor snapshot twice. Coalesces every edit
+    // delivered in one event-loop turn into a single composite request.
+    void notifyProjectEdited();
+    // Preview-only bypass of catalog effects on the given clips. See CompositorService.
+    void setPreviewPatch(std::function<void(drift::Project &)> patch);
+    void setPreviewEffectBypass(const QSet<QString> &clipIds, const QSet<QString> &catalogIds);
+    // Publishes the committed bake index of the open project (null index: no bakes). Redraws the
+    // current frame. Exporters take the same pool through bakeReaderPool().
+    void setBakeIndex(const QString &path, std::shared_ptr<const drift::BakeIndex> index);
+    std::shared_ptr<drift::BakeReaderPool> bakeReaderPool() const { return m_bakePool; }
+    QString currentFrameBakeId() const;
+    // Reference-counted: the preview reads a small copy of each frame back while any scope is open.
+    void acquireScopes();
+    void releaseScopes();
     void setPlayheadUs(drift::TimeUs us);
+    // A scrub gesture is under way: seeks in between show approximate frames (see
+    // RenderOptions::approximateSeek), and the exact one is drawn when the finger rests or the
+    // gesture ends.
+    void beginScrub();
+    void endScrub();
+    bool isScrubbing() const { return m_scrubbing; }
+    // setPlayheadUs without the composite, for a caller whose edit already schedules one.
+    void resyncAudioAt(drift::TimeUs us);
     drift::TimeUs playheadUs() const { return m_playheadUs; }
 
     void setLoopWorkArea(bool enabled) { m_loopWorkArea = enabled; }
     bool loopWorkArea() const { return m_loopWorkArea; }
+
+    // Loops playback inside [startUs, endUs) and beats the work-area loop while set.
+    void setPreviewRange(drift::TimeUs startUs, drift::TimeUs endUs)
+    {
+        m_previewRangeStartUs = startUs;
+        m_previewRangeEndUs = endUs;
+    }
+    void clearPreviewRange() { m_previewRangeStartUs = m_previewRangeEndUs = 0; }
+    bool hasPreviewRange() const { return m_previewRangeEndUs > m_previewRangeStartUs; }
+    drift::TimeUs previewRangeStartUs() const { return m_previewRangeStartUs; }
+    drift::TimeUs previewRangeEndUs() const { return m_previewRangeEndUs; }
+
+    void setVoiceoverRecording(bool rec) { m_voiceoverRecording = rec; }
+    bool isVoiceoverRecording() const { return m_voiceoverRecording; }
 
     int previewTextureId() const;
     QSize previewTextureSize() const;
@@ -60,6 +112,8 @@ public:
     // graph (see GpuFrameTexture). Null whenever the texture path above is usable.
     QImage previewImage() const;
     bool hasFrame() const;
+    // The frame last published for a stream. previewTextureId/Size/Image above are the Camera's.
+    GpuFrameTexture previewFrame(PreviewStream stream) const;
     bool gpuCompositorReady() const { return m_gpuStatusId == QStringLiteral("ready"); }
     // "unknown" until the first probe runs, so the UI can hold off rather than
     // flash a failure during startup.
@@ -83,9 +137,17 @@ public:
     // clip. A backend this machine does not have resolves back to "auto".
     QString decodeMode() const;
     void setDecodeMode(const QString &mode);
-    // Picker model: {id, label} rows, hardware entries only for backends that open
-    // here. Not a constant — it depends on the GPU and driver the app started with.
-    Q_INVOKABLE QVariantList decodeModes() const;
+    // Picker model: {id, label, warn, note} rows, hardware entries only for backends that open
+    // here. `warn` marks a backend that decodes on a GPU other than the one drawing, and `note`
+    // is the sentence explaining it. A property rather than a plain call because the verdict
+    // needs the GL context, which may come up after the picker is built.
+    QVariantList decodeModes() const;
+    // Preview proxies (ReverseProxyCache preview entries). proxySize is the proxy's short side:
+    // 360, 540, 720 or 1080. Proxies built at another size stop matching until rebuilt.
+    bool useProxies() const;
+    void setUseProxies(bool use);
+    int proxySize() const;
+    void setProxySize(int shortSide);
 
     PlaybackStats *stats() { return &m_stats; }
     const PlaybackStats *stats() const { return &m_stats; }
@@ -95,7 +157,13 @@ public:
     Q_INVOKABLE void play();
     Q_INVOKABLE void pause();
     Q_INVOKABLE void refreshFrame();
-    Q_INVOKABLE void setPreviewRenderSize(int width, int height);
+    // `stream` is a PreviewStream. The two-argument form sizes the Camera stream.
+    Q_INVOKABLE void setPreviewRenderSize(int width, int height) { setPreviewRenderSize(0, width, height); }
+    Q_INVOKABLE void setPreviewRenderSize(int stream, int width, int height);
+    // The Camera stream is always on. The Editor stream only renders while a 3D viewport shows
+    // it, so it costs nothing otherwise.
+    Q_INVOKABLE void setStreamEnabled(int stream, bool enabled);
+    bool streamEnabled(PreviewStream stream) const { return m_streams[int(stream)].enabled; }
     // Restart the composite tick from the current project fps and rate. Playback
     // samples `m_project` live, but the QTimer interval is snapped at play().
     void syncDisplayCadence();
@@ -109,12 +177,33 @@ public:
     // test, or before the item enters a scene — which falls the engine back to the timer.
     void setDisplayRefreshRate(double hz);
 
-    // Id of the text clip currently edited in place on the preview; that clip is
-    // omitted from the composited frame so the QML inline editor stands in for it.
-    void setEditingClipId(const QString &id);
+    // The inline text editor's caret, selection and preedit; an empty clipId clears it. The edited
+    // clip's text itself reaches the compositor through the project like any edit; a caller that is
+    // about to notifyProjectEdited() anyway passes refresh = false to render once.
+    // The preview's current render scale (canvas px per project px), for layouts that must match it.
+    double previewRenderScale() const { return playbackRenderOptions().previewScale; }
+    void setTextEditDecor(const FrameCompositor::RenderOptions::TextEditDecor &decor, bool refresh = true);
+    // The preview's mask view of one clip; an Off mode clears it.
+    void setMaskView(const FrameCompositor::RenderOptions::MaskView &view);
+    // The free viewpoint a stream renders from; inactive renders the camera's picture.
+    void setStreamEditorView(PreviewStream stream, const FrameCompositor::RenderOptions::EditorView &view);
+    // The panel's size in device px, as the preview last reported it.
+    QSize previewRenderSize(PreviewStream stream = PreviewStream::Camera) const
+    {
+        const Stream &s = m_streams[int(stream)];
+        return QSize(s.renderWidth, s.renderHeight);
+    }
 
     // Empty id follows the system default. Applied to the sink immediately.
-    void setAudioDeviceId(const QByteArray &id) { m_audio.setDeviceId(id); }
+    void setAudioDeviceId(const QByteArray &id);
+
+    QPair<float, float> trackAudioLevels(int trackIndex) const;
+    QPair<float, float> masterAudioLevels() const;
+    QList<float> takeMeterPeaks(const QList<int> &trackIndexes) const;
+    void setMasterVolume(double vol);
+    double masterVolume() const;
+    void setMasterMuted(bool muted);
+    bool masterMuted() const;
 
 signals:
     // Playback cannot produce sound; carries a message meant for the user.
@@ -122,53 +211,93 @@ signals:
     // A reader hit a driver failure and went sticky-software. `backendName` is the
     // backend the user pinned, empty when Auto chose it.
     void hardwareDecodeFellBack(const QString &backendName);
+    // A pinned hardware backend is decoding, but its frames are reaching OpenGL through system
+    // memory rather than staying on the GPU. `note` explains why in the user's terms when the
+    // two GPUs could be named; `reason` is the importer's own words, for the debug report.
+    void zeroCopyUnavailable(const QString &note, const QString &reason);
     // The GPU compositor will not come up on this machine. Fires once per session;
     // `statusId` is drift::gl::statusId(), `detail` the raw GL version and renderer.
     void gpuCompositorUnavailable(const QString &statusId, const QString &detail);
 
     void gpuCompositorStatusChanged();
+    // The Camera stream's frame changed.
     void currentFrameChanged();
+    // Any stream's frame changed; `stream` is a PreviewStream.
+    void streamFrameChanged(int stream);
+    void scopeFrame(const QImage &image);
     void playingChanged();
     void previewQualityChanged();
     void playbackRateChanged();
     void decodeModeChanged();
+    void decodeModesChanged();
+    void useProxiesChanged();
+    void proxySizeChanged();
     void playheadUsChanged(quint64 us);
 
 private:
     int fillAudio(float *buffer, int sampleCount);
     void ensureAudioSink();
-    void onAudioSampleRateChanged();
-    void onPlayheadTick();
+    void onAudioSinkRebuilt();
+    // Reads the clock and publishes the playhead when it has crossed into a new project frame.
+    void advancePlayhead();
+    void emitPlayhead();
+    // Hands the mixer the compositor's current project snapshot, so the audio thread never reads
+    // the live project the GUI thread is editing.
+    void pushAudioSnapshot();
+
+public:
+    // The immutable copy the compositor is reading (made now if an edit invalidated it), for other
+    // readers off the GUI thread. Null when `project` is not the one being played.
+    std::shared_ptr<const drift::Project> projectSnapshot(const drift::Project *project);
+
+private:
     void onCompositeTick();
     // Pick the frame that should be on screen at the next swap and ask for it, unless it is
     // the one already requested.
     void requestFrameForPresentation();
     // Interval between refreshes, or 0 when the refresh rate is unknown.
     qint64 refreshIntervalNs() const;
-    void onFrameReady(const GpuFrameTexture &frame);
+    void onFrameReady(int stream, const GpuFrameTexture &frame);
+    // Asks for `timeUs` on every enabled stream.
+    void requestStreams(drift::TimeUs timeUs);
     void checkEndOfTimeline(drift::TimeUs timeUs);
     void checkHardwareFallback();
+    void checkZeroCopyFallback();
     void probeGpuCompositor();
     bool isAutoQuality() const { return m_previewQuality == QStringLiteral("auto"); }
     bool shouldLoopWorkArea(drift::TimeUs *loopInOut, drift::TimeUs *loopOutOut) const;
     drift::TimeUs frameStepUs() const;
-    FrameCompositor::RenderOptions playbackRenderOptions() const;
+    FrameCompositor::RenderOptions playbackRenderOptions(PreviewStream stream = PreviewStream::Camera) const;
 
     drift::Project *m_project = nullptr;
     PlaybackClock m_clock;
     CompositorService m_compositor;
     PlaybackStats m_stats;
     AudioMixer m_mixer;
-    AudioOutputChannel m_audio;
-    QTimer m_playheadTimer;
+    std::unique_ptr<AudioOutputChannel> m_audio;
     QTimer m_compositeTimer;
+    QTimer m_editRefreshTimer;
+    QTimer m_scrubSettleTimer;
+    bool m_scrubbing = false;
+    int m_scrubSeeks = 0;
     QTimer m_gpuProbeTimer;
     int m_gpuProbeAttempts = 0;
     bool m_gpuUnavailableNotified = false;
     QString m_gpuStatusId = QStringLiteral("unknown");
     QString m_gpuStatusDetail;
-    GpuFrameTexture m_currentFrame;
+    struct Stream
+    {
+        bool enabled = false;
+        GpuFrameTexture frame;
+        FrameCompositor::RenderOptions::EditorView editorView;
+        int renderWidth = 0;
+        int renderHeight = 0;
+    };
+    std::shared_ptr<drift::BakeReaderPool> m_bakePool;
+    Stream m_streams[kPreviewStreamCount];
     mutable QMutex m_frameMutex;
+    int m_scopeConsumers = 0;
+    QElapsedTimer m_scopeTimer;
     drift::TimeUs m_playheadUs = 0;
     std::atomic<bool> m_playing = false;
     // Auto, not full. Auto is full quality plus the adaptive ratchet in CompositorService,
@@ -181,6 +310,9 @@ private:
     // Baseline for ClipReader's process-wide fallback counter, so the notice fires on
     // a new fallback rather than on every frame after the first one.
     quint64 m_hwFallbackCount = 0;
+    // One zero-copy notice per decode-mode choice: the upload path is sampled per composited
+    // frame, and every frame after the first would say the same thing.
+    bool m_zeroCopyWarned = false;
     // Not persisted, unlike quality: a session left at 4x would otherwise come back at 4x
     // with nothing to explain why playback runs away.
     double m_playbackRate = 1.0;
@@ -188,9 +320,8 @@ private:
     // a restart by bumping the generation below rather than reaching into its state.
     drift::ClipAudioRetimer m_rateRetimer;
     std::atomic<quint64> m_audioStreamGeneration{1};
-    QString m_editingClipId;
-    int m_previewRenderWidth = 0;
-    int m_previewRenderHeight = 0;
+    FrameCompositor::RenderOptions::TextEditDecor m_textEditDecor;
+    FrameCompositor::RenderOptions::MaskView m_maskView;
     // Display cadence. The refresh rate comes from the window's screen and is 0 until one
     // exists; m_lastDisplayTickNs is what tells the watchdog timer whether the display is
     // still producing frames, and m_lastRequestedFrameUs quantises requests onto the
@@ -198,12 +329,22 @@ private:
     double m_refreshRate = 0.0;
     qint64 m_lastDisplayTickNs = 0;
     drift::TimeUs m_lastRequestedFrameUs = -1;
+    drift::TimeUs m_lastEmittedFrameUs = -1;
+    // The snapshot the mixer is reading, and the one before it. Holding the previous one until the
+    // next swap means the audio thread's own reference is never the last, so a whole project is
+    // never freed inside an audio callback.
+    std::shared_ptr<const drift::Project> m_audioSnapshot;
+    std::shared_ptr<const drift::Project> m_retiredAudioSnapshot;
     // The rate the sink negotiated, which is what the mixer renders at and what the clock counts
     // samples in — not necessarily the project's rate, since the device has the final say.
     int m_sampleRate = 48000;
     bool m_loopWorkArea = false;
+    drift::TimeUs m_previewRangeStartUs = 0;
+    drift::TimeUs m_previewRangeEndUs = 0;
+    bool m_voiceoverRecording = false;
     // processedUSecs() is cumulative from QAudioSink::start(), not from the last clock reset.
-    // Subtracting this (captured whenever the clock is re-anchored) keeps a seek from landing
-    // at seekTarget + time-since-play instead of seekTarget.
+    // This is where the current stream's first sample sits in the sink's output, captured on the
+    // first fill of each stream generation. Audio thread only.
     qint64 m_sinkPlayedUsOffset = 0;
+    quint64 m_anchoredGeneration = 0;
 };

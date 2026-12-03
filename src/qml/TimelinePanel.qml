@@ -2,14 +2,18 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Window
 import Drift
-import "components"
-import "components/timeline"
-
+import "components/timeline/TimelineWheel.js" as TimelineWheel
 PanelFrame {
     id: root
 
+    // Keyframe lane height the user dragged to; session-only, kept here because the graph
+    // itself is unloaded whenever no clip or no keyframe tab is selected.
+    property real keyframeLaneHeight: 88
+
     property real zoom: 1.0
-    property string propertiesTab: ""
+    property bool keyframesTab: false
+    // Set by PanelPool while the Audio Mixer panel is on screen; the built-in strip steps aside.
+    property bool externalMixerShown: false
 
     // Timeline tool mode (CapCut-style exclusive modes). One of:
     //   ""          Select — normal editing (toolbar pointer / V)
@@ -38,6 +42,33 @@ PanelFrame {
     // state lives here rather than in the backend, so Main.qml dispatches them
     // alongside Escape, which exits the tool without clearing the selection.
 
+    function trackNameAt(i) {
+        return trackLabelsArea.trackNameAt(i)
+    }
+
+    function fitTracksToPanel(area) {
+        let scaled = 0
+        let fixed = 0
+        let rows = 0
+        for (let i = 0; i < tracks.length; ++i) {
+            if (!trackOccupiesARow(i))
+                continue
+            const lanes = trackLanesPx(i)
+            scaled += trackHeight(i) - lanes
+            fixed += lanes
+            ++rows
+        }
+        if (scaled <= 0)
+            return
+        const factor = (area.height - fixed - Math.max(0, rows - 1) * Theme.trackGap) / scaled
+        if (factor <= 0)
+            return
+        for (let i = 0; i < tracks.length; ++i) {
+            if (trackOccupiesARow(i))
+                EditorState.setTrackHeightScale(i, (tracks[i].heightScale || 1) * factor)
+        }
+    }
+
     // Y offset of a track row within the track column (excludes ruler/bookmark).
     function trackOffsetY(index) {
         var cursor = 0
@@ -59,9 +90,18 @@ PanelFrame {
     readonly property real minZoom: 0.0001
     readonly property real maxZoom: 40.0
     readonly property real pxPerSecond: Theme.pixelsPerSecondBase * zoom
+    onPxPerSecondChanged: EditorState.setSnapRadius(8, pxPerSecond)
+    Component.onCompleted: {
+        TouchDrag.registerTarget(root)
+        EditorState.setSnapRadius(8, pxPerSecond)
+    }
+    Component.onDestruction: TouchDrag.unregisterTarget(root)
     // Exposed for clip filmstrip viewport culling (Flickable ids are local).
     readonly property real timelineViewX: flick.contentX
     readonly property real timelineViewW: flick.width
+    // Exposed so the overview strip can clamp its scroll target without
+    // duplicating the Flickable's contentWidth formula.
+    readonly property real timelineContentWidth: flick.contentWidth
 
     // Fit the whole project (plus end pad) into the timeline viewport.
     function fitZoom() {
@@ -125,6 +165,116 @@ PanelFrame {
     }
     readonly property var tracks: EditorState.tracks
     readonly property real playheadSeconds: EditorState.playheadSeconds
+    // What the scene-graph clip renderer reads from this panel, bound once here instead of once
+    // per clip.
+    TimelineViewState {
+        id: timelineViewState
+        viewX: root.timelineViewX
+        viewW: root.timelineViewW
+        pxPerSecond: root.pxPerSecond
+        touchMode: false
+        multiSelectActive: root.multiSelectActive === true
+        totalTracksHeight: root.totalTracksHeightCached
+        moveFollowActive: root.moveFollowActive
+        moveLeaderTrack: root.moveLeaderTrack
+        moveLeaderClip: root.moveLeaderClip
+        moveFollowDeltaX: root.moveFollowDeltaX
+        moveFollowDeltaY: root.moveFollowDeltaY
+        trimFollowActive: root.trimFollowActive
+        trimFollowLinkId: root.trimFollowLinkId
+        trimFollowClipId: root.trimFollowClipId
+        trimFollowStart: root.trimFollowStart
+        trimFollowDuration: root.trimFollowDuration
+        trimFollowIn: root.trimFollowIn
+        trimFollowOut: root.trimFollowOut
+        rippleShiftIds: root.rippleShiftIds
+        rippleShiftDelta: root.rippleShiftDelta
+        effectDropTrack: root.effectDropTrackIndex
+        effectDropClip: root.effectDropClipIndex
+        style: ({
+            "clipVideo": Theme.c.timelineClipItem.videoBackground,
+            "clipAudio": Theme.c.timelineClipItem.audioBackground,
+            "clipText": Theme.c.timelineClipItem.textBackground,
+            "clipSubtitle": Theme.c.timelineClipItem.subtitleBackground,
+            "clipGraphic": Theme.c.timelineClipItem.graphicBackground,
+            "clipEffect": Theme.c.timelineClipItem.effectBackground,
+            "clipComposite": Theme.c.timelineClipItem.compositeBackground,
+            "adjustmentVideo": Theme.c.timelineClipItem.adjustmentVideoBackground,
+            "adjustmentAudio": Theme.c.timelineClipItem.adjustmentAudioBackground,
+            "adjustmentMask": Theme.c.timelineClipItem.adjustmentMaskBackground,
+            "adjustmentTransform": Theme.c.timelineClipItem.transformBackground,
+            "primary": Theme.c.timelineClipItem.accent,
+            "scrim": Theme.c.timelineClipItem.scrim,
+            "proxyBand": Theme.c.timelineClipItem.proxyBand,
+            "onMedia": Theme.c.timelineClipItem.foreground,
+            "waveform": Theme.c.timelineClipItem.waveform,
+            "mutedForeground": Theme.c.timelineClipItem.foregroundMuted,
+            "panelBorder": Theme.c.timelineClipItem.border,
+            "proxyPill": Theme.c.timelineClipItem.proxyBackground,
+            "proxyPillForeground": Theme.c.timelineClipItem.proxyForeground,
+            "editFriendlyPill": Theme.c.timelineClipItem.editFriendlyBackground,
+            "editFriendlyPillForeground": Theme.c.timelineClipItem.editFriendlyForeground,
+            "warning": Theme.c.timelineClipItem.warning,
+            "missing": Theme.c.timelineClipItem.missing,
+            "loopMarker": Theme.c.timelineClipItem.loopMarker,
+            "disabledScrim": Theme.c.timelineClipItem.disabledScrim,
+            "disabledStripe": Theme.c.timelineClipItem.disabledStripe,
+            "gapOutline": Theme.c.timelineClipItem.gapOutline,
+            "keyframeMarker": Theme.c.timelineClipItem.keyframeMarker,
+            "keyframeMarkerRim": Theme.c.timelineClipItem.keyframeMarkerRim,
+            "waveformBarBackground": Theme.c.timelineClipItem.waveformBarBackground,
+            "fadeFill": Theme.c.timelineClipItem.fadeFill,
+            "fadeStroke": Theme.c.timelineClipItem.fadeStroke,
+            "disabledChipForegroundOpacity": Theme.c.timelineClipItem.disabledChipForegroundOpacity,
+            "clipEdgeOpacity": Theme.c.timelineClipItem.clipEdgeOpacity,
+            "effectDropTintOpacity": Theme.c.timelineClipItem.effectDropTintOpacity,
+            "rippleTintOpacity": Theme.c.timelineClipItem.rippleTintOpacity,
+            "rippleOutlineOpacity": Theme.c.timelineClipItem.rippleOutlineOpacity,
+            "waveformDividerOpacity": Theme.c.timelineClipItem.waveformDividerOpacity,
+            "clipEdgeWidth": Theme.c.timelineClipItem.clipEdgeWidth,
+            "rippleOutlineWidth": Theme.c.timelineClipItem.rippleOutlineWidth,
+            "fadeStrokeWidth": Theme.c.timelineClipItem.fadeStrokeWidth,
+            "fontFamily": Theme.fontFamily,
+            "fontSizeTiny": Theme.fontSizeTiny,
+            "fontSizeXs": Theme.fontSizeXs,
+            "radiusSm": Theme.c.timelineClipItem.radius,
+            "radiusXs": Theme.c.timelineClipItem.radiusXs,
+            "ringWidth": Theme.c.timelineClipItem.selectionBorderWidth,
+            "borderWidthFocus": Theme.c.timelineClipItem.focusBorderWidth,
+            "headerBandHeight": Theme.clipHeaderBandHeight,
+            "clipMinWidth": Theme.clipMinWidth,
+            "iconSizeSm": Theme.iconSizeSm,
+            "spacingLg": Theme.spacingLg,
+            "spacingMd": Theme.spacingMd,
+            "edgeMarginDesktop": 14,
+            "edgeMarginTouch": Theme.androidClipEdgeMargin,
+            "clipControlsMinWidth": Theme.clipControlsMinWidth,
+            "trimHotspotExtraDesktop": 10,
+            "trimHotspotExtraTouch": Theme.androidTrimHotspotExtra,
+            "proxyLabel": qsTr("Proxy"),
+            "proxyTooltip": qsTr("Previewing from a low-resolution proxy. Export uses the original."),
+            "editFriendlyLabel": qsTr("Edit-friendly"),
+            "editFriendlyTooltip": qsTr("Converted to a constant frame rate for smooth editing"),
+            "vfrTooltip": qsTr("Variable frame rate. This clip can drift out of sync with its audio. Right-click it and choose Convert to edit-friendly format."),
+            "missingTooltip": qsTr("Media file not found. Use Replace media… on this item to point it at the file again."),
+            "spanToolTip": qsTr("Transform layer: moves, scales and turns every track its bracket covers"),
+            "keyframeToolTip": qsTr("Keyframe. Right-click for easing presets, or to open the Keyframes tab.")
+        })
+    }
+
+    PlayheadInterpolator {
+        id: needle
+        active: root.visible
+        onSecondsChanged: {
+            if (EditorState.playing)
+                root.ensurePlayheadVisible(needle.seconds)
+        }
+    }
+    Connections {
+        target: EditorState
+        // The published playhead, not needle.seconds: while playing the needle trails it.
+        function onPlayheadJumped() { root.ensurePlayheadVisible(EditorState.playheadSeconds) }
+    }
     // True between beginPlayheadSeek and endPlayheadSeek when playback was
     // interrupted so a click or drag could land, and should resume on release.
     property bool resumePlaybackAfterSeek: false
@@ -157,6 +307,14 @@ PanelFrame {
     // Clip under an in-progress effect drag (for drop highlight).
     property int effectDropTrackIndex: -1
     property int effectDropClipIndex: -1
+    // Window a dragged transition would cover (seconds; track -1 when hidden).
+    property alias transitionPicker: transitionPickerPopup
+    property int transitionDropTrackIndex: -1
+    property real transitionDropStart: 0
+    property real transitionDropEnd: 0
+    TransitionPickerPopup {
+        id: transitionPickerPopup
+    }
     // CapCut-style marquee (drag on empty track space to box-select clips).
     property bool marqueeActive: false
     property bool marqueeAdditive: false
@@ -227,6 +385,51 @@ PanelFrame {
 
     // While dragging a clip, other selected clips (linked A/V partners included)
     // ride along on the X and Y axes so they don't sit still until drop. CapCut-style.
+
+    // A trim in progress, broadcast so the dragged clip's linked A/V companion can follow it on
+    // screen. The commit gives the partner identical timing (syncLinkedTiming), so the preview
+    // is simply the same geometry applied to both.
+    property bool trimFollowActive: false
+    property string trimFollowLinkId: ""
+    property string trimFollowClipId: ""
+    property real trimFollowStart: 0
+    property real trimFollowDuration: 0
+    property real trimFollowIn: 0
+    property real trimFollowOut: 0
+    // With ripple on, the clips the trim will push along and by how much. The map is for
+    // per-clip lookups in QML; the list feeds the scene-graph renderer.
+    property var rippleShiftIds: []
+    property var rippleShiftMap: ({})
+    property real rippleShiftDelta: 0
+
+    function setTrimFollow(linkId, clipId, start, duration, inPoint, outPoint, rippleIds, rippleDelta) {
+        trimFollowLinkId = linkId || ""
+        trimFollowClipId = clipId || ""
+        trimFollowStart = start
+        trimFollowDuration = duration
+        trimFollowIn = inPoint
+        trimFollowOut = outPoint
+        trimFollowActive = trimFollowLinkId !== ""
+        const ids = rippleIds || []
+        if (ids.join("\n") !== rippleShiftIds.join("\n")) {
+            const map = {}
+            for (let i = 0; i < ids.length; ++i)
+                map[ids[i]] = true
+            rippleShiftMap = map
+            rippleShiftIds = ids
+        }
+        rippleShiftDelta = ids.length > 0 ? (rippleDelta || 0) : 0
+    }
+
+    function clearTrimFollow() {
+        trimFollowActive = false
+        trimFollowLinkId = ""
+        trimFollowClipId = ""
+        rippleShiftIds = []
+        rippleShiftMap = {}
+        rippleShiftDelta = 0
+    }
+
     property bool moveFollowActive: false
     property int moveLeaderTrack: -1
     property int moveLeaderClip: -1
@@ -258,8 +461,8 @@ PanelFrame {
 
     // Shared by library drops and in-timeline clip moves so both snap and show
     // the same outline the same way.
-    function showLandingPreview(trackIndex, desiredStart, duration) {
-        const snapped = snapClipStart(desiredStart, duration)
+    function showLandingPreview(trackIndex, desiredStart, duration, excludeClipId) {
+        const snapped = snapClipStart(desiredStart, duration, excludeClipId)
         dropTrackIndex = trackIndex
         dropStartSeconds = snapped.start
         dropDurationSeconds = duration
@@ -290,28 +493,47 @@ PanelFrame {
         effectDropClipIndex = clipIndex
     }
 
-    // Find the outgoing (earlier) clip index for a transition drop at timeline x.
-    function transitionLeftClipAtPosition(trackIndex, xPixels) {
+    // A visual-only transition dropped on an audio track becomes the crossfade it can actually be.
+    function transitionKindForTrack(trackIndex, kind) {
+        const kinds = EditorState.transitionKindsForTrack(trackIndex)
+        for (let i = 0; i < kinds.length; ++i) {
+            if (kinds[i].kind === kind)
+                return kind
+        }
+        return "crossfade"
+    }
+
+    // The outgoing (earlier) clip for a transition drop at timeline x, and the window
+    // (seconds) addTransition would give it: the overlap, or a 0.5 s window on the cut.
+    function transitionDropTarget(trackIndex, xPixels) {
         if (trackIndex < 0 || trackIndex >= tracks.length)
-            return -1
+            return null
         const track = tracks[trackIndex]
-        if (track.type !== "video" && track.type !== "shape" && track.type !== "text")
-            return -1
+        if (track.type !== "video" && track.type !== "shape" && track.type !== "text"
+                && track.type !== "audio")
+            return null
         const seconds = xPixels / pxPerSecond
         const clips = track.clips
-        let best = -1
+        const order = []
+        for (let i = 0; i < clips.length; i++)
+            order.push(i)
+        order.sort((a, b) => clips[a].start - clips[b].start || a - b)
+        let best = null
         let bestDist = 1e9
-        for (let i = 0; i < clips.length; i++) {
+        let bestRight = -1
+        let groupStart = 0
+        for (let p = 0; p < order.length; p++) {
+            const i = order[p]
             const left = clips[i]
-            for (let j = 0; j < clips.length; j++) {
-                if (i === j)
-                    continue
+            while (clips[order[groupStart]].start < left.start)
+                groupStart++
+            const leftEnd = left.start + left.duration
+            for (let q = groupStart; q < order.length; q++) {
+                const j = order[q]
                 const right = clips[j]
-                if (right.start < left.start)
-                    continue
-                const leftEnd = left.start + left.duration
-                const gap = right.start - leftEnd
-                if (gap > 0.001)
+                if (right.start - leftEnd > 0.001)
+                    break
+                if (i === j)
                     continue
                 let regionStart
                 let regionEnd
@@ -323,11 +545,17 @@ PanelFrame {
                     regionEnd = leftEnd + 0.25
                 }
                 if (seconds >= regionStart && seconds <= regionEnd) {
-                    const mid = (regionStart + regionEnd) / 2
-                    const dist = Math.abs(seconds - mid)
-                    if (dist < bestDist) {
+                    const dist = Math.abs(seconds - (regionStart + regionEnd) / 2)
+                    const earlier = best !== null && dist === bestDist
+                            && (i < best.leftClip || (i === best.leftClip && j < bestRight))
+                    if (dist < bestDist || earlier) {
                         bestDist = dist
-                        best = i
+                        bestRight = j
+                        best = {
+                            leftClip: i,
+                            start: Math.max(left.start, regionStart),
+                            end: Math.min(right.start + right.duration, regionEnd)
+                        }
                     }
                 }
             }
@@ -335,11 +563,35 @@ PanelFrame {
         return best
     }
 
-    function applyTransitionDrop(trackIndex, xPixels, kind) {
-        const leftClip = transitionLeftClipAtPosition(trackIndex, xPixels)
-        if (leftClip < 0 || !kind || kind.length === 0)
+    function updateTransitionDropPreview(trackIndex, xPixels) {
+        const target = transitionDropTarget(trackIndex, xPixels)
+        if (!target) {
+            clearTransitionDropPreview()
             return
-        EditorState.addTransition(trackIndex, leftClip, kind, 0.5)
+        }
+        transitionDropTrackIndex = trackIndex
+        transitionDropStart = target.start
+        transitionDropEnd = target.end
+    }
+
+    function clearTransitionDropPreview() {
+        transitionDropTrackIndex = -1
+    }
+
+    function applyTransitionDrop(trackIndex, xPixels, kind) {
+        clearTransitionDropPreview()
+        const target = transitionDropTarget(trackIndex, xPixels)
+        if (!target || !kind || kind.length === 0)
+            return
+        EditorState.addTransition(trackIndex, target.leftClip, transitionKindForTrack(trackIndex, kind), EditorState.preferences.transitionDurationSeconds)
+    }
+
+    // The bin row's media kind ("video", "audio", "image", ...), which is what the track-fit
+    // questions below are really asking about. A file still in flight from the file manager has
+    // no row, so it answers them with AssetLibrary.provisionalKindForUrl() instead.
+    function assetKind(assetIndex) {
+        const asset = AssetLibrary.assetAt(assetIndex)
+        return asset ? (asset.kind || "video") : "video"
     }
 
     function assetDurationSeconds(assetIndex) {
@@ -348,14 +600,18 @@ PanelFrame {
             return 5.0
         if (asset.kind === "image" || !(asset.durationSeconds > 0))
             return 5.0
-        return asset.durationSeconds
+        // A bin-preview trim shortens what actually lands, so the landing preview matches it.
+        return asset.placedDurationSeconds
     }
 
     // Snap a clip's desired start against timeline targets, testing both edges.
     // Returns {start, guide}; guide < 0 means no snap occurred.
-    function snapClipStart(desiredStart, duration) {
-        const l = EditorState.snapTime(desiredStart)
-        const rEdge = EditorState.snapTime(desiredStart + duration)
+    // `excludeClipId` is the clip being dragged, if any: it is still parked at its old start in
+    // the model, so leaving its edges in the target set pins every short drag back to the origin.
+    function snapClipStart(desiredStart, duration, excludeClipId) {
+        const ex = excludeClipId || ""
+        const l = EditorState.snapTime(desiredStart, ex)
+        const rEdge = EditorState.snapTime(desiredStart + duration, ex)
         const lSnapped = Math.abs(l - desiredStart) > 0.0005
         const rSnapped = Math.abs(rEdge - (desiredStart + duration)) > 0.0005
         if (lSnapped && (!rSnapped || Math.abs(l - desiredStart) <= Math.abs(rEdge - duration - desiredStart)))
@@ -384,24 +640,20 @@ PanelFrame {
             "subtitle": Theme.trackHeightSubtitle,
             "shape": Theme.trackHeightShape,
             "adjustment": Theme.trackHeightAdjustment,
-            "lane": Theme.adjustmentLaneHeight
+            "lane": Theme.adjustmentLaneHeight,
+            "ribbon": Theme.adjustmentRibbonHeight
         })
     }
 
-    // Track indices of the nested lanes belonging to `trackIndex`, topmost first. Derived from
-    // `tracks` rather than asked of EditorState so it re-evaluates on its own.
-    function adjustmentLanesFor(trackIndex) {
-        var out = []
-        if (trackIndex < 0 || trackIndex >= tracks.length)
-            return out
-        const parentId = tracks[trackIndex].id
-        if (!parentId)
-            return out
-        for (var i = 0; i < tracks.length; i++) {
-            if (tracks[i].isAdjustmentLane && tracks[i].parentTrackId === parentId)
-                out.push(i)
+    // Top of a row inside the track column, which stacks the visible rows with a gap.
+    function trackRowTop(index) {
+        var cursor = 0
+        for (var i = 0; i < index && i < tracks.length; i++) {
+            if (!trackOccupiesARow(i))
+                continue
+            cursor += trackHeight(i) + Theme.trackGap
         }
-        return out
+        return cursor
     }
 
     // Nested lanes take no row of their own, so they must not contribute a gap either.
@@ -412,18 +664,24 @@ PanelFrame {
     // Adjustment layers are tinted by what they act on, so a glance at a lane says whether it is
     // grading the picture, treating the audio, or cutting a mask.
     function adjustmentColor(kind) {
-        if (kind === "audioEffects") return Theme.clipAdjustmentAudio
-        if (kind === "mask") return Theme.clipAdjustmentMask
-        return Theme.clipAdjustmentVideo
+        if (kind === "audioEffects") return Theme.c.timelineClipItem.adjustmentAudioBackground
+        if (kind === "mask") return Theme.c.timelineClipItem.adjustmentMaskBackground
+        if (kind === "transform") return Theme.c.timelineClipItem.transformBackground
+        return Theme.c.timelineClipItem.adjustmentVideoBackground
     }
     function clipColor(type) {
-        if (type === "text") return Theme.clipText;
-        if (type === "subtitle") return Theme.clipSubtitle;
-        if (type === "audio") return Theme.clipAudio;
-        if (type === "graphic") return Theme.clipGraphic;
-        if (type === "effect" || type === "adjustment") return Theme.clipEffect;
-        return Theme.clipVideoPlaceholder; // video: no flat fill, thumbnails would go here
+        if (type === "text") return Theme.c.timelineClipItem.textBackground;
+        if (type === "subtitle") return Theme.c.timelineClipItem.subtitleBackground;
+        if (type === "audio") return Theme.c.timelineClipItem.audioBackground;
+        if (type === "graphic") return Theme.c.timelineClipItem.graphicBackground;
+        if (type === "effect" || type === "adjustment") return Theme.c.timelineClipItem.effectBackground;
+        if (type === "composite") return Theme.c.timelineClipItem.compositeBackground;
+        return Theme.c.timelineClipItem.videoBackground; // video: no flat fill, thumbnails would go here
     }
+
+    // Computed once per model change instead of at each of the ten call sites below — one of
+    // which is the drag bounds of every clip delegate, making it O(clips x tracks) on any edit.
+    readonly property real totalTracksHeightCached: (root.tracks, root.totalTracksHeight())
 
     function totalTracksHeight() {
         var h = 0;
@@ -452,25 +710,6 @@ PanelFrame {
         return -1
     }
 
-    // Empty stretches on a track, sorted left-to-right. Gaps are never stored — they're
-    // just whatever time isn't covered by a clip — so this recomputes them from the
-    // current clip list on every call rather than caching anything.
-    function gapsForTrack(trackIndex) {
-        if (trackIndex < 0 || trackIndex >= tracks.length)
-            return []
-        const sorted = tracks[trackIndex].clips.slice().sort(function (a, b) {
-            return a.start - b.start
-        })
-        const gaps = []
-        for (var i = 0; i < sorted.length - 1; i++) {
-            const gapStart = sorted[i].start + sorted[i].duration
-            const gapEnd = sorted[i + 1].start
-            if (gapEnd > gapStart)
-                gaps.push({ start: gapStart, end: gapEnd })
-        }
-        return gaps
-    }
-
     function timelineHasClips() {
         for (var i = 0; i < tracks.length; i++) {
             if (tracks[i].clips.length > 0)
@@ -479,12 +718,16 @@ PanelFrame {
         return false
     }
 
-    function firstCompatibleTrackIndex(assetIndex) {
+    function firstCompatibleTrackIndexForKind(mediaKind) {
         for (var i = 0; i < tracks.length; i++) {
-            if (EditorState.trackAcceptsAsset(i, assetIndex))
+            if (EditorState.trackAcceptsKind(i, mediaKind))
                 return i
         }
         return -1
+    }
+
+    function firstCompatibleTrackIndex(assetIndex) {
+        return firstCompatibleTrackIndexForKind(assetKind(assetIndex))
     }
 
     function trackIndexAtY(y) {
@@ -510,16 +753,25 @@ PanelFrame {
         return { "track": track, "lane": laneIndexAtY(track, y - trackOffsetY(track)) }
     }
 
-    // Which nested lane of `trackIndex`, if any, a y inside that row falls in. Lanes stack as
-    // strips across the top of the row; -1 means the clip area below them.
+    // Height the nested lanes take of a row: full strips when expanded, thin ribbons when collapsed.
+    function trackLanesPx(index) {
+        const dep = tracks.length
+        const collapsed = !!tracks[index] && tracks[index].lanesCollapsed === true
+        return EditorState.adjustmentLaneCount(index)
+                * (collapsed ? Theme.adjustmentRibbonHeight : Theme.adjustmentLaneHeight)
+    }
+
+    // Which nested lane of `trackIndex`, if any, a y inside that row falls in. Expanded lanes
+    // stack as strips below the row's own clip area; -1 means the clip area (or collapsed ribbons).
     function laneIndexAtY(trackIndex, yInRow) {
+        if (tracks[trackIndex].lanesCollapsed === true)
+            return -1
         const lanes = EditorState.adjustmentLanes(trackIndex)
-        for (var i = 0; i < lanes.length; i++) {
-            const top = i * Theme.adjustmentLaneHeight
-            if (yInRow >= top && yInRow < top + Theme.adjustmentLaneHeight)
-                return lanes[i]
-        }
-        return -1
+        const clipHeight = trackHeight(trackIndex) - lanes.length * Theme.adjustmentLaneHeight
+        if (yInRow < clipHeight)
+            return -1
+        const i = Math.floor((yInRow - clipHeight) / Theme.adjustmentLaneHeight)
+        return i >= 0 && i < lanes.length ? lanes[i] : -1
     }
 
     // Depth of the "insert a new track here" band on a track row.
@@ -536,6 +788,10 @@ PanelFrame {
     // which is what makes a lane reachable underneath the last track — dropping
     // in the empty space below the tracks appends one.
     function assetDropTargetAtY(assetIndex, y) {
+        return dropTargetAtYForKind(assetKind(assetIndex), y)
+    }
+
+    function dropTargetAtYForKind(mediaKind, y) {
         const count = tracks.length
         if (count === 0)
             return { "newTrack": true, "insertIndex": 0 }
@@ -549,7 +805,7 @@ PanelFrame {
             // Claim the trailing gap too, so the 6px between rows resolves to a
             // boundary rather than to nothing.
             if (y < rowEnd + Theme.trackGap / 2) {
-                if (!EditorState.trackAcceptsAsset(i, assetIndex))
+                if (!EditorState.trackAcceptsKind(i, mediaKind))
                     return { "newTrack": true,
                              "insertIndex": y < cursor + h / 2 ? i : i + 1 }
                 const edge = newTrackEdge(i)
@@ -579,22 +835,22 @@ PanelFrame {
         return Math.max(0, cursor - Theme.trackGap / 2)
     }
 
-    function updateAssetDropPreview(assetIndex, dropX, dropY) {
-        const duration = assetDurationSeconds(assetIndex)
-        const desired = Math.max(0, dropX / pxPerSecond)
-
-        // Mirrors performAssetDrop: an empty project fills its existing track
-        // wherever you aim, rather than stacking a second one on top.
+    // The one place that decides where a dropped clip lands, so the preview during the drag and
+    // the placement on release can never disagree — they used to hold two copies of this rule.
+    // An empty project fills its existing track wherever you aim, rather than stacking a second
+    // one on top of it.
+    function resolveDropTarget(mediaKind, dropY) {
         if (!timelineHasClips()) {
-            const firstIdx = firstCompatibleTrackIndex(assetIndex)
-            if (firstIdx >= 0) {
-                dropCreatesNewTrack = false
-                showLandingPreview(firstIdx, desired, duration)
-                return
-            }
+            const firstIdx = firstCompatibleTrackIndexForKind(mediaKind)
+            if (firstIdx >= 0)
+                return { "newTrack": false, "track": firstIdx }
         }
+        return dropTargetAtYForKind(mediaKind, dropY)
+    }
 
-        const target = assetDropTargetAtY(assetIndex, dropY)
+    function updateDropPreviewForKind(mediaKind, duration, dropX, dropY) {
+        const desired = Math.max(0, dropX / pxPerSecond)
+        const target = resolveDropTarget(mediaKind, dropY)
 
         if (!target.newTrack) {
             dropCreatesNewTrack = false
@@ -611,85 +867,230 @@ PanelFrame {
         snapGuideSeconds = snapped.guide
     }
 
-    function performAssetDrop(assetIndex, dropX, dropY) {
-        const atSeconds = Math.max(0, dropX / pxPerSecond)
-        if (assetIndex < 0)
+    function updateAssetDropPreview(assetIndex, dropX, dropY) {
+        if (EditorState.masking.assetMaskRole(assetIndex) !== "") {
+            dropRouter.hover("maskMedia", String(assetIndex), dropX, dropY)
+            return
+        }
+        updateDropPreviewForKind(assetKind(assetIndex), assetDurationSeconds(assetIndex),
+                                 dropX, dropY)
+    }
+
+    // Placement against an already-resolved target. Split out because the file-manager drop has
+    // to resolve its target at drop time and place minutes later, once the import has probed:
+    // dropY would be meaningless by then if the user scrolled the tracks in the meantime.
+    // `onPlaced` runs once the clip is actually in the project, which is not necessarily before
+    // this returns: the first clip of a pristine project opens the canvas setup dialog first, and
+    // a multi-file drop cannot place its second clip until that has been answered. It never runs
+    // if the dialog is dismissed, which is the existing meaning of dismissing it — nothing added.
+    function placeAssetAtTarget(assetIndex, atSeconds, target, onPlaced) {
+        if (assetIndex < 0 || !target)
             return
 
         function runAdd() {
-            // An empty project should fill its existing track rather than stack
-            // a second one on top of it.
-            if (!timelineHasClips()) {
-                const firstIdx = firstCompatibleTrackIndex(assetIndex)
-                if (firstIdx >= 0) {
-                    EditorState.addClipFromAssetAt(assetIndex, firstIdx, atSeconds)
-                    return
-                }
-            }
-
-            const target = assetDropTargetAtY(assetIndex, dropY)
             if (target.newTrack)
                 EditorState.addClipFromAssetOnNewTrackAt(assetIndex, target.insertIndex, atSeconds)
             else
                 EditorState.addClipFromAssetAt(assetIndex, target.track, atSeconds)
+            if (onPlaced)
+                onPlaced()
         }
 
-        if (typeof Window !== "undefined" && Window.window && Window.window.configureAndAddAsset)
-            Window.window.configureAndAddAsset(assetIndex, runAdd)
+        if (ShellBridge.main && ShellBridge.main.configureAndAddAsset)
+            ShellBridge.main.configureAndAddAsset(assetIndex, runAdd)
         else
             runAdd()
     }
 
-    function handleTimelineWheel(wheel) {
-        if (wheel.modifiers & Qt.ControlModifier) {
-            // Wheel MouseAreas live in content space, so wheel.x is already a
-            // content X — keep that time fixed under the cursor.
-            const anchorSeconds = Math.max(0, wheel.x / pxPerSecond)
-            const viewportX = wheel.x - flick.contentX
-            const factor = wheel.angleDelta.y > 0 ? 1.15 : 1.0 / 1.15
-            setZoomAround(zoom * factor, anchorSeconds, viewportX)
+    function performAssetDrop(assetIndex, dropX, dropY) {
+        if (assetIndex < 0)
+            return
+        if (EditorState.masking.assetMaskRole(assetIndex) !== "") {
+            dropRouter.drop("maskMedia", String(assetIndex), "", dropX, dropY)
+            return
+        }
+        placeAssetAtTarget(assetIndex, Math.max(0, dropX / pxPerSecond),
+                           resolveDropTarget(assetKind(assetIndex), dropY))
+    }
+
+    // File-manager drops ---------------------------------------------------------------------
+    //
+    // A file dragged straight from the file manager onto a track is imported and placed in one
+    // gesture. It still lands in the bin: a clip is addressed by asset index, so there is no such
+    // thing as a clip whose media is outside the library — this is "import, then place", and the
+    // assets panel shows the row either way. Dragging to the panel first is untouched.
+
+    // Media kind of the file drag currently over the timeline, "" when there is none. The
+    // new-track ghost sizes its lane from this, having no asset index to ask about yet.
+    property string pendingDropKind: ""
+
+    readonly property TimelineDropRouter dropRouter: TimelineDropRouter { panel: root }
+
+    // Set from the drop until the import it started settles. The landing outline stays painted at
+    // the frozen spot for that whole window — probing a large file takes seconds, and clearing
+    // the outline on release made the drop look like it had been ignored.
+    property bool importDropPending: false
+
+    // Nothing has been opened at drag time, let alone probed, so the outline cannot promise a
+    // real length. Same fallback assetDurationSeconds() uses for a row whose duration is unknown.
+    readonly property real urlDropPreviewDuration: 5.0
+
+    // What the drag lands as. A mixed selection is placed file by file, each on a track that
+    // fits it, but the outline can only promise one spot — so it promises the first file's.
+    function urlDropKind(urls) {
+        if (!urls)
+            return ""
+        for (var i = 0; i < urls.length; ++i) {
+            const kind = AssetLibrary.provisionalKindForUrl(urls[i])
+            if (kind.length > 0)
+                return kind
+        }
+        return ""
+    }
+
+    function updateUrlDropPreview(drop) {
+        // A drag that cannot say what it carries yet — some platforms only hand the payload over
+        // on release — is previewed as video rather than not previewed at all. The drop itself
+        // re-reads the urls and places by what they really are.
+        const kind = drop.hasUrls ? urlDropKind(drop.urls) : "video"
+        pendingDropKind = kind
+        if (kind.length === 0) {
+            // Nothing in the drag is media. Promise nothing rather than a spot it cannot land on.
+            clearLandingPreview()
+            return
+        }
+        updateDropPreviewForKind(kind, urlDropPreviewDuration, drop.x, drop.y)
+    }
+
+    function clearUrlDropState() {
+        pendingDropKind = ""
+        importDropPending = false
+    }
+
+    function performUrlDrop(urls, dropX, dropY) {
+        if (!urls || urls.length === 0) {
+            clearUrlDropState()
+            clearLandingPreview()
             return
         }
 
-        const dy = wheel.angleDelta.y
-        const dx = wheel.angleDelta.x
-        const invert = EditorState.invertTimelineScroll
+        const kind = urlDropKind(urls)
+        if (kind.length === 0) {
+            clearUrlDropState()
+            clearLandingPreview()
+            // Still handed to the import, so it reports why in the usual words instead of the
+            // drop appearing to do nothing at all.
+            MediaImport.importUrls(urls, true)
+            return
+        }
 
-        // Invert (Kdenlive-style): wheel pans along time, Shift+wheel moves
-        // between tracks. Trackpad horizontal motion always pans time.
-        if (invert) {
-            if (wheel.modifiers & Qt.ShiftModifier) {
-                const delta = dy !== 0 ? dy : dx
-                panTimelineBy(0, delta)
+        // Frozen here rather than read back in the callback: the import is asynchronous, and the
+        // user is free to scroll and zoom while it runs — by then dropY would name a different
+        // track and dropX a different second.
+        const atSeconds = Math.max(0, dropX / pxPerSecond)
+        const target = resolveDropTarget(kind, dropY)
+
+        root.importDropPending = true
+        const started = MediaImport.importUrls(urls, true, function (added) {
+            root.clearUrlDropState()
+            root.clearLandingPreview()
+            if (added <= 0)
                 return
-            }
-            if (dx !== 0)
-                panTimelineBy(dx, 0)
-            if (dy !== 0)
-                panTimelineBy(dy, 0)
+            // The idiom every caller of this callback uses: the rows it reports are the last
+            // `added` in the library. MediaImport waits for their probes first, so their
+            // durations and resolutions are real by now — which is what the clip lengths and the
+            // canvas setup both need.
+            root.placeImportedAssets(AssetLibrary.count - added, added, atSeconds, target)
+        })
+
+        if (!started) {
+            root.clearUrlDropState()
+            root.clearLandingPreview()
+        }
+    }
+
+    // Where a file after the first one goes when the track the previous one landed on will not
+    // take it — an audio file among videos, typically. The first track that fits, else a new one
+    // at the bottom, which is where adding it from the bin would have put it.
+    function targetForFollowOnKind(mediaKind) {
+        const idx = firstCompatibleTrackIndexForKind(mediaKind)
+        if (idx >= 0)
+            return { "newTrack": false, "track": idx }
+        return { "newTrack": true, "insertIndex": tracks.length }
+    }
+
+    // The toolbar's + button picks files and places them at the playhead as soon as
+    // their metadata is ready. Keep the original time/track while the dialog is open
+    // and while asynchronous media probing runs.
+    function importMediaDirectlyToTimeline() {
+        if (MediaImport.importing)
             return
+
+        const atSeconds = Math.max(0, playheadSeconds)
+        const selectedTrack = EditorState.selectedTrack
+        MediaImport.browseAndImport(function (added) {
+            if (added <= 0)
+                return
+
+            const firstIndex = AssetLibrary.count - added
+            const kind = root.assetKind(firstIndex)
+            const target = selectedTrack >= 0 && selectedTrack < root.tracks.length
+                           && EditorState.trackAcceptsKind(selectedTrack, kind)
+                           ? { "newTrack": false, "track": selectedTrack }
+                           : root.targetForFollowOnKind(kind)
+            root.placeImportedAssets(firstIndex, added, atSeconds, target)
+        })
+    }
+
+    // Places the rows a drop just imported: the first at the spot the drag promised, the rest
+    // back to back after it. One at a time rather than a loop, because placing the first can
+    // block on the canvas setup dialog and the rest have to queue behind that answer.
+    function placeImportedAssets(firstIndex, count, atSeconds, target) {
+        function placeAt(n, cursor, landing) {
+            if (n >= count)
+                return
+
+            const assetIndex = firstIndex + n
+            const kind = assetKind(assetIndex)
+            // The promised spot belongs to the first file. Each one after it follows on the track
+            // the previous one actually landed on, whenever that track will have it, so a batch
+            // reads as one sequence instead of fanning out across new tracks.
+            const fits = landing && !landing.newTrack
+                         && EditorState.trackAcceptsKind(landing.track, kind)
+            const here = fits ? landing : root.targetForFollowOnKind(kind)
+
+            root.placeAssetAtTarget(assetIndex, cursor, here, function () {
+                // Read back rather than advanced by the asset's duration: snapping and a
+                // bin-preview trim both change where the clip really ends, and the next one has
+                // to start there or it lands after a gap.
+                const t = EditorState.selectedTrack
+                const c = EditorState.selectedClip
+                var next = cursor
+                var landed = here
+                if (t >= 0 && t < root.tracks.length) {
+                    const clips = root.tracks[t].clips || []
+                    if (c >= 0 && c < clips.length)
+                        next = clips[c].start + clips[c].duration
+                    landed = { "newTrack": false, "track": t }
+                }
+                placeAt(n + 1, next, landed)
+            })
         }
 
-        // Shift forces horizontal scrolling regardless of overflow.
-        if (wheel.modifiers & Qt.ShiftModifier) {
-            const delta = dy !== 0 ? dy : dx
-            panTimelineBy(delta, 0)
-            return
-        }
+        placeAt(0, atSeconds, target)
+    }
 
-        // Trackpad horizontal component always scrolls horizontally.
-        if (dx !== 0)
-            panTimelineBy(dx, 0)
-
-        // Vertical wheel scrolls the tracks when they overflow the viewport;
-        // otherwise it falls back to horizontal so short timelines keep the
-        // previous wheel-to-pan behaviour.
-        if (dy !== 0) {
-            const maxY = Math.max(0, flick.contentHeight - flick.height)
-            if (maxY > 0)
-                panTimelineBy(0, dy)
-            else
-                panTimelineBy(dy, 0)
+    function handleTimelineWheel(wheel, zoomAtPlayhead) {
+        const r = TimelineWheel.route(TimelineWheel.input(wheel, PointerDevice.TouchPad),
+                                      EditorState.preferences.invertTimelineScroll,
+                                      flick.contentHeight > flick.height)
+        if (r.zoom !== 1) {
+            if (zoomAtPlayhead)          // from the track headers: no time under the pointer
+                setZoom(zoom * r.zoom)
+            else                         // wheel MouseAreas are in content space: keep wheel.x's time fixed
+                setZoomAround(zoom * r.zoom, Math.max(0, wheel.x / pxPerSecond), wheel.x - flick.contentX)
+        } else if (r.x !== 0 || r.y !== 0) {
+            panTimelineBy(r.x, r.y)
         }
     }
 
@@ -716,6 +1117,33 @@ PanelFrame {
         effectPresetNameDialog.openWith(qsTr("Save effect preset"), name)
     }
 
+    function requestConvertTextToSubtitle() {
+        convertToSubtitleDialog.open()
+    }
+
+    function requestRenameBookmarkAtPlayhead() {
+        const marks = EditorState.bookmarks
+        let best = -1
+        let bestDistance = 0.15
+        for (let i = 0; i < marks.length; ++i) {
+            const distance = Math.abs(marks[i].seconds - EditorState.playheadSeconds)
+            if (distance <= bestDistance) {
+                best = i
+                bestDistance = distance
+            }
+        }
+        if (best >= 0)
+            seekStrip.openRename(best, marks[best].label)
+    }
+
+    function requestReplaceClip(trackIndex, clipIndex) {
+        replaceClipDialog.openFor(trackIndex, clipIndex)
+    }
+
+    function requestAutoReframe(trackIndex, clipIndex) {
+        autoReframeDialog.openFor(trackIndex, clipIndex)
+    }
+
     function requestRenameClip(trackIndex, clipIndex) {
         if (trackIndex < 0 || clipIndex < 0)
             return
@@ -734,21 +1162,23 @@ PanelFrame {
     // sink's processedUSecs is cumulative from play(), so the visible playhead
     // becomes clickTime + elapsed. Pause for the gesture and resume on release.
     function beginPlayheadSeek() {
-        if (!EditorState.playing)
-            return
-        resumePlaybackAfterSeek = true
-        EditorState.playing = false
+        if (EditorState.playing) {
+            resumePlaybackAfterSeek = true
+            EditorState.playing = false
+        }
+        EditorState.beginScrub()
     }
 
     function endPlayheadSeek() {
+        EditorState.endScrub()
         if (!resumePlaybackAfterSeek)
             return
         resumePlaybackAfterSeek = false
         EditorState.playing = true
     }
 
-    function ensurePlayheadVisible() {
-        const playheadX = EditorState.playheadSeconds * pxPerSecond;
+    function ensurePlayheadVisible(seconds) {
+        const playheadX = seconds * pxPerSecond;
         const margin = 64;
         var target = -1
         if (playheadX < flick.contentX + margin)
@@ -788,6 +1218,103 @@ PanelFrame {
         easing.type: Theme.easingInOut
     }
 
+    // --- TouchDrag drop target ------------------------------------------------
+
+    function touchDropContains(sceneX, sceneY) {
+        return touchDropPoint(sceneX, sceneY).inside
+    }
+
+    // Scene point -> { inside, x (content px), y (track-column px), viewX, viewY }.
+    // The ruler strip is pinned to the top of the viewport, so anything under it is
+    // ruler, not track, however far the tracks have been scrolled.
+    function touchDropPoint(sceneX, sceneY) {
+        const p = flick.mapFromItem(null, sceneX, sceneY)
+        const inside = p.x >= 0 && p.x <= flick.width
+                       && p.y >= flick.headerHeight && p.y <= flick.height
+        return { "inside": inside,
+                 "x": p.x + flick.contentX,
+                 "y": p.y + flick.contentY - flick.headerHeight,
+                 "viewX": p.x,
+                 "viewY": p.y }
+    }
+
+    function clearTouchDrop() {
+        clearLandingPreview()
+        clearEffectDropHighlight()
+        pendingDropKind = ""
+        touchDropEdgeScroll.stop()
+    }
+
+    function updateTouchDrop(kind, payload, sceneX, sceneY) {
+        const pt = touchDropPoint(sceneX, sceneY)
+        if (!pt.inside) {
+            clearTouchDrop()
+            return false
+        }
+
+        touchDropEdgeScroll.viewX = pt.viewX
+        touchDropEdgeScroll.viewY = pt.viewY
+        touchDropEdgeScroll.start()
+
+        if (kind === "media") {
+            clearEffectDropHighlight()
+            updateAssetDropPreview(payload, pt.x, pt.y)
+            return true
+        }
+        return dropRouter.hover(kind, payload, pt.x, pt.y)
+    }
+
+    function performTouchDrop(kind, payload, sceneX, sceneY) {
+        const pt = touchDropPoint(sceneX, sceneY)
+        clearTouchDrop()
+        if (!pt.inside)
+            return
+
+        if (kind === "media") {
+            performAssetDrop(payload, pt.x, pt.y)
+            return
+        }
+        dropRouter.drop(kind, payload, TouchDrag.label, pt.x, pt.y)
+    }
+
+    // The pane shows only a few tracks and seconds, so without this a lifted card
+    // could only land on what happened to be on screen.
+    Timer {
+        id: touchDropEdgeScroll
+        interval: 16
+        repeat: true
+        property real viewX: 0
+        property real viewY: 0
+        readonly property real band: 48
+        readonly property real speed: 12
+
+        onTriggered: {
+            if (!TouchDrag.active) {
+                stop()
+                return
+            }
+            var dx = 0
+            var dy = 0
+            if (viewX < band)
+                dx = -speed * (1 - viewX / band)
+            else if (viewX > flick.width - band)
+                dx = speed * (1 - (flick.width - viewX) / band)
+            if (viewY < flick.headerHeight + band)
+                dy = -speed * (1 - (viewY - flick.headerHeight) / band)
+            else if (viewY > flick.height - band)
+                dy = speed * (1 - (flick.height - viewY) / band)
+            if (dx === 0 && dy === 0)
+                return
+            const applied = root.dragEdgeScroll(dx, dy)
+            if (applied.x === 0 && applied.y === 0)
+                return
+            // Re-resolve against the view that just moved, or the landing outline
+            // would stay pinned to the content the finger has scrolled away from.
+            root.updateTouchDrop(TouchDrag.kind, TouchDrag.payload,
+                                 TouchDrag.sceneX, TouchDrag.sceneY)
+        }
+    }
+
     function panTimelineBy(dx, dy) {
         contentXAnimation.stop()
         const maxX = Math.max(0, flick.contentWidth - flick.width)
@@ -796,6 +1323,20 @@ PanelFrame {
             flick.contentX = Math.max(0, Math.min(maxX, flick.contentX - dx))
         if (dy)
             flick.contentY = Math.max(0, Math.min(maxY, flick.contentY - dy))
+    }
+
+    // Viewport geometry read by TimelineTrackArea's lifted-clip autoscroll (same names as AndroidTimeline).
+    readonly property real seekHeaderHeight: flick.headerHeight
+    readonly property real timelineViewY: flick.contentY
+    readonly property real timelineViewH: flick.height
+
+    // Touch-lift autoscroll and edge-strip scrolling in TimelineTrackArea / TimelineClipItem call
+    // this by name. Returns how far the view actually moved.
+    function dragEdgeScroll(dx, dy) {
+        const beforeX = flick.contentX
+        const beforeY = flick.contentY
+        panTimelineBy(-dx, -dy)
+        return { "x": flick.contentX - beforeX, "y": flick.contentY - beforeY }
     }
 
     function beginTimelinePan(item, mouse) {
@@ -814,6 +1355,7 @@ PanelFrame {
 
     Column {
         anchors.fill: parent
+        anchors.margins: root.border.width
 
         // === toolbar =================================================================
         TimelineToolbar {
@@ -822,38 +1364,73 @@ PanelFrame {
             panel: root
         }
 
+        // === full-project overview strip ==============================================
+        // Toggled from the toolbar's right end; collapses to nothing rather than merely
+        // hiding, so the tracks get the height back. Unloaded while off.
+        Loader {
+            id: overviewStrip
+            width: parent.width
+            active: EditorState.preferences.timelineOverviewVisible
+            visible: active
+            height: active ? Theme.timelineOverviewHeight : 0
+            sourceComponent: Component {
+                TimelineOverview { panel: root }
+            }
+        }
+
         // === ruler + track labels + tracks ================================================
         Column {
             width: parent.width
-            height: parent.height - toolbar.height
+            height: parent.height - toolbar.height - overviewStrip.height
 
-            KeyframeGraph {
+            // Hidden while the Keyframes panel is on screen, which shows the same keys. Its height
+            // is left to the item, so the lane can resize.
+            Loader {
                 id: keyframesBar
-                width: parent.width
-                pxPerSecond: root.pxPerSecond
-                labelsWidth: Theme.trackLabelsWidth
-                propertiesTab: root.propertiesTab
-                // Keep keys/playhead lined up with the track scroll view below.
-                contentX: flick.contentX
-                contentWidth: flick.contentWidth
+                width: parent.width - (audioMixer.visible ? audioMixer.width : 0)
+                active: EditorState.preferences.keyframeStripVisible && root.keyframesTab
+                        && EditorState.selectedTrack >= 0 && EditorState.selectedClip >= 0
+                // A Loader keeps its last height after unloading; hiding it is what makes the
+                // Column give the space back.
+                visible: !!item && item.shown
+                sourceComponent: Component {
+                    KeyframeGraph {
+                        pxPerSecond: root.pxPerSecond
+                        labelsWidth: EditorState.preferences.trackLabelsWidth
+                        keyframesTab: root.keyframesTab
+                        // Keep keys/playhead lined up with the track scroll view below.
+                        contentX: flick.contentX
+                        contentWidth: flick.contentWidth
+                        // Outlives the graph being unloaded between selections.
+                        laneHeight: root.keyframeLaneHeight
+                        onLaneHeightChanged: root.keyframeLaneHeight = laneHeight
+                    }
+                }
             }
 
-            SubtitleCueLane {
+            Loader {
                 id: subtitleLane
-                width: parent.width
-                pxPerSecond: root.pxPerSecond
-                labelsWidth: Theme.trackLabelsWidth
-                contentX: flick.contentX
-                contentWidth: flick.contentWidth
+                width: parent.width - (audioMixer.visible ? audioMixer.width : 0)
+                active: EditorState.subtitleEditing
+                sourceComponent: Component {
+                    SubtitleCueLane {
+                        pxPerSecond: root.pxPerSecond
+                        labelsWidth: EditorState.preferences.trackLabelsWidth
+                        contentX: flick.contentX
+                        contentWidth: flick.contentWidth
+                    }
+                }
             }
 
             Row {
                 width: parent.width
-                height: parent.height - keyframesBar.height - subtitleLane.height
+                height: parent.height - (keyframesBar.item ? keyframesBar.item.height : 0)
+                        - (subtitleLane.item ? subtitleLane.item.height : 0)
 
             // --- fixed left label column --------------------------------------------
             Column {
-                width: Theme.trackLabelsWidth
+                id: labelsColumn
+                width: EditorState.preferences.trackLabelsWidth
                 height: parent.height
 
                 // CapCut-style: add-track sits at the timeline origin, above the
@@ -864,7 +1441,9 @@ PanelFrame {
 
                     IconButton {
                         id: addTrackButton
-                        anchors.centerIn: parent
+                        anchors.left: parent.left
+                        anchors.leftMargin: Theme.spacingSm
+                        anchors.verticalCenter: parent.verticalCenter
                         glyph: Theme.icons.plus
                         variant: "text"
                         tooltip: qsTr("Add new track")
@@ -877,19 +1456,48 @@ PanelFrame {
                         }
                     }
 
+                    Row {
+                        id: trackHeightTools
+                        anchors.right: parent.right
+                        anchors.rightMargin: Theme.spacingSm
+                        anchors.verticalCenter: parent.verticalCenter
+                        visible: parent.width >= addTrackButton.width + width + 3 * Theme.spacingSm
+
+                        IconButton {
+                            glyph: Theme.icons.listChevronsDownUp
+                            variant: "text"
+                            tooltip: qsTr("Shrink all tracks")
+                            enabled: EditorState.canShrinkTrackHeights
+                            onClicked: EditorState.nudgeAllTrackHeightScales(-1)
+                        }
+                        IconButton {
+                            glyph: Theme.icons.listChevronsUpDown
+                            variant: "text"
+                            tooltip: qsTr("Grow all tracks")
+                            enabled: EditorState.canGrowTrackHeights
+                            onClicked: EditorState.nudgeAllTrackHeightScales(1)
+                        }
+                        IconButton {
+                            glyph: Theme.icons.maximize
+                            variant: "text"
+                            tooltip: qsTr("Fit tracks to panel")
+                            onClicked: root.fitTracksToPanel(trackLabelsArea)
+                        }
+                    }
+
                     Rectangle {
                         anchors.right: parent.right
                         anchors.bottom: parent.bottom
                         width: 1
                         height: parent.height
-                        color: Theme.panelBorder
+                        color: Theme.c.timelinePanel.headerBorder
                     }
                     Rectangle {
                         anchors.left: parent.left
                         anchors.right: parent.right
                         anchors.bottom: parent.bottom
                         height: 1
-                        color: Theme.panelBorder
+                        color: Theme.c.timelinePanel.headerBorder
                     }
                 }
 
@@ -900,15 +1508,22 @@ PanelFrame {
                     // the absolutely-positioned label rows out of the column.
                     height: Math.max(0, parent.height - Theme.timelineRulerHeight
                                         - Theme.timelineBookmarkRowHeight)
+                    labelsWidth: EditorState.preferences.trackLabelsWidth
+                    resizable: true
                     tracks: root.tracks
                     contentY: flick.contentY
+                    onTimelineWheel: (wheel) => root.handleTimelineWheel(wheel, true)
+                    onScrollRequested: (dy) => {
+                        flick.contentY = Math.max(0, Math.min(flick.contentHeight - flick.height,
+                                                              flick.contentY + dy))
+                    }
                 }
             }
 
             // --- scrollable ruler + tracks --------------------------------------------
             Flickable {
                 id: flick
-                width: parent.width - Theme.trackLabelsWidth
+                width: parent.width - EditorState.preferences.trackLabelsWidth - (audioMixer.visible ? audioMixer.width : 0)
                 height: parent.height
 
                 // Height of the pinned ruler + bookmark strip at the top.
@@ -921,17 +1536,67 @@ PanelFrame {
                 // lower ones were silently truncated and could not be reached at
                 // all. totalTracksHeight() was already computed but never used.
                 contentHeight: Math.max(height,
-                                        headerHeight + root.totalTracksHeight()
+                                        headerHeight + root.totalTracksHeightCached
                                         + Theme.trackGap)
                 clip: true
                 boundsBehavior: Flickable.StopAtBounds
                 ScrollBar.horizontal: AppScrollBar { policy: ScrollBar.AlwaysOn }
                 ScrollBar.vertical: AppScrollBar { }
 
+                PinchHandler {
+                    id: pinch
+                    target: null
+                    acceptedDevices: PointerDevice.TouchScreen
+                    property real startZoom: 1
+                    property real anchorSeconds: 0
+
+                    onActiveChanged: {
+                        if (!active)
+                            return
+                        startZoom = root.zoom
+                        anchorSeconds = Math.max(0, (flick.contentX + centroid.position.x)
+                                                    / root.pxPerSecond)
+                    }
+                    onScaleChanged: {
+                        if (active)
+                            root.setZoomAround(startZoom * activeScale, anchorSeconds,
+                                               centroid.position.x)
+                    }
+                }
+
+                PinchHandler {
+                    id: touchpadPinch
+                    target: null
+                    acceptedDevices: PointerDevice.TouchPad
+                    property real startZoom: 1
+                    property real anchorSeconds: 0
+
+                    onActiveChanged: {
+                        if (!active)
+                            return
+                        startZoom = root.zoom
+                        anchorSeconds = Math.max(0, (flick.contentX + centroid.position.x)
+                                                    / root.pxPerSecond)
+                    }
+                    onScaleChanged: {
+                        if (active)
+                            root.setZoomAround(startZoom * activeScale, anchorSeconds,
+                                               centroid.position.x)
+                    }
+                }
+
                 Item {
                     id: timelineContent
                     width: flick.contentWidth
                     height: flick.contentHeight
+
+                    // Track-area surface. Same panel colour as the frame behind it,
+                    // so a theme can make this layer translucent on its own.
+                    Rectangle {
+                        anchors.fill: parent
+                        color: Theme.c.timelinePanel.background
+                        z: -1
+                    }
 
                     // Wheel + middle-click pan: scoped to the ruler so it does not
                     // block timeline drops. Left/right clicks fall through.
@@ -943,7 +1608,7 @@ PanelFrame {
                         z: 1
                         acceptedButtons: Qt.MiddleButton
                         preventStealing: true
-                        cursorShape: pressed ? Qt.ClosedHandCursor : Qt.ArrowCursor
+                        TimelineCursorRequest { kind: "pan"; active: rulerWheelArea.pressed }
                         onWheel: (wheel) => root.handleTimelineWheel(wheel)
                         onPressed: (mouse) => root.beginTimelinePan(rulerWheelArea, mouse)
                         onPositionChanged: (mouse) => {
@@ -952,17 +1617,19 @@ PanelFrame {
                         }
                     }
 
-                    // Horizontal scroll / zoom wheel over track rows (below the drop overlay).
+                    // Wheel (scroll / zoom) and middle-drag pan over the track rows and the empty
+                    // space below the last track (below the drop overlay).
                     MouseArea {
                         id: tracksWheelArea
                         x: 0
                         y: Theme.timelineRulerHeight + Theme.timelineBookmarkRowHeight
                         width: parent.width
-                        height: Math.max(root.totalTracksHeight(), Theme.trackHeightVideo)
+                        height: Math.max(root.totalTracksHeightCached,
+                                         flick.contentHeight - flick.headerHeight)
                         z: 150
                         acceptedButtons: Qt.MiddleButton
                         preventStealing: true
-                        cursorShape: pressed ? Qt.ClosedHandCursor : Qt.ArrowCursor
+                        TimelineCursorRequest { kind: "pan"; active: tracksWheelArea.pressed }
                         onWheel: (wheel) => root.handleTimelineWheel(wheel)
                         onPressed: (mouse) => root.beginTimelinePan(tracksWheelArea, mouse)
                         onPositionChanged: (mouse) => {
@@ -974,334 +1641,28 @@ PanelFrame {
                     // seek strip (ruler + bookmark lane) ------------------------------------
                     // CapCut/Premiere-style: the whole pinned header is one scrub area so
                     // the playhead is easy to move without hunting for a tiny hit target.
-                    Item {
+                    TimelineSeekStrip {
                         id: seekStrip
-                        width: parent.width
-                        y: flick.contentY
-                        z: 2
-                        height: Theme.timelineRulerHeight + Theme.timelineBookmarkRowHeight
-
-                        Rectangle {
-                            anchors.fill: parent
-                            color: Theme.panelBackground
-                        }
-
-                        // Subtle bottom edge so the seek strip reads as a distinct bar.
-                        Rectangle {
-                            anchors.left: parent.left
-                            anchors.right: parent.right
-                            anchors.bottom: parent.bottom
-                            height: 1
-                            color: Theme.panelBorder
-                        }
-
-                        MouseArea {
-                            id: rulerScrub
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            preventStealing: true
-                            // Leave room for the playhead head so its drag can start first.
-                            z: 1
-
-                            function scrubTo(x) {
-                                EditorState.playheadSeconds =
-                                    EditorState.snapTime(Math.max(0, x) / root.pxPerSecond)
-                            }
-
-                            // Seeking is not a selection change: scrubbing to look at a
-                            // different point used to drop the clip you were editing.
-                            onPressed: (mouse) => {
-                                root.forceActiveFocus()
-                                root.beginPlayheadSeek()
-                                scrubTo(mouse.x)
-                            }
-                            onPositionChanged: (mouse) => {
-                                if (pressed)
-                                    scrubTo(mouse.x)
-                            }
-                            onReleased: root.endPlayheadSeek()
-                            onCanceled: root.endPlayheadSeek()
-                            // MouseArea would otherwise swallow wheel and block Ctrl-zoom.
-                            onWheel: (wheel) => root.handleTimelineWheel(wheel)
-
-                            ThemedToolTip {
-                                text: qsTr("Click or drag to seek")
-                                visible: rulerScrub.containsMouse && !rulerScrub.pressed
-                                         && !playheadDragArea.drag.active
-                            }
-                        }
-
-                        // Time ticks live in the upper half of the seek strip.
-                        // Only instantiate ticks that intersect the viewport — a 2h
-                        // timeline at 1× zoom would otherwise create thousands of Items.
-                        Item {
-                            id: ruler
-                            width: parent.width
-                            height: Theme.timelineRulerHeight
-                            z: 0
-
-                            readonly property real tickStepPx: root.tickStepSeconds * root.pxPerSecond
-                            readonly property int tickIndexMax: Math.max(0,
-                                Math.ceil(flick.contentWidth / Math.max(1, tickStepPx)))
-                            readonly property int firstVisibleTick: Math.max(0,
-                                Math.floor(flick.contentX / Math.max(1, tickStepPx)) - 1)
-                            readonly property int visibleTickCount: Math.min(
-                                tickIndexMax - firstVisibleTick + 1,
-                                Math.ceil(flick.width / Math.max(1, tickStepPx)) + 3)
-
-                            Repeater {
-                                model: Math.max(0, ruler.visibleTickCount)
-                                delegate: Item {
-                                    readonly property real tickSeconds:
-                                        (ruler.firstVisibleTick + index) * root.tickStepSeconds
-                                    x: tickSeconds * root.pxPerSecond
-                                    width: root.tickStepSeconds * root.pxPerSecond
-                                    height: ruler.height
-
-                                    Rectangle {
-                                        x: 0
-                                        y: parent.height - 10
-                                        width: 1
-                                        height: 8
-                                        color: Qt.rgba(Theme.mutedForeground.r,
-                                                       Theme.mutedForeground.g,
-                                                       Theme.mutedForeground.b, 0.28)
-                                    }
-
-                                    Text {
-                                        x: 4
-                                        y: 4
-                                        text: root.formatTick(parent.tickSeconds)
-                                        color: Theme.mutedForeground
-                                        font.pixelSize: Theme.fontSizeTick
-                                        font.family: Theme.fontFamily
-                                    }
-                                }
-                            }
-                        }
-
-                        Item {
-                            id: bookmarkRow
-                            y: Theme.timelineRulerHeight
-                            width: parent.width
-                            height: Theme.timelineBookmarkRowHeight
-                            z: 2
-
-                            property int renameIndex: -1
-
-                            Repeater {
-                                model: EditorState.bookmarks
-                                delegate: Item {
-                                    id: bookmarkDelegate
-                                    x: (bookmarkMouse.dragging
-                                        ? bookmarkMouse.dragSeconds
-                                        : modelData.seconds) * root.pxPerSecond - width / 2
-                                    width: 10
-                                    height: parent.height
-                                    z: bookmarkMouse.containsMouse || bookmarkMouse.dragging ? 4 : 3
-
-                                    // Stem into the ruler so markers read as jump flags, not dots.
-                                    Rectangle {
-                                        anchors.horizontalCenter: parent.horizontalCenter
-                                        y: 0
-                                        width: 1
-                                        height: parent.height + 6
-                                        color: Theme.primary
-                                        opacity: 0.7
-                                    }
-
-                                    Rectangle {
-                                        anchors.horizontalCenter: parent.horizontalCenter
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        width: 8
-                                        height: 8
-                                        rotation: 45
-                                        radius: 1
-                                        color: Theme.primary
-                                        border.width: bookmarkMouse.containsMouse ? Theme.borderWidth : 0
-                                        border.color: Theme.primaryForeground
-                                    }
-
-                                    ThemedToolTip {
-                                        visible: bookmarkMouse.containsMouse && !bookmarkMouse.dragging
-                                        text: modelData.label + " @ "
-                                              + root.formatTime(modelData.seconds)
-                                    }
-
-                                    MouseArea {
-                                        id: bookmarkMouse
-                                        anchors.fill: parent
-                                        anchors.margins: -6
-                                        hoverEnabled: true
-                                        cursorShape: pressed ? Qt.ClosedHandCursor : Qt.PointingHandCursor
-                                        acceptedButtons: Qt.LeftButton | Qt.RightButton
-                                        // Stop the seek strip from eating bookmark clicks / drags.
-                                        preventStealing: true
-
-                                        property bool dragging: false
-                                        property bool didDrag: false
-                                        property real dragSeconds: modelData.seconds
-                                        property real pressX: 0
-
-                                        onPressed: (mouse) => {
-                                            if (mouse.button !== Qt.LeftButton)
-                                                return
-                                            didDrag = false
-                                            dragging = false
-                                            pressX = mouse.x
-                                            dragSeconds = modelData.seconds
-                                        }
-                                        onPositionChanged: (mouse) => {
-                                            if (!pressed || !(mouse.buttons & Qt.LeftButton))
-                                                return
-                                            if (!didDrag && Math.abs(mouse.x - pressX) < 3)
-                                                return
-                                            didDrag = true
-                                            dragging = true
-                                            const globalX = mapToItem(bookmarkRow, mouse.x, 0).x
-                                            dragSeconds = EditorState.snapTime(
-                                                Math.max(0, globalX / root.pxPerSecond))
-                                        }
-                                        onReleased: (mouse) => {
-                                            if (mouse.button === Qt.LeftButton && didDrag) {
-                                                EditorState.updateBookmark(
-                                                    index, dragSeconds, modelData.label)
-                                            }
-                                            dragging = false
-                                            // Keep didDrag through onClicked (fires after release).
-                                            Qt.callLater(function() { didDrag = false })
-                                        }
-                                        onClicked: (mouse) => {
-                                            if (mouse.button === Qt.RightButton) {
-                                                bookmarkContextMenu.bookmarkIndex = index
-                                                bookmarkContextMenu.bookmarkLabel = modelData.label
-                                                bookmarkContextMenu.bookmarkSeconds = modelData.seconds
-                                                bookmarkContextMenu.popup()
-                                                return
-                                            }
-                                            if (!didDrag)
-                                                EditorState.goToBookmark(index)
-                                        }
-                                        onDoubleClicked: (mouse) => {
-                                            if (mouse.button !== Qt.LeftButton)
-                                                return
-                                            bookmarkRow.renameIndex = index
-                                            bookmarkRenameField.text = modelData.label
-                                            bookmarkRenameDialog.open()
-                                        }
-                                    }
-                                }
-                            }
-
-                            ThemedContextMenu {
-                                id: bookmarkContextMenu
-                                property int bookmarkIndex: -1
-                                property string bookmarkLabel: ""
-                                property real bookmarkSeconds: 0
-
-                                ThemedMenuItem {
-                                    text: qsTr("Go to bookmark")
-                                    icon.name: Theme.icons.bookmark
-                                    onTriggered: EditorState.goToBookmark(bookmarkContextMenu.bookmarkIndex)
-                                }
-                                ThemedMenuItem {
-                                    text: qsTr("Rename…")
-                                    onTriggered: {
-                                        bookmarkRow.renameIndex = bookmarkContextMenu.bookmarkIndex
-                                        bookmarkRenameField.text = bookmarkContextMenu.bookmarkLabel
-                                        bookmarkRenameDialog.open()
-                                    }
-                                }
-                                ThemedMenuSeparator { }
-                                ThemedMenuItem {
-                                    text: qsTr("Delete")
-                                    icon.name: Theme.icons.trash
-                                    onTriggered: EditorState.removeBookmark(bookmarkContextMenu.bookmarkIndex)
-                                }
-                            }
-                        }
-
-                        // Work area highlight in the bookmark lane (between In/Out markers).
-                        Rectangle {
-                            visible: EditorState.workAreaActive
-                            y: Theme.timelineRulerHeight
-                            height: Theme.timelineBookmarkRowHeight
-                            x: EditorState.workAreaInSeconds * root.pxPerSecond
-                            width: Math.max(0, (EditorState.workAreaOutSeconds - EditorState.workAreaInSeconds)
-                                             * root.pxPerSecond)
-                            color: Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.18)
-                            z: 1
-                        }
+                        panel: root
+                        view: flick
+                        playheadDragging: playhead.headDragging
+                        renameDialog: bookmarkRenameDialog
+                        renameField: bookmarkRenameField
                     }
 
                     // Work area overlay across the track rows.
-                    Item {
-                        id: workAreaOverlay
-                        z: 1
-                        y: Theme.timelineRulerHeight + Theme.timelineBookmarkRowHeight
-                        width: parent.width
-                        height: Math.max(root.totalTracksHeight() + Theme.trackGap,
-                                         flick.height - flick.headerHeight)
-
-                        readonly property real inX: EditorState.workAreaInSeconds >= 0
-                                                   ? EditorState.workAreaInSeconds * root.pxPerSecond
-                                                   : -1
-                        readonly property real outX: EditorState.workAreaOutSeconds >= 0
-                                                    ? EditorState.workAreaOutSeconds * root.pxPerSecond
-                                                    : -1
-
-                        Rectangle {
-                            visible: EditorState.workAreaActive
-                            x: parent.inX
-                            width: Math.max(0, parent.outX - parent.inX)
-                            anchors.top: parent.top
-                            anchors.bottom: parent.bottom
-                            color: Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.08)
-                        }
-
-                        Rectangle {
-                            visible: EditorState.workAreaInSeconds >= 0
-                            x: parent.inX
-                            width: 2
-                            anchors.top: parent.top
-                            anchors.bottom: parent.bottom
-                            color: Theme.primary
-                            opacity: 0.85
-                        }
-
-                        Rectangle {
-                            visible: EditorState.workAreaOutSeconds >= 0
-                            x: parent.outX - width
-                            width: 2
-                            anchors.top: parent.top
-                            anchors.bottom: parent.bottom
-                            color: Theme.primary
-                            opacity: 0.85
-                        }
+                    TimelineWorkAreaOverlay {
+                        panel: root
+                        view: flick
+                        headerHeight: flick.headerHeight
                     }
 
                     // A project with no tracks used to render as a completely
                     // blank timeline, with the only route to a first track being
                     // one button among sixteen in the toolbar.
-                    EmptyState {
-                        x: flick.contentX + (flick.width - width) / 2
-                        y: flick.contentY + flick.headerHeight
-                           + Math.max(0, (flick.height - flick.headerHeight - height) / 2)
-                        width: Math.min(flick.width - Theme.spacing3xl, 320)
-                        visible: root.tracks.length === 0
-                        z: 4
-                        glyph: Theme.icons.layers
-                        title: qsTr("Your timeline is empty")
-                        hint: qsTr("Drag media here from the library, or add an empty track to start.")
-                        actionText: qsTr("New track")
-                        actionVariant: "primary"
-                        onActionTriggered: newTrackMenuFromEmpty.open()
-
-                        NewTrackMenu {
-                            id: newTrackMenuFromEmpty
-                            y: parent.height
-                        }
+                    TimelineEmptyState {
+                        view: flick
+                        panel: root
                     }
 
                     // track rows ---------------------------------------------------------
@@ -1313,20 +1674,79 @@ PanelFrame {
                         x: 0
                         y: Theme.timelineRulerHeight + Theme.timelineBookmarkRowHeight
                         width: parent.width
-                        height: Math.max(root.totalTracksHeight() + Theme.trackGap,
+                        height: Math.max(root.totalTracksHeightCached + Theme.trackGap,
                                          flick.height - flick.headerHeight)
                         z: 0
                         enabled: root.timelineTool === ""
-                        acceptedButtons: Qt.LeftButton
-                        // CapCut: empty-space drag is marquee, not flick-scroll.
-                        preventStealing: true
+                        acceptedButtons: Qt.LeftButton | Qt.RightButton
+                        // CapCut: empty-space drag is marquee, not flick-scroll. A finger has no
+                        // marquee: the same drag pans the timeline instead, so only a real
+                        // mouse press sets preventStealing (in onPressed, undone on release).
                         cursorShape: pressed ? Qt.CrossCursor : Qt.ArrowCursor
+
+                        property real pointerSceneX: 0
+                        property real pointerSceneY: 0
+
+                        function updateMarquee() {
+                            const p = mapFromItem(null, pointerSceneX, pointerSceneY)
+                            root.marqueeCurrentX = Math.max(0, p.x)
+                            root.marqueeCurrentY = Math.max(0, p.y)
+                            if (root.marqueeWidth > 2 || root.marqueeHeight > 2)
+                                root.applyMarqueeSelection()
+                        }
+
+                        Timer {
+                            interval: 16
+                            repeat: true
+                            running: root.marqueeActive
+                            onTriggered: {
+                                const p = marqueeArea.mapFromItem(null, marqueeArea.pointerSceneX,
+                                                                  marqueeArea.pointerSceneY)
+                                const px = p.x - flick.contentX
+                                const py = marqueeArea.y + p.y - flick.contentY
+                                const edgeX = Math.min(48, flick.width * 0.25)
+                                const usableH = Math.max(0, flick.height - flick.headerHeight)
+                                const edgeY = Math.min(48, usableH * 0.25)
+                                let dx = 0
+                                let dy = 0
+                                if (px < edgeX)
+                                    dx = -Math.min(24, 6 + (edgeX - px) * 0.4)
+                                else if (px > flick.width - edgeX)
+                                    dx = Math.min(24, 6 + (px - (flick.width - edgeX)) * 0.4)
+                                if (edgeY > 0) {
+                                    if (py < flick.headerHeight + edgeY)
+                                        dy = -Math.min(24, 6 + (flick.headerHeight + edgeY - py) * 0.4)
+                                    else if (py > flick.height - edgeY)
+                                        dy = Math.min(24, 6 + (py - (flick.height - edgeY)) * 0.4)
+                                }
+                                if (dx === 0 && dy === 0)
+                                    return
+                                const applied = root.dragEdgeScroll(dx, dy)
+                                if (applied.x !== 0 || applied.y !== 0)
+                                    marqueeArea.updateMarquee()
+                            }
+                        }
 
                         onPressed: (mouse) => {
                             root.forceActiveFocus()
+                            if (mouse.button === Qt.RightButton) {
+                                // Same coordinates as trackColumn: both sit at the same y.
+                                root.openTrackAreaMenu(root.trackIndexAtY(mouse.y),
+                                                       mouse.x / root.pxPerSecond, -1)
+                                return
+                            }
+                            if (mouse.source !== Qt.MouseEventNotSynthesized) {
+                                if (!(mouse.modifiers & (Qt.ShiftModifier | Qt.ControlModifier)))
+                                    EditorState.clearSelection()
+                                return
+                            }
+                            preventStealing = true
                             root.marqueeAdditive = (mouse.modifiers & (Qt.ShiftModifier | Qt.ControlModifier)) !== 0
                             root.marqueeOriginX = mouse.x
                             root.marqueeOriginY = mouse.y
+                            const scene = mapToItem(null, mouse.x, mouse.y)
+                            pointerSceneX = scene.x
+                            pointerSceneY = scene.y
                             root.marqueeCurrentX = mouse.x
                             root.marqueeCurrentY = mouse.y
                             root.marqueeActive = true
@@ -1336,13 +1756,31 @@ PanelFrame {
                         onPositionChanged: (mouse) => {
                             if (!root.marqueeActive)
                                 return
-                            root.marqueeCurrentX = Math.max(0, mouse.x)
-                            root.marqueeCurrentY = Math.max(0, mouse.y)
-                            if (root.marqueeWidth > 2 || root.marqueeHeight > 2)
-                                root.applyMarqueeSelection()
+                            const scene = mapToItem(null, mouse.x, mouse.y)
+                            pointerSceneX = scene.x
+                            pointerSceneY = scene.y
+                            updateMarquee()
                         }
-                        onReleased: root.endMarquee(true)
-                        onCanceled: root.endMarquee(false)
+                        onReleased: {
+                            preventStealing = false
+                            root.endMarquee(true)
+                        }
+                        onCanceled: {
+                            preventStealing = false
+                            root.endMarquee(false)
+                        }
+                    }
+
+                    TransformCoverageOverlay {
+                        y: trackColumn.y
+                        width: trackColumn.width
+                        height: root.totalTracksHeightCached
+                        z: 2
+                        tracks: root.tracks
+                        pxPerSecond: root.pxPerSecond
+                        rowTop: root.trackRowTop
+                        rowHeight: root.trackHeight
+                        draggingTrack: trackLabelsArea.draggingTrackFrom
                     }
 
                     Column {
@@ -1356,7 +1794,11 @@ PanelFrame {
                             model: root.tracks.length
                             delegate: Rectangle {
                                 id: trackRow
+                                // Above the rows below it while one of its clips is dragged, so the clip draws over them.
+                                z: trackClipsRenderer.dragging ? 20 : 0
                                 property int trackIndex: index
+                                readonly property bool lanesCollapsed: root.tracks[trackIndex].lanesCollapsed === true
+                                readonly property real lanesPx: root.trackLanesPx(trackIndex)
                                 // Drawn inside its parent's row instead of getting one here.
                                 // Column skips invisible children entirely, so this costs no
                                 // spacing either.
@@ -1366,10 +1808,8 @@ PanelFrame {
                                 // Faint row tint on hover, and an empty track now
                                 // reads as a track rather than as blank space.
                                 color: trackHover.hovered
-                                       ? Qt.rgba(Theme.panelAccent.r, Theme.panelAccent.g,
-                                                 Theme.panelAccent.b, 0.5)
-                                       : Qt.rgba(Theme.panelAccent.r, Theme.panelAccent.g,
-                                                 Theme.panelAccent.b, 0.22)
+                                       ? Qt.alpha(Theme.c.timelinePanel.trackBackground, Theme.c.timelinePanel.trackBackgroundOpacityHover)
+                                       : Qt.alpha(Theme.c.timelinePanel.trackBackground, Theme.c.timelinePanel.trackBackgroundOpacity)
 
                                 Behavior on color {
                                     ColorAnimation { duration: Theme.durationFast; easing.type: Theme.easing }
@@ -1377,12 +1817,23 @@ PanelFrame {
 
                                 HoverHandler { id: trackHover }
 
+                                // A transform layer's row carries a faint wash of its colour.
+                                TimelineTrackTransformWash {
+                                    panel: root
+                                    trackIndex: trackRow.trackIndex
+                                }
+
                                 DropArea {
                                     anchors.fill: parent
-                                    keys: ["text/plain", "application/x-drift-effect",
-                                           "application/x-drift-audio-effect",
-                                           "application/x-drift-shape", "application/x-drift-transition",
-                                           "application/x-drift-mask"]
+                                    keys: AssetDrag.allKeys()
+
+                                    // Every asset kind but media goes through the shared router.
+                                    // Placeable kinds normally land on the overlay above; here they
+                                    // are the Wayland fallback, like media below.
+                                    function routedKind(drop) {
+                                        const kind = AssetDrag.kindFromKeys(drop.keys)
+                                        return kind === "media" ? "" : kind
+                                    }
 
                                     function isEffectDrag(drop) {
                                         return drop.keys.indexOf("application/x-drift-effect") !== -1
@@ -1422,9 +1873,16 @@ PanelFrame {
                                     }
 
                                     function updateAssetPreview(drop) {
+                                        const kind = routedKind(drop)
+                                        if (kind.length > 0 && !isTransitionDrag(drop)) {
+                                            root.dropRouter.hover(kind, AssetDrag.payloadFromDrop(drop, kind),
+                                                                  drop.x, root.trackOffsetY(trackRow.trackIndex) + drop.y)
+                                            return
+                                        }
                                         if (isTransitionDrag(drop)) {
                                             root.clearLandingPreview()
                                             root.clearEffectDropHighlight()
+                                            root.updateTransitionDropPreview(trackRow.trackIndex, drop.x)
                                             return
                                         }
                                         if (isMaskDrag(drop)) {
@@ -1484,11 +1942,19 @@ PanelFrame {
                                     onExited: {
                                         root.clearLandingOutline()
                                         root.clearEffectDropHighlight()
+                                        root.clearTransitionDropPreview()
                                     }
                                     onDropped: (drop) => {
                                         drop.accept(Qt.CopyAction)
+                                        const kind = routedKind(drop)
+                                        if (kind.length > 0 && !isTransitionDrag(drop)) {
+                                            root.dropRouter.drop(kind, AssetDrag.payloadFromDrop(drop, kind),
+                                                                 AssetDrag.labelFromDrop(drop, kind), drop.x,
+                                                                 root.trackOffsetY(trackRow.trackIndex) + drop.y)
+                                            return
+                                        }
                                         if (isTransitionDrag(drop)) {
-                                            const kind = drop.getDataAsString("application/x-drift-transition")
+                                            const kind = AssetDrag.payloadFromDrop(drop, "transition")
                                             root.applyTransitionDrop(trackRow.trackIndex, drop.x, kind)
                                             return
                                         }
@@ -1555,67 +2021,56 @@ PanelFrame {
                                 // Landing preview outline (library drop or clip move).
                                 // Hidden while creating a new track — that state uses the
                                 // reserved lane above, not a ghost on an existing row.
-                                Rectangle {
-                                    visible: root.dropTrackIndex === trackRow.trackIndex
-                                             && !root.dropCreatesNewTrack
-                                    x: root.dropStartSeconds * root.pxPerSecond
-                                    width: root.dropDurationSeconds * root.pxPerSecond
-                                    height: parent.height
-                                    radius: Theme.radiusSm
-                                    color: Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.12)
-                                    border.width: 2
-                                    border.color: Theme.primary
-                                    z: 5
+                                TimelineLandingOutline {
+                                    panel: root
+                                    trackIndex: trackRow.trackIndex
                                 }
 
-                                // Nested adjustment lanes, drawn as strips across the top of
-                                // this row. A lane is a track in its own right — that is what
+                                // Where a dragged transition would land. Above the transition
+                                // regions so it stays visible over an existing one it replaces.
+                                TimelineTransitionDropOutline {
+                                    panel: root
+                                    trackIndex: trackRow.trackIndex
+                                }
+
+                                // Nested adjustment lanes, drawn as strips below this row's own
+                                // clips, or as coverage ribbons in the same place when collapsed. A lane is a track in its own right — that is what
                                 // keeps (trackIndex, clipIndex) addressing flat everywhere else —
                                 // but it has no row of its own, so it is rendered in here.
                                 Column {
                                     id: adjustmentLaneStrips
+                                    y: trackClipArea.height
                                     width: trackRow.width
                                     spacing: 0
                                     z: 4
 
                                     Repeater {
-                                        model: root.adjustmentLanesFor(trackRow.trackIndex)
-                                        delegate: Item {
-                                            id: laneStrip
-                                            required property var modelData
-                                            // The lane's own track index, under the name
-                                            // TimelineClipItem looks for on its `trackRow` —
-                                            // which is this Item, not the row above.
-                                            property int trackIndex: modelData
-                                            width: trackRow.width
-                                            height: Theme.adjustmentLaneHeight
-
-                                            Rectangle {
-                                                anchors.fill: parent
-                                                color: Qt.rgba(Theme.clipEffect.r, Theme.clipEffect.g,
-                                                               Theme.clipEffect.b, 0.12)
-                                                Rectangle {
-                                                    anchors.left: parent.left
-                                                    anchors.right: parent.right
-                                                    anchors.bottom: parent.bottom
-                                                    height: 1
-                                                    color: Qt.rgba(0, 0, 0, 0.25)
-                                                }
-                                            }
-
-                                            Repeater {
-                                                model: root.tracks[laneStrip.trackIndex].clips.length
-                                                delegate: TimelineClipItem {
-                                                    panel: root
-                                                    timelineColumn: trackColumn
-                                                    trackIndex: laneStrip.trackIndex
-                                                }
-                                            }
+                                        // From the track's clip model, which only re-announces
+                                        // the list when a lane actually comes or goes. A JS
+                                        // array here rebuilt every lane and its clips per edit.
+                                        model: trackRow.lanesCollapsed ? 0 : EditorState.clipsModel(trackRow.trackIndex).adjustmentLanes
+                                        delegate: TimelineAdjustmentLaneStrip {
+                                            panel: root
+                                            timelineColumn: trackColumn
+                                            viewState: timelineViewState
+                                            stripWidth: trackRow.width
                                         }
                                     }
                                 }
 
-                                // The track's own clips sit below the strips. This wrapper is
+                                Loader {
+                                    active: trackRow.lanesCollapsed
+                                    y: trackClipArea.height
+                                    z: 4
+                                    width: trackRow.width
+                                    sourceComponent: TimelineLaneRibbons {
+                                        width: trackRow.width
+                                        panel: root
+                                        trackIndex: trackRow.trackIndex
+                                    }
+                                }
+
+                                // The track's own clips sit above the strips. This wrapper is
                                 // what TimelineClipItem reads as its `trackRow` (it takes its
                                 // parent), so the clips size themselves to the space left over
                                 // without knowing lanes exist.
@@ -1628,26 +2083,31 @@ PanelFrame {
                                     // and an Item without the property yields 0, so every track
                                     // rendered track 0's clips.
                                     property int trackIndex: trackRow.trackIndex
-                                    y: adjustmentLaneStrips.height
+                                    y: 0
                                     width: trackRow.width
-                                    height: Math.max(0, trackRow.height - adjustmentLaneStrips.height)
+                                    height: Math.max(0, trackRow.height - trackRow.lanesPx)
 
-                                    Repeater {
-                                        model: root.tracks[trackClipArea.trackIndex].clips.length
-                                        delegate: TimelineClipItem {
-                                            // panel: root is safe — TimelineClipItem's id is clipItem,
-                                            // so it does not shadow TimelinePanel's root.
-                                            panel: root
-                                            timelineColumn: trackColumn
-                                            trackIndex: trackClipArea.trackIndex
-                                        }
+                                    TimelineTrackArea {
+                                        id: trackClipsRenderer
+                                        anchors.fill: parent
+                                        panel: root
+                                        timelineColumn: trackColumn
+                                        trackIndex: trackClipArea.trackIndex
+                                        viewState: timelineViewState
+                                    }
+
+                                    // Live voiceover recording indicator and waveform on this track
+                                    TimelineLiveRecordingBlock {
+                                        panel: root
+                                        trackIndex: trackClipArea.trackIndex
                                     }
                                 }
 
                                 // Right-click a gap to ripple everything after it (and any
-                                // linked partner clips on other tracks) left to close it.
+                                // linked partner clips on other tracks) left to close it. The
+                                // menu is one per panel; gaps only carry a hover tint.
                                 Repeater {
-                                    model: root.gapsForTrack(trackRow.trackIndex)
+                                    model: EditorState.clipsModel(trackRow.trackIndex).gaps
                                     delegate: Item {
                                         id: gapItem
                                         required property var modelData
@@ -1656,11 +2116,8 @@ PanelFrame {
                                         height: trackRow.height
                                         z: 1
 
-                                        Rectangle {
-                                            anchors.fill: parent
-                                            visible: gapMouse.containsMouse
-                                            color: Qt.rgba(Theme.panelAccent.r, Theme.panelAccent.g,
-                                                           Theme.panelAccent.b, 0.35)
+                                        TimelineGapHover {
+                                            hovered: gapMouse.containsMouse
                                         }
 
                                         MouseArea {
@@ -1668,191 +2125,44 @@ PanelFrame {
                                             anchors.fill: parent
                                             hoverEnabled: true
                                             acceptedButtons: Qt.RightButton
-                                            onPressed: gapContextMenu.popup()
+                                            onPressed: (mouse) => root.openTrackAreaMenu(
+                                                           trackRow.trackIndex,
+                                                           gapItem.modelData.start + mouse.x / root.pxPerSecond,
+                                                           gapItem.modelData.start)
+                                        }
 
-                                            ThemedContextMenu {
-                                                id: gapContextMenu
-                                                ThemedMenuItem {
-                                                    text: qsTr("Close Gap")
-                                                    icon.name: Theme.icons.chevronsRightLeft
-                                                    onTriggered: EditorState.closeGap(trackRow.trackIndex,
-                                                                                      gapItem.modelData.start)
-                                                }
-                                            }
+                                        // A handler rather than a left-button MouseArea, so the press
+                                        // still reaches the marquee/pan area underneath.
+                                        TapHandler {
+                                            acceptedDevices: PointerDevice.TouchScreen
+                                            onLongPressed: root.openTrackAreaMenu(
+                                                               trackRow.trackIndex,
+                                                               gapItem.modelData.start + point.position.x / root.pxPerSecond,
+                                                               gapItem.modelData.start,
+                                                               gapItem, point.position.x, point.position.y)
                                         }
                                     }
                                 }
 
-                                // Transition overlap regions (purple) — above clips for hit-testing.
+                                // Transition cut buttons and toffees — above clips for hit-testing.
+                                // One delegate per region that exists, computed in C++, instead of
+                                // one per clip each scanning the whole track for its partner.
                                 Repeater {
-                                    model: Math.max(0, root.tracks[trackRow.trackIndex].clips.length)
-                                    delegate: Item {
-                                        id: transitionRegion
-                                        property int leftClipIndex: modelData
-                                        property var leftClip: root.tracks[trackRow.trackIndex].clips[leftClipIndex]
-                                        property string trackType: root.tracks[trackRow.trackIndex].type
-                                        // Reading root.tracks keeps this bound to tracksChanged; without
-                                        // that dependency the invokable is evaluated once and a transition
-                                        // added later never registers (clicking would re-add a crossfade).
-                                        property var transitionData: root.tracks[trackRow.trackIndex]
-                                            ? EditorState.transitionBetweenClips(trackRow.trackIndex, leftClipIndex)
-                                            : ({})
-                                        property bool hasTransition: transitionData
-                                                                       && Object.keys(transitionData).length > 0
-                                        property bool transitionSelected: EditorState.selectedTransitionTrack === trackRow.trackIndex
-                                                                          && EditorState.selectedTransitionLeftClip === leftClipIndex
-
-                                        // Find partner clip that abuts/overlaps this one.
-                                        property int partnerIndex: {
-                                            const clips = root.tracks[trackRow.trackIndex].clips
-                                            const left = leftClip
-                                            if (!left)
-                                                return -1
-                                            let best = -1
-                                            let bestStart = 1e12
-                                            for (let i = 0; i < clips.length; i++) {
-                                                if (i === leftClipIndex)
-                                                    continue
-                                                const right = clips[i]
-                                                if (right.start < left.start)
-                                                    continue
-                                                const gap = right.start - (left.start + left.duration)
-                                                if (gap > 0.001)
-                                                    continue
-                                                if (right.start < bestStart) {
-                                                    bestStart = right.start
-                                                    best = i
-                                                }
-                                            }
-                                            return best
-                                        }
-                                        property var rightClip: partnerIndex >= 0
-                                            ? root.tracks[trackRow.trackIndex].clips[partnerIndex]
-                                            : null
-                                        property bool physicallyOverlapping: leftClip && rightClip
-                                            && rightClip.start < (leftClip.start + leftClip.duration)
-                                        property real regionStart: {
-                                            if (!leftClip || !rightClip)
-                                                return 0
-                                            if (hasTransition && transitionData.start !== undefined)
-                                                return transitionData.start
-                                            if (physicallyOverlapping)
-                                                return rightClip.start
-                                            return 0
-                                        }
-                                        property real regionEnd: {
-                                            if (!leftClip || !rightClip)
-                                                return 0
-                                            if (hasTransition && transitionData.end !== undefined)
-                                                return transitionData.end
-                                            if (physicallyOverlapping)
-                                                return leftClip.start + leftClip.duration
-                                            return 0
-                                        }
-                                        property bool showRegion: (trackType === "video"
-                                                                   || trackType === "shape"
-                                                                   || trackType === "text")
-                                                                  && leftClip && rightClip
-                                                                  && (physicallyOverlapping || hasTransition)
-                                                                  && regionEnd > regionStart
-
-                                        z: 10
-                                        visible: showRegion
-                                        x: regionStart * root.pxPerSecond
-                                        width: Math.max(8, (regionEnd - regionStart) * root.pxPerSecond)
-                                        height: parent.height - Theme.clipSelectionRingWidth * 2
-                                        y: Theme.clipSelectionRingWidth
-
-                                        Rectangle {
-                                            anchors.fill: parent
-                                            radius: Theme.radiusSm
-                                            color: transitionRegion.transitionSelected
-                                                   ? Qt.rgba(Theme.transitionOverlap.r, Theme.transitionOverlap.g,
-                                                             Theme.transitionOverlap.b, 0.85)
-                                                   : (transitionRegion.hasTransition
-                                                      ? Qt.rgba(Theme.transitionOverlap.r, Theme.transitionOverlap.g,
-                                                                Theme.transitionOverlap.b, 0.65)
-                                                      : Qt.rgba(Theme.transitionOverlap.r, Theme.transitionOverlap.g,
-                                                                Theme.transitionOverlap.b, 0.35))
-                                            border.width: transitionRegion.transitionSelected ? 2 : 1
-                                            border.color: Theme.transitionOverlap
-
-                                            // Diagonal hatch so overlaps read as a blend zone.
-                                            Canvas {
-                                                anchors.fill: parent
-                                                anchors.margins: 1
-                                                opacity: 0.35
-                                                onPaint: {
-                                                    const ctx = getContext("2d")
-                                                    ctx.clearRect(0, 0, width, height)
-                                                    ctx.strokeStyle = Theme.onMedia
-                                                    ctx.lineWidth = 1
-                                                    const step = 6
-                                                    for (let x = -height; x < width; x += step) {
-                                                        ctx.beginPath()
-                                                        ctx.moveTo(x, height)
-                                                        ctx.lineTo(x + height, 0)
-                                                        ctx.stroke()
-                                                    }
-                                                }
-                                                onWidthChanged: requestPaint()
-                                                onHeightChanged: requestPaint()
-                                            }
-
-                                            Text {
-                                                anchors.centerIn: parent
-                                                visible: parent.width >= 28
-                                                text: transitionRegion.hasTransition
-                                                      ? (transitionRegion.transitionData.label
-                                                         ? transitionRegion.transitionData.label.charAt(0)
-                                                         : "≫")
-                                                      : "≫"
-                                                color: Theme.onMedia
-                                                font.family: Theme.fontFamily
-                                                font.pixelSize: Theme.fontSizeTiny
-                                                font.weight: Font.Bold
-                                            }
-
-                                            ThemedToolTip {
-                                                visible: transitionMouse.containsMouse
-                                                         && transitionRegion.hasTransition
-                                                delay: 400
-                                                text: transitionRegion.transitionData.label
-                                                      || transitionRegion.transitionData.kind
-                                                      || ""
-                                            }
-                                        }
-
-                                        DropArea {
-                                            anchors.fill: parent
-                                            keys: ["application/x-drift-transition"]
-                                            onDropped: (drop) => {
-                                                drop.accept(Qt.CopyAction)
-                                                const kind = drop.getDataAsString("application/x-drift-transition")
-                                                if (kind.length > 0)
-                                                    EditorState.addTransition(trackRow.trackIndex,
-                                                                              transitionRegion.leftClipIndex,
-                                                                              kind, 0.5)
-                                            }
-                                        }
-
-                                        MouseArea {
-                                            id: transitionMouse
-                                            anchors.fill: parent
-                                            hoverEnabled: true
-                                            cursorShape: Qt.PointingHandCursor
-                                            onClicked: {
-                                                if (transitionRegion.hasTransition) {
-                                                    EditorState.selectTransition(trackRow.trackIndex,
-                                                                                 transitionRegion.leftClipIndex)
-                                                } else {
-                                                    EditorState.addTransition(trackRow.trackIndex,
-                                                                              transitionRegion.leftClipIndex,
-                                                                              "crossfade", 0.5)
-                                                }
-                                            }
-                                        }
+                                    model: EditorState.clipsModel(trackRow.trackIndex).transitionRegions
+                                    delegate: TimelineTransitionRegion {
+                                        panel: root
+                                        trackIndex: trackRow.trackIndex
+                                        clipAreaHeight: trackClipArea.height
+                                        hoverX: trackHover.hovered ? trackHover.point.position.x : -1
+                                        hoverY: trackHover.hovered ? trackHover.point.position.y : -1
                                     }
+                                }
+
+                                Rectangle {
+                                    anchors.fill: parent
+                                    z: 10
+                                    visible: root.tracks[trackRow.trackIndex].locked === true
+                                    color: Theme.c.timelinePanel.lockedOverlay
                                 }
                             }
                         }
@@ -1877,10 +2187,24 @@ PanelFrame {
                         // Extends past the last track to the bottom of the
                         // content area: dropping in that empty space is how a
                         // track gets appended below the existing ones.
-                        height: Math.max(root.totalTracksHeight(),
+                        height: Math.max(root.totalTracksHeightCached,
                                          flick.contentHeight - flick.headerHeight)
                         z: 250
-                        keys: ["text/plain"]
+                        // "text/uri-list" is a drag from outside the app — the file manager,
+                        // usually. It carries files that have not been imported yet, where
+                        // "text/plain" carries the index of a row already in the bin.
+                        keys: ["text/plain", "text/uri-list"].concat(AssetDrag.placeableKeys())
+
+                        function isFileDrag(drop) {
+                            return drop.keys.indexOf("text/uri-list") !== -1
+                        }
+
+                        // Shapes, stickers, emoji, text styles and adjustment layers: placed like
+                        // media, new-track bands and the empty space below the tracks included.
+                        function placeableKind(drop) {
+                            const kind = AssetDrag.kindFromKeys(drop.keys)
+                            return kind !== "media" && EditorState.isPlaceableDropKind(kind) ? kind : ""
+                        }
 
                         function assetIndexFromDrop(drop) {
                             if (EditorState.draggingAssetIndex >= 0)
@@ -1891,6 +2215,15 @@ PanelFrame {
                         }
 
                         function updateAssetDrag(drop) {
+                            if (isFileDrag(drop)) {
+                                root.updateUrlDropPreview(drop)
+                                return
+                            }
+                            const kind = placeableKind(drop)
+                            if (kind.length > 0) {
+                                root.dropRouter.hover(kind, AssetDrag.payloadFromDrop(drop, kind), drop.x, drop.y)
+                                return
+                            }
                             const assetIndex = assetIndexFromDrop(drop)
                             if (assetIndex < 0) {
                                 root.clearLandingPreview()
@@ -1901,9 +2234,25 @@ PanelFrame {
 
                         onEntered: (drop) => updateAssetDrag(drop)
                         onPositionChanged: (drop) => updateAssetDrag(drop)
-                        onExited: root.clearLandingPreview()
+                        onExited: {
+                            root.clearUrlDropState()
+                            root.clearLandingPreview()
+                        }
                         onDropped: (drop) => {
                             drop.accept(Qt.CopyAction)
+                            if (isFileDrag(drop)) {
+                                // Not cleared first, unlike the branch below: performUrlDrop
+                                // keeps the outline on screen at the frozen spot for as long as
+                                // the import it starts is still running.
+                                root.performUrlDrop(drop.hasUrls ? drop.urls : [], drop.x, drop.y)
+                                return
+                            }
+                            const kind = placeableKind(drop)
+                            if (kind.length > 0) {
+                                root.dropRouter.drop(kind, AssetDrag.payloadFromDrop(drop, kind),
+                                                     AssetDrag.labelFromDrop(drop, kind), drop.x, drop.y)
+                                return
+                            }
                             const assetIndex = assetIndexFromDrop(drop)
                             root.clearLandingPreview()
                             root.performAssetDrop(assetIndex, drop.x, drop.y)
@@ -1915,371 +2264,43 @@ PanelFrame {
                     // would land in it. An overlay rather than a reserved row, so
                     // no DropArea geometry moves while a drag is live — and drawn
                     // at real track height so it reads as a track, not a hairline.
-                    Item {
-                        id: newTrackIndicator
-                        // Not also gated on the drag being active: dropCreatesNewTrack
-                        // is only ever set during one, and is cleared on exit, drop
-                        // and abandon — an extra condition here is one more way for
-                        // the ghost to silently not appear.
-                        visible: root.dropCreatesNewTrack
-                        readonly property real laneHeight: {
-                            const t = EditorState.trackTypeForAsset(EditorState.draggingAssetIndex)
-                            if (t === "video") return Theme.trackHeightVideo
-                            if (t === "audio") return Theme.trackHeightAudio
-                            if (t === "shape") return Theme.trackHeightShape
-                            if (t === "subtitle") return Theme.trackHeightSubtitle
-                            return Theme.trackHeightText
-                        }
-                        x: 0
-                        y: Theme.timelineRulerHeight + Theme.timelineBookmarkRowHeight
-                           + root.newTrackBoundaryY(root.dropNewTrackIndex)
-                           - laneHeight / 2
-                        width: parent.width
-                        height: laneHeight
-                        z: 240
-
-                        Rectangle {
-                            anchors.fill: parent
-                            radius: Theme.radiusSm
-                            color: Qt.rgba(Theme.panelBackground.r, Theme.panelBackground.g,
-                                           Theme.panelBackground.b, 0.92)
-                            border.width: Theme.borderWidth
-                            border.color: Theme.primary
-                        }
-
-                        // The boundary itself, so it is unambiguous which gap the
-                        // lane is going into.
-                        Rectangle {
-                            width: parent.width
-                            height: 2
-                            anchors.verticalCenter: parent.verticalCenter
-                            color: Theme.primary
-                        }
-
-                        Rectangle {
-                            x: root.dropStartSeconds * root.pxPerSecond
-                            width: Math.max(2, root.dropDurationSeconds * root.pxPerSecond)
-                            anchors.top: parent.top
-                            anchors.bottom: parent.bottom
-                            anchors.margins: 2
-                            radius: Theme.radiusSm
-                            color: Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.3)
-                            border.width: 2
-                            border.color: Theme.primary
-                        }
+                    TimelineNewTrackGhost {
+                        panel: root
                     }
 
                     // CapCut-style selection box drawn while marquee-dragging.
-                    Rectangle {
-                        visible: root.marqueeActive
-                                 && (root.marqueeWidth > 2 || root.marqueeHeight > 2)
-                        x: root.marqueeLeft
-                        y: Theme.timelineRulerHeight + Theme.timelineBookmarkRowHeight
-                           + root.marqueeTop
-                        width: root.marqueeWidth
-                        height: root.marqueeHeight
-                        z: 8
-                        color: Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.12)
-                        border.width: Theme.borderWidth
-                        border.color: Theme.primary
+                    TimelineMarqueeRect {
+                        panel: root
                     }
 
                     // snap guide -------------------------------------------------------------
-                    Rectangle {
-                        visible: opacity > 0
-                        opacity: root.snapGuideSeconds >= 0 ? 1 : 0
-                        x: root.snapGuideSeconds * root.pxPerSecond
-                        y: Theme.timelineRulerHeight + Theme.timelineBookmarkRowHeight
-                        width: Theme.borderWidth
-                        height: root.totalTracksHeight()
-                        color: Theme.snapGuide
-                        z: 6
-
-                        Behavior on opacity {
-                            NumberAnimation { duration: Theme.durationFast; easing.type: Theme.easing }
-                        }
-
-                        // Says what the clip snapped to, instead of leaving a bare
-                        // unexplained line on screen.
-                        Rectangle {
-                            visible: parent.opacity > 0
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            anchors.top: parent.top
-                            height: snapLabel.implicitHeight + Theme.spacingSm
-                            width: snapLabel.implicitWidth + Theme.spacingLg
-                            radius: Theme.radiusXs
-                            color: Theme.snapGuide
-
-                            Text {
-                                id: snapLabel
-                                anchors.centerIn: parent
-                                text: root.formatTime(root.snapGuideSeconds)
-                                color: Theme.overlayColor
-                                font.family: Theme.monoFontFamily
-                                font.pixelSize: Theme.fontSizeTiny
-                            }
-                        }
+                    TimelineSnapGuide {
+                        panel: root
                     }
 
                     // playhead ---------------------------------------------------------------
-                    Item {
+                    TimelinePlayhead {
                         id: playhead
-                        y: 0
-                        // Above the seek strip (z: 2), otherwise the scrub area
-                        // covers the handle and swallows the press before drag starts.
-                        z: 3
-                        width: Theme.playheadLineWidth
-                        height: Theme.timelineRulerHeight + Theme.timelineBookmarkRowHeight
-                                + root.totalTracksHeight()
-
-                        Binding {
-                            target: playhead
-                            property: "x"
-                            value: EditorState.playheadSeconds * root.pxPerSecond
-                            when: !playheadDragArea.drag.active && !playheadLineDrag.drag.active
-                        }
-
-                        // Follow either drag live so the preview scrubs with it.
-                        onXChanged: {
-                            if (playheadDragArea.drag.active || playheadLineDrag.drag.active)
-                                EditorState.playheadSeconds = playhead.x / root.pxPerSecond
-                        }
-
-                        function finishSeek() {
-                            EditorState.playheadSeconds =
-                                EditorState.snapTime(playhead.x / root.pxPerSecond)
-                        }
-
-                        Rectangle {
-                            anchors.left: parent.left
-                            y: Theme.timelineRulerHeight * 0.55
-                            width: Theme.playheadLineWidth
-                            height: parent.height - y
-                            color: Theme.primary
-                        }
-
-                        // CapCut/Premiere-style scrubber head in the seek strip.
-                        Item {
-                            id: playheadHandle
-                            width: Theme.playheadHandleSize
-                            height: Theme.playheadHandleSize + 2
-                            x: -width / 2 + Theme.playheadLineWidth / 2
-                            y: 3
-
-                            Rectangle {
-                                anchors.top: parent.top
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                width: parent.width
-                                height: parent.height * 0.55
-                                radius: 2
-                                color: Theme.primary
-                            }
-
-                            // Pointed tip so the head reads as a scrubber, not a knob.
-                            Canvas {
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                anchors.top: parent.top
-                                anchors.topMargin: parent.height * 0.4
-                                width: parent.width
-                                height: parent.height * 0.6
-                                onPaint: {
-                                    const ctx = getContext("2d")
-                                    ctx.reset()
-                                    ctx.beginPath()
-                                    ctx.moveTo(0, 0)
-                                    ctx.lineTo(width, 0)
-                                    ctx.lineTo(width * 0.5, height)
-                                    ctx.closePath()
-                                    ctx.fillStyle = Theme.primary
-                                    ctx.fill()
-                                }
-                                onWidthChanged: requestPaint()
-                                onHeightChanged: requestPaint()
-                                Component.onCompleted: requestPaint()
-                            }
-                        }
-
-                        // Wide grab across the seek strip head.
-                        MouseArea {
-                            id: playheadDragArea
-                            width: Theme.playheadSeekGrabWidth
-                            height: Theme.timelineRulerHeight + Theme.timelineBookmarkRowHeight
-                            x: -(width - Theme.playheadLineWidth) / 2
-                            y: 0
-                            cursorShape: Qt.SizeHorCursor
-                            preventStealing: true
-                            hoverEnabled: true
-                            drag.target: playhead
-                            drag.axis: Drag.XAxis
-                            drag.threshold: 0
-                            drag.minimumX: 0
-                            drag.maximumX: flick.contentWidth - Theme.playheadLineWidth
-                            onPressed: root.beginPlayheadSeek()
-                            onReleased: {
-                                playhead.finishSeek()
-                                root.endPlayheadSeek()
-                            }
-                            onCanceled: {
-                                playhead.finishSeek()
-                                root.endPlayheadSeek()
-                            }
-                        }
-
-                        // Narrow grab down the timeline line — stays thin so clip
-                        // clicks aren't stolen.
-                        MouseArea {
-                            id: playheadLineDrag
-                            width: 7
-                            height: parent.height - playheadDragArea.height
-                            x: -(width - Theme.playheadLineWidth) / 2
-                            y: playheadDragArea.height
-                            cursorShape: Qt.SizeHorCursor
-                            preventStealing: true
-                            drag.target: playhead
-                            drag.axis: Drag.XAxis
-                            drag.threshold: 0
-                            drag.minimumX: 0
-                            drag.maximumX: flick.contentWidth - Theme.playheadLineWidth
-                            onPressed: root.beginPlayheadSeek()
-                            onReleased: {
-                                playhead.finishSeek()
-                                root.endPlayheadSeek()
-                            }
-                            onCanceled: {
-                                playhead.finishSeek()
-                                root.endPlayheadSeek()
-                            }
-                        }
+                        panel: root
+                        view: flick
+                        interpolator: needle
                     }
 
                     // cut tools ----------------------------------------------------------------
                     // Sits above the tracks and playhead so it both draws the red
                     // dashed virtual playhead (and, for the trim tools, the red
                     // gradient over the doomed side) and intercepts the click.
-                    Item {
-                        id: cutOverlay
-                        visible: root.timelineTool !== ""
-                        enabled: root.timelineTool !== ""
-                        x: 0
-                        y: Theme.timelineRulerHeight + Theme.timelineBookmarkRowHeight
-                        width: parent.width
-                        height: root.totalTracksHeight()
-                        z: 20
-
-                        readonly property bool trimMode: root.timelineTool === "trimStart"
-                                                         || root.timelineTool === "trimEnd"
-                        readonly property var hoverClip: (root.cutHoverTrack >= 0 && root.cutHoverClip >= 0
-                            && root.cutHoverTrack < root.tracks.length
-                            && root.cutHoverClip < root.tracks[root.cutHoverTrack].clips.length)
-                            ? root.tracks[root.cutHoverTrack].clips[root.cutHoverClip]
-                            : null
-
-                        function seconds(mx) {
-                            return EditorState.snapTime(Math.max(0, mx) / root.pxPerSecond)
-                        }
-
-                        function updateHover(mx, my) {
-                            root.cutHoverSeconds = seconds(mx)
-                            const trackIdx = root.trackIndexAtY(my)
-                            root.cutHoverTrack = trackIdx
-                            root.cutHoverClip = trackIdx >= 0
-                                ? root.clipIndexAtPosition(trackIdx, Math.max(0, mx))
-                                : -1
-                        }
-
-                        MouseArea {
-                            id: cutMouse
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.CrossCursor
-                            acceptedButtons: Qt.LeftButton
-                            onEntered: cutOverlay.updateHover(mouseX, mouseY)
-                            onPositionChanged: (mouse) => cutOverlay.updateHover(mouse.x, mouse.y)
-                            onExited: {
-                                root.cutHoverSeconds = -1
-                                root.cutHoverTrack = -1
-                                root.cutHoverClip = -1
-                            }
-                            onClicked: (mouse) => {
-                                const atSeconds = cutOverlay.seconds(mouse.x)
-                                const trackIdx = root.trackIndexAtY(mouse.y)
-                                if (trackIdx < 0)
-                                    return
-                                const clipIdx = root.clipIndexAtPosition(trackIdx, Math.max(0, mouse.x))
-                                if (clipIdx < 0)
-                                    return
-                                if (root.timelineTool === "trimStart")
-                                    EditorState.splitClipLeftAt(trackIdx, clipIdx, atSeconds)
-                                else if (root.timelineTool === "trimEnd")
-                                    EditorState.splitClipRightAt(trackIdx, clipIdx, atSeconds)
-                                else
-                                    EditorState.splitClipAt(trackIdx, clipIdx, atSeconds)
-                            }
-                        }
-
-                        // Red gradient on the doomed side of the hovered clip: a
-                        // fixed band attached to the cut line, reddest at the
-                        // pointer and fading away from it, clamped to the clip.
-                        Rectangle {
-                            id: doomGradient
-                            readonly property real bandLength: 80
-                            visible: cutOverlay.trimMode && cutOverlay.hoverClip !== null
-                                     && root.cutHoverSeconds >= 0
-                            readonly property real clipStartX: cutOverlay.hoverClip
-                                ? cutOverlay.hoverClip.start * root.pxPerSecond : 0
-                            readonly property real clipEndX: cutOverlay.hoverClip
-                                ? (cutOverlay.hoverClip.start + cutOverlay.hoverClip.duration) * root.pxPerSecond : 0
-                            readonly property real cutX: Math.max(clipStartX,
-                                Math.min(clipEndX, root.cutHoverSeconds * root.pxPerSecond))
-                            readonly property color solid: Qt.rgba(Theme.destructive.r, Theme.destructive.g,
-                                                                   Theme.destructive.b, 0.55)
-                            readonly property color clear: Qt.rgba(Theme.destructive.r, Theme.destructive.g,
-                                                                   Theme.destructive.b, 0.0)
-
-                            x: root.timelineTool === "trimStart"
-                               ? Math.max(clipStartX, cutX - bandLength)
-                               : cutX
-                            width: root.timelineTool === "trimStart"
-                                   ? cutX - x
-                                   : Math.min(clipEndX, cutX + bandLength) - cutX
-                            y: root.trackOffsetY(root.cutHoverTrack)
-                            height: cutOverlay.hoverClip
-                                ? root.trackHeight(root.cutHoverTrack) : 0
-                            radius: Theme.radiusSm
-
-                            gradient: Gradient {
-                                orientation: Gradient.Horizontal
-                                // Red toward the cut line (the pointer), fading away.
-                                GradientStop {
-                                    position: 0.0
-                                    color: root.timelineTool === "trimStart"
-                                           ? doomGradient.clear : doomGradient.solid
-                                }
-                                GradientStop {
-                                    position: 1.0
-                                    color: root.timelineTool === "trimStart"
-                                           ? doomGradient.solid : doomGradient.clear
-                                }
-                            }
-                        }
-
-                        // Red dashed virtual playhead. A column of dashes reflows
-                        // with the track height without any repaint plumbing.
-                        Column {
-                            visible: root.cutHoverSeconds >= 0
-                            x: root.cutHoverSeconds * root.pxPerSecond
-                            spacing: 3
-                            Repeater {
-                                model: Math.ceil(cutOverlay.height / 7)
-                                delegate: Rectangle {
-                                    width: 2
-                                    height: 4
-                                    color: Theme.destructive
-                                }
-                            }
-                        }
+                    TimelineCutOverlay {
+                        panel: root
                     }
                 }
+            }
+
+            // --- right-docked audio mixer strip --------------------------------------
+            AudioMixerStrip {
+                id: audioMixer
+                height: parent.height
+                visible: width > 0 && !root.externalMixerShown
             }
         }
         } // Column (keyframes + tracks)
@@ -2287,15 +2308,163 @@ PanelFrame {
 
     Connections {
         target: EditorState
-        function onPlayheadSecondsChanged() {
-            if (EditorState.playing)
-                root.ensurePlayheadVisible()
-        }
         // A drag abandoned outside the timeline never fires onExited/onDropped
         // on any DropArea here, so the landing outline used to stay painted.
         function onDraggingAssetIndexChanged() {
             if (EditorState.draggingAssetIndex < 0)
                 root.clearLandingPreview()
+        }
+    }
+
+    // One menu for empty track space (gaps included) across the whole timeline, rather than one
+    // built up front inside every gap. trackIndex is -1 below the last row; gapStart is -1 outside
+    // a gap between clips.
+    property int areaMenuTrack: -1
+    property real areaMenuSeconds: 0
+    property real areaMenuGapStart: -1
+    function openTrackAreaMenu(trackIndex, seconds, gapStart, anchor, ax, ay) {
+        areaMenuTrack = trackIndex
+        areaMenuSeconds = Math.max(0, seconds)
+        areaMenuGapStart = gapStart
+        if (anchor)
+            trackAreaContextMenu.popup(anchor, ax, ay)
+        else
+            trackAreaContextMenu.popup()
+    }
+
+    ThemedContextMenu {
+        id: trackAreaContextMenu
+
+        readonly property var track: root.areaMenuTrack >= 0 && root.areaMenuTrack < root.tracks.length
+                                     ? root.tracks[root.areaMenuTrack] : null
+        // Neither has a change signal, so both are read as the menu opens.
+        property bool canPaste: false
+        property bool hasEmptyTracks: false
+        onAboutToShow: {
+            canPaste = EditorState.canPasteClips()
+            hasEmptyTracks = EditorState.hasEmptyTracks()
+        }
+
+        function trackClipPairs(fromSeconds) {
+            const pairs = []
+            const clips = track.clips
+            for (let c = 0; c < clips.length; c++) {
+                if (clips[c].start + clips[c].duration > fromSeconds)
+                    pairs.push({ "track": root.areaMenuTrack, "clip": c })
+            }
+            return pairs
+        }
+
+        ThemedMenuItem {
+            text: qsTr("Paste here")
+            shortcutId: "paste"
+            icon.name: Theme.icons.clipboardPaste
+            enabled: trackAreaContextMenu.canPaste
+            onTriggered: {
+                EditorState.playheadSeconds = root.areaMenuSeconds
+                EditorState.pasteAtPlayhead()
+            }
+        }
+        ThemedMenuItem {
+            text: qsTr("Add bookmark here")
+            icon.name: Theme.icons.bookmark
+            onTriggered: EditorState.addBookmark(root.areaMenuSeconds, "")
+        }
+        ThemedMenuSeparator {
+            visible: root.areaMenuGapStart >= 0 || trackAreaContextMenu.track !== null
+        }
+        ThemedMenuItem {
+            visible: root.areaMenuGapStart >= 0
+            height: visible ? implicitHeight : 0
+            text: qsTr("Close gap")
+            icon.name: Theme.icons.chevronsRightLeft
+            onTriggered: EditorState.closeGap(root.areaMenuTrack, root.areaMenuGapStart)
+        }
+        ThemedMenuItem {
+            visible: root.areaMenuGapStart >= 0
+            height: visible ? implicitHeight : 0
+            text: qsTr("Close gap on all tracks")
+            icon.name: Theme.icons.chevronsRightLeft
+            onTriggered: EditorState.closeGapOnAllTracks(root.areaMenuTrack, root.areaMenuGapStart)
+        }
+        ThemedMenuItem {
+            visible: trackAreaContextMenu.track !== null
+            height: visible ? implicitHeight : 0
+            text: EditorState.workAreaActive ? qsTr("Close gaps in work area") : qsTr("Close all gaps on track")
+            icon.name: Theme.icons.chevronsRightLeft
+            onTriggered: EditorState.closeGapsInWorkArea(root.areaMenuTrack)
+        }
+        ThemedMenuSeparator {}
+        ThemedMenuItem {
+            visible: trackAreaContextMenu.track !== null
+            height: visible ? implicitHeight : 0
+            text: qsTr("Select clips on track")
+            icon.name: Theme.icons.maximize
+            onTriggered: EditorState.setSelection(trackAreaContextMenu.trackClipPairs(-1))
+        }
+        ThemedMenuItem {
+            visible: trackAreaContextMenu.track !== null
+            height: visible ? implicitHeight : 0
+            text: qsTr("Select clips after here on track")
+            icon.name: Theme.icons.chevronsRight
+            onTriggered: EditorState.setSelection(trackAreaContextMenu.trackClipPairs(root.areaMenuSeconds))
+        }
+        ThemedMenuItem {
+            text: qsTr("Select all clips")
+            shortcutId: "selectAll"
+            icon.name: Theme.icons.maximize
+            onTriggered: EditorState.selectAllClips()
+        }
+        ThemedMenuSeparator {}
+        ThemedContextMenu {
+            title: qsTr("Add track")
+
+            ThemedMenuItem {
+                text: qsTr("Video")
+                icon.name: Theme.icons.film
+                onTriggered: EditorState.addTrack("video")
+            }
+            ThemedMenuItem {
+                text: qsTr("Audio")
+                icon.name: Theme.icons.music
+                onTriggered: EditorState.addTrack("audio")
+            }
+            ThemedMenuItem {
+                text: qsTr("Text")
+                icon.name: Theme.icons.type
+                onTriggered: EditorState.addTrack("text")
+            }
+            ThemedMenuItem {
+                text: qsTr("Subtitle")
+                icon.name: Theme.icons.captions
+                onTriggered: EditorState.addTrack("subtitle")
+            }
+            ThemedMenuItem {
+                text: qsTr("Graphic")
+                icon.name: Theme.icons.shapes
+                onTriggered: EditorState.addTrack("shape")
+            }
+            ThemedMenuItem {
+                text: qsTr("Adjustment")
+                icon.name: Theme.icons.wand
+                onTriggered: EditorState.addAdjustmentTrack("videoEffects")
+            }
+        }
+        ThemedMenuItem {
+            text: qsTr("Split all tracks here")
+            shortcutId: "splitAllTracks"
+            icon.name: Theme.icons.scissors
+            onTriggered: {
+                EditorState.playheadSeconds = root.areaMenuSeconds
+                EditorState.splitAtPlayhead()
+            }
+        }
+        ThemedMenuSeparator {}
+        ThemedMenuItem {
+            text: qsTr("Delete all empty tracks")
+            icon.name: Theme.icons.trash
+            enabled: trackAreaContextMenu.hasEmptyTracks
+            onTriggered: EditorState.removeEmptyTracks()
         }
     }
 
@@ -2331,18 +2500,42 @@ PanelFrame {
             bookmarkRenameField.selectAll()
         }
         onAccepted: {
-            if (bookmarkRow.renameIndex < 0)
+            if (seekStrip.bookmarkRenameIndex < 0)
                 return
             const bookmarks = EditorState.bookmarks
-            if (bookmarkRow.renameIndex >= bookmarks.length)
+            if (seekStrip.bookmarkRenameIndex >= bookmarks.length)
                 return
-            const seconds = bookmarks[bookmarkRow.renameIndex].seconds
+            const seconds = bookmarks[seekStrip.bookmarkRenameIndex].seconds
             const label = bookmarkRenameField.text.trim()
-            EditorState.updateBookmark(bookmarkRow.renameIndex, seconds,
+            EditorState.updateBookmark(seekStrip.bookmarkRenameIndex, seconds,
                                        label.length > 0 ? label : qsTr("Bookmark"))
-            bookmarkRow.renameIndex = -1
+            seekStrip.bookmarkRenameIndex = -1
         }
-        onRejected: bookmarkRow.renameIndex = -1
+        onRejected: seekStrip.bookmarkRenameIndex = -1
+    }
+
+    ThemedDialog {
+        id: convertToSubtitleDialog
+        title: qsTr("Convert to subtitle?")
+        acceptText: qsTr("Convert")
+        preferredWidth: Theme.dialogWidthSm
+
+        contentItem: ThemedLabel {
+            width: parent ? parent.width : Theme.dialogWidthSm
+            wrapMode: Text.WordWrap
+            size: "sm"
+            text: qsTr("The selected text clips will be replaced by one subtitle clip. Every caption will use the position and style of the first text clip.")
+        }
+
+        onAccepted: EditorState.convertSelectionToSubtitle()
+    }
+
+    TimelineReplaceClipDialog {
+        id: replaceClipDialog
+    }
+
+    TimelineAutoReframeDialog {
+        id: autoReframeDialog
     }
 
     ThemedDialog {
@@ -2400,5 +2593,29 @@ PanelFrame {
             root.savePresetTrack = -1
             root.savePresetClip = -1
         }
+    }
+
+    property point dragPointer
+    function setDragPointer(sceneX, sceneY) {
+        dragPointer = dragReadout.parent.mapFromItem(null, sceneX, sceneY)
+    }
+    function formatTimecode(seconds, withFrames) {
+        const fps = Math.max(1, EditorState.projectFile.projectFps())
+        const total = Math.round(Math.max(0, seconds) * fps)
+        const whole = Math.floor(total / fps)
+        const pad = (n) => (n < 10 ? "0" : "") + n
+        const hms = Math.floor(whole / 3600) + ":" + pad(Math.floor(whole / 60) % 60) + ":" + pad(whole % 60)
+        return withFrames ? hms + ":" + pad(total - whole * fps) : hms
+    }
+    function formatDelta(seconds) {
+        return (seconds < 0 ? "-" : "+") + formatTimecode(Math.abs(seconds), false)
+    }
+
+    LiveReadout {
+        id: dragReadout
+        visible: EditorState.drag.interacting && text.length > 0
+                 && ["fadeIn", "fadeOut", "trimStart", "trimEnd", "transitionResize"].indexOf(EditorState.drag.kind) >= 0
+        text: EditorState.drag.hudText
+        pointer: root.dragPointer
     }
 }

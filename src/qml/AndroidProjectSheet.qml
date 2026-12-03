@@ -1,13 +1,12 @@
 import QtQuick
+import QtQuick.Controls.Basic
+import QtQuick.Window
 import Drift
-import "components"
-
 // What the editor's project title opens: everything that acts on the project as a whole.
 //
 // This replaces AndroidTopBar's 14-row overflow popup — a 220dp menu of unlabelled corner
-// affordances that had to scroll in landscape. The other eight rows did not move into a
-// drawer, they went where they belonged: Open and New are tiles on Home → Projects, and
-// theme, Extras, updates and Debug info are rows on Home → Me.
+// affordances that had to scroll in landscape. Open and New are tiles on Home → Projects;
+// the app-level rows (theme, Extras, updates, Debug info) end the list.
 AndroidBottomSheet {
     id: root
 
@@ -19,7 +18,7 @@ AndroidBottomSheet {
     // content lazily on first open, so the column still measures empty when the sheet takes
     // its resting height. Same reasoning as AndroidAddMenu.
     readonly property real desiredHeight: Theme.androidSheetHeaderHeight
-                                          + root.options.length * Theme.androidAddRowHeight
+                                          + root.visibleOptions.length * Theme.androidAddRowHeight
                                           + Theme.spacingLg * 2
                                           + Theme.spacing2xl
                                           + root.safeBottom
@@ -64,7 +63,7 @@ AndroidBottomSheet {
         {
             id: "crop",
             label: qsTr("Crop video size"),
-            detail: qsTr("Drag the preview edges to change what’s included"),
+            detail: qsTr("Trim the frame to a smaller area"),
             icon: Theme.icons.crop
         },
         {
@@ -80,38 +79,93 @@ AndroidBottomSheet {
             icon: Theme.icons.shuffle
         },
         {
+            id: "notifications",
+            label: qsTr("Notifications"),
+            detail: qsTr("Recent messages and finished jobs"),
+            icon: Theme.icons.bell
+        },
+        {
+            id: "extras",
+            label: qsTr("Extras"),
+            detail: qsTr("Add-ons and model packs"),
+            icon: Theme.icons.puzzle
+        },
+        {
             id: "settings",
-            label: qsTr("App settings"),
+            label: qsTr("Settings"),
             detail: qsTr("Appearance, extras and agent access"),
             icon: Theme.icons.settings
+        },
+        {
+            id: "theme",
+            label: Theme.darkMode ? qsTr("Light mode") : qsTr("Dark mode"),
+            detail: qsTr("Switch the app’s colour scheme"),
+            icon: Theme.darkMode ? Theme.icons.sun : Theme.icons.moon
+        },
+        {
+            id: "desktopLayout",
+            label: qsTr("Switch to desktop layout"),
+            detail: qsTr("Use the wide editor layout"),
+            icon: Theme.icons.monitor
+        },
+        {
+            id: "update",
+            label: qsTr("Update available"),
+            detail: qsTr("A newer version of Drift is ready"),
+            icon: Theme.icons.download,
+            shown: Updates.updateAvailable
+        },
+        {
+            id: "debug",
+            label: qsTr("Debug info"),
+            detail: qsTr("Version, device and logs"),
+            icon: Theme.icons.info
+        },
+        {
+            id: "about",
+            label: qsTr("About Drift"),
+            detail: qsTr("Version, licence and credits"),
+            icon: Theme.icons.info
         }
     ]
 
-    Column {
-        id: optionColumn
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.top: parent.top
-        topPadding: Theme.spacingLg
-        bottomPadding: Theme.spacingLg
+    readonly property var visibleOptions: options.filter(o => o.shown !== false)
 
-        Repeater {
-            model: root.options
+    Flickable {
+        id: scroll
+        anchors.fill: parent
+        clip: true
+        contentWidth: width
+        contentHeight: optionColumn.implicitHeight
+        boundsBehavior: Flickable.StopAtBounds
+        ScrollBar.vertical: AppScrollBar { }
 
-            delegate: SheetActionRow {
-                required property var modelData
-                width: optionColumn.width
-                label: modelData.label
-                detail: modelData.detail
-                glyph: modelData.icon
-                sideInset: root.safeLeft
-                sideInsetRight: root.safeRight
-                marked: modelData.id === "save" && EditorState.hasUnsavedChanges
+        Column {
+            id: optionColumn
+            width: scroll.width
+            topPadding: Theme.spacingLg
+            bottomPadding: Theme.spacingLg
 
-                onClicked: {
-                    Haptics.select()
-                    root.dismiss()
-                    root.picked(modelData.id)
+            Repeater {
+                model: root.visibleOptions
+
+                delegate: SheetActionRow {
+                    required property var modelData
+                    width: optionColumn.width
+                    label: modelData.label
+                    detail: modelData.detail
+                    glyph: modelData.icon
+                    sideInset: root.safeLeft
+                    sideInsetRight: root.safeRight
+                    marked: (modelData.id === "save" && EditorState.projectFile.hasUnsavedChanges)
+                            || (modelData.id === "extras" && ShellBridge.main?.addonAttentionNeeded)
+                            || modelData.id === "update"
+
+                    onClicked: {
+                        Haptics.select()
+                        root.dismiss()
+                        root.picked(modelData.id)
+                    }
                 }
             }
         }

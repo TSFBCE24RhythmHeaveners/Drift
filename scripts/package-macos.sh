@@ -4,9 +4,15 @@
 #   scripts/package-macos.sh
 #   scripts/package-macos.sh --identity "Developer ID Application: ..." --notarize
 #   scripts/package-macos.sh --build-dir build-macos --skip-build
+#   scripts/package-macos.sh --channel nightly --build-id 20260922.ac5601e
+#   scripts/package-macos.sh --qt-prefix ~/Qt/6.11.1/macos --ffmpeg-dir .deps/ffmpeg
 #
-# Signing is ad-hoc unless --identity is given. --notarize submits to Apple and staples the
-# ticket, using either an App Store Connect API key (NOTARY_KEY holding the .p8 path,
+# --ffmpeg-dir is for an official Qt, which ships its own FFmpeg dylibs under the same install
+# names as the FFmpeg Drift links: that directory's lib/ copies replace Qt's in the bundle.
+#
+# --channel nightly builds "Drift Nightly.app" with its own bundle id, so it installs beside a
+# stable copy. Signing is ad-hoc unless --identity is given. --notarize submits to Apple and
+# staples the ticket, using either an App Store Connect API key (NOTARY_KEY holding the .p8 path,
 # NOTARY_KEY_ID, NOTARY_ISSUER_ID) or an Apple ID (NOTARY_APPLE_ID, NOTARY_PASSWORD holding an
 # app-specific password, NOTARY_TEAM_ID).
 set -euo pipefail
@@ -18,15 +24,21 @@ IDENTITY=""
 SKIP_BUILD=0
 NOTARIZE=0
 QT_PREFIX=""
+CHANNEL="stable"
+FFMPEG_DIR=""
+BUILD_ID=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --identity)   IDENTITY="$2"; shift 2 ;;
     --build-dir)  BUILD_DIR="$ROOT/$2"; shift 2 ;;
     --qt-prefix)  QT_PREFIX="$2"; shift 2 ;;
+    --ffmpeg-dir) FFMPEG_DIR="$2"; shift 2 ;;
+    --channel)    CHANNEL="$2"; shift 2 ;;
+    --build-id)   BUILD_ID="$2"; shift 2 ;;
     --skip-build) SKIP_BUILD=1; shift ;;
     --notarize)   NOTARIZE=1; shift ;;
-    -h|--help)    sed -n '2,10p' "$0"; exit 0 ;;
+    -h|--help)    sed -n '2,17p' "$0"; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
 done
@@ -68,7 +80,17 @@ fi
 
 VERSION="$(sed -n 's/^project(Drift VERSION \([0-9.]*\).*/\1/p' "$ROOT/CMakeLists.txt")"
 ARCH="$(uname -m)"
-APP="$BUILD_DIR/Drift.app"
+
+# The bundle name follows the channel because CMake's DRIFT_APP_NAME does: a nightly is
+# "Drift Nightly.app" with bundle id org.cutwire.Drift.Nightly, which is what lets the two sit in
+# /Applications together.
+case "$CHANNEL" in
+  stable)  APP_NAME="Drift" ;;
+  nightly) APP_NAME="Drift Nightly"; VERSION="$VERSION-nightly.${BUILD_ID:-dev}" ;;
+  *) echo "--channel must be stable or nightly, not: $CHANNEL" >&2; exit 2 ;;
+esac
+
+APP="$BUILD_DIR/$APP_NAME.app"
 DMG="$DIST_DIR/Drift-$VERSION-$ARCH.dmg"
 
 if [[ $SKIP_BUILD -eq 0 ]]; then
@@ -76,7 +98,10 @@ if [[ $SKIP_BUILD -eq 0 ]]; then
   cmake -B "$BUILD_DIR" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_PREFIX_PATH="$QT_PREFIX;$BREW_PREFIX/opt/openssl@3;$BREW_PREFIX" \
-    -DDRIFT_BUNDLE_ONNXRUNTIME=OFF
+    -DDRIFT_BUNDLE_ONNXRUNTIME=OFF \
+    -DDRIFT_BUNDLE_CORE_PACKAGES_ONLY=ON \
+    -DDRIFT_CHANNEL="$CHANNEL" \
+    -DDRIFT_BUILD_ID="$BUILD_ID"
   cmake --build "$BUILD_DIR" --target drift --parallel "$(sysctl -n hw.ncpu)"
 fi
 
@@ -90,7 +115,7 @@ fi
 
 # macdeployqt leaves the build tree's rpaths in place, and dyld searches those before the
 # @loader_path entries in the frameworks, so the host's Qt would win over the bundled one.
-EXE="$APP/Contents/MacOS/Drift"
+EXE="$APP/Contents/MacOS/$APP_NAME"
 rpaths() { otool -l "$EXE" | awk '/LC_RPATH/{f=1} f&&/ path /{print $2; f=0}'; }
 
 while IFS= read -r RPATH; do
@@ -101,6 +126,17 @@ done < <(rpaths)
 # LC_RPATH only: the dependencies are spelled the same way, so a plain grep always matches.
 if ! rpaths | grep -qx "@executable_path/../Frameworks"; then
   install_name_tool -add_rpath "@executable_path/../Frameworks" "$EXE"
+fi
+
+# Only the soname files (libavcodec.61.dylib), which are what every load command names; -L because
+# they are symlinks to the fully versioned file.
+if [[ -n "$FFMPEG_DIR" ]]; then
+  while IFS= read -r -d '' LIB; do
+    NAME="$(basename "$LIB")"
+    [[ "$NAME" =~ ^lib[a-z]+\.[0-9]+\.dylib$ ]] || continue
+    cp -fL "$LIB" "$APP/Contents/Frameworks/$NAME"
+    chmod u+w "$APP/Contents/Frameworks/$NAME"
+  done < <(find "$FFMPEG_DIR/lib" -maxdepth 1 -name "lib*.dylib" -print0)
 fi
 
 # macdeployqt copies every plugin in a category, including ones belonging to Qt modules Drift does
@@ -115,6 +151,13 @@ while IFS= read -r -d '' PLUGIN; do
     break
   done < <(otool -L "$PLUGIN" | awk -F'@rpath/' '/@rpath\//{print $2}' | awk '{print $1}')
 done < <(find "$APP/Contents/PlugIns" -name "*.dylib" -print0)
+
+# Without it QtMultimedia falls back to AVFoundation, and the media preview cannot play AVI, MKV,
+# WebM and the rest that the timeline opens fine. Homebrew's Qt does not ship it.
+if [[ ! -f "$APP/Contents/PlugIns/multimedia/libffmpegmediaplugin.dylib" ]]; then
+  echo "Qt's FFmpeg multimedia plugin was not deployed; run third_party/build-qt-ffmpeg-plugin.sh first." >&2
+  exit 1
+fi
 
 # Those same modules also get a QML module directory laid down with a symlink to the plugin that
 # was never copied. A dangling symlink is enough on its own to fail codesign --deep --strict, and
@@ -178,11 +221,11 @@ fi
 mkdir -p "$DIST_DIR"
 rm -f "$DMG"
 
-cp -R "$APP" "$STAGING/Drift.app"
+cp -R "$APP" "$STAGING/$APP_NAME.app"
 ln -s /Applications "$STAGING/Applications"
 rm -f "$STAGING/Drift.zip"
 
-hdiutil create -volname "Drift $VERSION" -srcfolder "$STAGING" \
+hdiutil create -volname "$APP_NAME $VERSION" -srcfolder "$STAGING" \
   -ov -format UDZO -quiet "$DMG"
 
 if [[ -n "$IDENTITY" ]]; then
