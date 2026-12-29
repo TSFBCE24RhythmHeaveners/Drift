@@ -1,0 +1,17 @@
+name: Code Review Time! (ft. Deepseek)
+on: [pull_request]
+permissions:
+  pull-requests: write
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: hustcer/deepseek-review@v1
+        with:
+          chat-token: ${{ secrets.DEEPSEEK_API_KEY }}
+          base-url: https://api.deepseek.com
+          model: deepseek-chat
