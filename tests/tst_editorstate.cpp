@@ -341,6 +341,7 @@ private slots:
     void playbackRateStepsThroughTheOfferedRates();
     void previewQualityEighthRendersAtOneEighth();
     void playbackSuspendsThumbnailAndWaveformDecoding();
+    void pauseKeepsExactPlayhead();
     void displayRefreshRateIgnoresDriverPlaceholders();
     void workAreaMarkClearAndUndo();
     void setWorkAreaIsOneUndoStep();
@@ -605,6 +606,7 @@ private slots:
     void maskEditSessionMovesKeyframedRect();
     void pathEditSessionEditsPathKeyedMaskOutline();
     void pathEditSessionEditsShapePathAndCancels();
+    void pathEditSessionRubberBandNeedsHover();
     void maskEditSessionResizeRotateAndSnap();
     void maskEditSessionResizeFromCenter();
     void maskLockAspectPersistsAndGatesCornerResize();
@@ -16956,6 +16958,39 @@ void EditorStateTest::pathEditSessionEditsShapePathAndCancels()
     path->detach();
 }
 
+void EditorStateTest::pathEditSessionRubberBandNeedsHover()
+{
+    AssetLibrary library;
+    AppController state(&library);
+    PathEditSession *path = state.masking()->pathEdit();
+    path->attachDraft(false);
+    path->setView({0, 0}, {400, 0}, {400, 400}, {0, 400}, 400, 400);
+    const QString none = QStringLiteral("M0 0");
+    const int mouse = int(drift::manip::DragSession::Device::Mouse);
+    const int touch = int(drift::manip::DragSession::Device::Touch);
+
+    // A tap leaves only the point: there is no pointer to stretch a line to.
+    path->press({100, 100}, 0, touch, 1);
+    path->release({100, 100}, 0);
+    QCOMPARE(path->vertexCount(), 1);
+    QCOMPARE(path->rubberSvg(), none);
+
+    // A mouse press without a hover before it starts at the press, not at the top-left corner.
+    path->clearDraft();
+    path->press({200, 100}, 0, mouse, 1);
+    QCOMPARE(path->rubberSvg(), none);
+    path->release({200, 100}, 0);
+    QVERIFY(path->rubberSvg().endsWith(QStringLiteral("L200.00 100.00")));
+
+    path->hover({300, 250}, 0, mouse);
+    QVERIFY(path->rubberSvg().startsWith(QStringLiteral("M200.00 100.00")));
+    QVERIFY(path->rubberSvg().endsWith(QStringLiteral("L300.00 250.00")));
+
+    path->hoverReset();
+    QCOMPARE(path->rubberSvg(), none);
+    path->detach();
+}
+
 void EditorStateTest::maskEditSessionMovesKeyframedRect()
 {
     AssetLibrary library;
@@ -18349,6 +18384,33 @@ void EditorStateTest::playbackSuspendsThumbnailAndWaveformDecoding()
     state.setPlaying(false);
     QVERIFY(!state.m_filmstripTiles.isSuspended());
     QVERIFY(!state.m_waveformBlocks.isSuspended());
+}
+
+// The playhead is published once per project frame, so a pause between two frames has to take the
+// engine's own position; keeping the last published one made resuming start up to a frame early.
+void EditorStateTest::pauseKeepsExactPlayhead()
+{
+    AssetLibrary library;
+    TestController state(&library);
+    appendTwoVideoClips(*state.project());
+    state.project()->setFps(1);
+    state.notifyTracksChanged();
+
+    state.setPlaying(true);
+    if (!state.playback()->isPlaying())
+        QSKIP("Playback did not start in this environment");
+    // Past the clock's 500 ms wait for a sink, for machines without an audio device.
+    QTest::qWait(900);
+    state.setPlaying(false);
+
+    QVERIFY(!state.playing());
+    const drift::TimeUs paused = state.playback()->playheadUs();
+    QVERIFY(paused > 0);
+    QCOMPARE(state.playheadUs(), paused);
+
+    state.setPlaying(true);
+    QVERIFY(state.playback()->playheadUs() >= paused);
+    state.setPlaying(false);
 }
 
 // A track whose first clip starts late has a gap from 0, and closing it moves the whole track to
